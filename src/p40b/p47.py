@@ -1195,7 +1195,7 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m250.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m251.js').replace('__BLOB__',open('/home/claude/p40b/camfix.json').read())+"addEventListener('resize',resize);addEventListener('orientationchange'")
-h=h.replace("V 0.0.1.0011","V 0.0.1.0015")
+h=h.replace("V 0.0.1.0011","V 0.0.1.0016")
 
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m253.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m254.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
@@ -1203,3 +1203,13 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m255.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 h=h.replace('<meta charset="utf-8"><title>Football Man</title>','<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Football Man</title>',1)
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m256.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- difficulty (m257): the same formulas, scaled from one table; Pro = 1.0 everywhere ----
+r("mv(d,tx,ty,d.sp*(d.cbB&&!P.run?d.cbB:1)*","mv(d,tx,ty,d.sp*(P.run?1:dfCov(d))*(d.cbB&&!P.run?d.cbB:1)*")
+r("P.t>a.t0+.3+(100-d.cov)/250){tx=a.lx;ty=a.ly}","P.t>a.t0+(.3+(100-d.cov)/250)*DF().rx){tx=a.lx;ty=a.ly}")
+r("if(D.e<rc*.95){const ip=cl((.02+(D.d.cov-60)/500+(1-D.e/rc)*.08+(cont?.06:0)+(D.e<dw?.05:0)-(Q.acc-60)/600+(wr?0:.03))*.35,.004,.3);if(R()<ip)return intStart(D.d,a)}",
+  "if(D.e<rc*.95||(!wr&&DF().thr>=.6&&D.e<rc*1.7)){const F_=DF(),nD_=ds.filter(x=>x.e<rc).length;let ip=cl((.02+(D.d.cov-60)/500*F_.rw+(1-D.e/rc)*.08+(cont?.06:0)+(D.e<dw?.05:0)-(Q.acc-60)/600*F_.rw+(wr?0:.03))*.35*F_.int+(nD_>=2?F_.dbl*(1-D.e/rc):0),.004,F_.int>1?.6:.3);if(!wr&&F_.thr>0)ip=Math.max(ip,F_.thr*(1-.25*Math.min(1,D.e/(rc*1.7))));if(R()<ip)return intStart(D.d,a)}")
+r("if(wr){const pc=cl((cont?(.4+w.hands/100*.55):(.86+w.hands/100*.12))*(cont?(window.CTC?CTC.b:.66)+w.hands/600-((D.d.cov||70)-65)/450-(sep<1.05?.08:0)-(D.e<dw?.07:0):1)*(1-dw/rc*.2),.1,.985);",
+  "if(wr){const F_=DF();const pc=cl((cont?(.4+w.hands/100*.55):(.86+w.hands/100*.12+F_.drop+(F_.rw-1)*(w.hands-75)/400))*(cont?((window.CTC?CTC.b:.66)*F_.ctc)+w.hands/600*F_.rw-((D.d.cov||70)-65)/450*F_.rw-(sep<1.05?.08:0)-(D.e<dw?.07:0):1)*(1-dw/rc*.2),.1,.985);")
+r("const f=cl((typeof fumHit=='function'?fumHit(isq?S.q.sec:c.hands)*Math.pow(d.str/70,1.2)*(sk?1.4:1):",
+  "const f=isq&&!sk&&P.run&&!c.sl?dfQbFum(fumHit(S.q.sec)*Math.pow(d.str/70,1.2)):(isq&&sk?(DF().qbf.mult||1):1)*cl((typeof fumHit=='function'?fumHit(isq?S.q.sec:c.hands)*Math.pow(d.str/70,1.2)*(sk?1.4:1):")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m257.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")

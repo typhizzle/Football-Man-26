@@ -8,5 +8,5 @@ window.swPickCore=function(rx,ry,ox,oy){try{const P=g.pl;if(!P||rx==null)return 
    if(thr_)return{w:thr_,how:'through',off:ta}}}catch(e){}return{w:hit,how:'box',off:bd}}   /* you swiped straight over a man well before letting go: him, not whoever sits at the end of an overshoot */
  const vx=rx-ox,vy=ry-oy,vl=Math.hypot(vx,vy);if(vl<20)return null;const ux=vx/vl,uy=vy/vl;let best=null,bs=1e9;
  el.forEach(w=>{const s=pj(w.x,w.y,1.0);if(!s||!swOnScr(s))return;const ax=s[0]-ox,ay=s[1]-oy,along=ax*ux+ay*uy;if(along<vl*.30)return;const perp=Math.abs(ax*uy-ay*ux),ang=Math.atan2(perp,along);if(ang>.40)return;
-  const sc=ang+.06*Math.min(2,Math.abs(along-vl)/vl);if(sc<bs){bs=sc;best=w}});
+  const sc=ang+.15*Math.min(2,Math.abs(along-vl)/vl);if(sc<bs){bs=sc;best=w}});
  return best?{w:best,how:'ray',off:bs}:null}catch(e){return null}};
