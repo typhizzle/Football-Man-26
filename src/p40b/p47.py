@@ -1195,7 +1195,7 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m250.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m251.js').replace('__BLOB__',open('/home/claude/p40b/camfix.json').read())+"addEventListener('resize',resize);addEventListener('orientationchange'")
-h=h.replace("V 0.0.1.0011","V 0.0.1.0016")
+h=h.replace("V 0.0.1.0011","V 0.0.2.0000")  # Tyler 2026-11-29: stays 0.0.2.0000 until he says change
 
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m253.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m254.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
@@ -1213,3 +1213,6 @@ r("if(wr){const pc=cl((cont?(.4+w.hands/100*.55):(.86+w.hands/100*.12))*(cont?(w
 r("const f=cl((typeof fumHit=='function'?fumHit(isq?S.q.sec:c.hands)*Math.pow(d.str/70,1.2)*(sk?1.4:1):",
   "const f=isq&&!sk&&P.run&&!c.sl?dfQbFum(fumHit(S.q.sec)*Math.pow(d.str/70,1.2)):(isq&&sk?(DF().qbf.mult||1):1)*cl((typeof fumHit=='function'?fumHit(isq?S.q.sec:c.hands)*Math.pow(d.str/70,1.2)*(sk?1.4:1):")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m257.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- V 0.0.2.0000: crime, drugs, gambling, weapons, drug testing & prison (m258). Prison football league NOT in this update. ----
+r("['🤝','Sponsors','spV()']];","['🤝','Sponsors','spV()'],...(typeof crApps=='function'?crApps():[])];")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m258.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
