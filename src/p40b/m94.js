@@ -19,7 +19,7 @@
   if(isShort(t)){
    const CODE=t.toUpperCase();
    const db=await getDb();
-   if(!db)throw new Error('Short codes need the claude.ai version. Open the game there, or paste your full backup code here.');
+   if(!db)throw new Error('Save codes need the claude.ai version of the game. Open it from your claude.ai link.');
    let snap;
    try{snap=await db.doc('codes/'+CODE).get()}catch(e){throw new Error('Cloud lookup failed ('+((e&&e.code)||'err')+'). Try again in a moment.')}
    if(!snap||!snap.exists)throw new Error('Code "'+CODE+'" not found. Check spelling (case doesn\'t matter).');
@@ -37,7 +37,7 @@
   window._lastShortCode='';
   try{
    const db=await getDb();
-   if(db&&full.startsWith('FMZ1')){
+   if(db&&full.startsWith('FMZ1')&&!window._scNoRand){
     const data=full.slice(4);
     const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let code='';
@@ -72,7 +72,7 @@
      const xc=document.getElementById('xc'),xm=document.getElementById('xm');
      if(xc)xc.value=sc;
      try{await navigator.clipboard.writeText(sc)}catch(e){}
-     if(xm)xm.textContent='☁️ Short code copied: '+sc+' — type this on any device with internet. (Full backup code also saved.)';
+     if(xm)xm.textContent='☁️ Short code copied: '+sc+' — type this on any device with internet.';
     }
    }catch(e){}
    return r;

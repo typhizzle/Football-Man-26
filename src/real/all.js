@@ -168,6 +168,7 @@ const TESTS=[
   check:o=>{const d=J(o);if(!d)return 'no JSON';if(d.bad>0)return (d.lines||[]).filter(l=>/: [1-9]/.test(l)).slice(0,2).join(' | ');return null}},
  {f:'sd3.js', why:"Sideline (Tyler 2026-11-16): dragging right turns the view right (was reversed); standing players face the field (were turned away); players who walk face where they walk; nobody near the camera disappears",
   check:o=>{const d=J(o);if(!d)return 'no JSON';if(d.err)return d.err;for(const k of ['A_rightTurnsRight','B_ok','C_ok','D_visible'])if(d[k]!==true)return k+' '+JSON.stringify([d.A_dot,d.B_facing+'/'+d.B_standing]);return null}},
+ {f:'sc9.js', why:'SHORT SAVE CODES ONLY: no long code on screen, short code saves and imports by name', check:o=>{const d=J(o);return d&&d.ok?null:JSON.stringify(d)}},
  {f:'camload2.js', why:'CAM: a rosterless local copy opens the Divisional Round OT vs Detroit (21-21, coin toss) from the built-in full save', check:o=>{const d=J(o);return d&&d.ok?null:JSON.stringify(d)}},
  {f:'camload.js', why:'CAM LOAD VIA CONTROLLER: X/A on the Cameron slot loads the career (restore runs after load, load is never blocked)', check:o=>{const d=J(o);return d&&d.ok?null:JSON.stringify(d)}},
  {f:'ctls3.js', why:'TITLE LIST: a redraw of the save list does not scroll back to the top', check:o=>{const d=J(o);return d&&d.ok?null:JSON.stringify(d)}},

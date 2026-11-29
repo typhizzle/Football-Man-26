@@ -16,7 +16,7 @@ window.scMine=function(dd,c,id){if(!dd)return true;if(dd.own&&id&&dd.own===id)re
 window.scFree=async function(base){const B=scDb&&await scDb();if(!B)return base;const b=base.slice(0,9);for(let k=0;k<30;k++){const c=k?(b+(k+1)).slice(0,10):base;const dd=await scGet(B.d,c);if(scMine(dd,c,B.id))return c}return base};
 window.scMake=async function(){const xm=$('#xm'),xc=$('#xc'),inp=$('#scn');const say=t=>{if(xm)xm.textContent=t};
  const c=scClean(inp&&inp.value);if(c.length<2)return say('Give your code a name: 2 to 10 letters or numbers.');if(c.startsWith('FM'))return say('Codes can\'t start with "FM". Try another name.');
- const B=await scDb();if(!B){say('Named codes need the claude.ai version (that\'s where the codes are kept). Here is your full backup code instead.');return expS()}
+ const B=await scDb();if(!B){say('Save codes can\'t be stored on this copy of the game. Open the game from your claude.ai link and make the code there.');return expS()}
  say('Checking "'+c+'"…');const dd=await scGet(B.d,c);
  if(!scMine(dd,c,B.id)){const f=await scFree(c);if(inp)inp.value=f;return say('"'+c+'" is already taken by someone else. "'+f+'" is free — tap Create again to use it.')}
  if(dd&&!confirm('Update your code "'+c+'" to right now? It will load from this point from now on.'))return say('Kept "'+c+'" where it was.');

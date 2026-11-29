@@ -20,7 +20,7 @@ window.txMake=async function(c){const xm=$('#xm'),xc=$('#xc'),inp=$('#scn');cons
  try{for(let i=1;i<P.length;i++)await txPut(c+'~'+i,tag+'|'+P[i]);await txPut(c,'FMS1|'+P.length+'|'+tag+'|'+txDev()+'|'+P[0]);
   const L=scNamed().filter(x=>x.c!==c);L.push({c,n:(S&&S.name)||'',t:Date.now(),y:(typeof yrN=='function'?yrN():0),wk:(S&&S.wk)||0,on:1});scNamedSet(L);
   if(xc)xc.value=c;try{await navigator.clipboard.writeText(c)}catch(e){}say('☁️ Your code is "'+c+'". On any phone, type it under Import a save code and it loads from this point. Make it again any time to update it.');try{scList()}catch(e){}}
- catch(e){if(xc)xc.value=full;say('Couldn\'t reach the online save ('+String(e&&e.message||e).slice(0,50)+'). Your game is safe on this phone; try again, or use the full backup code below.')}};
+ catch(e){if(xc)xc.value=full;say('Couldn\'t reach the online save ('+String(e&&e.message||e).slice(0,50)+'). Your game is safe on this phone; try again in a moment.')}};
 window.txLoad=async function(c){const h=txHead(await txGet(c));if(!h)return null;let z=h.d;for(let i=1;i<h.n;i++){const t=await txGet(c+'~'+i);if(!t)throw new Error('Code "'+c+'" is missing a piece. Try again in a moment.');const j=t.indexOf('|');if(t.slice(0,j)!==h.tag)throw new Error('Code "'+c+'" is being updated. Try again in a moment.');z+=t.slice(j+1)}return 'FMZ1'+z};
 // Create: use claude.ai storage when this copy has it, otherwise online
 (()=>{try{const _m=scMake;window.scMake=async function(){let B=null;try{B=await scDb()}catch(e){}if(B)return _m.apply(this,arguments);const inp=$('#scn');const c=scClean(inp&&inp.value);
