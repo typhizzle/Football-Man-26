@@ -8,3 +8,9 @@ window.expS=function(){try{if(typeof scMake==='function')return scMake()}catch(e
  const sm=inp.closest('.card')&&inp.closest('.card').querySelector('small');if(sm)sm.textContent='Type your save code (the short name you made in Settings). Pick a slot: anything in that slot is replaced.'}}catch(e){}return r};window.impScreen=impScreen}catch(e){}})();
 // the backup reminder points at the short code
 (()=>{try{window.bkGo=function(){try{S.bkDue=0;S.bkG=0;S.bkN=15+Math.floor(Math.random()*6);save();settings();setTimeout(()=>{try{const x=$('#scn');if(x){x.scrollIntoView({block:'center'});x.focus()}}catch(e){}},60)}catch(e){}}}catch(e){}})();
+// "Create and copy save code" copies the name the moment you tap (a browser only lets a page copy during the tap itself; after the save
+// finished uploading it was too late, so nothing was copied)
+(()=>{try{const _m=window.scMake;window.scMake=function(){try{const i=$('#scn');const c=(typeof scClean==='function'?scClean(i&&i.value):String(i&&i.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10));
+ if(c&&c.length>=2){let ok=false;try{const p=navigator.clipboard&&navigator.clipboard.writeText(c);if(p&&p.catch)p.catch(()=>{});ok=!!p}catch(e){}
+  try{const t=document.createElement('textarea');t.value=c;t.style.cssText='position:fixed;opacity:0;left:0;top:0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}catch(e){}}}catch(e){}
+ return _m.apply(this,arguments)}}catch(e){}})();
