@@ -1195,6 +1195,10 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m250.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m251.js').replace('__BLOB__',open('/home/claude/p40b/camfix.json').read())+"addEventListener('resize',resize);addEventListener('orientationchange'")
-h=h.replace("V 0.0.1.0011","V 0.0.1.0013")
+h=h.replace("V 0.0.1.0011","V 0.0.1.0014")
 
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m253.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m254.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m255.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+h=h.replace('<meta charset="utf-8"><title>Football Man</title>','<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Football Man</title>',1)
