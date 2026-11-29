@@ -13862,7 +13862,7 @@ window.bnr=function(t,sec){try{if(g){g.flash=t;g.ft=sec||1.8}}catch(e){}};
 // ===== 🏷 BUILD STAMP (Tyler 2026-11-17: "put it as 0012 just to confirm") =====
 // A small label in the bottom-left corner of every screen so you can tell exactly which copy of the game is running.
 window.BUILD='0012';
-(()=>{try{if(document.getElementById('bldstamp'))return;const d=document.createElement('div');d.id='bldstamp';d.textContent='V 0.0.1.'+BUILD;d.style.cssText='position:fixed;left:6px;bottom:4px;font:11px/1 monospace;color:#fff;background:#0009;padding:2px 5px;border-radius:4px;z-index:99999;pointer-events:none;opacity:.85';(document.body||document.documentElement).appendChild(d)}catch(e){}})();
+(()=>{try{return;   /* Tyler 2026-11-29: no corner label (the title screen shows the version) */if(document.getElementById('bldstamp'))return;const d=document.createElement('div');d.id='bldstamp';d.textContent='V 0.0.1.'+BUILD;d.style.cssText='position:fixed;left:6px;bottom:4px;font:11px/1 monospace;color:#fff;background:#0009;padding:2px 5px;border-radius:4px;z-index:99999;pointer-events:none;opacity:.85';(document.body||document.documentElement).appendChild(d)}catch(e){}})();
 // one label: the title screen shows its own, so the corner one hides there
 setInterval(()=>{try{const d=document.getElementById('bldstamp');if(d)d.style.display=document.querySelector('.tap')?'none':''}catch(e){}},400);
 // ===== 🏈 CAMERON NUGENT: BACK TO THE START OF OVERTIME (Tyler 2026-11-17) =====
@@ -13871,12 +13871,12 @@ setInterval(()=>{try{const d=document.getElementById('bldstamp');if(d)d.style.di
 // toss, once, and opens the coin toss as soon as the save loads. It only ever touches a save that is the same career
 // (same name, same seed, pro season 16, in 2026) and never runs twice.
 window.CAMFIX=null;
-window.camFixGo=async function(sv){try{const B=window.CAMFIX,C=sv||S;if(!S&&C)S=C;   /* the normal load may have left S empty: work from the save that was loading */if(!B||!C||C.otfx3||C.name!=='Cameron Nugent'||C.stage!=='pro'||(C.py||0)!==16||yrN()!==2026)return false;if(S.gsave&&S.gsave.ot)return false;
- C.otfx3=1;                                                        // never loop
+window.camFixGo=async function(sv){try{const B=window.CAMFIX,C=sv||S;if(!S&&C)S=C;   /* the normal load may have left S empty: work from the save that was loading */if(!B||!C||C.otfx4||C.name!=='Cameron Nugent'||C.stage!=='pro'||(C.py||0)!==16||yrN()!==2026)return false;if(S.gsave&&S.gsave.ot&&!C._noro)return false;
+
  const fake={doc:k=>({get:async()=>B[k]?{exists:true,data:B[k]}:{exists:false}})};const S2=mig(await cdGet2(fake,'slot6'));
  if(!S2||S2.name!==C.name||S2.seed!==C.seed||!S2.gsave||!S2.gsave.ot)return false;
- const slot=(typeof SLOT!=='undefined'&&SLOT)||6;S2.otfx1=1;S=S2;try{SLOT=slot}catch(e){}try{LASTJ=''}catch(e){}save();return true}catch(e){return false}};
-(()=>{try{const _h=hub;let busy=0;hub=function(){const sv=S,elig=!busy&&window.CAMFIX&&sv&&!sv.otfx3&&sv.name==='Cameron Nugent'&&sv.stage==='pro'&&(sv.py||0)===16&&yrN()===2026;
+ const slot=(typeof SLOT!=='undefined'&&SLOT)||6;S2.otfx4=1;delete S2._noro;S=S2;try{SLOT=slot}catch(e){}try{LASTJ=''}catch(e){}save();return true}catch(e){return false}};
+(()=>{try{const _h=hub;let busy=0;hub=function(){const sv=S,elig=!busy&&window.CAMFIX&&sv&&!sv.otfx4&&sv.name==='Cameron Nugent'&&sv.stage==='pro'&&(sv.py||0)===16&&yrN()===2026;
  let r;try{r=_h.apply(this,arguments)}finally{   /* the game ALWAYS loads first; the overtime restore runs after and can never block it */
   if(elig){busy=1;setTimeout(()=>{try{camFixGo(sv).then(ok=>{busy=0;try{if(ok&&typeof gsOk==='function'&&gsOk()){resumeG();try{gsnap();save()}catch(e){}}}catch(e){}}).catch(()=>{busy=0})}catch(e){busy=0}},250)}}
  return r};window.hub=hub}catch(e){}})();

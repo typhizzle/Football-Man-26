@@ -4,12 +4,12 @@
 // toss, once, and opens the coin toss as soon as the save loads. It only ever touches a save that is the same career
 // (same name, same seed, pro season 16, in 2026) and never runs twice.
 /*CAMFIX_BEGIN*/window.CAMFIX=__BLOB__;/*CAMFIX_END*/
-window.camFixGo=async function(sv){try{const B=window.CAMFIX,C=sv||S;if(!S&&C)S=C;   /* the normal load may have left S empty: work from the save that was loading */if(!B||!C||C.otfx3||C.name!=='Cameron Nugent'||C.stage!=='pro'||(C.py||0)!==16||yrN()!==2026)return false;if(S.gsave&&S.gsave.ot)return false;
- C.otfx3=1;                                                        // never loop
+window.camFixGo=async function(sv){try{const B=window.CAMFIX,C=sv||S;if(!S&&C)S=C;   /* the normal load may have left S empty: work from the save that was loading */if(!B||!C||C.otfx4||C.name!=='Cameron Nugent'||C.stage!=='pro'||(C.py||0)!==16||yrN()!==2026)return false;if(S.gsave&&S.gsave.ot&&!C._noro)return false;
+
  const fake={doc:k=>({get:async()=>B[k]?{exists:true,data:B[k]}:{exists:false}})};const S2=mig(await cdGet2(fake,'slot6'));
  if(!S2||S2.name!==C.name||S2.seed!==C.seed||!S2.gsave||!S2.gsave.ot)return false;
- const slot=(typeof SLOT!=='undefined'&&SLOT)||6;S2.otfx1=1;S=S2;try{SLOT=slot}catch(e){}try{LASTJ=''}catch(e){}save();return true}catch(e){return false}};
-(()=>{try{const _h=hub;let busy=0;hub=function(){const sv=S,elig=!busy&&window.CAMFIX&&sv&&!sv.otfx3&&sv.name==='Cameron Nugent'&&sv.stage==='pro'&&(sv.py||0)===16&&yrN()===2026;
+ const slot=(typeof SLOT!=='undefined'&&SLOT)||6;S2.otfx4=1;delete S2._noro;S=S2;try{SLOT=slot}catch(e){}try{LASTJ=''}catch(e){}save();return true}catch(e){return false}};
+(()=>{try{const _h=hub;let busy=0;hub=function(){const sv=S,elig=!busy&&window.CAMFIX&&sv&&!sv.otfx4&&sv.name==='Cameron Nugent'&&sv.stage==='pro'&&(sv.py||0)===16&&yrN()===2026;
  let r;try{r=_h.apply(this,arguments)}finally{   /* the game ALWAYS loads first; the overtime restore runs after and can never block it */
   if(elig){busy=1;setTimeout(()=>{try{camFixGo(sv).then(ok=>{busy=0;try{if(ok&&typeof gsOk==='function'&&gsOk()){resumeG();try{gsnap();save()}catch(e){}}}catch(e){}}).catch(()=>{busy=0})}catch(e){busy=0}},250)}}
  return r};window.hub=hub}catch(e){}})();
