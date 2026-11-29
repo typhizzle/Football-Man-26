@@ -1037,7 +1037,7 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'",
   M('m211.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 # m212: the slingshot release shows what happened, at your finger
 r("if(a.mm>14&&Math.hypot(a.px,a.py)<a.mm*.6){a.px=a.mx;a.py=a.my;try{a.t=slt(a)}catch(e){}}const P=g.pl,q=P.qb,c=P.car,run=",
-  "let full_=0;if(a.mm>14&&(Math.hypot(a.px,a.py)<a.mm*.6||(a.dropT&&performance.now()-a.dropT<350))){a.px=a.mx;a.py=a.my;full_=1;try{a.t=slt(a)}catch(e){}}const ex_=e.clientX,ey_=e.clientY;const P=g.pl,q=P.qb,c=P.car,run=")
+  "let full_=0;/* Tyler 2026-11-29: the slingshot throws exactly where you let go (the 'full pull-back' override from 11-16 is gone) */const ex_=e.clientX,ey_=e.clientY;const P=g.pl,q=P.qb,c=P.car,run=")
 r("if(mg<12){g.flash='PULL BACK TO THROW';g.ft=.9;return}","if(mg<12){g.flash='PULL BACK TO THROW';g.ft=.9;if(!run)try{slRel(ex_,ey_,'Not thrown: pull back further',0)}catch(_){}return}")
 r("if(a.t){let t0=a.t[0],t1=a.t[1];P.wr.forEach(w=>{const d=Math.hypot(w.x-t0,w.y-t1);if(d<bd){bd=d;b=w}});if(b){const T=Math.hypot(b.x-q.x,b.y-q.y)/(16+S.q.pow*.1),ex=b.x+b.vx*T,ey=b.y+b.vy*T;{const aF=accF(),rr_=4+aF*5,bl=.5+aF*.38;if(Math.hypot(ex-t0,ey-t1)<rr_){t0=t0*(1-bl)+ex*bl;t1=t1*(1-bl)+ey*bl}}doThrow(b,t0,t1)}}}});",
   "if(a.t){let t0=a.t[0],t1=a.t[1];P.wr.forEach(w=>{const d=Math.hypot(w.x-t0,w.y-t1);if(d<bd){bd=d;b=w}});if(b){const T=Math.hypot(b.x-q.x,b.y-q.y)/(16+S.q.pow*.1),ex=b.x+b.vx*T,ey=b.y+b.vy*T;{const aF=accF(),rr_=4+aF*5,bl=.5+aF*.38;if(Math.hypot(ex-t0,ey-t1)<rr_){t0=t0*(1-bl)+ex*bl;t1=t1*(1-bl)+ey*bl}}const air0_=!!P.air;doThrow(b,t0,t1);try{if(P.air&&!air0_)slRel(ex_,ey_,'🏈 '+slWho(b)+' · '+Math.max(0,Math.round(t1-g.los))+' yd'+(full_?' · full pull-back':''),1);else if(g.ft>0&&g.flash)slRel(ex_,ey_,g.flash,0)}catch(_){}}}}});")
@@ -1195,10 +1195,11 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m250.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m251.js').replace('__BLOB__',open('/home/claude/p40b/camfix.json').read())+"addEventListener('resize',resize);addEventListener('orientationchange'")
-h=h.replace("V 0.0.1.0011","V 0.0.1.0014")
+h=h.replace("V 0.0.1.0011","V 0.0.1.0015")
 
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m253.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m254.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m255.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 h=h.replace('<meta charset="utf-8"><title>Football Man</title>','<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Football Man</title>',1)
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m256.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")

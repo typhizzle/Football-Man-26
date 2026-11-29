@@ -15,7 +15,7 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  let P=fresh(97);g.two=true;const O=swBall()||pj(P.qb.x,P.qb.y,1.4),R_=pj(P.rb.x,P.rb.y,1.0);o.B_have=!!O&&!!R_;
  if(O&&R_){const res=[];let all=true;[2.4,3.5,5,7].forEach(f=>{const rx=O[0]+(R_[0]-O[0])*f,ry=O[1]+(R_[1]-O[1])*f;const pk=swPick(rx,ry,O[0],O[1]);res.push(f+':'+(pk&&pk.w?(pk.w===P.rb?'RB':(pk.w.pos||'x'))+'/'+pk.how:'none'));if(!(pk&&pk.w===P.rb))all=false});o.B_pick=res.join(' ');
   // the whole throw (what really happens): flicks of different lengths toward the back
-  const thr=[];let ok=true;CAMI=3;await new Promise(r=>setTimeout(r,400));for(const [f,pw] of [[1.2,.25],[2,.3],[3,.4]]){P=fresh(97);g.two=true;await new Promise(r=>setTimeout(r,250));const O3=swBall()||pj(P.qb.x,P.qb.y,1.4),R3=pj(P.rb.x,P.rb.y,1.0);const rx=O3[0]+(R3[0]-O3[0])*f,ry=O3[1]+(R3[1]-O3[1])*f;
+  const thr=[];let ok=true;CAMI=3;await new Promise(r=>setTimeout(r,400));for(const [f,pw] of [[1.2,.25],[2,.3]])/* 2026-11-29: a 3x overshoot past the sideline is a throwaway by design */{P=fresh(97);g.two=true;await new Promise(r=>setTimeout(r,250));const O3=swBall()||pj(P.qb.x,P.qb.y,1.4),R3=pj(P.rb.x,P.rb.y,1.0);const rx=O3[0]+(R3[0]-O3[0])*f,ry=O3[1]+(R3[1]-O3[1])*f;
    const L_=Math.hypot(rx-O3[0],ry-O3[1])||1;swThrow((rx-O3[0])/L_,(ry-O3[1])/L_,pw,O3[0],O3[1],[],rx,ry);const t=P.air&&P.air.tgt;thr.push(f+':'+(t?(t===P.rb?'RB':t.pos||'x'):'none'));if(t!==P.rb)ok=false}CAMI=0;
   o.B_throws='All-22 2-pt: '+thr.join(' ');o.B_toBack=ok;o.B_dist=Math.hypot(R_[0]-O[0],R_[1]-O[1]).toFixed(0);o.B_wrScreens=(P.wr||[]).map(w=>{const s=pj(w.x,w.y,1.0);return (w===P.rb?'RB':w.pos)+':'+(s?s.map(v=>Math.round(v)).join('/'):'-')}).join(' ')+' W'+W+' H'+H}
  g.two=false;
