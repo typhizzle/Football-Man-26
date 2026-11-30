@@ -14485,11 +14485,15 @@ window.crHighCard=crHighCard;
 function crHomeAdd(){const L=LR;if(!L||!L.home)return;const c=crEns();(L.crM||[]).forEach(m=>PL.remove(m));L.crM=[];L.O=L.O.filter(o=>o.k!='hweed'&&o.k!='hpkg');L.all=L.all.filter(o=>o.k!='hweed'&&o.k!='hpkg');
  const x1=L.bd[0]-.6,zb=L.bd[2]-.6,dr=L.O.find(o=>o.k=='hdoor'),zf=dr?dr.z+.4:L.bd[3]+.4,z0=(zb+zf)/2,add=m=>{L.crM.push(m);return m};
  if(c.pkg.length){const px=1.6,pz=zf-1.3,b=add(bx(.7,.5,.7,0xc69c6d,px,.25,pz,PL));add(bx(.72,.06,.12,0x6d4c41,px,.5,pz,PL));const o={k:'hpkg',n:'Package',x:px,z:pz+.9};L.O.push(o);L.all.push(o)}
- if(c.ever||crGrams()>0||Object.keys(c.gear.own).length){const tx=x1+3.4,tz=z0+.9,G=new T3.Group();G.position.set(tx,0,tz);PL.add(G);add(G);bx(1.8,.1,1.1,0x4e342e,0,.8,0,G);[[-.8,-.45],[.8,-.45],[-.8,.45],[.8,.45]].forEach(([x,z])=>bx(.1,.8,.1,0x3e2723,x,.4,z,G));
-  let i=0;[1,2,3,4,5].forEach(q=>{if(c.wd[q]>0){bx(.18,.12,.24,parseInt(CR_STR[q].c.slice(1),16),-.7+i*.22,.91,-.3,G);i++}});
-  let j=0;['b1','b2','b3','b4','b5','pipe'].forEach(k=>{if(c.gear.own[k]){const m=crGearMesh(k);m.position.set(-.55+j*.32,.85,.22);if(CRG[k].t=='bong')m.scale.set(.55,.55,.55);G.add(m);j++}});
-  if(c.gear.jt)bx(.25,.03,.03,0xfafafa,.6,.87,-.3,G);if(c.gear.rl)bx(.28,.05,.05,0x8d6e63,.6,.88,-.15,G);
-  const o={k:'hweed',n:'Your table',x:tx,z:tz+1.2};L.O.push(o);L.all.push(o);L.props=(L.props||[]).filter(p=>!p.cr);const pr=[tx-.95,tx+.95,tz-.6,tz+.6];pr.cr=1;L.props.push(pr)}}
+ if(c.ever||crGrams()>0||Object.keys(c.gear.own).length){const tx=x1+3.4,tz=z0+.9,G=new T3.Group();G.position.set(tx,0,tz);PL.add(G);add(G);bx(2.6,.1,1.5,0x4e342e,0,.8,0,G);[[-1.2,-.65],[1.2,-.65],[-1.2,.65],[1.2,.65]].forEach(([x,z])=>bx(.1,.8,.1,0x3e2723,x,.4,z,G));
+  // the weed tray (Tyler 2026-11-30): a rolling tray with your strains in jars, buds, a grinder, joints and rillos
+  const TX=.65,TZ=-.15;bx(1.1,.04,.75,0x7b1fa2,TX,.87,TZ,G);bx(1.1,.07,.04,0x6a1b9a,TX,.9,TZ-.375,G);bx(1.1,.07,.04,0x6a1b9a,TX,.9,TZ+.375,G);bx(.04,.07,.75,0x6a1b9a,TX-.55,.9,TZ,G);bx(.04,.07,.75,0x6a1b9a,TX+.55,.9,TZ,G);
+  let i=0;[1,2,3,4,5].forEach(q=>{if(c.wd[q]>0){const col=parseInt(CR_STR[q].c.slice(1),16),jx=TX-.4+i*.2;const jar=new T3.Mesh(new T3.CylinderGeometry(.075,.075,.2,12),new T3.MeshLambertMaterial({color:0xe0f7fa,transparent:true,opacity:.45}));jar.position.set(jx,.99,TZ-.2);G.add(jar);bx(.1,.1,.1,col,jx,.95,TZ-.2,G);bx(.16,.03,.16,0x212121,jx,1.1,TZ-.2,G);i++}});
+  if(crGrams()>0){[[-.25,.08],[-.15,.15],[-.05,.05],[.05,.14]].forEach(([dx,dz],k)=>bx(.07,.06,.07,[0x7cb342,0x558b2f,0x9ccc65,0x689f38][k],TX+dx,.92,TZ+dz,G));const gr=new T3.Mesh(new T3.CylinderGeometry(.09,.09,.08,14),new T3.MeshLambertMaterial({color:0x9e9e9e}));gr.position.set(TX+.3,.93,TZ+.15);G.add(gr)}
+  for(let k=0;k<Math.min(5,c.gear.jt||0);k++)bx(.26,.03,.03,0xfafafa,TX-.05,.91,TZ+.25-k*.05,G);for(let k=0;k<Math.min(5,c.gear.rl||0);k++)bx(.3,.05,.05,0x8d6e63,TX+.3,.91,TZ-.02-k*.07,G);
+  // bongs and pipes stand on the table where you can see them
+  let j=0;['b1','b2','b3','b4','b5','pipe'].forEach(k=>{if(c.gear.own[k]){const m=crGearMesh(k);m.position.set(-1.05+j*.3,.85,(j%2?.3:-.2));if(CRG[k].t=='bong')m.scale.set(.8,.8,.8);else m.scale.set(1.3,1.3,1.3);G.add(m);j++}});
+  const o={k:'hweed',n:'Your table',x:tx,z:tz+1.4};L.O.push(o);L.all.push(o);L.props=(L.props||[]).filter(p=>!p.cr);const pr=[tx-1.35,tx+1.35,tz-.8,tz+.8];pr.cr=1;L.props.push(pr)}}
 window.crHomeAdd=crHomeAdd;
 (()=>{const _h=homeWalk;homeWalk=function(){const r=_h.apply(this,arguments);try{if(crOn())crHomeAdd()}catch(e){console.log(e)}return r}})();
 (()=>{const _a=hmAct;hmAct=function(o){if(o&&o.k=='hpkg')return crCollect();if(o&&o.k=='hweed')return crTableV();return _a.apply(this,arguments)}})();
@@ -14536,7 +14540,7 @@ let CRNEWV='on',CRPEND=0;
 // Each smoke rolls a potency inside its star band. HIGH LEVEL climbs with potency (max 100%). Duration from the first smoke of this high:
 // 1 smoke 30 min, 2 smokes 45 min, 3+ smokes 60 min of REAL play time (paused while the game is closed or hidden), fading out at the end.
 // Simming a week / any time jump clears it. The level drives every effect (visuals, walking, sound). Ratings and stats never change.
-CRZ.potBand=[null,[10,30],[31,50],[51,70],[71,84],[85,100]];CRZ.lvPerPot=.6;CRZ.hiDur=[0,30,45,60];CRZ.hiRise=4;CRZ.hiFadeMin=3;
+CRZ.potBand=[null,[10,30],[31,50],[51,70],[71,84],[85,100]];CRZ.lvPerPot=.755;CRZ.hiDur=[0,30,45,60];CRZ.hiRise=4;CRZ.hiFadeMin=3;
 const crRollPot=q=>{const b=CRZ.potBand[q];return b[0]+Math.floor(Math.random()*(b[1]-b[0]+1))};window.crRollPot=crRollPot;
 const crHiDur=n=>CRZ.hiDur[Math.min(3,Math.max(1,n))]*60000;window.crHiDur=crHiDur;
 crHighAdd=function(q){const c=crEns(),pot=crRollPot(q);let h=c.high;if(!h||h.v!==2)h=c.high={v:2,n:0,lv:0,cur:0,act:0,last:Date.now(),q};h.n++;h.dur=crHiDur(h.n);h.lv=Math.min(100,h.lv+pot*CRZ.lvPerPot);h.pot=pot;h.q=Math.max(h.q||0,q);(c.hiN=(c.hiN||0)+1);CRZ.lastPot=pot;crToast('💨 Potency '+pot+' · HIGH LEVEL heading to '+Math.round(h.lv)+'%');save();return pot};
@@ -14684,7 +14688,7 @@ window.crSupT=function(){const c=crEns();c.supOn=c.supOn===1?0:1;save();crPawnV(
 // Rodney's market: ~$1M, teams are wary (he isn't always on the board), never retired by the game.
 try{const set=(n,v)=>{const q=QBP.find(x=>x[0]===n);if(q)q[1]=v};set('Ham Luther',88);set('Miguel Penits II',78);set('Skylar Shook',81);set('DJ Scones',77);set('Eric Rodney',85);
  const sb=(n,v)=>{const q=QBB.find(x=>x[0]===n);if(q)q[1]=v};sb('Number Nine',79);sb('Mac Dadderson',(QBB.find(x=>x[0]==='Mac Dadderson')||[0,78])[1]+1);sb('Ferb Nandolorean',80);sb('Jacque Hilton III',74);
- if(!QBB.some(x=>x[0]==='Mason Reindeer'))QBB.push(['Mason Reindeer',74,31,5,2,0]);if(!QBB.some(x=>x[0]==='Andrew Keys'))QBB.push(['Andrew Keys',74,29,29,3,0]);
+ if(!QBB.some(x=>x[0]==='Mason Reindeer'))QBB.push(['Mason Reindeer',74,31,5,2,0]);if(!QBB.some(x=>x[0]==='Andrew Keys'))QBB.push(['Andrew Keys',74,29,29,3,0]);window.QBB30=['Mason Reindeer','Andrew Keys'];
  RUPD.unshift({d:'Nov 30, 2026',L:[['Ham Luther','QB',89,88],['Number Nine','QB',77,79],['Jacque Hilton III','QB',73,74],['Miguel Penits II','QB',79,78],['Skylar Shook','QB',82,81],['DJ Scones','QB',79,77],['Eric Rodney','QB',86,85],['Ferb Nandolorean','QB',79,80],['Mac Dadderson','QB',78,79],['Andrew Keys','QB',73,74],['Mason Reindeer','QB',null,74]]})}catch(e){console.warn('rupd30',e)}
 try{if(typeof PKC!='undefined')Object.assign(PKC,{'Mason Reindeer':['QB',3.5,1,'Backup, then Pittsburgh starter']})}catch(e){}
 const RD26={y:2026,wk:11};
@@ -14697,7 +14701,7 @@ function rdRelease(n,code,next,nextOvr){const T=rdTeam(code);if(!T)return null;c
  // he becomes a free agent (nothing about him is deleted)
  try{const FA=lgFA();if(!FA.some(p=>p&&p.n===n)){delete x.ct;Object.assign(x,{prev:code,prevAll:code,fa:2026,rel26:1});FA.push(x)}}catch(e){}
  return x}
-function rdGo(){if(!S||S.rd26)return;if(S.name==='Eric Rodney'||S.tk==='Eric Rodney')return;const y=yrN();if(y<RD26.y)return;if(y===RD26.y&&!((S.wk||0)>=RD26.wk))return;
+function rdGo(){if(!S||S.rd26)return;if(S.name==='Eric Rodney'||S.tk==='Eric Rodney')return;const y=yrN();if(y!==RD26.y)return;if(!((S.wk||0)>=RD26.wk))return;if(S.stage!=='pro'&&S.stage!=='col'&&S.stage!=='draft'){}
  // a save that is already past 2026 and never had him in Pittsburgh: nothing to tell
  S.rd26=1;const r=rdRelease('Eric Rodney','PIT','Mason Reindeer',74);rdRelease('DJ Scones','IND',null);if(!r){save();return}
  S.rd26w=gpW?1:0;S.rd26q=[0,1,2,3,4];S.rd26k=null;rdNews(0);save()}
@@ -14730,6 +14734,16 @@ function rdMoves(){if(!S||!S.rd26||S.rdTua||S.name==='Tooth Nah')return;S.rdTua=
  const FA=lgFA(),j=FA.findIndex(p=>p&&p.n==='DJ Scones');if(T&&j>=0&&S.name!=='DJ Scones'){const dj=FA.splice(j,1)[0];if(k<0||k===0)k=[23,24,25].find(i=>T.L[i]&&T.L[i].pos==='QB')||25;dj.prev='IND';lgCtNew(dj,1,1.5,'fa');T.L[k]=dj;lgTx({t:'sign',n:dj.n,pos:'QB',ovr:dj.ovr,age:dj.age,from:'IND',to:'ATL',d:'1 yr · $1.5M/yr'});gpWN('Atlanta signs DJ Scones','n')}}catch(e){console.warn('rdMoves',e)}save()}
 window.rdMoves=rdMoves;
 (()=>{const _g=rdGo;rdGo=function(){const r=_g.apply(this,arguments);try{rdMoves()}catch(e){}return r}})();
+
+// PLAYER LIVES MATTER: Mason Reindeer and Andrew Keys exist only in saves started after this update (S.qbb30). Older saves never get them
+// pushed onto a roster by the backup-QB filler (qbbEns) or the star restorer (svFix): those see the list WITHOUT the two new names.
+['start','tkStart','tcStart'].forEach(f=>{try{const _f=window[f];if(typeof _f!='function')return;window[f]=function(){const r=_f.apply(this,arguments);try{if(S)S.qbb30=1}catch(e){}return r}}catch(e){}});
+const qbbHide=f=>function(){if(S&&!S.qbb30){const sv=[];for(let i=QBB.length-1;i>=0;i--)if(QBB30.includes(QBB[i][0]))sv.push(QBB.splice(i,1)[0]);try{return f.apply(this,arguments)}finally{sv.reverse().forEach(b=>QBB.push(b))}}return f.apply(this,arguments)};
+(()=>{if(typeof qbbEns=='function')qbbEns=qbbHide(qbbEns);if(typeof svFix=='function')svFix=qbbHide(svFix);if(typeof proFill=='function')proFill=qbbHide(proFill)})();
+// A player the 2026 story moved in mid-season (Rodney, Tooth Nah, DJ Scones) keeps every game he played that season:
+// his season line adds up his box scores from every team, not only the one he finishes with (gate bx4).
+(()=>{try{const _a=szArchiveV;szArchiveV=function(ti,x,g){try{if(x&&x.rel26&&yrN()===2026&&S&&S.T){const z={py:0,ptd:0,pint:0,pc:0,ry:0,rtd:0,recy:0,rectd:0,sck:0,intc:0,tkl:0};let any=0;for(let j=0;j<S.T.length;j++){const o=szOne(j,x.n);if(!o)continue;any=1;for(const k in z)z[k]+=o[k]||0}
+ if(any){if(g=='q')return [z.py,z.ptd,z.pint,z.pc,z.ry,z.rtd];if(g=='r')return [z.ry,z.rtd,z.recy,z.rectd];if(g=='w')return [z.recy,z.rectd];if(g=='d')return [z.sck];if(g=='b')return [z.intc,z.tkl]}}}catch(e){}return _a.apply(this,arguments)};window.szArchiveV=szArchiveV}catch(e){}})();
 // ===== 📰 GSPN: HEADLINES = YOUR NEWS · WORLD TAB = EVERYBODY ELSE (Tyler 2026-11-30) =====
 // League stories (other players' deaths, the Rodney saga, releases) go to "AROUND THE LEAGUE" in the World tab.
 // Headlines keep your news and your team's. A teammate's death is your team's news (both). Your arrest reads
@@ -14806,7 +14820,7 @@ window.pzDo=function(i,a){const p=pzEns(),x=p.im[i],w=x.w;let say='',d=0;
 // Everything lives in S.cr.pr.pz and is generated ONCE per stay (names from NF/NL, the game's own name pools), then saved.
 // Rooms are data (PZROOMS) so the yard, cafeteria, weight room, guard area and a roll-call room can reuse all of this later.
 // All odds are abstract game balance, kept in PZC.
-const PZC={nPris:10,strAvg:86,strSd:6,corrupt:.09,shivN:3,knifeN:2,daggerN:1,kill:{shiv:.12,sknife:.20,dagger:.25},
+const PZC={nPris:15,strAvg:86,strSd:6,corrupt:.09,shivN:3,knifeN:2,daggerN:1,kill:{shiv:.12,sknife:.20,dagger:.25},
  win:[[5,.95],[1,.80],[0,.50],[-4,.30],[-99,.10]],inspFind:{inv:.70,box:.45,other:.30},guardSee:.55,camSee:.75,bribe:{hs:50,col:200,pro:1000},bribeTake:.8,bribeReport:.7,awayMs:90000,
  ext:{minor:[30,30],serious:[90,180],repeat:[180,365],bribe:[90,180],contra:[30,90],weapon:[365,1095],attempt:[1095,2920],murder:[3650,7300]},
  extN:{minor:'Prison fight',serious:'Prison fight with injury',repeat:'Repeated prison fights',bribe:'Attempted bribery of a guard',contra:'Contraband in prison',weapon:'Assault with a prison weapon',attempt:'Attempted murder in prison',murder:'Murder of another prisoner'}};
@@ -14843,7 +14857,7 @@ function pzDetect(x,z){const p=pzEns(),Z=p.pz,now=Date.now(),L=LR&&LR.pz?LR:null
 window.pzDetect=pzDetect;
 // ---------- the security camera ----------
 let PZCAM=null;
-function pzCamAng(){return -Math.PI/2-.35+Math.sin(performance.now()/1000*.16)*1.0}
+function pzCamAng(){return -Math.PI/2+Math.sin(performance.now()/1000*.16)*.9}
 function pzCamSees(x,z){if(!PZCAM)return false;const dx=x-PZCAM.x,dz=z-PZCAM.z,d=Math.hypot(dx,dz);if(d>PZCAM.r)return false;let a=Math.atan2(dz,dx)-pzCamAng();a=Math.atan2(Math.sin(a),Math.cos(a));return Math.abs(a)<PZCAM.half}
 window.pzCamSees=pzCamSees;
 // ---------- daily life: roll call, warden's visit, the 7-day inspection, relationships between prisoners ----------
@@ -14867,10 +14881,11 @@ window.pzInspect=pzInspect;
 const pzRT=x=>x.rel>=4?'🤝 Friend':x.rel<=-4?'😠 Enemy':x.rel>=2?'Friendly':x.rel<=-2?'Cold':'Stranger';
 pzTalk=function(i,msg){const p=pzEns(),x=p.pz.im[i];if(!x)return ovHide();const fr=x.rel>=4;
  talk('mate',x.n,msg||crPick(x.rel<=-4?['What do you want?','Walk away.','You got some nerve coming over here.']:fr?['My guy! What is good?','You good in here? Anybody bothering you?','Yo, saved you a seat at chow.']:x.per==='quiet'?['…','Hm.']:x.per==='aggressive'?['You lost?','What you looking at?']:['You new?','Yeah?','What?']),x.rel<=-4?'angry':fr?'happy':'smug',
- [['💬 Talk',`pzDo(${i},'talk')`],['🤝 Be friendly',`pzDo(${i},'friend')`],['😤 Become enemies',`pzDo(${i},'enemy')`],['👊 Fight',`pzFightGo(${i})`],['🚨 Crime',`pzCrime(${i})`],...(fr?[['🙏 Ask for help',`pzAsk(${i})`]]:[]),['What are you in for?',`pzDo(${i},'why')`],['Walk away','ovHide()']],pzRT(x)+' · '+x.per)};
+ [['💬 Talk',`pzDo(${i},'talk')`],['🤝 Be friendly',`pzDo(${i},'friend')`],['😤 Become enemies',`pzDo(${i},'enemy')`],['👊 Fight',`pzFightGo(${i})`],['🚨 Crime',`pzCrime(${i})`],...(fr?[['🙏 Ask for help',`pzAsk(${i})`]]:[]),['What are you in for?',`pzDo(${i},'why')`],['⏳ How long is your sentence?',`pzDo(${i},'sent')`],['Walk away','ovHide()']],pzRT(x)+' · '+x.per)};
 window.pzTalk=pzTalk;
 pzDo=function(i,a){const p=pzEns(),x=p.pz.im[i],P=PZP[x.per],w=x.w;let say='',d=0;
  if(a==='why'){say='I got '+x.yrs+' year'+(x.yrs>1?'s':'')+' for '+x.cr+'. '+(w>.2?'Long story.':'Mind your business.')}
+ else if(a==='sent'){const left=pzLeft(x);say=w<-.5&&x.rel<2?'Why you need to know?':'They gave me '+x.yrs+' year'+(x.yrs>1?'s':'')+'. '+(left<=7?'This is my last week. '+left+' day'+(left===1?'':'s')+' left.':'I got '+pzDur(left)+' left.')+(left<=7&&x.rel>=4?' I will hit you up when you get out.':'')}
  else if(a==='talk'){if(w>-.3){d=1;say=crPick(['The food in here is a crime by itself.','You play ball, right? I seen you on TV.','Day by day, man. Day by day.','Watch out for the camera at the end. It turns slow.'])}else say=crPick(['I did not ask.','Uh huh.'])}
  else if(a==='friend'){if(w+x.rel*.12+Math.random()*.6>.55){d=2;say=crPick(['Aight. You cool with me.','We good. Somebody comes at you, they come at me.','Bet. I got you in here.'])}else{d=-1;say=crPick(['I do not need friends in here.','Nah. I do not know you like that.','Back up.'])}}
  else if(a==='enemy'){d=-4;say=x.per==='cautious'||x.per==='smart'?'Fine. I am not catching more time over you.':crPick(['Say that again. I dare you.','You want problems? You found them.','You just made the worst mistake of your bid.'])}
@@ -14932,43 +14947,52 @@ const PZTX={};function pzTex(kind,c1){const k=kind+c1;if(PZTX[k])return PZTX[k];
  const t=new T3.CanvasTexture(cv);t.wrapS=t.wrapT=T3.RepeatWrapping;return PZTX[k]=t}
 const PZMAT={};function pzMat(kind,c1,rx,ry){const k=kind+c1+rx+'_'+ry;if(PZMAT[k])return PZMAT[k];const t=pzTex(kind,c1).clone();t.needsUpdate=true;t.repeat.set(rx,ry);return PZMAT[k]=new T3.MeshLambertMaterial({map:t})}
 function pzBlock(w,h,d,mat,x,y,z,par){const m=new T3.Mesh(new T3.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=h>.4;m.receiveShadow=true;(par||PL).add(m);return m}
-const PZCW=5.6,PZCD=6.5,PZN=11;
-function pzCellBlock(p){const Z=p.pz,z0=-48,W=PZCW*PZN+1,x1=-W/2,x2=W/2,zb=z0-7,zc=zb+PZCD,zf=zc+9,H=6.2,O=[],hw=[],props=[],bar=0x23272b,metal=0x5f6b73;
+const PZCW=5.6,PZCD=6.5,PZN=10,PZHW=14;
+// 20 cells: 10 along the back wall, 10 facing them across a 12 m hallway. Cell numbers are spread over both sides so the block looks lived in.
+const PZSPOT=[[0,0],[1,0],[0,2],[1,1],[0,4],[1,3],[0,6],[1,5],[0,8],[1,7],[1,9],[0,1],[0,3],[0,5],[0,7],[0,9],[1,2],[1,4],[1,6],[1,8]];window.PZSPOT=PZSPOT;
+// where a cell is: x of its middle, z inside it, z of its door on the hallway side
+function pzCellPos(B,c){const sp=PZSPOT[c]||[0,c%PZN],cx=B.x1+.5+PZCW*(sp[1]+.5),fr=sp[0]===1;return{cx,fr,inZ:fr?B.zh+(B.zc-B.zb)-5.4:B.zb+5.4,doorZ:fr?B.zh-1.1:B.zc+1.1}}window.pzCellPos=pzCellPos;
+function pzCellBlock(p){const Z=p.pz,z0=-48,W=PZCW*PZN+1,x1=-W/2,x2=W/2,zb=z0-7,zc=zb+PZCD,zh=zc+PZHW,zf=zh+PZCD,zm=(zc+zh)/2,H=6.2,O=[],hw=[],props=[],bar=0x23272b,metal=0x5f6b73;
  scn.background=new T3.Color(0x1d2023);
  pzBlock(W,.08,zf-zb,pzMat('floor','#5d5f61',W/4,(zf-zb)/4),0,.0,(zb+zf)/2);
- bx(W,.02,.12,0xd6b000,0,.06,zc+1.1,PL);
- const wall=(w,d,x,z,ax,v,sg,mat)=>{const m=pzBlock(w,H,d,mat||pzMat('block','#6f6c66',Math.max(1,w/2.5),2),x,H/2,z);if(ax)hw.push({m,ax,v,sg,h:H});return m};
+ bx(W,.02,.12,0xd6b000,0,.06,zc+1.1,PL);bx(W,.02,.12,0xd6b000,0,.06,zh-1.1,PL);
+ const wall=(w,d,x,z,ax,v,sg,mat,par)=>{const m=pzBlock(w,H,d,mat||pzMat('block','#6f6c66',Math.max(1,w/2.5),2),x,H/2,z,par);if(ax)hw.push({m,ax,v,sg,h:H});return m};
  wall(W,.4,0,zb-.2);wall(.4,zf-zb,x1-.2,(zb+zf)/2,'x',x1,-1);wall(.4,zf-zb,x2+.2,(zb+zf)/2,'x',x2,1);wall(W,.4,0,zf+.2,'z',zf,1);
  // fluorescent fixtures + real light
- for(let i=0;i<5;i++){const lx=x1+W*(i+.5)/5;bx(2.6,.12,.5,0x444444,lx,H-.1,zc+3,PL);const tube=new T3.Mesh(new T3.BoxGeometry(2.3,.06,.3),new T3.MeshBasicMaterial({color:0xfdfbf2}));tube.position.set(lx,H-.19,zc+3);PL.add(tube);if(i%2===0){const L_=new T3.PointLight(0xfff4e0,.55,22,1.6);L_.position.set(lx,H-.6,zc+3);PL.add(L_)}}
- for(let c=0;c<PZN;c++){const cx=x1+.5+PZCW*(c+.5),cl_=cx-PZCW/2,cr=cx+PZCW/2,mine=c===0,occ=mine?null:Z.im.find(y=>y.cell===c);
+ for(let i=0;i<5;i++){const lx=x1+W*(i+.5)/5;bx(2.6,.12,.5,0x444444,lx,H-.1,zm,PL);const tube=new T3.Mesh(new T3.BoxGeometry(2.3,.06,.3),new T3.MeshBasicMaterial({color:0xfdfbf2}));tube.position.set(lx,H-.19,zm);PL.add(tube);if(i%2===0){const L_=new T3.PointLight(0xfff4e0,.55,22,1.6);L_.position.set(lx,H-.6,zm);PL.add(L_)}}
+ for(let c=0;c<PZSPOT.length;c++){const col=PZSPOT[c][1],front=PZSPOT[c][0]===1,cx=x1+.5+PZCW*(col+.5),cl_=cx-PZCW/2,cr=cx+PZCW/2,mine=c===0,occ=mine?null:Z.im.find(y=>y.cell===c&&!y.dead);
+  // the front row is the back row mirrored across the hallway: build in a group flipped in z, and flip its collision boxes and spots
+  const G=new T3.Group();if(front){G.scale.z=-1;G.position.z=zc+zh}PL.add(G);const mz_=z=>front?zc+zh-z:z,pp=r=>props.push(front?[r[0],r[1],zc+zh-r[3],zc+zh-r[2]]:r),op=o=>{o.z=mz_(o.z);O.push(o)};
   // concrete pillar/divider between cells (visible thickness)
-  wall(.5,PZCD,cl_,zb+PZCD/2,null,null,null,pzMat('block','#64615b',2,2));if(c===PZN-1)wall(.5,PZCD,cr,zb+PZCD/2,null,null,null,pzMat('block','#64615b',2,2));props.push([cl_-.3,cl_+.3,zb,zc+.1]);if(c===PZN-1)props.push([cr-.3,cr+.3,zb,zc+.1]);
-  const lamp=new T3.Mesh(new T3.BoxGeometry(1,.05,.3),new T3.MeshBasicMaterial({color:0xfff7e6}));lamp.position.set(cx,H-.12,zb+2);PL.add(lamp);
+  wall(.5,PZCD,cl_,zb+PZCD/2,null,null,null,pzMat('block','#64615b',2,2),G);if(col===PZN-1)wall(.5,PZCD,cr,zb+PZCD/2,null,null,null,pzMat('block','#64615b',2,2),G);pp([cl_-.3,cl_+.3,zb,zc+.1]);if(col===PZN-1)pp([cr-.3,cr+.3,zb,zc+.1]);
+  const lamp=new T3.Mesh(new T3.BoxGeometry(1,.05,.3),new T3.MeshBasicMaterial({color:0xfff7e6}));lamp.position.set(cx,H-.12,zb+2);G.add(lamp);
   // front: frame, thick bars, crossbars, lock; door opening on the left (open in the day)
-  bx(PZCW-.5,.22,.22,bar,cx,H-.35,zc,PL);bx(PZCW-.5,.14,.14,bar,cx,.08,zc,PL);const dl=cl_+.3,dr=dl+1.7;
-  for(let b=dr+.2;b<cr-.35;b+=.36)bx(.11,H-.45,.11,bar,b,(H-.45)/2,zc,PL);[1.2,3.4].forEach(y=>bx(cr-.35-dr,.12,.12,bar,(dr+cr-.35)/2,y,zc,PL));bx(.18,H-.45,.18,bar,dr,(H-.45)/2,zc,PL);bx(.22,.32,.22,0x4a4f55,dr+.05,1.3,zc+.12,PL);
-  const dg=new T3.Group();dg.position.set(dl,0,zc+.08);dg.rotation.y=-1.35;PL.add(dg);for(let b=.15;b<1.65;b+=.36)bx(.1,H-.6,.1,bar,b,(H-.6)/2,0,dg);[1.2,3.4].forEach(y=>bx(1.65,.1,.1,bar,.82,y,0,dg));
-  props.push([dr-.1,cr,zc-.15,zc+.15]);
+  bx(PZCW-.5,.22,.22,bar,cx,H-.35,zc,G);bx(PZCW-.5,.14,.14,bar,cx,.08,zc,G);const dl=cl_+.3,dr=dl+1.7;
+  for(let b=dr+.2;b<cr-.35;b+=.36)bx(.11,H-.45,.11,bar,b,(H-.45)/2,zc,G);[1.2,3.4].forEach(y=>bx(cr-.35-dr,.12,.12,bar,(dr+cr-.35)/2,y,zc,G));bx(.18,H-.45,.18,bar,dr,(H-.45)/2,zc,G);bx(.22,.32,.22,0x4a4f55,dr+.05,1.3,zc+.12,G);
+  const dg=new T3.Group();dg.position.set(dl,0,zc+.08);dg.rotation.y=-1.35;G.add(dg);for(let b=.15;b<1.65;b+=.36)bx(.1,H-.6,.1,bar,b,(H-.6)/2,0,dg);[1.2,3.4].forEach(y=>bx(1.65,.1,.1,bar,.82,y,0,dg));
+  pp([dr-.1,cr,zc-.15,zc+.15]);
   // furniture: metal bunk + mattresses + pillow + blanket, toilet, sink, shelf + books, storage box, maybe a poster
-  const bxp=cr-.85;[0.55,1.75].forEach((y,k)=>{bx(.95,.06,2.1,metal,bxp,y,zb+1.2,PL);bx(.9,.14,2.0,0x283593,bxp,y+.1,zb+1.2,PL);bx(.7,.12,.35,0xf5f5f5,bxp,y+.23,zb+.4+(k?(c%2?0:1.4):0),PL)});[[-.43,.2],[.43,.2],[-.43,2.2],[.43,2.2]].forEach(([dx,dz])=>bx(.06,2.1,.06,metal,bxp+dx,1.05,zb+dz,PL));
-  bx(.92,.06,1.2,parseInt(((occ&&occ.bl)||'#37474f').slice(1),16),bxp,.73,zb+1.55,PL);props.push([bxp-.55,bxp+.55,zb,zb+2.3]);
-  bx(.5,.38,.55,0xeeeeee,cl_+.65,.19,zb+.45,PL);bx(.42,.06,.45,0xffffff,cl_+.65,.41,zb+.5,PL);bx(.5,.45,.18,0xe0e0e0,cl_+.65,.62,zb+.22,PL);props.push([cl_+.3,cl_+1,zb,zb+.8]);
-  bx(.55,.12,.4,0xf2f2f2,cl_+1.5,1.0,zb+.25,PL);bx(.12,.35,.12,0xcfd8dc,cl_+1.5,.78,zb+.15,PL);
-  bx(1.1,.06,.3,0x6d4c41,cx-.1,2.55,zb+.18,PL);for(let k=0;k<((occ&&occ.books)||2);k++)bx(.1,.28,.22,[0xc62828,0x1565c0,0x2e7d32,0xf9a825][k%4],cx-.5+k*.15,2.72,zb+.18,PL);
-  bx(.7,.45,.45,parseInt(((occ&&occ.bx)||'#6d6d6d').slice(1),16),cl_+.85,.23,zb+2.6,PL);props.push([cl_+.45,cl_+1.25,zb+2.35,zb+2.85]);
-  if((occ&&occ.poster)||mine){const pc=document.createElement('canvas');pc.width=64;pc.height=96;const g2=pc.getContext('2d');g2.fillStyle=mine?'#1b5e20':['#b71c1c','#0d47a1','#4a148c'][c%3];g2.fillRect(0,0,64,96);g2.fillStyle='#fff';g2.font='bold 14px sans-serif';g2.fillText(mine?'🏈':'★',22,52);const pm=new T3.Mesh(new T3.PlaneGeometry(.6,.9),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(pc)}));pm.position.set(cx+.6,2.2,zb+.02);PL.add(pm)}
-  if(mine){O.push({k:'pzbox',n:'Your storage box',x:cl_+.85,z:zb+3.5});O.push({k:'pzbunk',n:'Your bunk',x:bxp-.9,z:zb+1.6});const s=lbl('YOUR CELL','#ffe082');s.position.set(cx,H-.05,zc+.25);s.scale.set(1.8,.45,1);PL.add(s);bx(PZCW-.6,.02,.18,0xffd600,cx,.07,zc+.45,PL)}
+  const bxp=cr-.85;[0.55,1.75].forEach((y,k)=>{bx(.95,.06,2.1,metal,bxp,y,zb+1.2,G);bx(.9,.14,2.0,0x283593,bxp,y+.1,zb+1.2,G);bx(.7,.12,.35,0xf5f5f5,bxp,y+.23,zb+.4+(k?(c%2?0:1.4):0),G)});[[-.43,.2],[.43,.2],[-.43,2.2],[.43,2.2]].forEach(([dx,dz])=>bx(.06,2.1,.06,metal,bxp+dx,1.05,zb+dz,G));
+  bx(.92,.06,1.2,parseInt(((occ&&occ.bl)||'#37474f').slice(1),16),bxp,.73,zb+1.55,G);pp([bxp-.55,bxp+.55,zb,zb+2.3]);
+  bx(.5,.38,.55,0xeeeeee,cl_+.65,.19,zb+.45,G);bx(.42,.06,.45,0xffffff,cl_+.65,.41,zb+.5,G);bx(.5,.45,.18,0xe0e0e0,cl_+.65,.62,zb+.22,G);pp([cl_+.3,cl_+1,zb,zb+.8]);
+  bx(.55,.12,.4,0xf2f2f2,cl_+1.5,1.0,zb+.25,G);bx(.12,.35,.12,0xcfd8dc,cl_+1.5,.78,zb+.15,G);
+  bx(1.1,.06,.3,0x6d4c41,cx-.1,2.55,zb+.18,G);for(let k=0;k<((occ&&occ.books)||2);k++)bx(.1,.28,.22,[0xc62828,0x1565c0,0x2e7d32,0xf9a825][k%4],cx-.5+k*.15,2.72,zb+.18,G);
+  bx(.7,.45,.45,parseInt(((occ&&occ.bx)||'#6d6d6d').slice(1),16),cl_+.85,.23,zb+2.6,G);pp([cl_+.45,cl_+1.25,zb+2.35,zb+2.85]);
+  if((occ&&occ.poster)||mine){const pc=document.createElement('canvas');pc.width=64;pc.height=96;const g2=pc.getContext('2d');g2.fillStyle=mine?'#1b5e20':['#b71c1c','#0d47a1','#4a148c'][c%3];g2.fillRect(0,0,64,96);g2.fillStyle='#fff';g2.font='bold 14px sans-serif';g2.fillText(mine?'🏈':'★',22,52);const pm=new T3.Mesh(new T3.PlaneGeometry(.6,.9),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(pc)}));pm.position.set(cx+.6,2.2,zb+.02);G.add(pm)}
+  if(mine){op({k:'pzbox',n:'Your storage box',x:cl_+.85,z:zb+3.5});op({k:'pzbunk',n:'Your bunk',x:bxp-.9,z:zb+1.6});const s=lbl('YOUR CELL','#ffe082');s.position.set(cx,H-.05,zc+.25);s.scale.set(1.8,.45,1);G.add(s);bx(PZCW-.6,.02,.18,0xffd600,cx,.07,zc+.45,G)}
  }
+ // the way out: a steel door in the left wall
+ bx(.22,3.6,.22,0x263238,x1+.14,1.8,zm-1.3,PL);bx(.22,3.6,.22,0x263238,x1+.14,1.8,zm+1.3,PL);bx(.22,.22,2.82,0x263238,x1+.14,3.6,zm,PL);bx(.12,3.4,2.4,0x607d8b,x1+.1,1.7,zm,PL);bx(.14,.7,.5,0x90caf9,x1+.17,2.5,zm,PL);bx(.16,.08,.35,0xcfd8dc,x1+.22,1.4,zm+.85,PL);
+ {const c=document.createElement('canvas');c.width=128;c.height=48;const g=c.getContext('2d');g.fillStyle='#1b5e20';g.fillRect(0,0,128,48);g.fillStyle='#b9f6ca';g.font='bold 34px sans-serif';g.textAlign='center';g.fillText('EXIT',64,37);const m=new T3.Mesh(new T3.PlaneGeometry(1.2,.45),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(c)}));m.rotation.y=Math.PI/2;m.position.set(x1+.26,4.1,zm);PL.add(m)}
  // the camera: mounted high at the right end, sweeping the hallway, cone shown on the floor
- const camX=x2-1,camZ=zf-.6;bx(.5,.35,.6,0xdddddd,camX,H-.4,camZ,PL);bx(.25,.25,.3,0x222222,camX-.15,H-.45,camZ-.35,PL);const cone=new T3.Group(),cm_=new T3.Mesh(new T3.CircleGeometry(15,24,-.38,.76),new T3.MeshBasicMaterial({color:0xff1744,transparent:true,opacity:.13,depthWrite:false,side:T3.DoubleSide}));cm_.rotation.x=-Math.PI/2;cone.add(cm_);cone.position.set(camX,.09,camZ);PL.add(cone);PZCAM={x:camX,z:camZ,r:15,half:.38,cone};
- return{O,hw,props,bd:[x1+.4,x2-.4,zb+.35,zf-.4],start:[x1+.5+PZCW*.5-.4,zb+4.2],x1,x2,zb,zc,zf}}
+ const camX=x2-1,camZ=zm;bx(.5,.35,.6,0xdddddd,camX,H-.4,camZ,PL);bx(.25,.25,.3,0x222222,camX-.15,H-.45,camZ-.35,PL);const cone=new T3.Group(),cm_=new T3.Mesh(new T3.CircleGeometry(15,24,-.38,.76),new T3.MeshBasicMaterial({color:0xff1744,transparent:true,opacity:.13,depthWrite:false,side:T3.DoubleSide}));cm_.rotation.x=-Math.PI/2;cone.add(cm_);cone.position.set(camX,.09,camZ);PL.add(cone);PZCAM={x:camX,z:camZ,r:15,half:.38,cone};
+ return{O,hw,props,bd:[x1+.4,x2-.4,zb+.35,zf-.35],start:[x1+.5+PZCW*.5-.4,zb+4.2],x1,x2,zb,zc,zh,zm,zf}}
 window.pzCellBlock=pzCellBlock;
 // people in the room
 function pzPeople(B,p){const Z=p.pz,O=B.O,mk=(j,ap,x,z,ry,lb,col)=>{const m=mk3(j,1.2,0,null,ap,1);m.position.set(x,0,z);m.rotation.y=ry||0;PL.add(m);if(lb){const s=lbl(lb,col);s.position.set(0,3.3,0);s.scale.set(2.6,.65,1);m.add(s)}return m},cx=c=>B.x1+.5+PZCW*(c+.5);
- Z.im.forEach((x,i)=>{if(x.dead)return;const out=x.out,px=out?B.x1+3+((i*5.3)%(B.x2-B.x1-6)):cx(x.cell)-.4,pz_=out?B.zc+2.2+(i%3)*1.8:B.zb+4.2,m=mk({c1:'#ff8c1a',c2:'#ff8c1a',d:0,pc:'#ff8c1a'},pzLook(x.n),px,pz_,out?Math.PI*((i%4)/2):0,x.n.split(' ')[0]);O.push({k:'pzinm',n:x.n,ix:i,x:px,z:pz_,m,pzw:out?{wait:Math.random()*4}:null})});
- Z.gd.forEach((g,i)=>{const gx=B.x1+8+i*22,gz=B.zc+5,m=mk({c1:'#3d5a80',c2:'#cfd8dc',d:0,pc:'#1b263b'},pzLook(g.n),gx,gz,Math.PI,g.n);bx(.62,.14,.62,0x0d1b2a,0,2.72,0,m);O.push({k:'pzgrd',n:g.n,ix:i,x:gx,z:gz,m,pat:{dir:i?-1:1}})});
- O.push({k:'pzexit',n:'Cell block door',x:0,z:B.zf-.8})}
+ Z.im.forEach((x,i)=>{if(x.dead)return;const out=x.out,cp=pzCellPos(B,x.cell),px=out?B.x1+3+((i*7.3)%(B.x2-B.x1-6)):cp.cx-.4,pz_=out?B.zc+2.4+(i%5)*((B.zh-B.zc-4.8)/4):cp.inZ,m=mk({c1:'#ff8c1a',c2:'#ff8c1a',d:0,pc:'#ff8c1a'},pzLook(x.n),px,pz_,out?Math.PI*((i%4)/2):(cp.fr?Math.PI:0),x.n.split(' ')[0]);O.push({k:'pzinm',n:x.n,ix:i,x:px,z:pz_,m,pzw:out?{wait:Math.random()*4}:null})});
+ Z.gd.forEach((g,i)=>{const gx=B.x1+8+i*22,gz=B.zm+(i?1.5:-1.5),m=mk({c1:'#3d5a80',c2:'#cfd8dc',d:0,pc:'#1b263b'},pzLook(g.n),gx,gz,Math.PI,g.n);bx(.62,.14,.62,0x0d1b2a,0,2.72,0,m);O.push({k:'pzgrd',n:g.n,ix:i,x:gx,z:gz,m,pat:{dir:i?-1:1}})});
+ O.push({k:'pzexit',n:'Cell block door',x:B.x1+1,z:B.zm})}
 PZROOMS.cell.build=function(p){const B=pzCellBlock(p);pzPeople(B,p);LR_B=B;return B};
 let LR_B=null;
 window.pzRebuild=function(){if(LR&&LR.pz){const keep={x:LR.p.x,z:LR.p.z,ry:LR.p.ry};pzWalk(LR.pz);LR.p.x=keep.x;LR.p.z=keep.z;LR.p.ry=keep.ry}};
@@ -14987,14 +15011,14 @@ window.pzAct=pzAct;
 (()=>{const _t=lrTick;lrTick=function(dt){const L=LR;if(!L||!L.pz)return _t.apply(this,arguments);const r=_t.apply(this,arguments);try{const t=performance.now()/1000,p=pzEns(),Z=p.pz,B=LR_B,me=L.p;
  if(PZCAM&&PZCAM.cone)PZCAM.cone.rotation.y=-pzCamAng();
  L.O.forEach(o=>{if(!o.m||o.dead)return;
-  if(o.k==='pzinm'&&o.pzw&&!(L.fight&&L.fight.ix===o.ix)){const w=o.pzw;if(!w.g){w.wait-=dt;if(w.wait<=0){w.g=[B.x1+2+Math.random()*(B.x2-B.x1-4),B.zc+1.6+Math.random()*(B.zf-B.zc-2.6)]}}else{const dx=w.g[0]-o.x,dz=w.g[1]-o.z,d=Math.hypot(dx,dz);if(d<.3){w.g=null;w.wait=2+Math.random()*5}else{const s=1.3*dt;o.x+=dx/d*s;o.z+=dz/d*s;o.m.rotation.y=Math.atan2(-dx,-dz);const sw=Math.sin(t*9+o.ix);o.m.L[0].rotation.x=sw*.7;o.m.L[1].rotation.x=-sw*.7}}o.m.position.x=o.x;o.m.position.z=o.z;
+  if(o.k==='pzinm'&&o.pzw&&!(L.fight&&L.fight.ix===o.ix)){const w=o.pzw;if(!w.g){w.wait-=dt;if(w.wait<=0){w.g=[B.x1+2+Math.random()*(B.x2-B.x1-4),B.zc+1.8+Math.random()*(B.zh-B.zc-3.6)]}}else{const dx=w.g[0]-o.x,dz=w.g[1]-o.z,d=Math.hypot(dx,dz);if(d<.3){w.g=null;w.wait=2+Math.random()*5}else{const s=1.3*dt;o.x+=dx/d*s;o.z+=dz/d*s;o.m.rotation.y=Math.atan2(-dx,-dz);const sw=Math.sin(t*9+o.ix);o.m.L[0].rotation.x=sw*.7;o.m.L[1].rotation.x=-sw*.7}}o.m.position.x=o.x;o.m.position.z=o.z;
    const x=Z.im[o.ix],d=Math.hypot(me.x-o.x,me.z-o.z);if(d<2.6&&!L.cd){if(x.rel>=2||(x.per==='friendly'&&x.rel>-2)){L.cd=t+35;crToast('💬 '+x.n.split(' ')[0]+': '+crPick(['Yo! What is good?','You good?','Saw you on TV, man.']))}else if(x.rel<=-4&&x.per!=='cautious'){L.cd=t+40;if(PZP[x.per].fight>Math.random()*.9&&!L.fought){L.fought=1;crToast('⚠️ '+x.n.split(' ')[0]+' swings at you!');setTimeout(()=>pzFight(o.ix),600)}else crToast('😠 '+x.n.split(' ')[0]+': '+crPick(['Watch your back.','You are done in here.','Keep walking.']))}}if(L.cd&&t>L.cd)L.cd=0}
   if(o.k==='pzgrd'){const g_=Z.gd[o.ix];if(g_.away>Date.now()){o.m.rotation.y=0;return}const P_=o.pat,sp=1.1*dt;o.x+=P_.dir*sp;if(o.x>B.x2-3)P_.dir=-1;if(o.x<B.x1+3)P_.dir=1;o.m.rotation.y=P_.dir>0?-Math.PI/2:Math.PI/2;o.m.position.x=o.x;const sw=Math.sin(t*7+o.ix);o.m.L[0].rotation.x=sw*.6;o.m.L[1].rotation.x=-sw*.6}});
  // fight animation
  if(L.fight){const o=L.O.find(o=>o.k==='pzinm'&&o.ix===L.fight.ix);if(o&&o.m){const a=Math.atan2(-(o.x-me.x),-(o.z-me.z));L.pm.rotation.y=a;o.m.rotation.y=a+Math.PI;const s=Math.sin(t*16);L.pm.A[0].rotation.x=-1.4+s*.8;L.pm.A[1].rotation.x=-1.4-s*.8;o.m.A[0].rotation.x=-1.4-s*.7;o.m.A[1].rotation.x=-1.4+s*.7}}
  // the warden's daily walk-through (once a day, at his hour)
- if(Z.wv&&!Z.wv.done&&p.hr>=Z.wv.hr&&!L.wdn){Z.wv.done=1;const m=mk3({c1:'#212121',c2:'#ffffff',d:0,pc:'#212121'},1.2,0,null,pzLook(Z.wd.n),1);const s=lbl(Z.wd.n,'#ffd54f');s.position.set(0,3.3,0);s.scale.set(2.8,.7,1);m.add(s);m.position.set(B.x1+2,0,B.zf-1);PL.add(m);L.wdn={m,t:0};crToast('🎖 '+Z.wd.n+' walks into the cell block.')}
- if(L.wdn){const w=L.wdn;w.t+=dt;const x=B.x1+2+w.t*1.5;w.m.position.x=x;w.m.position.z=B.zc+2.6;w.m.rotation.y=-Math.PI/2;const sw=Math.sin(t*7);w.m.L[0].rotation.x=sw*.6;w.m.L[1].rotation.x=-sw*.6;if(x>B.x2-2){PL.remove(w.m);L.wdn=null}}
+ if(Z.wv&&!Z.wv.done&&p.hr>=Z.wv.hr&&!L.wdn){Z.wv.done=1;const m=mk3({c1:'#212121',c2:'#ffffff',d:0,pc:'#212121'},1.2,0,null,pzLook(Z.wd.n),1);const s=lbl(Z.wd.n,'#ffd54f');s.position.set(0,3.3,0);s.scale.set(2.8,.7,1);m.add(s);m.position.set(B.x1+2,0,B.zm);PL.add(m);L.wdn={m,t:0};crToast('🎖 '+Z.wd.n+' walks into the cell block.')}
+ if(L.wdn){const w=L.wdn;w.t+=dt;const x=B.x1+2+w.t*1.5;w.m.position.x=x;w.m.position.z=B.zm+.8;w.m.rotation.y=-Math.PI/2;const sw=Math.sin(t*7);w.m.L[0].rotation.x=sw*.6;w.m.L[1].rotation.x=-sw*.6;if(x>B.x2-2){PL.remove(w.m);L.wdn=null}}
  }catch(e){}return r}})();
 // the prison screen shows the latest prison news
 (()=>{const _v=window.crPrisonV;window.crPrisonV=function(msg){try{pzEns();pzDay()}catch(e){}const r=_v.apply(this,arguments);try{const Z=S.cr.pr&&S.cr.pr.pz;if(Z&&Z.log.length){const host=ui.firstElementChild||ui,c0=host.querySelector('.card');if(c0){const d=document.createElement('div');d.className='card';d.innerHTML='<b>📋 Cell block</b>'+Z.log.slice(0,4).map(l=>'<p style="font-size:14px;margin:4px 0">'+l.t+'</p>').join('');c0.parentNode.insertBefore(d,c0.nextSibling)}}}catch(e){}return r}})();
@@ -15005,12 +15029,12 @@ window.pzAct=pzAct;
 //    your cell searched; a friend sometimes warns you first. Cautious/quiet enemies just keep their distance.
 // 3. Roll call is an event: each morning prisoners line up at their cell doors and an officer walks the line. Stand at your door.
 //    First miss: a warning. After that: a write-up and +30 days.
-const PZZ={brawlMin:40,brawlMax:90,brawlChance:.6,plantDaily:.10,snitchDaily:.10,warn:.5,rollSecs:25};window.PZZ=PZZ;
+const PZZ={offDaily:0,brawlMin:40,brawlMax:90,brawlChance:0,plantDaily:.10,snitchDaily:.10,warn:.5,rollSecs:25};window.PZZ=PZZ;
 const pzzR=(Z,i,j)=>{const k=i<j?i+'_'+j:j+'_'+i;return Z.rr[k]||0};
 // ---------- daily: off-screen fights and enemy plots ----------
 (()=>{const _d=pzDay;pzDay=function(){const p=pzEns();if(!p)return _d.apply(this,arguments);const Z=p.pz,before=Z.ld;const r=_d.apply(this,arguments);try{if(Z.ld===before)return r;
  // a prisoner fight somewhere in the block today
- if(Math.random()<.3){const pr=pzzPair(Z);if(pr){const [a,b]=pr,w=Z.im[a].str+Math.random()*12>=Z.im[b].str+Math.random()*12?a:b;pzLog('🥊 '+Z.im[a].n.split(' ')[0]+' and '+Z.im[b].n.split(' ')[0]+' got into it. '+Z.im[w].n.split(' ')[0]+' won before the guards broke it up.');const k=a<b?a+'_'+b:b+'_'+a;Z.rr[k]=Math.max(-6,(Z.rr[k]||0)-1)}}
+ if(Math.random()<PZZ.offDaily){const pr=pzzPair(Z);if(pr){const [a,b]=pr,w=Z.im[a].str+Math.random()*12>=Z.im[b].str+Math.random()*12?a:b;pzLog('🥊 '+Z.im[a].n.split(' ')[0]+' and '+Z.im[b].n.split(' ')[0]+' got into it. '+Z.im[w].n.split(' ')[0]+' won before the guards broke it up.');const k=a<b?a+'_'+b:b+'_'+a;Z.rr[k]=Math.max(-6,(Z.rr[k]||0)-1)}}
  // enemy plots
  Z.im.forEach((x,i)=>{if(x.dead||x.rel>-4)return;const P=PZP[x.per];
   if((x.per==='smart'||x.per==='intimidating')&&Math.random()<PZZ.plantDaily){Z.pbox.shiv=(Z.pbox.shiv||0)+1;Z.planted=(Z.planted||0)+1;const fr=Z.im.find(y=>y.rel>=4&&!y.dead&&y!==x);if(fr&&Math.random()<PZZ.warn)pzLog('🤫 '+fr.n.split(' ')[0]+' warns you: "'+x.n.split(' ')[0]+' put something in your box. Get rid of it."')}
@@ -15025,32 +15049,194 @@ window.pzzShake=pzzShake;
 // ---------- live in the room: brawls between prisoners, roll call line-up ----------
 (()=>{const _t=lrTick;lrTick=function(dt){const r=_t.apply(this,arguments);try{const L=LR;if(!L||!L.pz)return r;const p=pzEns(),Z=p.pz,B=LR_B,t=performance.now()/1000;
  // roll call: first visit of the day before 9 AM
- if(Z.rc&&!Z.rc.vis&&p.hr<9&&!L.roll&&!L.fight&&!L.brawl){Z.rc.vis=1;pzzRoll()}
+ /* roll call now comes from the prison clock (m272) */
  if(L.roll)pzzRollTick(dt,t);
  // a brawl between two prisoners now and then
  if(!L.brawl&&!L.roll&&!L.fight){if(L.nb==null)L.nb=t+PZZ.brawlMin+Math.random()*(PZZ.brawlMax-PZZ.brawlMin);if(t>L.nb){L.nb=t+PZZ.brawlMin+Math.random()*(PZZ.brawlMax-PZZ.brawlMin);if(Math.random()<PZZ.brawlChance){const pr=pzzPair(Z);if(pr){const A=L.O.find(o=>o.k==='pzinm'&&o.ix===pr[0]),Bo=L.O.find(o=>o.k==='pzinm'&&o.ix===pr[1]);if(A&&Bo&&A.m&&Bo.m&&!A.dead&&!Bo.dead){L.brawl={A,B:Bo,t:0,ph:0};crToast('🥊 '+Z.im[pr[0]].n.split(' ')[0]+' and '+Z.im[pr[1]].n.split(' ')[0]+' are fighting!')}}}}}
  if(L.brawl)pzzBrawlTick(dt,t);
  }catch(e){console.warn('pzz tick',e)}return r}})();
-function pzzBrawlTick(dt,t){const L=LR,b=L.brawl,Z=pzEns().pz,A=b.A,Bo=b.B;b.t+=dt;
+function pzzBrawlTick(dt,t){const L=LR,b=L.brawl,Z=pzEns().pz,A=b.A,Bo=b.B;if(b.hold)return;b.t+=dt;
  // walk to each other in the hallway
- if(b.ph===0){[A,Bo].forEach(o=>{if(o.pzw)o.pzw.g=null});const mx=(A.x+Bo.x)/2,mz=Math.max(LR_B.zc+2,(A.z+Bo.z)/2);[[A,-1],[Bo,1]].forEach(([o,s])=>{const tx=mx+s*.9,dx=tx-o.x,dz=mz-o.z,d=Math.hypot(dx,dz);if(d>.15){const v=2.2*dt;o.x+=dx/d*Math.min(v,d);o.z+=dz/d*Math.min(v,d);o.m.position.set(o.x,0,o.z)}});if(Math.hypot(A.x-Bo.x,A.z-Bo.z)<2.1||b.t>6){b.ph=1;b.t=0}}
+ if(b.ph===0){[A,Bo].forEach(o=>{if(o.pzw)o.pzw.g=null});const mx=(A.x+Bo.x)/2,mz=Math.min(LR_B.zh-2,Math.max(LR_B.zc+2,(A.z+Bo.z)/2));[[A,-1],[Bo,1]].forEach(([o,s])=>{const tx=mx+s*.9,dx=tx-o.x,dz=mz-o.z,d=Math.hypot(dx,dz);if(d>.15){const v=2.2*dt;o.x+=dx/d*Math.min(v,d);o.z+=dz/d*Math.min(v,d);o.m.position.set(o.x,0,o.z)}});if(Math.hypot(A.x-Bo.x,A.z-Bo.z)<2.1||b.t>6){b.ph=1;b.t=0}}
  if(b.ph===1){const a=Math.atan2(-(Bo.x-A.x),-(Bo.z-A.z));A.m.rotation.y=a;Bo.m.rotation.y=a+Math.PI;const s=Math.sin(t*15);A.m.A[0].rotation.x=-1.4+s*.8;A.m.A[1].rotation.x=-1.4-s*.8;Bo.m.A[0].rotation.x=-1.4-s*.7;Bo.m.A[1].rotation.x=-1.4+s*.7;
   // the nearest guard runs over (unless he was paid to look away)
   const g=L.O.filter(o=>o.k==='pzgrd'&&Z.gd[o.ix].away<Date.now()).sort((x,y)=>Math.abs(x.x-A.x)-Math.abs(y.x-A.x))[0];if(g){const dx=A.x-g.x,dz=(A.z+1.5)-g.z,d=Math.hypot(dx,dz);if(d>1.4){g.x+=dx/d*3*dt;g.z+=dz/d*3*dt;g.m.position.set(g.x,0,g.z);g.m.rotation.y=Math.atan2(-dx,-dz);b.gArr=0}else b.gArr=(b.gArr||0)+dt}
   if(b.t>4.5&&(!g||b.gArr>.6||b.t>8)){const ia=A.ix,ib=Bo.ix,w=Z.im[ia].str+Math.random()*12>=Z.im[ib].str+Math.random()*12?A:Bo,lo=w===A?Bo:A;[A,Bo].forEach(o=>o.m.A.forEach(x=>x.rotation.x=0));lo.m.rotation.x=-.25;setTimeout(()=>{try{lo.m.rotation.x=0}catch(e){}},2500);
-   const k=ia<ib?ia+'_'+ib:ib+'_'+ia;Z.rr[k]=Math.max(-6,(Z.rr[k]||0)-1);pzLog('🥊 '+Z.im[w.ix].n.split(' ')[0]+' beat '+Z.im[lo.ix].n.split(' ')[0]+(g?'. '+Z.gd[g.ix].n+' broke it up.':'. No guard came.'));if(g){g.pat.dir=g.x>0?-1:1;g.z=LR_B.zc+5}L.brawl=null;save()}}}
+   const k=ia<ib?ia+'_'+ib:ib+'_'+ia;Z.rr[k]=Math.max(-6,(Z.rr[k]||0)-1);pzLog('🥊 '+Z.im[w.ix].n.split(' ')[0]+' beat '+Z.im[lo.ix].n.split(' ')[0]+(g?'. '+Z.gd[g.ix].n+' broke it up.':'. No guard came.'));if(g){g.pat.dir=g.x>0?-1:1;g.z=LR_B.zm}L.brawl=null;save()}}}
 window.pzzBrawlTick=pzzBrawlTick;
 // roll call: everyone to their cell door; an officer walks the line; you must be at yours
 function pzzRoll(){const L=LR,Z=pzEns().pz,B=LR_B,g=L.O.filter(o=>o.k==='pzgrd')[0],cx=c=>B.x1+.5+PZCW*(c+.5);
- L.roll={t:0,g,gx:B.x1+2,spots:{},done:0};L.O.forEach(o=>{if(o.k==='pzinm'&&!o.dead){const x=Z.im[o.ix];o.rollT=[cx(x.cell)+.6,B.zc+1.1];if(o.pzw)o.pzw.g=null}});L.roll.me=[cx(0)+.6,B.zc+1.1];
+ L.roll={t:0,g,gx:B.x1+2,spots:{},done:0};L.O.forEach(o=>{if(o.k==='pzinm'&&!o.dead){const x=Z.im[o.ix];const cp=pzCellPos(B,x.cell);o.rollT=[cp.cx+.6,cp.doorZ];if(o.pzw)o.pzw.g=null}});L.roll.me=[pzCellPos(B,0).cx+.6,pzCellPos(B,0).doorZ];
  crToast('📢 ROLL CALL! '+(g?Z.gd[g.ix].n:'An officer')+': "Everybody at your doors!" Stand at your cell door.')}
 function pzzRollTick(dt,t){const L=LR,R_=L.roll,Z=pzEns().pz,B=LR_B;R_.t+=dt;
- L.O.forEach(o=>{if(o.rollT&&o.m){const dx=o.rollT[0]-o.x,dz=o.rollT[1]-o.z,d=Math.hypot(dx,dz);if(d>.1){const v=2*dt;o.x+=dx/d*Math.min(v,d);o.z+=dz/d*Math.min(v,d);o.m.position.set(o.x,0,o.z);o.m.rotation.y=Math.atan2(-dx,-dz)}else o.m.rotation.y=Math.PI}});
- if(R_.g&&R_.g.m){R_.gx=Math.min(B.x2-2,B.x1+2+R_.t*(B.x2-B.x1-4)/PZZ.rollSecs);R_.g.x=R_.gx;R_.g.z=B.zc+3.2;R_.g.m.position.set(R_.g.x,0,R_.g.z);R_.g.m.rotation.y=-Math.PI/2}
+ L.O.forEach(o=>{if(o.rollT&&o.m){const dx=o.rollT[0]-o.x,dz=o.rollT[1]-o.z,d=Math.hypot(dx,dz);if(d>.1){const v=2*dt;o.x+=dx/d*Math.min(v,d);o.z+=dz/d*Math.min(v,d);o.m.position.set(o.x,0,o.z);o.m.rotation.y=Math.atan2(-dx,-dz)}else o.m.rotation.y=o.rollT[1]>LR_B.zm?0:Math.PI}});
+ if(R_.g&&R_.g.m){R_.gx=Math.min(B.x2-2,B.x1+2+R_.t*(B.x2-B.x1-4)/PZZ.rollSecs);R_.g.x=R_.gx;R_.g.z=B.zm;R_.g.m.position.set(R_.g.x,0,R_.g.z);R_.g.m.rotation.y=-Math.PI/2}
  const me=L.p,atDoor=Math.hypot(me.x-R_.me[0],me.z-R_.me[1])<2.2;if(R_.g&&!R_.checked&&R_.gx>=R_.me[0]){R_.checked=1;R_.present=atDoor}
  if(R_.t>=PZZ.rollSecs&&!R_.done){R_.done=1;L.O.forEach(o=>{o.rollT=null});const gn=R_.g?Z.gd[R_.g.ix].n:'The officer';
   if(R_.present===false){Z.rcMiss=(Z.rcMiss||0)+1;if(Z.rcMiss===1)pzLog('⚠️ '+gn+': "You were not at your door for roll call. That is your one warning."');else{const d=pzExtend('minor','missed roll call');pzLog('📝 '+gn+' wrote you up for missing roll call. +'+pzDur(d)+'.')}}
-  else pzLog('✅ Roll call: '+gn+' checked you off at your door.');L.roll=null;save()}}
+  else pzLog('✅ Roll call: '+gn+' checked you off at your door.');L.roll=null;crToast('✅ Roll call is over. '+(R_.present===false?(Z.rcMiss===1?'You were not at your door: warning.':'You were not at your door: written up.'):'You were checked off.')+' You can move around.');save()}}
 window.pzzRoll=pzzRoll;window.pzzRollTick=pzzRollTick;
+// ===== SAVE SLOT OPEN GUARD (Tyler 2026-11-30: "I'm still not able to open my Cameron Nugent saves") =====
+// Tapping a save never silently does nothing: if opening throws or the game stays on the list, it retries without the
+// locker room, then shows the exact reason on screen with ways to open it (and a screenshot-able error line).
+(()=>{try{
+ const onList=()=>{try{const ov=document.getElementById('ov');if(ov&&ov.style.display!=='none'&&ov.innerHTML)return false;return ui&&ui.style.display!=='none'&&[...ui.querySelectorAll('button')].some(b=>/Delete Slot/.test(b.textContent||''))}catch(e){return false}};
+ const say=e=>{try{return ((e&&(e.message||(e.reason&&(e.reason.message||e.reason))))||String(e)).toString().slice(0,160)}catch(x){return '?'}};
+ window.slotFail=function(n,why){try{let el=document.getElementById('slotErr');if(!el){el=document.createElement('div');el.id='slotErr';document.body.appendChild(el)}
+  el.style.cssText='position:fixed;left:12px;right:12px;top:18%;z-index:99999;background:#1b1f2a;color:#fff;border:2px solid #f5b301;border-radius:14px;padding:16px;font:15px system-ui;box-shadow:0 8px 30px #000a';
+  const cl=!!(window.CL&&CL.d);
+  el.innerHTML=`<b>⚠️ Slot ${n} didn't open</b><p style="margin:8px 0;opacity:.9">Your save is safe; nothing was changed. Try one of these. If none works, screenshot this box and send it.</p><p style="font:12px monospace;background:#0006;padding:6px;border-radius:6px;word-break:break-all">${String(why||'').replace(/</g,'&lt;')} · V 0.0.2.0000</p>
+  <button onclick="slotErrX();slotOpen(${n})">Try again</button> <button onclick="slotErrX();slotOpen(${n},1)">Open without the locker room</button>${cl?` <button onclick="slotErrX();slotCloud(${n})">Use the cloud copy</button>`:''} <button class=g onclick="slotErrX()">Close</button>`}catch(e){}};
+ window.slotErrX=function(){try{const el=document.getElementById('slotErr');if(el)el.remove()}catch(e){}};
+ window.slotCloud=async function(n){try{const cs=await cdGet2(CL.d,CL.p+'slot'+n);if(!cs||!cs.T)return slotFail(n,'no cloud copy of slot '+n);(window.CLOFF=window.CLOFF||{})[n]={ts:cs.ts||0};await cloOffer(n,true);setTimeout(()=>slotOpen(n),300)}catch(e){slotFail(n,'cloud: '+say(e))}};
+ window.slotOpen=function(n,noLR){const errs=[];const h=e=>errs.push(say(e));addEventListener('error',h);addEventListener('unhandledrejection',h);const done=()=>{removeEventListener('error',h);removeEventListener('unhandledrejection',h)};
+  let s=null;try{s=load(n)}catch(e){errs.push('load: '+say(e))}
+  if(!s||!s.T){done();return slotFail(n,'this device has no readable copy of slot '+n+(errs.length?' ('+errs[0]+')':''))}
+  SLOT=n;S=s;LRNEXT=noLR?0:1;
+  try{hub()}catch(e){errs.push('hub: '+say(e)+' @'+String((e&&e.stack)||'').split('\n').slice(0,2).join(' ').slice(0,140));try{SLOT=n;S=load(n);LRNEXT=0;hub()}catch(e2){errs.push('retry: '+say(e2))}}
+  setTimeout(()=>{done();if(onList())slotFail(n,errs.join(' | ')||'the game stayed on the save list')},2500)};
+ // every "Slot N: name" button that opens a save goes through slotOpen
+ document.addEventListener('click',ev=>{try{const b=ev.target&&ev.target.closest&&ev.target.closest('button');if(!b)return;const oc=b.getAttribute('onclick')||'';const m=/^Slot (\d+): (?!New career)/.exec((b.textContent||'').trim());if(!m||!/S=load\(/.test(oc))return;ev.preventDefault();ev.stopImmediatePropagation();slotErrX();slotOpen(+m[1])}catch(e){}},true);
+}catch(e){}})();
+// ===== 🔒 PRISON v3 (Tyler 2026-11-30) =====
+// • 20 cells on both sides of a 12 m hallway (m269). 16 full at the start (you + 15), 4 open.
+// • Every inmate serves a real sentence; when it is up he leaves and his cell opens. Every two weeks, on a random day, a new
+//   inmate takes an open cell. "How long is your sentence?" in the talk menu. Notifications when someone is in his last week.
+// • A moving clock (Hard Time style): 1 real second = 1 prison minute in the cell block. Schedule: 6 AM roll call, meals 7/12/5,
+//   9 PM count, 10 PM lights out. ⏩ Sim 1 hour (stops for a roll call, a fight or lights out, and tells you).
+// • A 10% chance each day of a fight between two other inmates: join in on a side or ignore it. Missed it? You are told.
+// • Talking: 💬 Talk button (pick anyone; he walks over, or you walk to his cell bars); inmates stop and face you; inmates chat
+//   with each other, sit at the hallway tables.
+// • Friends you make inside: their numbers go to your phone when you get out. 🤝 Friends & Foes in the player menu.
+const PZT={spm:1,fight:.10,arriveEvery:14,startN:15,ev:[[360,'roll','☀️ Wake-up roll call'],[420,'meal','🍳 Breakfast'],[720,'meal','🥪 Lunch'],[1020,'meal','🍲 Dinner'],[1260,'roll','🌙 Evening count'],[1320,'lights','💡 Lights out']]};window.PZT=PZT;
+const pztNow=p=>(p.hr||6)*60+(p.mn||0);window.pztNow=pztNow;
+const pztHM=t=>{const h=Math.floor(t/60),m=t%60;return ((h%12)||12)+':'+(m<10?'0':'')+m+(h<12?' AM':' PM')};window.pztHM=pztHM;
+window.pzLeft=function(x){try{const p=S.cr.pr;return Math.max(0,(x.out==null?999:x.out)-pzDn(p))}catch(e){return 999}};
+// ---------- sentences, releases, arrivals ----------
+function pztSentence(x,dn,seed){const r=rng(seed),u=r();const tot=Math.max(14,Math.round(x.yrs*365));x.out=dn+Math.max(14,Math.round(14+(tot-14)*u*u))}
+function ffUp(x,st,extra){try{const c=crEns();c.ff=c.ff||[];let e=c.ff.find(y=>y.n===x.n);if(!e){e={n:x.n};c.ff.push(e)}Object.assign(e,{rel:x.rel,per:x.per,cr:x.cr,yrs:x.yrs,st},extra||{})}catch(e){}}
+window.ffUp=ffUp;
+function pztFree(Z){const used=new Set([0,...Z.im.map(x=>x.cell)]);for(let c=1;c<20;c++)if(!used.has(c))return c;return -1}
+function pztAdd(Z,dn,seed){const c=pztFree(Z);if(c<0)return null;let N=null;for(let k=0;k<8&&!N;k++){const n=pzGen(seed+k*131,null).im[0];if(!Z.im.some(y=>y.n===n.n)&&n.n!==S.name)N=n}if(!N)return null;N.cell=c;N.rel=0;N.out_=0;N.box={};if(Math.random()<.4)N.box.snack=1;pztSentence(N,dn,seed+7);const i=Z.im.length;Z.im.push(N);for(let j=0;j<i;j++)Z.rr[j+'_'+i]=Math.round((Math.random()-.5)*4);return N}
+// remove inmate i, keeping every pair key pointing at the right people
+function pztRemove(Z,i){const rr={};Object.keys(Z.rr).forEach(k=>{let [a,b]=k.split('_').map(Number);if(a===i||b===i)return;if(a>i)a--;if(b>i)b--;rr[(a<b?a+'_'+b:b+'_'+a)]=Z.rr[k]});Z.rr=rr;Z.im.splice(i,1)}
+window.pztRemove=pztRemove;
+function pztFix(p){const Z=p.pz,dn=pzDn(p);if(Z.v3)return;Z.v3=1;Z.im.forEach((x,i)=>{if(x.out==null||typeof x.out==='boolean'){x.out_=!!x.out}if(typeof x.out!=='number'||x.out<1e3&&x.out===true)0});
+ // "out" was already used for "in the hallway today"; sentences live in x.rel_out
+ Z.im.forEach((x,i)=>{if(x.ro==null)pztSentence2(x,dn,(S.seed||1)+hsh(x.n))});
+ let k=0;while(Z.im.length<PZT.startN&&k++<20){const N=pztAdd(Z,dn,(S.seed||1)*31+hsh('top'+k));if(!N)break;N.ro=N.out;N.out=Math.random()<.45}
+ Z.arrP=Math.floor(dn/PZT.arriveEvery)}
+function pztSentence2(x,dn,seed){const r=rng(seed),u=r();const tot=Math.max(14,Math.round((x.yrs||3)*365));x.ro=dn+Math.max(14,Math.round(14+(tot-14)*u*u))}
+// x.ro = the day number he gets out (x.out stays "is he out of his cell today")
+window.pzLeft=function(x){try{return Math.max(0,(x.ro==null?999:x.ro)-pzDn(S.cr.pr))}catch(e){return 999}};
+(()=>{const _e=pzEns;pzEns=function(){const p=_e.apply(this,arguments);try{if(p&&p.pz)pztFix(p)}catch(e){console.warn('pzt fix',e)}return p};window.pzEns=pzEns})();
+// new arrivals use x.ro too
+const _pztAdd=pztAdd;
+function pztArrive(Z,dn,seed){const N=_pztAdd(Z,dn,seed);if(N){N.ro=N.out;N.out=Math.random()<.45}return N}
+(()=>{const _d=pzDay;pzDay=function(){const p=pzEns();if(!p)return _d.apply(this,arguments);const Z=p.pz,before=Z.ld,dn=pzDn(p);
+ // yesterday's fight that never happened while you watched: it happened without you
+ if(before!==dn&&Z.df&&!Z.df.done)pztFightOff('missed',1);
+ const r=_d.apply(this,arguments);try{if(Z.ld===before)return r;
+  // releases
+  for(let i=Z.im.length-1;i>=0;i--){const x=Z.im[i];if(x.dead||x.ro==null||x.ro>dn)continue;if(Math.abs(x.rel)>=4)ffUp(x,'out',{rel_day:dn});pzLog('🔓 '+x.n+' finished his sentence and went home. His cell is open.'+(x.rel>=4?' He left you his number for when you get out.':''));pztRemove(Z,i)}
+  // arrivals: one every two weeks, on a random day of the two weeks, if a cell is open
+  const P=Math.floor(dn/PZT.arriveEvery);if(Z.arrP==null)Z.arrP=P;for(let q=Z.arrP;q<=P;q++){const day=q*PZT.arriveEvery+(Math.abs(hsh('arr'+q+(S.seed||1)))%PZT.arriveEvery);if((Z.arrDone||-1)>=q)continue;if(dn>=day){Z.arrDone=q;const N=pztArrive(Z,dn,(S.seed||1)*17+q*977);if(N)pzLog('🚪 New inmate: '+N.n+' ('+N.cr+', '+N.yrs+' yr'+(N.yrs>1?'s':'')+'). He took cell '+(N.cell+1)+'.')}}Z.arrP=P;
+  // today's fight: 10%
+  Z.df=null;if(Math.random()<PZT.fight){const L=Z.im.map((x,i)=>i).filter(i=>!Z.im[i].dead);if(L.length>=2){let pr=pzzPair(Z);if(!pr){const a=L[Math.random()*L.length|0];let b=a;while(b===a)b=L[Math.random()*L.length|0];pr=[a,b]}Z.df={dn,t:540+Math.floor(Math.random()*660),a:Z.im[pr[0]].n,b:Z.im[pr[1]].n,done:0}}}
+  save()}catch(e){console.warn('pzt day',e)}return r}})();
+// ---------- the fight of the day ----------
+const pztIx=(Z,n)=>Z.im.findIndex(x=>x.n===n&&!x.dead);
+function pztFightOff(how,quiet){try{const Z=pzEns().pz,F=Z.df;if(!F||F.done)return '';F.done=1;const a=pztIx(Z,F.a),b=pztIx(Z,F.b);if(a<0||b<0)return '';const w=Z.im[a].str+Math.random()*12>=Z.im[b].str+Math.random()*12?a:b,l=w===a?b:a;const k=a<b?a+'_'+b:b+'_'+a;Z.rr[k]=Math.max(-6,(Z.rr[k]||0)-1);
+ const m='🥊 '+Z.im[a].n.split(' ')[0]+' and '+Z.im[b].n.split(' ')[0]+' fought'+(how==='missed'?' while you were away':'')+'. '+Z.im[w].n.split(' ')[0]+' won before the guards broke it up.';pzLog(m);save();if(!quiet&&how==='missed')crToast('⚠️ You missed a fight. '+m);return m}catch(e){return ''}}
+window.pztFightOff=pztFightOff;
+function pztFightNow(live){const p=pzEns(),Z=p.pz,F=Z.df;if(!F||F.done)return;const a=pztIx(Z,F.a),b=pztIx(Z,F.b);if(a<0||b<0){F.done=1;return}
+ const na=Z.im[a].n.split(' ')[0],nb=Z.im[b].n.split(' ')[0];
+ if(live&&LR&&LR.pz){const A=LR.O.find(o=>o.k==='pzinm'&&o.ix===a),B=LR.O.find(o=>o.k==='pzinm'&&o.ix===b);if(A&&B&&A.m&&B.m){LR.roll=null;LR.brawl={A,B,t:0,ph:0,hold:1,day:1};
+  return talk('mate','🥊 FIGHT!',na+' and '+nb+' are going at it in the hallway. Everybody is watching.','angry',[['👊 Jump in for '+na+' (hit '+nb+')',`pztJoin(${a},${b})`],['👊 Jump in for '+nb+' (hit '+na+')',`pztJoin(${b},${a})`],['👀 Ignore it','pztIgnore()']],na+' · '+pzRT(Z.im[a])+'  vs  '+nb+' · '+pzRT(Z.im[b]))}}
+ // not in the cell block: tell him
+ talk('mate','⚠️ Fight in the cell block','A fight is breaking out in the cell block right now: '+na+' vs '+nb+'.','angry',[['🏃 Go see',"ovHide();PZGO=1;pzWalk('cell')"],['Ignore it',"ovHide();pztFightOff('ignored');crPrisonV(pzEns().pz.log[0].t)"]])}
+let PZGO=0;window.pztFightNow=pztFightNow;
+window.pztJoin=function(ally,opp){ovHide();const Z=pzEns().pz;if(LR)LR.brawl=null;if(Z.df)Z.df.done=1;Z.im[ally].rel=cl(Z.im[ally].rel+2,-6,6);Z.im[opp].rel=cl(Z.im[opp].rel-3,-6,6);pzLog('👊 You jumped into the fight on '+Z.im[ally].n.split(' ')[0]+"'s side.");save();setTimeout(()=>pzFightGo(opp),200)};
+window.pztIgnore=function(){ovHide();const Z=pzEns().pz;if(Z.df)Z.df.done=1;if(LR&&LR.brawl)LR.brawl.hold=0};
+// ---------- the clock ----------
+function pztFire(p,t,live){const Z=p.pz,dn=pzDn(p);if(!Z.evd||Z.evd.dn!==dn)Z.evd={dn,d:{}};let stop=null;
+ PZT.ev.forEach(([et,k,lab])=>{if(et!==t||Z.evd.d[et])return;Z.evd.d[et]=1;
+  if(k==='meal'){if(live)crToast('🍽 '+lab+' ('+pztHM(et)+')')}
+  else if(k==='roll'){if(live&&LR&&LR.pz&&!LR.roll&&!LR.fight&&!LR.brawl){pzzRoll();stop='roll'}else pzLog('📋 '+lab+': you were counted.')}
+  else if(k==='lights'){stop='lights';pztLights(live)}});
+ if(Z.df&&Z.df.dn===dn&&!Z.df.done&&t>=Z.df.t&&!stop){stop='fight';pztFightNow(live)}
+ return stop}
+window.pztFire=pztFire;
+function pztLights(live){const p=S.cr.pr,Z=p.pz,g=Z.gd[0];talk('staff',g?g.n:'Officer','💡 Lights out! Everybody in your cells.','smug',[['😴 Go to sleep',live?'ovHide();pzExit();crSleep()':'ovHide();crSleep()']],'The day is over.')}
+function pztHud(){try{const p=S.cr.pr,t=pztNow(p);let el=document.getElementById('pzclk');const w=document.getElementById('lrw');if(!w)return;if(!el){el=document.createElement('div');el.id='pzclk';el.style.cssText='position:absolute;left:50%;transform:translateX(-50%);top:118px;z-index:6;background:#000c;color:#fff;border:1px solid #ffd54f;border-radius:10px;padding:4px 10px;font:600 14px system-ui;text-align:center;pointer-events:none;white-space:nowrap';w.appendChild(el)}
+ const nx=PZT.ev.find(e=>e[0]>t);try{const h=$('#lrh');if(h&&/Cell block/.test(h.textContent))h.textContent='🔒 Cell block · Day '+p.day+' · '+pztHM(t)+'. Tap 💬 Talk to talk to anyone.'}catch(e){}el.style.left='auto';el.style.right='8px';el.style.transform='none';el.innerHTML='🕐 '+pztHM(t)+' · Day '+p.day+(nx?'<br><small style="font-weight:400;opacity:.85">Next: '+nx[2]+' at '+pztHM(nx[0])+'</small>':'')}catch(e){}}
+window.pztHud=pztHud;
+const pztPaused=()=>{try{const ov=document.getElementById('ov');return !!(ov&&ov.style.display!=='none'&&ov.innerHTML)||!!document.getElementById('slotErr')}catch(e){return false}};
+// sim one hour: in the cell block or from the prison screen
+window.pztSim=function(){const p=pzEns();if(!p)return;const live=!!(LR&&LR.pz);if(live&&(LR.roll||LR.brawl||LR.fight))return crToast('Not now.');let t=pztNow(p);if(t>=1320)return pztLights(live);let stop=null,n=0;
+ while(n<60&&!stop){t++;n++;p.hr=Math.floor(t/60);p.mn=t%60;stop=pztFire(p,t,live)}
+ if(!live){if(!crOpen[p.loc](p.hr)&&p.loc!='cell'&&p.loc!='guard')p.loc='cell'}save();pztHud();
+ const why=stop==='roll'?'📢 Roll call! Get to your cell door.':stop==='fight'?'⚠️ A fight broke out.':stop==='lights'?'💡 Lights out.':'⏩ An hour passed. It is '+pztHM(t)+'.';
+ if(live){crToast(why);const h=$('#lrh');if(h)h.textContent='🔒 Cell block · Day '+p.day+' · '+pztHM(t)+'.'}else if(!stop||stop==='roll')crPrisonV(why)};
+(()=>{const _a=window.crAct;window.crAct=function(a,hrs){const p=crEns().pr;const t0=p?pztNow(p):0;const r=_a.apply(this,arguments);try{const p2=crEns().pr;if(p2&&p2.pz){const t1=pztNow(p2),Z=p2.pz;if(Z.df&&!Z.df.done&&Z.df.dn===pzDn(p2)&&Z.df.t>t0&&Z.df.t<=t1)pztFightOff('missed')}}catch(e){}return r}})();
+(()=>{const _s=window.crSleep;window.crSleep=function(){try{const p=crEns().pr;if(p)p.mn=0}catch(e){}return _s.apply(this,arguments)}})();
+(()=>{const _s=window.crSleepWk;window.crSleepWk=function(){try{const p=crEns().pr;if(p)p.mn=0}catch(e){}return _s.apply(this,arguments)}})();
+// ---------- the room: tables, talk button, sim button, clock, people who talk to each other ----------
+(()=>{const _b=PZROOMS.cell.build;PZROOMS.cell.build=function(p){const B=_b.apply(this,arguments);try{const W=B.x2-B.x1,zm=B.zm;B.tables=[];[.3,.7].forEach(f=>{const x=B.x1+W*f;bx(2.6,.08,1.3,0xcfd8dc,x,.97,zm,PL);bx(2.7,.08,1.4,0x78909c,x,.9,zm,PL);bx(.25,.85,.25,0x546e7a,x,.45,zm,PL);bx(1.4,.06,.9,0x546e7a,x,.03,zm,PL);[[-.6,.1,0xeceff1],[.5,-.2,0xeceff1]].forEach(([dx,dz,c])=>{bx(.45,.04,.32,0xb0bec5,x+dx,1.03,zm+dz,PL);bx(.12,.05,.12,0x8d6e63,x+dx-.08,1.06,zm+dz,PL)});[-1.2,1.2].forEach(dz=>{bx(2.6,.1,.45,0x90a4ae,x,.55,zm+dz,PL);bx(.2,.5,.2,0x546e7a,x,.27,zm+dz,PL)});B.props.push([x-1.35,x+1.35,zm-1.45,zm+1.45]);B.tables.push({x,z:zm})});
+  // pacing guards walk beside the tables, never through them
+  B.O.forEach(o=>{if(o.k==='pzgrd'){o.z=zm+(o.ix?2.4:-2.4);o.m.position.z=o.z}})}catch(e){console.warn('pzt build',e)}return B}})();
+(()=>{const _w=window.pzWalk;window.pzWalk=function(room){const r=_w.apply(this,arguments);try{if(!LR||!LR.pz)return r;const lw=document.getElementById('lrw');if(lw&&!document.getElementById('pztbar')){const bar=document.createElement('div');bar.id='pztbar';bar.style.cssText='position:absolute;left:8px;top:172px;z-index:7;display:flex;flex-direction:column;gap:6px';[['💬 Talk','pztTalkList()'],['⏩ Sim 1 hr','pztSim()']].forEach(([t,f])=>{const b=document.createElement('button');b.className='pztb';b.textContent=t;b.style.cssText='margin:0;padding:8px 10px;font-size:14px;width:auto';b.setAttribute('onclick',f);bar.appendChild(b)});lw.appendChild(bar)}
+ const p=S.cr.pr;LR.pzt={acc:0};pztHud();const h=$('#lrh');if(h)h.textContent='🔒 Cell block · Day '+p.day+' · '+pztHM(pztNow(p))+'. Tap 💬 Talk to talk to anyone.';
+ // whatever is happening right now (a roll call at 6:00, a fight you came to see)
+ setTimeout(()=>{try{if(PZGO){PZGO=0;pztFightNow(true)}else pztFire(p,pztNow(p),true)}catch(e){}},400)}catch(e){console.warn('pzt walk',e)}return r}})();
+window.pztTalkList=function(){const Z=pzEns().pz;const L=Z.im.map((x,i)=>({x,i})).filter(o=>!o.x.dead);talk('mate','💬 Talk to…','Who do you want to talk to?','smug',[...L.map(o=>[o.x.n+' · '+pzRT(o.x)+(o.x.out?' · hallway':' · in his cell'),`pztCall(${o.i})`]),['Never mind','ovHide()']])};
+window.pztCall=function(i){ovHide();if(!LR||!LR.pz)return pzTalk(i);const o=LR.O.find(o=>o.k==='pzinm'&&o.ix===i);if(!o)return pzTalk(i);
+ if(o.pzw){o.come=1;o.pzw.g=null;o.pzw.chat=null;crToast('💬 You call '+o.n.split(' ')[0]+' over.');return}
+ const x=pzEns().pz.im[i],cp=pzCellPos(LR_B,x.cell);LR.tg={x:cp.cx-.4,z:cp.doorZ};LR.pend=o;crToast('🚶 Walking to '+o.n.split(' ')[0]+"'s cell.")};
+function pztSitPose(o,on){try{o.m.position.y=on?-.42:0;o.m.L[0].rotation.x=o.m.L[1].rotation.x=on?-1.45:0}catch(e){}}
+(()=>{const _t=lrTick;lrTick=function(dt){const r=_t.apply(this,arguments);try{const L=LR;if(!L||!L.pz||!LR_B)return r;const p=S.cr.pr;if(!p||!p.pz)return r;const Z=p.pz,B=LR_B,me=L.p,t=performance.now()/1000;
+ // the clock
+ if(!pztPaused()&&!L.fight){L.pzt=L.pzt||{acc:0};L.pzt.acc+=dt/PZT.spm;while(L.pzt.acc>=1){L.pzt.acc-=1;let tm=pztNow(p);if(tm>=1320)break;tm++;p.hr=Math.floor(tm/60);p.mn=tm%60;pztHud();const st=pztFire(p,tm,true);if(tm%15===0)save();if(st){L.pzt.acc=0;break}}}
+ const ins=L.O.filter(o=>o.k==='pzinm'&&o.m&&!o.dead&&o.pzw),busy=o=>(L.brawl&&(L.brawl.A===o||L.brawl.B===o))||(L.fight&&L.fight.ix===o.ix)||o.rollT;
+ ins.forEach(o=>{const w=o.pzw,d=Math.hypot(me.x-o.x,me.z-o.z);if(busy(o)){if(o.sit){o.sit=0;pztSitPose(o,0)}return}
+  // called over: walk up to you, then talk
+  if(o.come){w.g=null;w.wait=99;const dx=me.x-o.x,dz=me.z-o.z;if(d>2.0){const s=Math.min(d-1.85,2.2*dt);o.x+=dx/d*s;o.z+=dz/d*s;o.m.position.x=o.x;o.m.position.z=o.z;o.m.rotation.y=Math.atan2(-dx,-dz);const sw=Math.sin(t*9);o.m.L[0].rotation.x=sw*.7;o.m.L[1].rotation.x=-sw*.7}else{o.come=0;w.wait=6;o.m.rotation.y=Math.atan2(-dx,-dz);if(!pztPaused())pzTalk(o.ix)}return}
+  // you walk up: he stops and looks at you
+  const xi=Z.im[o.ix]||{};if(d<3&&!w.chat&&!(o.lkCd>t)&&xi.rel>=0){if(!o.lkT)o.lkT=t+3;if(t<o.lkT){w.g=null;w.wait=Math.max(w.wait,.3);o.m.rotation.y=Math.atan2(-(me.x-o.x),-(me.z-o.z));o.m.L[0].rotation.x=o.m.L[1].rotation.x=0;return}o.lkT=0;o.lkCd=t+25;w.wait=0}
+  if(w.g&&!w.chat&&Math.hypot(w.g[0]-me.x,w.g[1]-me.z)<3)w.g=[cl(w.g[0]+(w.g[0]>me.x?4:-4),B.x1+2,B.x2-2),w.g[1]];
+  // wandering goals never inside a table
+  if(w.g&&!w.chat&&B.tables)B.tables.forEach(tb=>{if(Math.abs(w.g[0]-tb.x)<1.6&&Math.abs(w.g[1]-tb.z)<1.6)w.g[1]=tb.z+(w.g[1]<tb.z?-2:2)})});
+ // inmates find each other and talk (sometimes sitting at a table)
+ L.pzc=L.pzc||{nx:t+3,list:[]};
+ if(t>L.pzc.nx&&L.pzc.list.length<3&&!L.roll){L.pzc.nx=t+4+Math.random()*5;const free=ins.filter(o=>!o.pzw.chat&&!o.come&&!busy(o)&&Math.hypot(me.x-o.x,me.z-o.z)>3);if(free.length>=2){const a=free[Math.random()*free.length|0];const c=free.filter(o=>o!==a&&pzzR(Z,a.ix,o.ix)>-3).sort((x,y)=>Math.hypot(x.x-a.x,x.z-a.z)-Math.hypot(y.x-a.x,y.z-a.z))[0];if(c){
+  const tb=B.tables&&Math.random()<.45?B.tables[Math.random()*B.tables.length|0]:null,used=tb&&L.pzc.list.some(q=>q.tb===tb);const sit=tb&&!used;const mx=(a.x+c.x)/2,mz=cl((a.z+c.z)/2,B.zc+2,B.zh-2);
+  const ga=sit?[tb.x-.5,tb.z-1.15]:[mx-.8,mz],gc=sit?[tb.x+.5,tb.z+1.15]:[mx+.8,mz];const q={a,c,ga,gc,tb:sit?tb:null,ph:0,t:0,dur:9+Math.random()*9};a.pzw.chat=q;c.pzw.chat=q;a.pzw.g=ga;c.pzw.g=gc;L.pzc.list.push(q)}}}
+ L.pzc.list=L.pzc.list.filter(q=>{const A=q.a,C=q.c;if(A.come||C.come||busy(A)||busy(C)||A.pzw.chat!==q||C.pzw.chat!==q){[A,C].forEach(o=>{if(o.pzw.chat===q){o.pzw.chat=null;o.pzw.wait=1}if(o.sit){o.sit=0;pztSitPose(o,0)}});return false}
+  if(q.ph===0){[[A,q.ga],[C,q.gc]].forEach(([o,g])=>{if(Math.hypot(o.x-g[0],o.z-g[1])>.35)o.pzw.g=g;else{o.pzw.g=null;o.pzw.wait=999}});q.t+=dt;if((!A.pzw.g&&!C.pzw.g)||q.t>15){q.ph=1;q.t=0;[[A,q.ga],[C,q.gc]].forEach(([o,g])=>{o.x=g[0];o.z=g[1];o.m.position.x=o.x;o.m.position.z=o.z;o.pzw.g=null;o.pzw.wait=999;if(q.tb){o.sit=1}})}return true}
+  q.t+=dt;const s=Math.sin(t*4),ang=Math.atan2(-(C.x-A.x),-(C.z-A.z));A.m.rotation.y=ang;C.m.rotation.y=ang+Math.PI;
+  [A,C].forEach((o,k)=>{if(o.sit)pztSitPose(o,1);const talking=(Math.floor(q.t/2.2)%2)===k;o.m.A[0].rotation.x=talking?-.5+s*.45:0;o.m.A[1].rotation.x=talking&&!o.sit?-.2-s*.3:0});
+  if(q.t>q.dur){[A,C].forEach(o=>{o.pzw.chat=null;o.pzw.wait=1+Math.random()*2;if(o.sit){o.sit=0;pztSitPose(o,0)};o.m.A.forEach(x=>x.rotation.x=0)});const k=A.ix<C.ix?A.ix+'_'+C.ix:C.ix+'_'+A.ix;if(Math.random()<.3)Z.rr[k]=cl((Z.rr[k]||0)+1,-6,6);return false}return true});
+ }catch(e){console.warn('pzt tick',e)}return r}})();
+// ---------- prison screen: notifications (last week), sim an hour, friends & foes ----------
+(()=>{const _v=window.crPrisonV;window.crPrisonV=function(msg){const r=_v.apply(this,arguments);try{const p=S.cr.pr;if(!p||!p.pz)return r;const Z=p.pz,host=ui.firstElementChild||ui,c0=host.querySelector('.card');
+ const last=Z.im.filter(x=>!x.dead&&pzLeft(x)<=7).sort((a,b)=>pzLeft(a)-pzLeft(b));
+ const nt=document.createElement('div');nt.className='card';nt.id='pztnote';nt.innerHTML='<b>🔔 Notifications</b>'+(last.length?last.map(x=>'<p style="font-size:14px;margin:4px 0">📣 '+(pzLeft(x)<=0?x.n+' gets out today.':'It is '+x.n+"'s last week in prison: "+pzLeft(x)+' day'+(pzLeft(x)===1?'':'s')+' left.')+(x.rel>=4?' 🤝':x.rel<=-4?' 😠':'')+'</p>').join(''):'<p style="font-size:14px;margin:4px 0;opacity:.7">Nothing new.</p>')+'<small>🕐 '+pztHM(pztNow(p))+' · '+(20-1-Z.im.length)+' open cell'+(19-Z.im.length===1?'':'s')+'</small>';
+ if(c0)c0.parentNode.insertBefore(nt,c0.nextSibling);
+ const bar=document.createElement('div');bar.className='card';bar.innerHTML='<button class=g onclick="pztSim()">⏩ Sim 1 hour</button><button class=g onclick="ffV()">🤝 Friends &amp; Foes</button>';nt.parentNode.insertBefore(bar,nt.nextSibling)}catch(e){console.warn('pzt prison screen',e)}return r}})();
+window.ffV=function(){const c=crEns(),p=c.pr,Z=p&&p.pz;const cur=Z?Z.im.filter(x=>!x.dead&&Math.abs(x.rel)>=4):[];const ff=(c.ff||[]).filter(e=>!cur.some(x=>x.n===e.n));
+ const row=(n,sub,fr)=>`<div class=card style="padding:10px"><b>${fr?'🤝':'😠'} ${esc(n)}</b><br><small>${sub}</small></div>`;
+ const where=e=>e.st==='in'?(e.left!=null?(e.left<=7?'Last week in prison ('+Math.max(0,e.left)+' days left)':'Still in prison · about '+pzDur(Math.max(0,e.left))+' left'):'Still in prison'):'Out of prison'+(p?'':' · in your phone');
+ const F=[...cur.filter(x=>x.rel>=4).map(x=>row(x.n,'In the cell block with you · '+pzDur(pzLeft(x))+' left · '+x.cr,1)),...ff.filter(e=>e.rel>=4).map(e=>row(e.n,where(e)+(e.cr?' · '+e.cr:''),1))];
+ const E=[...cur.filter(x=>x.rel<=-4).map(x=>row(x.n,'In the cell block with you · '+pzDur(pzLeft(x))+' left',0)),...ff.filter(e=>e.rel<=-4).map(e=>row(e.n,where(e),0))];
+ ui.style.display='block';ui.innerHTML=`<div><div class=sp></div><h2>🤝 Friends &amp; Foes</h2><p><small>People you got close to, and people who have it out for you. Prison friends give you their number for when you get out; you can only talk to people who leave if you were friends.</small></p><h3>Friends</h3>${F.join('')||'<p><small>No friends yet. Be friendly in the cell block.</small></p>'}<h3>Foes</h3>${E.join('')||'<p><small>No foes.</small></p>'}<button onclick="${p?'crPrisonV()':'hub()'}">Back</button></div>`;ui.scrollTop=0};
+// player menu button (outside prison too)
+(()=>{const _c=crHubCards;crHubCards=function(){const r=_c.apply(this,arguments);try{if(!S||S.ret||ui.style.display=='none')return r;const host=ui.firstElementChild||ui;if(host.querySelector('#ffbtn'))return r;const tb=[...host.querySelectorAll('button')].find(x=>/Trophy case/.test(x.textContent));if(!tb)return r;const b=document.createElement('button');b.id='ffbtn';b.className='g';b.textContent='🤝 Friends & Foes';b.setAttribute('onclick','ffV()');tb.parentNode.insertBefore(b,tb)}catch(e){}return r}})();
+// getting out: everyone you were close to is remembered; friends' numbers go to your phone
+(()=>{const _r=crRelease;crRelease=function(){try{const c=crEns(),p=c.pr;if(p&&p.pz){const dn=pzDn(p);p.pz.im.forEach(x=>{if(!x.dead&&Math.abs(x.rel)>=4)ffUp(x,'in',{left:(x.ro||dn)-dn,wkKey:yrN()+'|'+(S.wk||0)})})}}catch(e){}
+ const r=_r.apply(this,arguments);try{const c=crEns(),P=phEns(),add=[];(c.ff||[]).forEach(e=>{if(e.rel>=4&&!P.c.some(x=>x.id==='pz:'+e.n)){P.c.push({id:'pz:'+e.n,n:e.n,role:'Prison friend',pers:MATEP[Math.abs(hsh(e.n))%MATEP.length],team:'',th:[]});add.push(e.n)}});c.ffW=yrN()+'|'+(S.wk||0);if(add.length){HM=(HM?HM+' ':'')+'📱 Your prison friends are in your phone now: '+add.join(', ')+'.';save()}}catch(e){}return r};window.crRelease=crRelease})();
+// outside: friends and foes still inside count down by the week; last week and release show in the player menu
+(()=>{const _h=hub;hub=function(){try{const c=S&&S.cr;if(c&&!c.pr&&c.ff&&c.ff.length){const k=yrN()+'|'+(S.wk||0);c.ffW=c.ffW||k;if(c.ffW!==k){c.ffW=k;const P=phEns();c.ff.forEach(e=>{if(e.st!=='in'||e.left==null)return;const was=e.left;e.left-=7;
+  if(e.left<=0){e.st='out';HM=(HM?HM+' ':'')+'🔓 '+e.n+' got out of prison.'+(e.rel>=4?' He is in your phone.':'');if(e.rel>=4&&!P.c.some(x=>x.id==='pz:'+e.n))P.c.push({id:'pz:'+e.n,n:e.n,role:'Prison friend',pers:MATEP[Math.abs(hsh(e.n))%MATEP.length],team:'',th:[]})}
+  else if(e.left<=7&&was>7)HM=(HM?HM+' ':'')+'📣 It is '+e.n+"'s last week in prison ("+e.left+' days left).'});save()}}}catch(e){}return _h.apply(this,arguments)}})();
 addEventListener('resize',resize);addEventListener('orientationchange',()=>{setTimeout(resize,150);setTimeout(resize,600)});if(window.visualViewport)visualViewport.addEventListener('resize',resize);if(ui.addEventListener)ui.addEventListener('scroll',scrH);if(typeof MutationObserver!='undefined')new MutationObserver(()=>setTimeout(scrH,40)).observe(ui,{childList:true});addEventListener('resize',()=>setTimeout(scrH,120));gfxApply();buildField();buildEZ('#c0392b','#2980b9');requestAnimationFrame(loop);menu();cloudInit();setInterval(()=>{if(S&&S.T)save()},8000);addEventListener('beforeunload',()=>{if(S&&S.T)save()});
 </script></body></html>

@@ -4,7 +4,7 @@
 const H=require('/home/claude/real/h.js'),fs=require('fs');
 (async()=>{const {b,pg,errs}=await H.open({file:process.env.F,w:390,h:844});const j=fs.readFileSync('/home/claude/specs/simothy-2037.json','utf8');
 const r=await pg.evaluate(async(j)=>{const o={f:[]};const F=(c,m)=>{if(!c)o.f.push(m)};const W=ms=>new Promise(r=>setTimeout(r,ms));try{S=mig(JSON.parse(j));save=()=>{};HM='';hub();ovHide();crJail(400,0);hub();
- const p=pzEns(),Z=p.pz;o.n=Z.im.length;F(Z.im.length===10&&new Set(Z.im.map(x=>x.n)).size===10,'10 unique prisoners');F(Z.gd.length===2&&Z.gd.every(g=>/^Officer /.test(g.n)),'2 officers');F(/^Warden /.test(Z.wd.n),'warden');
+ const p=pzEns(),Z=p.pz;o.n=Z.im.length;F(Z.im.length===15&&new Set(Z.im.map(x=>x.n)).size===15,'15 unique prisoners');F(Z.gd.length===2&&Z.gd.every(g=>/^Officer /.test(g.n)),'2 officers');F(/^Warden /.test(Z.wd.n),'warden');
  const st=Z.im.map(x=>x.str);o.str=st;F(new Set(st).size>3,'strengths all the same');const avg=st.reduce((a,b)=>a+b)/st.length;F(avg>78&&avg<94,'strength avg '+avg);F(new Set(Z.im.map(x=>x.per)).size>=3,'personalities all alike');
  // contraband: exactly 2 small knives, some shivs, not everyone
  const cnt=k=>Z.im.reduce((a,x)=>a+(x.box[k]||0),0);F(cnt('sknife')===2,'small knives '+cnt('sknife'));F(cnt('shiv')>=1&&Z.im.filter(x=>x.box.shiv).length<10,'shivs');

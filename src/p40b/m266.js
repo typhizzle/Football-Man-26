@@ -7,7 +7,7 @@
 // Rodney's market: ~$1M, teams are wary (he isn't always on the board), never retired by the game.
 try{const set=(n,v)=>{const q=QBP.find(x=>x[0]===n);if(q)q[1]=v};set('Ham Luther',88);set('Miguel Penits II',78);set('Skylar Shook',81);set('DJ Scones',77);set('Eric Rodney',85);
  const sb=(n,v)=>{const q=QBB.find(x=>x[0]===n);if(q)q[1]=v};sb('Number Nine',79);sb('Mac Dadderson',(QBB.find(x=>x[0]==='Mac Dadderson')||[0,78])[1]+1);sb('Ferb Nandolorean',80);sb('Jacque Hilton III',74);
- if(!QBB.some(x=>x[0]==='Mason Reindeer'))QBB.push(['Mason Reindeer',74,31,5,2,0]);if(!QBB.some(x=>x[0]==='Andrew Keys'))QBB.push(['Andrew Keys',74,29,29,3,0]);
+ if(!QBB.some(x=>x[0]==='Mason Reindeer'))QBB.push(['Mason Reindeer',74,31,5,2,0]);if(!QBB.some(x=>x[0]==='Andrew Keys'))QBB.push(['Andrew Keys',74,29,29,3,0]);window.QBB30=['Mason Reindeer','Andrew Keys'];
  RUPD.unshift({d:'Nov 30, 2026',L:[['Ham Luther','QB',89,88],['Number Nine','QB',77,79],['Jacque Hilton III','QB',73,74],['Miguel Penits II','QB',79,78],['Skylar Shook','QB',82,81],['DJ Scones','QB',79,77],['Eric Rodney','QB',86,85],['Ferb Nandolorean','QB',79,80],['Mac Dadderson','QB',78,79],['Andrew Keys','QB',73,74],['Mason Reindeer','QB',null,74]]})}catch(e){console.warn('rupd30',e)}
 try{if(typeof PKC!='undefined')Object.assign(PKC,{'Mason Reindeer':['QB',3.5,1,'Backup, then Pittsburgh starter']})}catch(e){}
 const RD26={y:2026,wk:11};
@@ -20,7 +20,7 @@ function rdRelease(n,code,next,nextOvr){const T=rdTeam(code);if(!T)return null;c
  // he becomes a free agent (nothing about him is deleted)
  try{const FA=lgFA();if(!FA.some(p=>p&&p.n===n)){delete x.ct;Object.assign(x,{prev:code,prevAll:code,fa:2026,rel26:1});FA.push(x)}}catch(e){}
  return x}
-function rdGo(){if(!S||S.rd26)return;if(S.name==='Eric Rodney'||S.tk==='Eric Rodney')return;const y=yrN();if(y<RD26.y)return;if(y===RD26.y&&!((S.wk||0)>=RD26.wk))return;
+function rdGo(){if(!S||S.rd26)return;if(S.name==='Eric Rodney'||S.tk==='Eric Rodney')return;const y=yrN();if(y!==RD26.y)return;if(!((S.wk||0)>=RD26.wk))return;if(S.stage!=='pro'&&S.stage!=='col'&&S.stage!=='draft'){}
  // a save that is already past 2026 and never had him in Pittsburgh: nothing to tell
  S.rd26=1;const r=rdRelease('Eric Rodney','PIT','Mason Reindeer',74);rdRelease('DJ Scones','IND',null);if(!r){save();return}
  S.rd26w=gpW?1:0;S.rd26q=[0,1,2,3,4];S.rd26k=null;rdNews(0);save()}
@@ -53,3 +53,13 @@ function rdMoves(){if(!S||!S.rd26||S.rdTua||S.name==='Tooth Nah')return;S.rdTua=
  const FA=lgFA(),j=FA.findIndex(p=>p&&p.n==='DJ Scones');if(T&&j>=0&&S.name!=='DJ Scones'){const dj=FA.splice(j,1)[0];if(k<0||k===0)k=[23,24,25].find(i=>T.L[i]&&T.L[i].pos==='QB')||25;dj.prev='IND';lgCtNew(dj,1,1.5,'fa');T.L[k]=dj;lgTx({t:'sign',n:dj.n,pos:'QB',ovr:dj.ovr,age:dj.age,from:'IND',to:'ATL',d:'1 yr · $1.5M/yr'});gpWN('Atlanta signs DJ Scones','n')}}catch(e){console.warn('rdMoves',e)}save()}
 window.rdMoves=rdMoves;
 (()=>{const _g=rdGo;rdGo=function(){const r=_g.apply(this,arguments);try{rdMoves()}catch(e){}return r}})();
+
+// PLAYER LIVES MATTER: Mason Reindeer and Andrew Keys exist only in saves started after this update (S.qbb30). Older saves never get them
+// pushed onto a roster by the backup-QB filler (qbbEns) or the star restorer (svFix): those see the list WITHOUT the two new names.
+['start','tkStart','tcStart'].forEach(f=>{try{const _f=window[f];if(typeof _f!='function')return;window[f]=function(){const r=_f.apply(this,arguments);try{if(S)S.qbb30=1}catch(e){}return r}}catch(e){}});
+const qbbHide=f=>function(){if(S&&!S.qbb30){const sv=[];for(let i=QBB.length-1;i>=0;i--)if(QBB30.includes(QBB[i][0]))sv.push(QBB.splice(i,1)[0]);try{return f.apply(this,arguments)}finally{sv.reverse().forEach(b=>QBB.push(b))}}return f.apply(this,arguments)};
+(()=>{if(typeof qbbEns=='function')qbbEns=qbbHide(qbbEns);if(typeof svFix=='function')svFix=qbbHide(svFix);if(typeof proFill=='function')proFill=qbbHide(proFill)})();
+// A player the 2026 story moved in mid-season (Rodney, Tooth Nah, DJ Scones) keeps every game he played that season:
+// his season line adds up his box scores from every team, not only the one he finishes with (gate bx4).
+(()=>{try{const _a=szArchiveV;szArchiveV=function(ti,x,g){try{if(x&&x.rel26&&yrN()===2026&&S&&S.T){const z={py:0,ptd:0,pint:0,pc:0,ry:0,rtd:0,recy:0,rectd:0,sck:0,intc:0,tkl:0};let any=0;for(let j=0;j<S.T.length;j++){const o=szOne(j,x.n);if(!o)continue;any=1;for(const k in z)z[k]+=o[k]||0}
+ if(any){if(g=='q')return [z.py,z.ptd,z.pint,z.pc,z.ry,z.rtd];if(g=='r')return [z.ry,z.rtd,z.recy,z.rectd];if(g=='w')return [z.recy,z.rectd];if(g=='d')return [z.sck];if(g=='b')return [z.intc,z.tkl]}}}catch(e){}return _a.apply(this,arguments)};window.szArchiveV=szArchiveV}catch(e){}})();

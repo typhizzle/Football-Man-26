@@ -3,7 +3,7 @@
 // Everything lives in S.cr.pr.pz and is generated ONCE per stay (names from NF/NL, the game's own name pools), then saved.
 // Rooms are data (PZROOMS) so the yard, cafeteria, weight room, guard area and a roll-call room can reuse all of this later.
 // All odds are abstract game balance, kept in PZC.
-const PZC={nPris:10,strAvg:86,strSd:6,corrupt:.09,shivN:3,knifeN:2,daggerN:1,kill:{shiv:.12,sknife:.20,dagger:.25},
+const PZC={nPris:15,strAvg:86,strSd:6,corrupt:.09,shivN:3,knifeN:2,daggerN:1,kill:{shiv:.12,sknife:.20,dagger:.25},
  win:[[5,.95],[1,.80],[0,.50],[-4,.30],[-99,.10]],inspFind:{inv:.70,box:.45,other:.30},guardSee:.55,camSee:.75,bribe:{hs:50,col:200,pro:1000},bribeTake:.8,bribeReport:.7,awayMs:90000,
  ext:{minor:[30,30],serious:[90,180],repeat:[180,365],bribe:[90,180],contra:[30,90],weapon:[365,1095],attempt:[1095,2920],murder:[3650,7300]},
  extN:{minor:'Prison fight',serious:'Prison fight with injury',repeat:'Repeated prison fights',bribe:'Attempted bribery of a guard',contra:'Contraband in prison',weapon:'Assault with a prison weapon',attempt:'Attempted murder in prison',murder:'Murder of another prisoner'}};
@@ -40,7 +40,7 @@ function pzDetect(x,z){const p=pzEns(),Z=p.pz,now=Date.now(),L=LR&&LR.pz?LR:null
 window.pzDetect=pzDetect;
 // ---------- the security camera ----------
 let PZCAM=null;
-function pzCamAng(){return -Math.PI/2-.35+Math.sin(performance.now()/1000*.16)*1.0}
+function pzCamAng(){return -Math.PI/2+Math.sin(performance.now()/1000*.16)*.9}
 function pzCamSees(x,z){if(!PZCAM)return false;const dx=x-PZCAM.x,dz=z-PZCAM.z,d=Math.hypot(dx,dz);if(d>PZCAM.r)return false;let a=Math.atan2(dz,dx)-pzCamAng();a=Math.atan2(Math.sin(a),Math.cos(a));return Math.abs(a)<PZCAM.half}
 window.pzCamSees=pzCamSees;
 // ---------- daily life: roll call, warden's visit, the 7-day inspection, relationships between prisoners ----------
@@ -64,10 +64,11 @@ window.pzInspect=pzInspect;
 const pzRT=x=>x.rel>=4?'🤝 Friend':x.rel<=-4?'😠 Enemy':x.rel>=2?'Friendly':x.rel<=-2?'Cold':'Stranger';
 pzTalk=function(i,msg){const p=pzEns(),x=p.pz.im[i];if(!x)return ovHide();const fr=x.rel>=4;
  talk('mate',x.n,msg||crPick(x.rel<=-4?['What do you want?','Walk away.','You got some nerve coming over here.']:fr?['My guy! What is good?','You good in here? Anybody bothering you?','Yo, saved you a seat at chow.']:x.per==='quiet'?['…','Hm.']:x.per==='aggressive'?['You lost?','What you looking at?']:['You new?','Yeah?','What?']),x.rel<=-4?'angry':fr?'happy':'smug',
- [['💬 Talk',`pzDo(${i},'talk')`],['🤝 Be friendly',`pzDo(${i},'friend')`],['😤 Become enemies',`pzDo(${i},'enemy')`],['👊 Fight',`pzFightGo(${i})`],['🚨 Crime',`pzCrime(${i})`],...(fr?[['🙏 Ask for help',`pzAsk(${i})`]]:[]),['What are you in for?',`pzDo(${i},'why')`],['Walk away','ovHide()']],pzRT(x)+' · '+x.per)};
+ [['💬 Talk',`pzDo(${i},'talk')`],['🤝 Be friendly',`pzDo(${i},'friend')`],['😤 Become enemies',`pzDo(${i},'enemy')`],['👊 Fight',`pzFightGo(${i})`],['🚨 Crime',`pzCrime(${i})`],...(fr?[['🙏 Ask for help',`pzAsk(${i})`]]:[]),['What are you in for?',`pzDo(${i},'why')`],['⏳ How long is your sentence?',`pzDo(${i},'sent')`],['Walk away','ovHide()']],pzRT(x)+' · '+x.per)};
 window.pzTalk=pzTalk;
 pzDo=function(i,a){const p=pzEns(),x=p.pz.im[i],P=PZP[x.per],w=x.w;let say='',d=0;
  if(a==='why'){say='I got '+x.yrs+' year'+(x.yrs>1?'s':'')+' for '+x.cr+'. '+(w>.2?'Long story.':'Mind your business.')}
+ else if(a==='sent'){const left=pzLeft(x);say=w<-.5&&x.rel<2?'Why you need to know?':'They gave me '+x.yrs+' year'+(x.yrs>1?'s':'')+'. '+(left<=7?'This is my last week. '+left+' day'+(left===1?'':'s')+' left.':'I got '+pzDur(left)+' left.')+(left<=7&&x.rel>=4?' I will hit you up when you get out.':'')}
  else if(a==='talk'){if(w>-.3){d=1;say=crPick(['The food in here is a crime by itself.','You play ball, right? I seen you on TV.','Day by day, man. Day by day.','Watch out for the camera at the end. It turns slow.'])}else say=crPick(['I did not ask.','Uh huh.'])}
  else if(a==='friend'){if(w+x.rel*.12+Math.random()*.6>.55){d=2;say=crPick(['Aight. You cool with me.','We good. Somebody comes at you, they come at me.','Bet. I got you in here.'])}else{d=-1;say=crPick(['I do not need friends in here.','Nah. I do not know you like that.','Back up.'])}}
  else if(a==='enemy'){d=-4;say=x.per==='cautious'||x.per==='smart'?'Fine. I am not catching more time over you.':crPick(['Say that again. I dare you.','You want problems? You found them.','You just made the worst mistake of your bid.'])}
@@ -129,43 +130,52 @@ const PZTX={};function pzTex(kind,c1){const k=kind+c1;if(PZTX[k])return PZTX[k];
  const t=new T3.CanvasTexture(cv);t.wrapS=t.wrapT=T3.RepeatWrapping;return PZTX[k]=t}
 const PZMAT={};function pzMat(kind,c1,rx,ry){const k=kind+c1+rx+'_'+ry;if(PZMAT[k])return PZMAT[k];const t=pzTex(kind,c1).clone();t.needsUpdate=true;t.repeat.set(rx,ry);return PZMAT[k]=new T3.MeshLambertMaterial({map:t})}
 function pzBlock(w,h,d,mat,x,y,z,par){const m=new T3.Mesh(new T3.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=h>.4;m.receiveShadow=true;(par||PL).add(m);return m}
-const PZCW=5.6,PZCD=6.5,PZN=11;
-function pzCellBlock(p){const Z=p.pz,z0=-48,W=PZCW*PZN+1,x1=-W/2,x2=W/2,zb=z0-7,zc=zb+PZCD,zf=zc+9,H=6.2,O=[],hw=[],props=[],bar=0x23272b,metal=0x5f6b73;
+const PZCW=5.6,PZCD=6.5,PZN=10,PZHW=14;
+// 20 cells: 10 along the back wall, 10 facing them across a 12 m hallway. Cell numbers are spread over both sides so the block looks lived in.
+const PZSPOT=[[0,0],[1,0],[0,2],[1,1],[0,4],[1,3],[0,6],[1,5],[0,8],[1,7],[1,9],[0,1],[0,3],[0,5],[0,7],[0,9],[1,2],[1,4],[1,6],[1,8]];window.PZSPOT=PZSPOT;
+// where a cell is: x of its middle, z inside it, z of its door on the hallway side
+function pzCellPos(B,c){const sp=PZSPOT[c]||[0,c%PZN],cx=B.x1+.5+PZCW*(sp[1]+.5),fr=sp[0]===1;return{cx,fr,inZ:fr?B.zh+(B.zc-B.zb)-5.4:B.zb+5.4,doorZ:fr?B.zh-1.1:B.zc+1.1}}window.pzCellPos=pzCellPos;
+function pzCellBlock(p){const Z=p.pz,z0=-48,W=PZCW*PZN+1,x1=-W/2,x2=W/2,zb=z0-7,zc=zb+PZCD,zh=zc+PZHW,zf=zh+PZCD,zm=(zc+zh)/2,H=6.2,O=[],hw=[],props=[],bar=0x23272b,metal=0x5f6b73;
  scn.background=new T3.Color(0x1d2023);
  pzBlock(W,.08,zf-zb,pzMat('floor','#5d5f61',W/4,(zf-zb)/4),0,.0,(zb+zf)/2);
- bx(W,.02,.12,0xd6b000,0,.06,zc+1.1,PL);
- const wall=(w,d,x,z,ax,v,sg,mat)=>{const m=pzBlock(w,H,d,mat||pzMat('block','#6f6c66',Math.max(1,w/2.5),2),x,H/2,z);if(ax)hw.push({m,ax,v,sg,h:H});return m};
+ bx(W,.02,.12,0xd6b000,0,.06,zc+1.1,PL);bx(W,.02,.12,0xd6b000,0,.06,zh-1.1,PL);
+ const wall=(w,d,x,z,ax,v,sg,mat,par)=>{const m=pzBlock(w,H,d,mat||pzMat('block','#6f6c66',Math.max(1,w/2.5),2),x,H/2,z,par);if(ax)hw.push({m,ax,v,sg,h:H});return m};
  wall(W,.4,0,zb-.2);wall(.4,zf-zb,x1-.2,(zb+zf)/2,'x',x1,-1);wall(.4,zf-zb,x2+.2,(zb+zf)/2,'x',x2,1);wall(W,.4,0,zf+.2,'z',zf,1);
  // fluorescent fixtures + real light
- for(let i=0;i<5;i++){const lx=x1+W*(i+.5)/5;bx(2.6,.12,.5,0x444444,lx,H-.1,zc+3,PL);const tube=new T3.Mesh(new T3.BoxGeometry(2.3,.06,.3),new T3.MeshBasicMaterial({color:0xfdfbf2}));tube.position.set(lx,H-.19,zc+3);PL.add(tube);if(i%2===0){const L_=new T3.PointLight(0xfff4e0,.55,22,1.6);L_.position.set(lx,H-.6,zc+3);PL.add(L_)}}
- for(let c=0;c<PZN;c++){const cx=x1+.5+PZCW*(c+.5),cl_=cx-PZCW/2,cr=cx+PZCW/2,mine=c===0,occ=mine?null:Z.im.find(y=>y.cell===c);
+ for(let i=0;i<5;i++){const lx=x1+W*(i+.5)/5;bx(2.6,.12,.5,0x444444,lx,H-.1,zm,PL);const tube=new T3.Mesh(new T3.BoxGeometry(2.3,.06,.3),new T3.MeshBasicMaterial({color:0xfdfbf2}));tube.position.set(lx,H-.19,zm);PL.add(tube);if(i%2===0){const L_=new T3.PointLight(0xfff4e0,.55,22,1.6);L_.position.set(lx,H-.6,zm);PL.add(L_)}}
+ for(let c=0;c<PZSPOT.length;c++){const col=PZSPOT[c][1],front=PZSPOT[c][0]===1,cx=x1+.5+PZCW*(col+.5),cl_=cx-PZCW/2,cr=cx+PZCW/2,mine=c===0,occ=mine?null:Z.im.find(y=>y.cell===c&&!y.dead);
+  // the front row is the back row mirrored across the hallway: build in a group flipped in z, and flip its collision boxes and spots
+  const G=new T3.Group();if(front){G.scale.z=-1;G.position.z=zc+zh}PL.add(G);const mz_=z=>front?zc+zh-z:z,pp=r=>props.push(front?[r[0],r[1],zc+zh-r[3],zc+zh-r[2]]:r),op=o=>{o.z=mz_(o.z);O.push(o)};
   // concrete pillar/divider between cells (visible thickness)
-  wall(.5,PZCD,cl_,zb+PZCD/2,null,null,null,pzMat('block','#64615b',2,2));if(c===PZN-1)wall(.5,PZCD,cr,zb+PZCD/2,null,null,null,pzMat('block','#64615b',2,2));props.push([cl_-.3,cl_+.3,zb,zc+.1]);if(c===PZN-1)props.push([cr-.3,cr+.3,zb,zc+.1]);
-  const lamp=new T3.Mesh(new T3.BoxGeometry(1,.05,.3),new T3.MeshBasicMaterial({color:0xfff7e6}));lamp.position.set(cx,H-.12,zb+2);PL.add(lamp);
+  wall(.5,PZCD,cl_,zb+PZCD/2,null,null,null,pzMat('block','#64615b',2,2),G);if(col===PZN-1)wall(.5,PZCD,cr,zb+PZCD/2,null,null,null,pzMat('block','#64615b',2,2),G);pp([cl_-.3,cl_+.3,zb,zc+.1]);if(col===PZN-1)pp([cr-.3,cr+.3,zb,zc+.1]);
+  const lamp=new T3.Mesh(new T3.BoxGeometry(1,.05,.3),new T3.MeshBasicMaterial({color:0xfff7e6}));lamp.position.set(cx,H-.12,zb+2);G.add(lamp);
   // front: frame, thick bars, crossbars, lock; door opening on the left (open in the day)
-  bx(PZCW-.5,.22,.22,bar,cx,H-.35,zc,PL);bx(PZCW-.5,.14,.14,bar,cx,.08,zc,PL);const dl=cl_+.3,dr=dl+1.7;
-  for(let b=dr+.2;b<cr-.35;b+=.36)bx(.11,H-.45,.11,bar,b,(H-.45)/2,zc,PL);[1.2,3.4].forEach(y=>bx(cr-.35-dr,.12,.12,bar,(dr+cr-.35)/2,y,zc,PL));bx(.18,H-.45,.18,bar,dr,(H-.45)/2,zc,PL);bx(.22,.32,.22,0x4a4f55,dr+.05,1.3,zc+.12,PL);
-  const dg=new T3.Group();dg.position.set(dl,0,zc+.08);dg.rotation.y=-1.35;PL.add(dg);for(let b=.15;b<1.65;b+=.36)bx(.1,H-.6,.1,bar,b,(H-.6)/2,0,dg);[1.2,3.4].forEach(y=>bx(1.65,.1,.1,bar,.82,y,0,dg));
-  props.push([dr-.1,cr,zc-.15,zc+.15]);
+  bx(PZCW-.5,.22,.22,bar,cx,H-.35,zc,G);bx(PZCW-.5,.14,.14,bar,cx,.08,zc,G);const dl=cl_+.3,dr=dl+1.7;
+  for(let b=dr+.2;b<cr-.35;b+=.36)bx(.11,H-.45,.11,bar,b,(H-.45)/2,zc,G);[1.2,3.4].forEach(y=>bx(cr-.35-dr,.12,.12,bar,(dr+cr-.35)/2,y,zc,G));bx(.18,H-.45,.18,bar,dr,(H-.45)/2,zc,G);bx(.22,.32,.22,0x4a4f55,dr+.05,1.3,zc+.12,G);
+  const dg=new T3.Group();dg.position.set(dl,0,zc+.08);dg.rotation.y=-1.35;G.add(dg);for(let b=.15;b<1.65;b+=.36)bx(.1,H-.6,.1,bar,b,(H-.6)/2,0,dg);[1.2,3.4].forEach(y=>bx(1.65,.1,.1,bar,.82,y,0,dg));
+  pp([dr-.1,cr,zc-.15,zc+.15]);
   // furniture: metal bunk + mattresses + pillow + blanket, toilet, sink, shelf + books, storage box, maybe a poster
-  const bxp=cr-.85;[0.55,1.75].forEach((y,k)=>{bx(.95,.06,2.1,metal,bxp,y,zb+1.2,PL);bx(.9,.14,2.0,0x283593,bxp,y+.1,zb+1.2,PL);bx(.7,.12,.35,0xf5f5f5,bxp,y+.23,zb+.4+(k?(c%2?0:1.4):0),PL)});[[-.43,.2],[.43,.2],[-.43,2.2],[.43,2.2]].forEach(([dx,dz])=>bx(.06,2.1,.06,metal,bxp+dx,1.05,zb+dz,PL));
-  bx(.92,.06,1.2,parseInt(((occ&&occ.bl)||'#37474f').slice(1),16),bxp,.73,zb+1.55,PL);props.push([bxp-.55,bxp+.55,zb,zb+2.3]);
-  bx(.5,.38,.55,0xeeeeee,cl_+.65,.19,zb+.45,PL);bx(.42,.06,.45,0xffffff,cl_+.65,.41,zb+.5,PL);bx(.5,.45,.18,0xe0e0e0,cl_+.65,.62,zb+.22,PL);props.push([cl_+.3,cl_+1,zb,zb+.8]);
-  bx(.55,.12,.4,0xf2f2f2,cl_+1.5,1.0,zb+.25,PL);bx(.12,.35,.12,0xcfd8dc,cl_+1.5,.78,zb+.15,PL);
-  bx(1.1,.06,.3,0x6d4c41,cx-.1,2.55,zb+.18,PL);for(let k=0;k<((occ&&occ.books)||2);k++)bx(.1,.28,.22,[0xc62828,0x1565c0,0x2e7d32,0xf9a825][k%4],cx-.5+k*.15,2.72,zb+.18,PL);
-  bx(.7,.45,.45,parseInt(((occ&&occ.bx)||'#6d6d6d').slice(1),16),cl_+.85,.23,zb+2.6,PL);props.push([cl_+.45,cl_+1.25,zb+2.35,zb+2.85]);
-  if((occ&&occ.poster)||mine){const pc=document.createElement('canvas');pc.width=64;pc.height=96;const g2=pc.getContext('2d');g2.fillStyle=mine?'#1b5e20':['#b71c1c','#0d47a1','#4a148c'][c%3];g2.fillRect(0,0,64,96);g2.fillStyle='#fff';g2.font='bold 14px sans-serif';g2.fillText(mine?'🏈':'★',22,52);const pm=new T3.Mesh(new T3.PlaneGeometry(.6,.9),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(pc)}));pm.position.set(cx+.6,2.2,zb+.02);PL.add(pm)}
-  if(mine){O.push({k:'pzbox',n:'Your storage box',x:cl_+.85,z:zb+3.5});O.push({k:'pzbunk',n:'Your bunk',x:bxp-.9,z:zb+1.6});const s=lbl('YOUR CELL','#ffe082');s.position.set(cx,H-.05,zc+.25);s.scale.set(1.8,.45,1);PL.add(s);bx(PZCW-.6,.02,.18,0xffd600,cx,.07,zc+.45,PL)}
+  const bxp=cr-.85;[0.55,1.75].forEach((y,k)=>{bx(.95,.06,2.1,metal,bxp,y,zb+1.2,G);bx(.9,.14,2.0,0x283593,bxp,y+.1,zb+1.2,G);bx(.7,.12,.35,0xf5f5f5,bxp,y+.23,zb+.4+(k?(c%2?0:1.4):0),G)});[[-.43,.2],[.43,.2],[-.43,2.2],[.43,2.2]].forEach(([dx,dz])=>bx(.06,2.1,.06,metal,bxp+dx,1.05,zb+dz,G));
+  bx(.92,.06,1.2,parseInt(((occ&&occ.bl)||'#37474f').slice(1),16),bxp,.73,zb+1.55,G);pp([bxp-.55,bxp+.55,zb,zb+2.3]);
+  bx(.5,.38,.55,0xeeeeee,cl_+.65,.19,zb+.45,G);bx(.42,.06,.45,0xffffff,cl_+.65,.41,zb+.5,G);bx(.5,.45,.18,0xe0e0e0,cl_+.65,.62,zb+.22,G);pp([cl_+.3,cl_+1,zb,zb+.8]);
+  bx(.55,.12,.4,0xf2f2f2,cl_+1.5,1.0,zb+.25,G);bx(.12,.35,.12,0xcfd8dc,cl_+1.5,.78,zb+.15,G);
+  bx(1.1,.06,.3,0x6d4c41,cx-.1,2.55,zb+.18,G);for(let k=0;k<((occ&&occ.books)||2);k++)bx(.1,.28,.22,[0xc62828,0x1565c0,0x2e7d32,0xf9a825][k%4],cx-.5+k*.15,2.72,zb+.18,G);
+  bx(.7,.45,.45,parseInt(((occ&&occ.bx)||'#6d6d6d').slice(1),16),cl_+.85,.23,zb+2.6,G);pp([cl_+.45,cl_+1.25,zb+2.35,zb+2.85]);
+  if((occ&&occ.poster)||mine){const pc=document.createElement('canvas');pc.width=64;pc.height=96;const g2=pc.getContext('2d');g2.fillStyle=mine?'#1b5e20':['#b71c1c','#0d47a1','#4a148c'][c%3];g2.fillRect(0,0,64,96);g2.fillStyle='#fff';g2.font='bold 14px sans-serif';g2.fillText(mine?'🏈':'★',22,52);const pm=new T3.Mesh(new T3.PlaneGeometry(.6,.9),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(pc)}));pm.position.set(cx+.6,2.2,zb+.02);G.add(pm)}
+  if(mine){op({k:'pzbox',n:'Your storage box',x:cl_+.85,z:zb+3.5});op({k:'pzbunk',n:'Your bunk',x:bxp-.9,z:zb+1.6});const s=lbl('YOUR CELL','#ffe082');s.position.set(cx,H-.05,zc+.25);s.scale.set(1.8,.45,1);G.add(s);bx(PZCW-.6,.02,.18,0xffd600,cx,.07,zc+.45,G)}
  }
+ // the way out: a steel door in the left wall
+ bx(.22,3.6,.22,0x263238,x1+.14,1.8,zm-1.3,PL);bx(.22,3.6,.22,0x263238,x1+.14,1.8,zm+1.3,PL);bx(.22,.22,2.82,0x263238,x1+.14,3.6,zm,PL);bx(.12,3.4,2.4,0x607d8b,x1+.1,1.7,zm,PL);bx(.14,.7,.5,0x90caf9,x1+.17,2.5,zm,PL);bx(.16,.08,.35,0xcfd8dc,x1+.22,1.4,zm+.85,PL);
+ {const c=document.createElement('canvas');c.width=128;c.height=48;const g=c.getContext('2d');g.fillStyle='#1b5e20';g.fillRect(0,0,128,48);g.fillStyle='#b9f6ca';g.font='bold 34px sans-serif';g.textAlign='center';g.fillText('EXIT',64,37);const m=new T3.Mesh(new T3.PlaneGeometry(1.2,.45),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(c)}));m.rotation.y=Math.PI/2;m.position.set(x1+.26,4.1,zm);PL.add(m)}
  // the camera: mounted high at the right end, sweeping the hallway, cone shown on the floor
- const camX=x2-1,camZ=zf-.6;bx(.5,.35,.6,0xdddddd,camX,H-.4,camZ,PL);bx(.25,.25,.3,0x222222,camX-.15,H-.45,camZ-.35,PL);const cone=new T3.Group(),cm_=new T3.Mesh(new T3.CircleGeometry(15,24,-.38,.76),new T3.MeshBasicMaterial({color:0xff1744,transparent:true,opacity:.13,depthWrite:false,side:T3.DoubleSide}));cm_.rotation.x=-Math.PI/2;cone.add(cm_);cone.position.set(camX,.09,camZ);PL.add(cone);PZCAM={x:camX,z:camZ,r:15,half:.38,cone};
- return{O,hw,props,bd:[x1+.4,x2-.4,zb+.35,zf-.4],start:[x1+.5+PZCW*.5-.4,zb+4.2],x1,x2,zb,zc,zf}}
+ const camX=x2-1,camZ=zm;bx(.5,.35,.6,0xdddddd,camX,H-.4,camZ,PL);bx(.25,.25,.3,0x222222,camX-.15,H-.45,camZ-.35,PL);const cone=new T3.Group(),cm_=new T3.Mesh(new T3.CircleGeometry(15,24,-.38,.76),new T3.MeshBasicMaterial({color:0xff1744,transparent:true,opacity:.13,depthWrite:false,side:T3.DoubleSide}));cm_.rotation.x=-Math.PI/2;cone.add(cm_);cone.position.set(camX,.09,camZ);PL.add(cone);PZCAM={x:camX,z:camZ,r:15,half:.38,cone};
+ return{O,hw,props,bd:[x1+.4,x2-.4,zb+.35,zf-.35],start:[x1+.5+PZCW*.5-.4,zb+4.2],x1,x2,zb,zc,zh,zm,zf}}
 window.pzCellBlock=pzCellBlock;
 // people in the room
 function pzPeople(B,p){const Z=p.pz,O=B.O,mk=(j,ap,x,z,ry,lb,col)=>{const m=mk3(j,1.2,0,null,ap,1);m.position.set(x,0,z);m.rotation.y=ry||0;PL.add(m);if(lb){const s=lbl(lb,col);s.position.set(0,3.3,0);s.scale.set(2.6,.65,1);m.add(s)}return m},cx=c=>B.x1+.5+PZCW*(c+.5);
- Z.im.forEach((x,i)=>{if(x.dead)return;const out=x.out,px=out?B.x1+3+((i*5.3)%(B.x2-B.x1-6)):cx(x.cell)-.4,pz_=out?B.zc+2.2+(i%3)*1.8:B.zb+4.2,m=mk({c1:'#ff8c1a',c2:'#ff8c1a',d:0,pc:'#ff8c1a'},pzLook(x.n),px,pz_,out?Math.PI*((i%4)/2):0,x.n.split(' ')[0]);O.push({k:'pzinm',n:x.n,ix:i,x:px,z:pz_,m,pzw:out?{wait:Math.random()*4}:null})});
- Z.gd.forEach((g,i)=>{const gx=B.x1+8+i*22,gz=B.zc+5,m=mk({c1:'#3d5a80',c2:'#cfd8dc',d:0,pc:'#1b263b'},pzLook(g.n),gx,gz,Math.PI,g.n);bx(.62,.14,.62,0x0d1b2a,0,2.72,0,m);O.push({k:'pzgrd',n:g.n,ix:i,x:gx,z:gz,m,pat:{dir:i?-1:1}})});
- O.push({k:'pzexit',n:'Cell block door',x:0,z:B.zf-.8})}
+ Z.im.forEach((x,i)=>{if(x.dead)return;const out=x.out,cp=pzCellPos(B,x.cell),px=out?B.x1+3+((i*7.3)%(B.x2-B.x1-6)):cp.cx-.4,pz_=out?B.zc+2.4+(i%5)*((B.zh-B.zc-4.8)/4):cp.inZ,m=mk({c1:'#ff8c1a',c2:'#ff8c1a',d:0,pc:'#ff8c1a'},pzLook(x.n),px,pz_,out?Math.PI*((i%4)/2):(cp.fr?Math.PI:0),x.n.split(' ')[0]);O.push({k:'pzinm',n:x.n,ix:i,x:px,z:pz_,m,pzw:out?{wait:Math.random()*4}:null})});
+ Z.gd.forEach((g,i)=>{const gx=B.x1+8+i*22,gz=B.zm+(i?1.5:-1.5),m=mk({c1:'#3d5a80',c2:'#cfd8dc',d:0,pc:'#1b263b'},pzLook(g.n),gx,gz,Math.PI,g.n);bx(.62,.14,.62,0x0d1b2a,0,2.72,0,m);O.push({k:'pzgrd',n:g.n,ix:i,x:gx,z:gz,m,pat:{dir:i?-1:1}})});
+ O.push({k:'pzexit',n:'Cell block door',x:B.x1+1,z:B.zm})}
 PZROOMS.cell.build=function(p){const B=pzCellBlock(p);pzPeople(B,p);LR_B=B;return B};
 let LR_B=null;
 window.pzRebuild=function(){if(LR&&LR.pz){const keep={x:LR.p.x,z:LR.p.z,ry:LR.p.ry};pzWalk(LR.pz);LR.p.x=keep.x;LR.p.z=keep.z;LR.p.ry=keep.ry}};
@@ -184,14 +194,14 @@ window.pzAct=pzAct;
 (()=>{const _t=lrTick;lrTick=function(dt){const L=LR;if(!L||!L.pz)return _t.apply(this,arguments);const r=_t.apply(this,arguments);try{const t=performance.now()/1000,p=pzEns(),Z=p.pz,B=LR_B,me=L.p;
  if(PZCAM&&PZCAM.cone)PZCAM.cone.rotation.y=-pzCamAng();
  L.O.forEach(o=>{if(!o.m||o.dead)return;
-  if(o.k==='pzinm'&&o.pzw&&!(L.fight&&L.fight.ix===o.ix)){const w=o.pzw;if(!w.g){w.wait-=dt;if(w.wait<=0){w.g=[B.x1+2+Math.random()*(B.x2-B.x1-4),B.zc+1.6+Math.random()*(B.zf-B.zc-2.6)]}}else{const dx=w.g[0]-o.x,dz=w.g[1]-o.z,d=Math.hypot(dx,dz);if(d<.3){w.g=null;w.wait=2+Math.random()*5}else{const s=1.3*dt;o.x+=dx/d*s;o.z+=dz/d*s;o.m.rotation.y=Math.atan2(-dx,-dz);const sw=Math.sin(t*9+o.ix);o.m.L[0].rotation.x=sw*.7;o.m.L[1].rotation.x=-sw*.7}}o.m.position.x=o.x;o.m.position.z=o.z;
+  if(o.k==='pzinm'&&o.pzw&&!(L.fight&&L.fight.ix===o.ix)){const w=o.pzw;if(!w.g){w.wait-=dt;if(w.wait<=0){w.g=[B.x1+2+Math.random()*(B.x2-B.x1-4),B.zc+1.8+Math.random()*(B.zh-B.zc-3.6)]}}else{const dx=w.g[0]-o.x,dz=w.g[1]-o.z,d=Math.hypot(dx,dz);if(d<.3){w.g=null;w.wait=2+Math.random()*5}else{const s=1.3*dt;o.x+=dx/d*s;o.z+=dz/d*s;o.m.rotation.y=Math.atan2(-dx,-dz);const sw=Math.sin(t*9+o.ix);o.m.L[0].rotation.x=sw*.7;o.m.L[1].rotation.x=-sw*.7}}o.m.position.x=o.x;o.m.position.z=o.z;
    const x=Z.im[o.ix],d=Math.hypot(me.x-o.x,me.z-o.z);if(d<2.6&&!L.cd){if(x.rel>=2||(x.per==='friendly'&&x.rel>-2)){L.cd=t+35;crToast('💬 '+x.n.split(' ')[0]+': '+crPick(['Yo! What is good?','You good?','Saw you on TV, man.']))}else if(x.rel<=-4&&x.per!=='cautious'){L.cd=t+40;if(PZP[x.per].fight>Math.random()*.9&&!L.fought){L.fought=1;crToast('⚠️ '+x.n.split(' ')[0]+' swings at you!');setTimeout(()=>pzFight(o.ix),600)}else crToast('😠 '+x.n.split(' ')[0]+': '+crPick(['Watch your back.','You are done in here.','Keep walking.']))}}if(L.cd&&t>L.cd)L.cd=0}
   if(o.k==='pzgrd'){const g_=Z.gd[o.ix];if(g_.away>Date.now()){o.m.rotation.y=0;return}const P_=o.pat,sp=1.1*dt;o.x+=P_.dir*sp;if(o.x>B.x2-3)P_.dir=-1;if(o.x<B.x1+3)P_.dir=1;o.m.rotation.y=P_.dir>0?-Math.PI/2:Math.PI/2;o.m.position.x=o.x;const sw=Math.sin(t*7+o.ix);o.m.L[0].rotation.x=sw*.6;o.m.L[1].rotation.x=-sw*.6}});
  // fight animation
  if(L.fight){const o=L.O.find(o=>o.k==='pzinm'&&o.ix===L.fight.ix);if(o&&o.m){const a=Math.atan2(-(o.x-me.x),-(o.z-me.z));L.pm.rotation.y=a;o.m.rotation.y=a+Math.PI;const s=Math.sin(t*16);L.pm.A[0].rotation.x=-1.4+s*.8;L.pm.A[1].rotation.x=-1.4-s*.8;o.m.A[0].rotation.x=-1.4-s*.7;o.m.A[1].rotation.x=-1.4+s*.7}}
  // the warden's daily walk-through (once a day, at his hour)
- if(Z.wv&&!Z.wv.done&&p.hr>=Z.wv.hr&&!L.wdn){Z.wv.done=1;const m=mk3({c1:'#212121',c2:'#ffffff',d:0,pc:'#212121'},1.2,0,null,pzLook(Z.wd.n),1);const s=lbl(Z.wd.n,'#ffd54f');s.position.set(0,3.3,0);s.scale.set(2.8,.7,1);m.add(s);m.position.set(B.x1+2,0,B.zf-1);PL.add(m);L.wdn={m,t:0};crToast('🎖 '+Z.wd.n+' walks into the cell block.')}
- if(L.wdn){const w=L.wdn;w.t+=dt;const x=B.x1+2+w.t*1.5;w.m.position.x=x;w.m.position.z=B.zc+2.6;w.m.rotation.y=-Math.PI/2;const sw=Math.sin(t*7);w.m.L[0].rotation.x=sw*.6;w.m.L[1].rotation.x=-sw*.6;if(x>B.x2-2){PL.remove(w.m);L.wdn=null}}
+ if(Z.wv&&!Z.wv.done&&p.hr>=Z.wv.hr&&!L.wdn){Z.wv.done=1;const m=mk3({c1:'#212121',c2:'#ffffff',d:0,pc:'#212121'},1.2,0,null,pzLook(Z.wd.n),1);const s=lbl(Z.wd.n,'#ffd54f');s.position.set(0,3.3,0);s.scale.set(2.8,.7,1);m.add(s);m.position.set(B.x1+2,0,B.zm);PL.add(m);L.wdn={m,t:0};crToast('🎖 '+Z.wd.n+' walks into the cell block.')}
+ if(L.wdn){const w=L.wdn;w.t+=dt;const x=B.x1+2+w.t*1.5;w.m.position.x=x;w.m.position.z=B.zm+.8;w.m.rotation.y=-Math.PI/2;const sw=Math.sin(t*7);w.m.L[0].rotation.x=sw*.6;w.m.L[1].rotation.x=-sw*.6;if(x>B.x2-2){PL.remove(w.m);L.wdn=null}}
  }catch(e){}return r}})();
 // the prison screen shows the latest prison news
 (()=>{const _v=window.crPrisonV;window.crPrisonV=function(msg){try{pzEns();pzDay()}catch(e){}const r=_v.apply(this,arguments);try{const Z=S.cr.pr&&S.cr.pr.pz;if(Z&&Z.log.length){const host=ui.firstElementChild||ui,c0=host.querySelector('.card');if(c0){const d=document.createElement('div');d.className='card';d.innerHTML='<b>📋 Cell block</b>'+Z.log.slice(0,4).map(l=>'<p style="font-size:14px;margin:4px 0">'+l.t+'</p>').join('');c0.parentNode.insertBefore(d,c0.nextSibling)}}}catch(e){}return r}})();

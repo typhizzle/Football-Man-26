@@ -2,8 +2,8 @@
 const H=require('/home/claude/real/h.js'),fs=require('fs');const D='/tmp/claude-0/-home-user-Football-Man-26/5e6d261b-7bbf-5295-ac15-f9b161a4792b/scratchpad/shots/';
 (async()=>{const {b,pg,errs}=await H.open({file:process.env.F,w:390,h:844});const j=fs.readFileSync('/home/claude/specs/simothy-2037.json','utf8');
 const r=await pg.evaluate(j=>{const o={f:[]};const F=(c,m)=>{if(!c)o.f.push(m)};try{S=mig(JSON.parse(j));save=()=>{};HM='';hub();ovHide();crJail(80,0);hub();
- F(/Walk the cell block/.test(ui.innerHTML),'no walk button');pzWalk('cell');F(LR&&LR.pz==='cell','not walking');const p=S.cr.pr;F(p.im.length===10&&p.gd.length===2,'people');
- o.names=p.im.map(x=>x.n).concat(p.gd.map(x=>x.n));F(LR.O.filter(x=>x.k==='pzinm').length===10&&LR.O.filter(x=>x.k==='pzgrd').length===2,'not in the room');
+ F(/Walk the cell block/.test(ui.innerHTML),'no walk button');pzWalk('cell');F(LR&&LR.pz==='cell','not walking');const p=S.cr.pr;F(p.im.length===15&&p.gd.length===2,'people');
+ o.names=p.im.map(x=>x.n).concat(p.gd.map(x=>x.n));F(LR.O.filter(x=>x.k==='pzinm').length===15&&LR.O.filter(x=>x.k==='pzgrd').length===2,'not in the room');
  lrAct(LR.O.find(x=>x.k==='pzgrd'));F(/Officer/.test(ov.innerHTML),'guard talk');pzGuardQ(0);F(/release date/.test(ov.innerHTML),'guard release');ovHide();
  const nice=p.im.findIndex(x=>x.w>.4),mean=p.im.findIndex(x=>x.w<-.4);o.ws=p.im.map(x=>x.w);
  if(nice>=0){for(let k=0;k<6;k++)pzDo(nice,'friend');o.niceRel=p.im[nice].rel}

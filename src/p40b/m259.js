@@ -169,11 +169,15 @@ window.crHighCard=crHighCard;
 function crHomeAdd(){const L=LR;if(!L||!L.home)return;const c=crEns();(L.crM||[]).forEach(m=>PL.remove(m));L.crM=[];L.O=L.O.filter(o=>o.k!='hweed'&&o.k!='hpkg');L.all=L.all.filter(o=>o.k!='hweed'&&o.k!='hpkg');
  const x1=L.bd[0]-.6,zb=L.bd[2]-.6,dr=L.O.find(o=>o.k=='hdoor'),zf=dr?dr.z+.4:L.bd[3]+.4,z0=(zb+zf)/2,add=m=>{L.crM.push(m);return m};
  if(c.pkg.length){const px=1.6,pz=zf-1.3,b=add(bx(.7,.5,.7,0xc69c6d,px,.25,pz,PL));add(bx(.72,.06,.12,0x6d4c41,px,.5,pz,PL));const o={k:'hpkg',n:'Package',x:px,z:pz+.9};L.O.push(o);L.all.push(o)}
- if(c.ever||crGrams()>0||Object.keys(c.gear.own).length){const tx=x1+3.4,tz=z0+.9,G=new T3.Group();G.position.set(tx,0,tz);PL.add(G);add(G);bx(1.8,.1,1.1,0x4e342e,0,.8,0,G);[[-.8,-.45],[.8,-.45],[-.8,.45],[.8,.45]].forEach(([x,z])=>bx(.1,.8,.1,0x3e2723,x,.4,z,G));
-  let i=0;[1,2,3,4,5].forEach(q=>{if(c.wd[q]>0){bx(.18,.12,.24,parseInt(CR_STR[q].c.slice(1),16),-.7+i*.22,.91,-.3,G);i++}});
-  let j=0;['b1','b2','b3','b4','b5','pipe'].forEach(k=>{if(c.gear.own[k]){const m=crGearMesh(k);m.position.set(-.55+j*.32,.85,.22);if(CRG[k].t=='bong')m.scale.set(.55,.55,.55);G.add(m);j++}});
-  if(c.gear.jt)bx(.25,.03,.03,0xfafafa,.6,.87,-.3,G);if(c.gear.rl)bx(.28,.05,.05,0x8d6e63,.6,.88,-.15,G);
-  const o={k:'hweed',n:'Your table',x:tx,z:tz+1.2};L.O.push(o);L.all.push(o);L.props=(L.props||[]).filter(p=>!p.cr);const pr=[tx-.95,tx+.95,tz-.6,tz+.6];pr.cr=1;L.props.push(pr)}}
+ if(c.ever||crGrams()>0||Object.keys(c.gear.own).length){const tx=x1+3.4,tz=z0+.9,G=new T3.Group();G.position.set(tx,0,tz);PL.add(G);add(G);bx(2.6,.1,1.5,0x4e342e,0,.8,0,G);[[-1.2,-.65],[1.2,-.65],[-1.2,.65],[1.2,.65]].forEach(([x,z])=>bx(.1,.8,.1,0x3e2723,x,.4,z,G));
+  // the weed tray (Tyler 2026-11-30): a rolling tray with your strains in jars, buds, a grinder, joints and rillos
+  const TX=.65,TZ=-.15;bx(1.1,.04,.75,0x7b1fa2,TX,.87,TZ,G);bx(1.1,.07,.04,0x6a1b9a,TX,.9,TZ-.375,G);bx(1.1,.07,.04,0x6a1b9a,TX,.9,TZ+.375,G);bx(.04,.07,.75,0x6a1b9a,TX-.55,.9,TZ,G);bx(.04,.07,.75,0x6a1b9a,TX+.55,.9,TZ,G);
+  let i=0;[1,2,3,4,5].forEach(q=>{if(c.wd[q]>0){const col=parseInt(CR_STR[q].c.slice(1),16),jx=TX-.4+i*.2;const jar=new T3.Mesh(new T3.CylinderGeometry(.075,.075,.2,12),new T3.MeshLambertMaterial({color:0xe0f7fa,transparent:true,opacity:.45}));jar.position.set(jx,.99,TZ-.2);G.add(jar);bx(.1,.1,.1,col,jx,.95,TZ-.2,G);bx(.16,.03,.16,0x212121,jx,1.1,TZ-.2,G);i++}});
+  if(crGrams()>0){[[-.25,.08],[-.15,.15],[-.05,.05],[.05,.14]].forEach(([dx,dz],k)=>bx(.07,.06,.07,[0x7cb342,0x558b2f,0x9ccc65,0x689f38][k],TX+dx,.92,TZ+dz,G));const gr=new T3.Mesh(new T3.CylinderGeometry(.09,.09,.08,14),new T3.MeshLambertMaterial({color:0x9e9e9e}));gr.position.set(TX+.3,.93,TZ+.15);G.add(gr)}
+  for(let k=0;k<Math.min(5,c.gear.jt||0);k++)bx(.26,.03,.03,0xfafafa,TX-.05,.91,TZ+.25-k*.05,G);for(let k=0;k<Math.min(5,c.gear.rl||0);k++)bx(.3,.05,.05,0x8d6e63,TX+.3,.91,TZ-.02-k*.07,G);
+  // bongs and pipes stand on the table where you can see them
+  let j=0;['b1','b2','b3','b4','b5','pipe'].forEach(k=>{if(c.gear.own[k]){const m=crGearMesh(k);m.position.set(-1.05+j*.3,.85,(j%2?.3:-.2));if(CRG[k].t=='bong')m.scale.set(.8,.8,.8);else m.scale.set(1.3,1.3,1.3);G.add(m);j++}});
+  const o={k:'hweed',n:'Your table',x:tx,z:tz+1.4};L.O.push(o);L.all.push(o);L.props=(L.props||[]).filter(p=>!p.cr);const pr=[tx-1.35,tx+1.35,tz-.8,tz+.8];pr.cr=1;L.props.push(pr)}}
 window.crHomeAdd=crHomeAdd;
 (()=>{const _h=homeWalk;homeWalk=function(){const r=_h.apply(this,arguments);try{if(crOn())crHomeAdd()}catch(e){console.log(e)}return r}})();
 (()=>{const _a=hmAct;hmAct=function(o){if(o&&o.k=='hpkg')return crCollect();if(o&&o.k=='hweed')return crTableV();return _a.apply(this,arguments)}})();
@@ -220,7 +224,7 @@ let CRNEWV='on',CRPEND=0;
 // Each smoke rolls a potency inside its star band. HIGH LEVEL climbs with potency (max 100%). Duration from the first smoke of this high:
 // 1 smoke 30 min, 2 smokes 45 min, 3+ smokes 60 min of REAL play time (paused while the game is closed or hidden), fading out at the end.
 // Simming a week / any time jump clears it. The level drives every effect (visuals, walking, sound). Ratings and stats never change.
-CRZ.potBand=[null,[10,30],[31,50],[51,70],[71,84],[85,100]];CRZ.lvPerPot=.6;CRZ.hiDur=[0,30,45,60];CRZ.hiRise=4;CRZ.hiFadeMin=3;
+CRZ.potBand=[null,[10,30],[31,50],[51,70],[71,84],[85,100]];CRZ.lvPerPot=.755;CRZ.hiDur=[0,30,45,60];CRZ.hiRise=4;CRZ.hiFadeMin=3;
 const crRollPot=q=>{const b=CRZ.potBand[q];return b[0]+Math.floor(Math.random()*(b[1]-b[0]+1))};window.crRollPot=crRollPot;
 const crHiDur=n=>CRZ.hiDur[Math.min(3,Math.max(1,n))]*60000;window.crHiDur=crHiDur;
 crHighAdd=function(q){const c=crEns(),pot=crRollPot(q);let h=c.high;if(!h||h.v!==2)h=c.high={v:2,n:0,lv:0,cur:0,act:0,last:Date.now(),q};h.n++;h.dur=crHiDur(h.n);h.lv=Math.min(100,h.lv+pot*CRZ.lvPerPot);h.pot=pot;h.q=Math.max(h.q||0,q);(c.hiN=(c.hiN||0)+1);CRZ.lastPot=pot;crToast('💨 Potency '+pot+' · HIGH LEVEL heading to '+Math.round(h.lv)+'%');save();return pot};
