@@ -1,0 +1,3 @@
+// ===== 🎓 TAKING OVER A COLLEGE QB KEEPS THE RATING THE LIST SHOWS (found by gate tc1, 2026-11-29) =====
+// A later wrapper pinned the overall to the plain average of his ratings (e.g. list 86 → you 90). The list's number is the promise.
+(()=>{try{const _t=window.tcGo;if(typeof _t!='function')return;const w=function(k){let e=null;try{e=tcList()[k]}catch(x){}const r=_t.apply(this,arguments);try{if(e&&S&&S.q&&S.name===e.n){S.qoNew=1;S.ovP2={o:e.ovr,b:qoBase(S.q,ptGet())};try{const L=rost('h.0');if(L&&L[0]&&L[0].n===S.name)L[0].ovr=qo(S.q)}catch(x){}save();if(ui.style.display!=='none')hub()}}catch(x){}return r};window.tcGo=w;try{tcGo=w}catch(x){}}catch(e){}})();

@@ -25,9 +25,10 @@ const r=await pg.evaluate(async(j)=>{const o={f:[]};const F=(c,m)=>{if(!c)o.f.pu
  c.j.det=c.wn+5;c.dt={sk:(S.stage||'hs')+yrN(),wk:0,st:'s',sub:P.find(p=>crHas(p.n,64)&&!crHas(p.n,4)).n};let sc=0;for(let t=0;t<200;t++){c.dt.st='s';c.susp=0;c.tn=0;crTestGo(1);ovHide();CRMOD=0;if(c.susp)sc++}F(sc===0,'clean sub still caught');c.j.det=-99;c.susp=0;c.rec=[];
  // 4. cannabis legality by state
  F(crLegal('California')&&crLegal('New Jersey')&&!crLegal('Texas')&&!crLegal('Florida')&&!crLegal('Georgia'),'state law');
- S.cash=1e6;CRCART.length=0;CRCART.push({t:'w',q:5,n:2},{t:'p',q:3,n:3},{t:'w',q:1,n:1});crCheckout();o.inv=JSON.stringify(c.inv);F(c.inv.w[5]===168&&c.inv.p[3]===15&&c.inv.w[1]===84,'inventory');F(S.cash===1e6-(4000+195+250),'checkout total');F(Math.abs(c.cb.w[5]-2000/84)<.01,'cost basis');
- const goodB=B.find(p=>crBuyerEval(p.n,5,40)==='yes');const L0={...c.led};CRSELL.src='w';CRSELL.q=5;CRSELL.g=28;CRSELL.px=40;const mm=crMate;crMate=()=>({n:goodB.n,k:'h.0'});crSell();crMate=mm;ovHide();CRMOD=0;CRQ.length=0;c.inv2=null;
- F(c.led.rev-L0.rev===1120&&Math.abs((c.led.cogs-L0.cogs)-28*2000/84)<.01&&c.inv.w[5]===140,'sale books');
+ S.cash=1e6;CRCART.length=0;CRCART.push({k:'c5',b:true,n:2},{k:'c3',b:false,n:3},{k:'c1',b:true,n:1});crCheckout();F(c.wd[5]===0&&c.ord.length===1,'order not pending');F(S.cash===1e6-(4000+195+250),'checkout total');crDlvTick(1);F(c.pkg.length===1&&c.ord.length===0,'not delivered');crCollect();ovHide();CRMOD=0;CRQ.length=0;
+ o.inv=JSON.stringify(c.wd);F(c.wd[5]===168&&c.wd[3]===15&&c.wd[1]===84,'inventory');F(Math.abs(c.wcb[5]-2000/84)<.01,'cost basis');
+ const goodB=B.find(p=>crBuyerEval(p.n,5,40)==='yes');const L0={...c.led};CRS2.q=5;CRS2.g=28;c.px[5]=40;const mm=crMate;crMate=()=>({n:goodB.n,k:'h.0'});crSell();crMate=mm;ovHide();CRMOD=0;CRQ.length=0;c.inv2=null;
+ F(c.led.rev-L0.rev===1120&&Math.abs((c.led.cogs-L0.cogs)-28*2000/84)<.01&&c.wd[5]===140,'sale books');
  // 5. sentencing
  c.rec=[];c.prob=0;let fp=0;for(let i=0;i<400;i++){const x=crSent('poss');if(!x.mo)fp++;F(x.mo<=6,'poss >6mo')}o.possFineShare=fp/400;F(fp/400>.75,'poss mostly fines');
  for(let i=0;i<300;i++){const x=crSent('murder');F(x.mo>=240&&x.mo<=480,'murder range '+x.mo)}

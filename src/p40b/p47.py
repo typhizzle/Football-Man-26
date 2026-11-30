@@ -1216,3 +1216,7 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 # ---- V 0.0.2.0000: crime, drugs, gambling, weapons, drug testing & prison (m258). Prison football league NOT in this update. ----
 r("['🤝','Sponsors','spV()']];","['🤝','Sponsors','spV()'],...(typeof crApps=='function'?crApps():[])];")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m258.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- cannabis v2 (one inventory, grams/bulk, your own prices), gear shop, real delivery, house table, smoking + high, Crime menu, controller rows (m259) ----
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m259.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- college QB takeover keeps the listed rating (m260; gate tc1) ----
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m260.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")

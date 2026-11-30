@@ -69,7 +69,7 @@ function crSeason(){const c=crEns(),sk=(S.stage||'hs')+yrN();if(c.sk===sk)return
  c.ga.tw=ri(1,Math.max(2,len-2));c.ga.tsk=sk}
 function crWeekly(played){const c=crEns();if(S.ret)return;const st=crStg(),inS=!crPost();
  // possession where it's illegal
- const g_=c.inv.p.reduce((a,b)=>a+b,0)+c.inv.w.reduce((a,b)=>a+b,0);if(g_>0&&!crLegal()&&!c.pr&&Math.random()<(g_>28?CRZ.possBig:CRZ.possWk)){c.inv.p=[0,0,0,0,0,0];c.inv.w=[0,0,0,0,0,0];crQ(()=>crArrest('poss','Police searched your car after a traffic stop in '+crSt()+', where cannabis is illegal, and found your stash ('+Math.round(g_)+'g).'))}
+ const g_=typeof crGrams=='function'?crGrams():0;if(g_>0&&!crLegal()&&!c.pr&&Math.random()<(g_>28?CRZ.possBig:CRZ.possWk)){crConfiscate();crQ(()=>crArrest('poss','Police searched your car after a traffic stop in '+crSt()+', where cannabis is illegal, and found your stash ('+Math.round(g_)+'g).'))}
  // pending results of point shaving and bets on your own games
  if(played&&g&&g.s){if(c.shave)crShaveRes();if(c.bet)crBetRes()}
  if(c.inv2&&c.wn>=c.inv2.w){const x=c.inv2;c.inv2=null;if(x.fine)c.inv2f=x.fine;crQ(()=>crArrest(x.o,x.t))}
@@ -117,32 +117,32 @@ function crStars(q){return '★'.repeat(q)+'☆'.repeat(5-q)}
 const CR_STR=[null,{n:'Practice Squad',d:"Stems and shake. It's… something.",c:'#8d9b6a'},{n:'Backup Mids',d:"Gets the job done. Nobody's bragging.",c:'#7cb342'},{n:'Blitz Haze',d:'Solid everyday smoke.',c:'#43a047'},{n:'Hail Mary Kush',d:'Heavy hitter. Smells like a win.',c:'#00897b'},{n:'Ultra Bowl OG',d:'Top shelf. Championship quality.',c:'#8e24aa'}];
 const crName=q=>CR_STR[q].n;window.crName=crName;
 let CRTAB='p';
-const CR_CSS=`<style>#ui .glx{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
-#ui .glx .glh{display:flex;align-items:center;gap:10px;margin:4px 0 2px}
-#ui .glx .gll{font:900 italic 26px Impact,'Arial Black',sans-serif;color:#fff;background:linear-gradient(135deg,#66bb6a,#2e7d32 55%,#1b5e20);padding:2px 12px;border:3px solid #000;border-radius:10px;box-shadow:3px 3px 0 #000;transform:skewX(-8deg);letter-spacing:1px}
-#ui .glx .glc{font-size:14px;color:#cfd8dc;margin:6px 0 10px;line-height:1.4}
-#ui .glx .chip{display:inline-block;padding:2px 8px;border-radius:999px;font:700 12px system-ui,sans-serif;border:2px solid #000;vertical-align:middle}
-#ui .glx .tabs{display:flex;gap:6px;margin:8px 0}
-#ui .glx .tabs button{flex:1 1 0!important;min-width:0!important;border-radius:10px;font:700 14px system-ui,sans-serif!important;padding:10px 6px!important;text-shadow:none;background:#263238;box-shadow:none;color:#cfd8dc}
-#ui .glx .tabs button.on{background:#2e7d32;color:#fff;box-shadow:inset 0 -4px #1b5e20}
-#ui .glx .pc{display:grid;grid-template-columns:52px 1fr;gap:4px 12px;background:#0f1a14ee;border:2px solid #000;border-radius:14px;padding:12px;margin:10px 0;box-shadow:inset 0 0 0 2px #ffffff12}
-#ui .glx .lf{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;border:2px solid #000;grid-row:span 2}
-#ui .glx .pn{font:800 17px system-ui,sans-serif;color:#fff;line-height:1.2}
-#ui .glx .st{color:#ffd54f;font-size:14px;letter-spacing:1px}
-#ui .glx .pd{font-size:13px;color:#b0bec5;margin-top:2px}
-#ui .glx .pb{grid-column:1 / -1;display:flex;align-items:center;gap:10px;margin-top:10px}
-#ui .glx .pr{font:800 18px system-ui,sans-serif;color:#a5d6a7}
-#ui .glx .pr small{font-weight:500;font-size:12px;color:#90a4ae}
-#ui .glx .stp{flex:none;display:inline-flex;align-items:center;background:#000;border-radius:999px;border:2px solid #37474f;overflow:hidden}
-#ui .glx .stp button{flex:none!important;min-width:38px!important;width:38px!important;height:36px;padding:0!important;border:0!important;border-radius:0;background:#263238;box-shadow:none;font:700 20px system-ui,sans-serif!important;text-shadow:none;color:#fff}
-#ui .glx .stp b{flex:none;min-width:34px;text-align:center;font:700 16px system-ui,sans-serif;color:#fff}
-#ui .glx .add{flex:1 1 auto!important;min-width:0!important;border-radius:999px;font:700 14px system-ui,sans-serif!important;padding:9px 16px!important;text-shadow:none;background:#43a047;box-shadow:inset 0 -3px #1b5e20}
-#ui .glx .cart{background:#10212bee;border:2px solid #000;border-radius:14px;padding:12px;margin:12px 0}
-#ui .glx .cl small{font:500 12px system-ui,sans-serif!important}#ui .glx .cl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff1a;font-size:14px}
-#ui .glx .cl button{min-width:0!important;padding:4px 9px!important;border-radius:999px;font:700 13px system-ui,sans-serif!important;text-shadow:none;background:#546e7a;box-shadow:none}
-#ui .glx .tot{display:flex;justify-content:space-between;font:800 18px system-ui,sans-serif;margin:10px 0 8px}
-#ui .glx .big{width:100%!important;display:block;border-radius:12px;font:800 15px system-ui,sans-serif!important;padding:13px!important;text-shadow:none;margin-top:8px!important}
-#ui .glx .nav{display:flex;gap:6px;margin-top:6px}#ui .glx .nav button{flex:1 1 0!important;min-width:0!important;border-radius:10px;font:700 13px system-ui,sans-serif!important;text-shadow:none;padding:11px 6px!important}
+const CR_CSS=`<style>:is(#ui,#ov) .glx{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+:is(#ui,#ov) .glx .glh{display:flex;align-items:center;gap:10px;margin:4px 0 2px}
+:is(#ui,#ov) .glx .gll{font:900 italic 26px Impact,'Arial Black',sans-serif;color:#fff;background:linear-gradient(135deg,#66bb6a,#2e7d32 55%,#1b5e20);padding:2px 12px;border:3px solid #000;border-radius:10px;box-shadow:3px 3px 0 #000;transform:skewX(-8deg);letter-spacing:1px}
+:is(#ui,#ov) .glx .glc{font-size:14px;color:#eceff1;margin:6px 0 10px;line-height:1.4;background:#000000b0;border-radius:12px;padding:8px 12px}
+:is(#ui,#ov) .glx .chip{display:inline-block;padding:2px 8px;border-radius:999px;font:700 12px system-ui,sans-serif;border:2px solid #000;vertical-align:middle}
+:is(#ui,#ov) .glx .tabs{display:flex;gap:6px;margin:8px 0}
+:is(#ui,#ov) .glx .tabs button{flex:1 1 0!important;min-width:0!important;border-radius:10px;font:700 14px system-ui,sans-serif!important;padding:10px 6px!important;text-shadow:none;background:#263238;box-shadow:none;color:#cfd8dc}
+:is(#ui,#ov) .glx .tabs button.on{background:#2e7d32;color:#fff;box-shadow:inset 0 -4px #1b5e20}
+:is(#ui,#ov) .glx .pc{display:grid;grid-template-columns:52px 1fr;gap:4px 12px;background:#0f1a14ee;border:2px solid #000;border-radius:14px;padding:12px;margin:10px 0;box-shadow:inset 0 0 0 2px #ffffff12}
+:is(#ui,#ov) .glx .lf{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;border:2px solid #000;grid-row:span 2}
+:is(#ui,#ov) .glx .pn{font:800 17px system-ui,sans-serif;color:#fff;line-height:1.2}
+:is(#ui,#ov) .glx .st{color:#ffd54f;font-size:14px;letter-spacing:1px}
+:is(#ui,#ov) .glx .pd{font-size:13px;color:#b0bec5;margin-top:2px}
+:is(#ui,#ov) .glx .pb{grid-column:1 / -1;display:flex;align-items:center;gap:10px;margin-top:10px}
+:is(#ui,#ov) .glx .pr{font:800 18px system-ui,sans-serif;color:#a5d6a7}
+:is(#ui,#ov) .glx .pr small{font-weight:500;font-size:12px;color:#90a4ae}
+:is(#ui,#ov) .glx .stp{flex:none;display:inline-flex;align-items:center;background:#000;border-radius:999px;border:2px solid #37474f;overflow:hidden}
+:is(#ui,#ov) .glx .stp button{flex:none!important;min-width:38px!important;width:38px!important;height:36px;padding:0!important;border:0!important;border-radius:0;background:#263238;box-shadow:none;font:700 20px system-ui,sans-serif!important;text-shadow:none;color:#fff}
+:is(#ui,#ov) .glx .stp b{flex:none;min-width:34px;text-align:center;font:700 16px system-ui,sans-serif;color:#fff}
+:is(#ui,#ov) .glx .add{flex:1 1 auto!important;min-width:0!important;border-radius:999px;font:700 14px system-ui,sans-serif!important;padding:9px 16px!important;text-shadow:none;background:#43a047;box-shadow:inset 0 -3px #1b5e20}
+:is(#ui,#ov) .glx .cart{background:#10212bee;border:2px solid #000;border-radius:14px;padding:12px;margin:12px 0}
+:is(#ui,#ov) .glx .cl small{font:500 12px system-ui,sans-serif!important}:is(#ui,#ov) .glx .cl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #ffffff1a;font-size:14px}
+:is(#ui,#ov) .glx .cl button{min-width:0!important;padding:4px 9px!important;border-radius:999px;font:700 13px system-ui,sans-serif!important;text-shadow:none;background:#546e7a;box-shadow:none}
+:is(#ui,#ov) .glx .tot{display:flex;justify-content:space-between;font:800 18px system-ui,sans-serif;margin:10px 0 8px}
+:is(#ui,#ov) .glx .big{width:100%!important;display:block;border-radius:12px;font:800 15px system-ui,sans-serif!important;padding:13px!important;text-shadow:none;margin-top:8px!important}
+:is(#ui,#ov) .glx .nav{display:flex;gap:6px;margin-top:6px}:is(#ui,#ov) .glx .nav button{flex:1 1 0!important;min-width:0!important;border-radius:10px;font:700 13px system-ui,sans-serif!important;text-shadow:none;padding:11px 6px!important}
 </style>`;
 window.crTab=function(t){CRTAB=t;crShopV()};
 window.crShopV=function(){crEns();const st=crSt(),lg=crLegal(st),T=CRTAB,W=T=='w';
@@ -159,15 +159,15 @@ const CRQT={};window.crQty=function(t,q,d){const k=t+q;CRQT[k]=cl((CRQT[k]||1)+d
 window.crAdd=function(t,q){const n=CRQT[t+q]||1,x=CRCART.find(y=>y.t==t&&y.q==q);if(x)x.n+=n;else CRCART.push({t,q,n});CRQT[t+q]=1;crShopV()};
 window.crCheckout=function(){const c=crEns(),tot=CRCART.reduce((a,x)=>a+x.n*(x.t=='w'?CRZ.wsale[x.q]:CRZ.psale[x.q]),0);if(!tot)return crShopV();if((S.cash||0)<tot){HM='Not enough cash for that order.';return crShopV()}S.cash-=tot;c.led.cost+=tot;CRCART.forEach(x=>{const g_=x.n*(x.t=='w'?CRZ.wG:CRZ.pG),cost=x.n*(x.t=='w'?CRZ.wsale[x.q]:CRZ.psale[x.q]),have=c.inv[x.t][x.q];c.cb[x.t][x.q]=(have*c.cb[x.t][x.q]+cost)/(have+g_);c.inv[x.t][x.q]+=g_});CRCART.length=0;save();ui.innerHTML=`<div><h2>🌿 Green Leaf</h2><div class=card><b>📦 Delivered to your house.</b><p>Order total $${tot.toLocaleString()}.</p></div><button onclick=crStashV()>📦 My stash</button><button class=g onclick=crShopV()>Keep shopping</button><button class=g onclick=phoneV()>Back to phone</button></div>`};
 let CRSELL={src:'w',q:3,g:7,px:20};
-const CR_CSS2=`<style>#ui .glx .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
-#ui .glx .chips button{flex:none!important;width:auto!important;display:inline-block!important;min-width:0!important;border-radius:999px;font:700 13px system-ui,sans-serif!important;padding:8px 12px!important;background:#263238;box-shadow:none;text-shadow:none;color:#cfd8dc;border:2px solid #000}
-#ui .glx .chips button.on{background:#2e7d32;color:#fff}#ui .glx .chips button:disabled{opacity:.35}
-#ui .glx .lbl{font:700 12px system-ui,sans-serif;color:#90a4ae;text-transform:uppercase;letter-spacing:1px}
-#ui .glx .iv{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff1a;font-size:14px}
-#ui .glx .sw{width:14px;height:14px;border-radius:4px;border:2px solid #000;flex:none}
-#ui .glx .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-#ui .glx .tile{background:#0008;border:2px solid #000;border-radius:10px;padding:8px 10px}
-#ui .glx .tile b{display:block;font:800 17px system-ui,sans-serif}#ui .glx .tile small{color:#90a4ae;font:600 12px system-ui,sans-serif}
+const CR_CSS2=`<style>:is(#ui,#ov) .glx .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+:is(#ui,#ov) .glx .chips button{flex:none!important;width:auto!important;display:inline-block!important;min-width:0!important;border-radius:999px;font:700 13px system-ui,sans-serif!important;padding:8px 12px!important;background:#263238;box-shadow:none;text-shadow:none;color:#cfd8dc;border:2px solid #000}
+:is(#ui,#ov) .glx .chips button.on{background:#2e7d32;color:#fff}:is(#ui,#ov) .glx .chips button:disabled{opacity:.35}
+:is(#ui,#ov) .glx .lbl{font:700 12px system-ui,sans-serif;color:#90a4ae;text-transform:uppercase;letter-spacing:1px}
+:is(#ui,#ov) .glx .iv{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #ffffff1a;font-size:14px}
+:is(#ui,#ov) .glx .sw{width:14px;height:14px;border-radius:4px;border:2px solid #000;flex:none}
+:is(#ui,#ov) .glx .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+:is(#ui,#ov) .glx .tile{background:#0008;border:2px solid #000;border-radius:10px;padding:8px 10px}
+:is(#ui,#ov) .glx .tile b{display:block;font:800 17px system-ui,sans-serif}:is(#ui,#ov) .glx .tile small{color:#90a4ae;font:600 12px system-ui,sans-serif}
 </style>`;
 window.crSS=function(k,v){CRSELL[k]=v;const y=ui.scrollTop;crStashV();ui.scrollTop=y};
 window.crStashV=function(){const c=crEns(),I=c.inv,L=c.led,s=CRSELL,lg=crLegal();
