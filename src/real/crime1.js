@@ -42,7 +42,7 @@ const r=await pg.evaluate(async(j)=>{const o={f:[]};const F=(c,m)=>{if(!c)o.f.pu
  crJail(20,0);c.escN=0;const t0_=c.pr.tot;crCaught();F(c.pr.tot-t0_===156,'+3y');crCaught();F(c.pr.tot-t0_===156+364,'+7y');c.esc=1;play();F(/live TV/.test(ov.innerHTML),'play while escaped not caught');ovHide();CRMOD=0;c.pr=null;c.esc=0;
  F(Math.abs(Math.min(CRZ.betMax,CRZ.betBase)-.001)<1e-9&&Math.abs(Math.min(CRZ.betMax,CRZ.betBase+CRZ.betStep*66)-.067)<1e-9&&Math.min(CRZ.betMax,CRZ.betBase+CRZ.betStep*200)===.067,'bet odds');
  // 8. normal hub and phone still work
- HM='';hub();F(/Training points/.test(ui.innerHTML),'hub broken');phoneV();F(/Green Leaf/.test(ui.innerHTML)&&/Pawn shop/.test(ui.innerHTML),'phone apps');
+ HM='';hub();F(/Training points/.test(ui.innerHTML),'hub broken');phoneV();F(/Green Leaf/.test(ui.innerHTML)&&/Gun dealer/.test(ui.innerHTML),"phone apps");
  S.noCrime=1;phoneV();F(!/Green Leaf/.test(ui.innerHTML),'switch off ignored');S.noCrime=0;
  // 9. live on to 100
  S.ret=1;S.age=99;legacy();F(/Live another year/.test(ui.innerHTML),'no live-on');crYear();F(/Thanks for Playing/.test(ui.innerHTML),'no thanks');

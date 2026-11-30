@@ -1220,3 +1220,9 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m259.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 # ---- college QB takeover keeps the listed rating (m260; gate tc1) ----
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m260.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- gun dealership, new weapons, GSPN death + arrest news (m261) ----
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m261.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- start in college or the pros (m262) ----
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m262.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- weapons v3 + suppressor (m263) ----
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m263.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")

@@ -1,0 +1,15 @@
+// ===== 🔫 WEAPONS v3 + SUPPRESSOR (Tyler 2026-11-30) =====
+// Fixed chance of getting caught after a kill (no per-save base any more). Suppressor (guns only): −12 points to kill AND caught chance.
+CRZ.wp={ak:{n:'AK-47',p:10000,ok:.85,cg:.778,gun:1},glock:{n:'9mm Glock',p:6500,ok:.767,cg:.723,gun:1},dag:{n:'Dagger',p:700,ok:.65,cg:.697},pipe:{n:'Pipe',p:450,ok:.45,cg:.64},rope:{n:'Rope',p:95,ok:.35,cg:.60}};
+CRZ.sup={p:1500,cut:.12};
+const crSupOn=k=>{const c=S&&S.cr;return !!(c&&c.sup&&c.supOn===1&&CRZ.wp[k]&&CRZ.wp[k].gun)};window.crSupOn=crSupOn;
+window.crWOk=k=>Math.max(0,CRZ.wp[k].ok-(crSupOn(k)?CRZ.sup.cut:0));window.crWCg=k=>Math.max(0,CRZ.wp[k].cg-(crSupOn(k)?CRZ.sup.cut:0));
+(()=>{const _ce=crEns;crEns=function(){const c=_ce.apply(this,arguments);try{if(c&&c.wp)c.wp=c.wp.map(k=>k=='rev'?'glock':k).filter(k=>CRZ.wp[k])}catch(e){}return c}})();
+// the kill uses the (suppressed) kill chance and the fixed caught chance
+(()=>{const _h=window.crHit;window.crHit=function(n,k,pl){const c=crEns(),w=CRZ.wp[k];if(!w)return _h.apply(this,arguments);const ok0=w.ok,e0=c.esc0,d0=w.det;w.ok=crWOk(k);c.esc0=0;w.det=crWCg(k)-1;try{return _h.apply(this,arguments)}finally{w.ok=ok0;c.esc0=e0;if(d0===undefined)delete w.det;else w.det=d0}}})();
+// dealership: weapon cards show both chances; the suppressor is for sale and can be switched on/off
+window.crSupBuy=function(){const c=crEns();if(c.sup||(S.cash||0)<CRZ.sup.p)return crPawnV();S.cash-=CRZ.sup.p;c.sup=1;c.supOn=0;save();crPawnV()};
+window.crSupT=function(){const c=crEns();c.supOn=c.supOn===1?0:1;save();crPawnV()};
+(()=>{const _p=window.crPawnV;window.crPawnV=function(){const r=_p.apply(this,arguments);try{const c=crEns();ui.querySelectorAll('.odds').forEach(x=>x.parentNode.removeChild(x));ui.querySelectorAll('.row span').forEach(sp=>{const k=Object.keys(CRZ.wp).find(k=>sp.textContent.startsWith(CRZ.wp[k].n));if(!k)return;const s=document.createElement('small');s.className='odds';s.style.color='#ffab91';s.innerHTML='<br>Kills '+(+(crWOk(k)*100).toFixed(1))+'% of the time · '+(+(crWCg(k)*100).toFixed(1))+'% chance you get caught'+(crSupOn(k)?' (suppressed)':'');sp.appendChild(s)});
+ const card=ui.querySelector('.card');if(card&&!ui.querySelector('#supc')){const d=document.createElement('div');d.id='supc';d.className='row';d.style.fontSize='16px';d.innerHTML=`<span>Suppressor<br><small>For the AK-47 and the 9mm Glock: −12 points to the kill chance and to the chance you get caught · $${CRZ.sup.p.toLocaleString()}${c.sup?' · owned':''}</small></span>${c.sup?`<button class=g onclick="crSupT()">${c.supOn===1?'On':'Off'}</button>`:`<button class=g onclick="crSupBuy()">Buy</button>`}`;card.appendChild(d)}}catch(e){}return r}})();
+(()=>{const _h=window.crHitPick2;window.crHitPick2=function(n,pl){const r=_h.apply(this,arguments);try{const host=crWlk()?document.getElementById('ov'):ui;host.querySelectorAll('.cl').forEach(cl=>{const k=Object.keys(CRZ.wp).find(k=>cl.textContent.startsWith(CRZ.wp[k].n));const sm=cl.querySelector('small');if(k&&sm)sm.textContent='Kills '+(+(crWOk(k)*100).toFixed(1))+'% of the time'+(crSupOn(k)?' · suppressed':'')})}catch(e){}return r}})();
