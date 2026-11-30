@@ -1231,3 +1231,6 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m264.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 # ---- swipe trail overlay (m265) ----
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m265.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- ratings Nov 30 2026 + Eric Rodney storyline (m266) ----
+h=h.replace('P[23].ovr=73;P[23].pw=99','P[23].ovr=74;P[23].pw=99')
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m266.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
