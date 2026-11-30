@@ -5,10 +5,10 @@
 // The Pot McGee Show, rips McCarthy, and Pittsburgh releases him no matter how he is playing. Mason Reindeer starts.
 // DJ Scones is released by Indianapolis at the same time (their best backup starts). Both become free agents.
 // Rodney's market: ~$1M, teams are wary (he isn't always on the board), never retired by the game.
-try{const set=(n,v)=>{const q=QBP.find(x=>x[0]===n);if(q)q[1]=v};set('Ham Luther',88);set('Miguel Penits II',78);set('Skylar Shook',81);set('DJ Scones',77);
+try{const set=(n,v)=>{const q=QBP.find(x=>x[0]===n);if(q)q[1]=v};set('Ham Luther',88);set('Miguel Penits II',78);set('Skylar Shook',81);set('DJ Scones',77);set('Eric Rodney',85);
  const sb=(n,v)=>{const q=QBB.find(x=>x[0]===n);if(q)q[1]=v};sb('Number Nine',79);sb('Mac Dadderson',(QBB.find(x=>x[0]==='Mac Dadderson')||[0,78])[1]+1);sb('Ferb Nandolorean',80);sb('Jacque Hilton III',74);
  if(!QBB.some(x=>x[0]==='Mason Reindeer'))QBB.push(['Mason Reindeer',74,31,5,2,0]);if(!QBB.some(x=>x[0]==='Andrew Keys'))QBB.push(['Andrew Keys',74,29,29,3,0]);
- RUPD.unshift({d:'Nov 30, 2026',L:[['Ham Luther','QB',89,88],['Number Nine','QB',77,79],['Jacque Hilton III','QB',73,74],['Miguel Penits II','QB',79,78],['Skylar Shook','QB',82,81],['DJ Scones','QB',79,77],['Ferb Nandolorean','QB',79,80],['Mac Dadderson','QB',78,79],['Andrew Keys','QB',73,74],['Mason Reindeer','QB',null,74]]})}catch(e){console.warn('rupd30',e)}
+ RUPD.unshift({d:'Nov 30, 2026',L:[['Ham Luther','QB',89,88],['Number Nine','QB',77,79],['Jacque Hilton III','QB',73,74],['Miguel Penits II','QB',79,78],['Skylar Shook','QB',82,81],['DJ Scones','QB',79,77],['Eric Rodney','QB',86,85],['Ferb Nandolorean','QB',79,80],['Mac Dadderson','QB',78,79],['Andrew Keys','QB',73,74],['Mason Reindeer','QB',null,74]]})}catch(e){console.warn('rupd30',e)}
 try{if(typeof PKC!='undefined')Object.assign(PKC,{'Mason Reindeer':['QB',3.5,1,'Backup, then Pittsburgh starter']})}catch(e){}
 const RD26={y:2026,wk:11};
 function rdTeam(code){const pi=TA.indexOf(code);if(pi<0)return null;let key=null,ti=-1;if(S.stage=='pro'&&S.T){ti=S.T.findIndex(t=>pIdx(t)===pi);if(ti>=0)key='h.'+ti}if(!key)key=(typeof add26Key=='function'?add26Key(S,pi):'p.'+pi);let L=null;try{L=S.ro&&S.ro[key]?S.ro[key]:rost(key)}catch(e){}return L?{L,ti,pi,key}:null}
@@ -47,3 +47,9 @@ const rdHide=f=>function(){const FA=(S&&S.ro&&S.ro.fa)||[],i=FA.findIndex(p=>p&&
 (()=>{const _h=hub;hub=function(){try{if(S&&S.rd26&&!S.rd26s&&S.stage=='pro'&&yrN()===2026){const k=wkKey();if(S.rd26m!==k){S.rd26m=k;const FA=lgFA(),i=FA.findIndex(p=>p&&p.n==='Eric Rodney');if(i>=0){const p=FA[i];
  let pick=null;lgTeams().forEach(T=>{if(T.i===0||pick)return;const st=T.L[0];if(!st||st.pos!=='QB')return;const need=st.inj?1:Math.max(0,(80-(st.ovr||70))/20);if(need>0&&Math.random()<.04*need+(st.inj?.05:0))pick=T});
  if(pick){FA.splice(i,1);lgCtNew(p,1,1,'fa');const sl=[25,24,23].find(j=>!pick.L[j]||pick.L[j].pos==='QB')||25;const old=pick.L[sl];if(old&&old.n){FA.push(Object.assign(old,{prev:pick.code}))}pick.L[sl]=p;lgTx({t:'sign',n:p.n,pos:'QB',ovr:p.ovr,age:p.age,from:'PIT',to:pick.code,d:'1 yr · $1M/yr',big:1})}}}}}catch(e){console.warn('rdSign',e)}return _h.apply(this,arguments)}})();
+// Tooth Nah (Tua) is released by Atlanta at the same point (after week 11 of 2026) and stays a free agent.
+// DJ Scones, cut by Indianapolis, signs with the Falcons and takes that roster spot. Saves that already had the Rodney story get this once.
+function rdMoves(){if(!S||!S.rd26||S.rdTua||S.name==='Tooth Nah')return;S.rdTua=1;try{const T=rdTeam('ATL');let k=T?T.L.findIndex(x=>x&&x.n==='Tooth Nah'):-1;if(rdRelease('Tooth Nah','ATL',null))gpWN('Atlanta releases Tooth Nah','n');
+ const FA=lgFA(),j=FA.findIndex(p=>p&&p.n==='DJ Scones');if(T&&j>=0&&S.name!=='DJ Scones'){const dj=FA.splice(j,1)[0];if(k<0||k===0)k=[23,24,25].find(i=>T.L[i]&&T.L[i].pos==='QB')||25;dj.prev='IND';lgCtNew(dj,1,1.5,'fa');T.L[k]=dj;lgTx({t:'sign',n:dj.n,pos:'QB',ovr:dj.ovr,age:dj.age,from:'IND',to:'ATL',d:'1 yr · $1.5M/yr'});gpWN('Atlanta signs DJ Scones','n')}}catch(e){console.warn('rdMoves',e)}save()}
+window.rdMoves=rdMoves;
+(()=>{const _g=rdGo;rdGo=function(){const r=_g.apply(this,arguments);try{rdMoves()}catch(e){}return r}})();
