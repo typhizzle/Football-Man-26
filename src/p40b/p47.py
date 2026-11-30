@@ -1237,3 +1237,5 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 # ---- GSPN headlines = your news, World = league (m267); prison cell block walk (m268) ----
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m267.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m268.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- prison v2 (m269) ----
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m269.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
