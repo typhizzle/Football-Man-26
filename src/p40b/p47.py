@@ -1202,7 +1202,8 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m255.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 h=h.replace('<meta charset="utf-8"><title>Football Man</title>','<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Football Man</title>',1)
-r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m256.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# Tyler 2026-11-30: m256 (pick by swipe direction) REMOVED — it threw to the farther man and overthrew the RB. Picking is the 91% build's again.
+# r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m256.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 # ---- difficulty (m257): the same formulas, scaled from one table; Pro = 1.0 everywhere ----
 r("mv(d,tx,ty,d.sp*(d.cbB&&!P.run?d.cbB:1)*","mv(d,tx,ty,d.sp*(P.run?1:dfCov(d))*(d.cbB&&!P.run?d.cbB:1)*")
 r("P.t>a.t0+.3+(100-d.cov)/250){tx=a.lx;ty=a.ly}","P.t>a.t0+(.3+(100-d.cov)/250)*DF().rx){tx=a.lx;ty=a.ly}")
