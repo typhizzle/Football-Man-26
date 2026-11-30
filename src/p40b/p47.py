@@ -1234,3 +1234,6 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 # ---- ratings Nov 30 2026 + Eric Rodney storyline (m266) ----
 h=h.replace('P[23].ovr=73;P[23].pw=99','P[23].ovr=74;P[23].pw=99')
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m266.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- GSPN headlines = your news, World = league (m267); prison cell block walk (m268) ----
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m267.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m268.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
