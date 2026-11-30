@@ -1239,3 +1239,5 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m268.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 # ---- prison v2 (m269) ----
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m269.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- prison v2.1: prisoner brawls, enemy plots, roll call line-up (m270) ----
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m270.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
