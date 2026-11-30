@@ -1227,3 +1227,7 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m262.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 # ---- weapons v3 + suppressor (m263) ----
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m263.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- swipe near the sideline / back of the end zone goes to the man, lands in the field (m264, gate swz1) ----
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m264.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- swipe trail overlay (m265) ----
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m265.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
