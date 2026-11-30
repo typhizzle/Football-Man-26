@@ -129,8 +129,8 @@ const PZTX={};function pzTex(kind,c1){const k=kind+c1;if(PZTX[k])return PZTX[k];
  const t=new T3.CanvasTexture(cv);t.wrapS=t.wrapT=T3.RepeatWrapping;return PZTX[k]=t}
 const PZMAT={};function pzMat(kind,c1,rx,ry){const k=kind+c1+rx+'_'+ry;if(PZMAT[k])return PZMAT[k];const t=pzTex(kind,c1).clone();t.needsUpdate=true;t.repeat.set(rx,ry);return PZMAT[k]=new T3.MeshLambertMaterial({map:t})}
 function pzBlock(w,h,d,mat,x,y,z,par){const m=new T3.Mesh(new T3.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=h>.4;m.receiveShadow=true;(par||PL).add(m);return m}
-const PZCW=4.4,PZCD=5,PZN=11;
-function pzCellBlock(p){const Z=p.pz,z0=-48,W=PZCW*PZN+1,x1=-W/2,x2=W/2,zb=z0-6,zc=zb+PZCD,zf=zb+12.5,H=4.6,O=[],hw=[],props=[],bar=0x23272b,metal=0x5f6b73;
+const PZCW=5.6,PZCD=6.5,PZN=11;
+function pzCellBlock(p){const Z=p.pz,z0=-48,W=PZCW*PZN+1,x1=-W/2,x2=W/2,zb=z0-7,zc=zb+PZCD,zf=zc+9,H=6.2,O=[],hw=[],props=[],bar=0x23272b,metal=0x5f6b73;
  scn.background=new T3.Color(0x1d2023);
  pzBlock(W,.08,zf-zb,pzMat('floor','#5d5f61',W/4,(zf-zb)/4),0,.0,(zb+zf)/2);
  bx(W,.02,.12,0xd6b000,0,.06,zc+1.1,PL);
@@ -143,9 +143,9 @@ function pzCellBlock(p){const Z=p.pz,z0=-48,W=PZCW*PZN+1,x1=-W/2,x2=W/2,zb=z0-6,
   wall(.5,PZCD,cl_,zb+PZCD/2,null,null,null,pzMat('block','#64615b',2,2));if(c===PZN-1)wall(.5,PZCD,cr,zb+PZCD/2,null,null,null,pzMat('block','#64615b',2,2));props.push([cl_-.3,cl_+.3,zb,zc+.1]);if(c===PZN-1)props.push([cr-.3,cr+.3,zb,zc+.1]);
   const lamp=new T3.Mesh(new T3.BoxGeometry(1,.05,.3),new T3.MeshBasicMaterial({color:0xfff7e6}));lamp.position.set(cx,H-.12,zb+2);PL.add(lamp);
   // front: frame, thick bars, crossbars, lock; door opening on the left (open in the day)
-  bx(PZCW-.5,.22,.22,bar,cx,H-.35,zc,PL);bx(PZCW-.5,.14,.14,bar,cx,.08,zc,PL);const dl=cl_+.3,dr=dl+1.35;
-  for(let b=dr+.2;b<cr-.35;b+=.36)bx(.11,H-.45,.11,bar,b,(H-.45)/2,zc,PL);[1.2,2.9].forEach(y=>bx(cr-.35-dr,.12,.12,bar,(dr+cr-.35)/2,y,zc,PL));bx(.18,H-.45,.18,bar,dr,(H-.45)/2,zc,PL);bx(.22,.32,.22,0x4a4f55,dr+.05,1.3,zc+.12,PL);
-  const dg=new T3.Group();dg.position.set(dl,0,zc+.08);dg.rotation.y=-1.35;PL.add(dg);for(let b=.15;b<1.3;b+=.36)bx(.1,H-.6,.1,bar,b,(H-.6)/2,0,dg);[1.2,2.9].forEach(y=>bx(1.3,.1,.1,bar,.65,y,0,dg));
+  bx(PZCW-.5,.22,.22,bar,cx,H-.35,zc,PL);bx(PZCW-.5,.14,.14,bar,cx,.08,zc,PL);const dl=cl_+.3,dr=dl+1.7;
+  for(let b=dr+.2;b<cr-.35;b+=.36)bx(.11,H-.45,.11,bar,b,(H-.45)/2,zc,PL);[1.2,3.4].forEach(y=>bx(cr-.35-dr,.12,.12,bar,(dr+cr-.35)/2,y,zc,PL));bx(.18,H-.45,.18,bar,dr,(H-.45)/2,zc,PL);bx(.22,.32,.22,0x4a4f55,dr+.05,1.3,zc+.12,PL);
+  const dg=new T3.Group();dg.position.set(dl,0,zc+.08);dg.rotation.y=-1.35;PL.add(dg);for(let b=.15;b<1.65;b+=.36)bx(.1,H-.6,.1,bar,b,(H-.6)/2,0,dg);[1.2,3.4].forEach(y=>bx(1.65,.1,.1,bar,.82,y,0,dg));
   props.push([dr-.1,cr,zc-.15,zc+.15]);
   // furniture: metal bunk + mattresses + pillow + blanket, toilet, sink, shelf + books, storage box, maybe a poster
   const bxp=cr-.85;[0.55,1.75].forEach((y,k)=>{bx(.95,.06,2.1,metal,bxp,y,zb+1.2,PL);bx(.9,.14,2.0,0x283593,bxp,y+.1,zb+1.2,PL);bx(.7,.12,.35,0xf5f5f5,bxp,y+.23,zb+.4+(k?(c%2?0:1.4):0),PL)});[[-.43,.2],[.43,.2],[-.43,2.2],[.43,2.2]].forEach(([dx,dz])=>bx(.06,2.1,.06,metal,bxp+dx,1.05,zb+dz,PL));
@@ -155,16 +155,16 @@ function pzCellBlock(p){const Z=p.pz,z0=-48,W=PZCW*PZN+1,x1=-W/2,x2=W/2,zb=z0-6,
   bx(1.1,.06,.3,0x6d4c41,cx-.1,2.55,zb+.18,PL);for(let k=0;k<((occ&&occ.books)||2);k++)bx(.1,.28,.22,[0xc62828,0x1565c0,0x2e7d32,0xf9a825][k%4],cx-.5+k*.15,2.72,zb+.18,PL);
   bx(.7,.45,.45,parseInt(((occ&&occ.bx)||'#6d6d6d').slice(1),16),cl_+.85,.23,zb+2.6,PL);props.push([cl_+.45,cl_+1.25,zb+2.35,zb+2.85]);
   if((occ&&occ.poster)||mine){const pc=document.createElement('canvas');pc.width=64;pc.height=96;const g2=pc.getContext('2d');g2.fillStyle=mine?'#1b5e20':['#b71c1c','#0d47a1','#4a148c'][c%3];g2.fillRect(0,0,64,96);g2.fillStyle='#fff';g2.font='bold 14px sans-serif';g2.fillText(mine?'🏈':'★',22,52);const pm=new T3.Mesh(new T3.PlaneGeometry(.6,.9),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(pc)}));pm.position.set(cx+.6,2.2,zb+.02);PL.add(pm)}
-  if(mine){O.push({k:'pzbox',n:'Your storage box',x:cl_+.85,z:zb+3.3});O.push({k:'pzbunk',n:'Your bunk',x:bxp-.9,z:zb+1.6});const s=lbl('YOUR CELL','#ffe082');s.position.set(cx,H-.05,zc+.25);s.scale.set(1.8,.45,1);PL.add(s);bx(PZCW-.6,.02,.18,0xffd600,cx,.07,zc+.45,PL)}
+  if(mine){O.push({k:'pzbox',n:'Your storage box',x:cl_+.85,z:zb+3.5});O.push({k:'pzbunk',n:'Your bunk',x:bxp-.9,z:zb+1.6});const s=lbl('YOUR CELL','#ffe082');s.position.set(cx,H-.05,zc+.25);s.scale.set(1.8,.45,1);PL.add(s);bx(PZCW-.6,.02,.18,0xffd600,cx,.07,zc+.45,PL)}
  }
  // the camera: mounted high at the right end, sweeping the hallway, cone shown on the floor
  const camX=x2-1,camZ=zf-.6;bx(.5,.35,.6,0xdddddd,camX,H-.4,camZ,PL);bx(.25,.25,.3,0x222222,camX-.15,H-.45,camZ-.35,PL);const cone=new T3.Group(),cm_=new T3.Mesh(new T3.CircleGeometry(15,24,-.38,.76),new T3.MeshBasicMaterial({color:0xff1744,transparent:true,opacity:.13,depthWrite:false,side:T3.DoubleSide}));cm_.rotation.x=-Math.PI/2;cone.add(cm_);cone.position.set(camX,.09,camZ);PL.add(cone);PZCAM={x:camX,z:camZ,r:15,half:.38,cone};
- return{O,hw,props,bd:[x1+.4,x2-.4,zb+.35,zf-.4],start:[x1+.5+PZCW*.5-.4,zb+3.4],x1,x2,zb,zc,zf}}
+ return{O,hw,props,bd:[x1+.4,x2-.4,zb+.35,zf-.4],start:[x1+.5+PZCW*.5-.4,zb+4.2],x1,x2,zb,zc,zf}}
 window.pzCellBlock=pzCellBlock;
 // people in the room
 function pzPeople(B,p){const Z=p.pz,O=B.O,mk=(j,ap,x,z,ry,lb,col)=>{const m=mk3(j,1.2,0,null,ap,1);m.position.set(x,0,z);m.rotation.y=ry||0;PL.add(m);if(lb){const s=lbl(lb,col);s.position.set(0,3.3,0);s.scale.set(2.6,.65,1);m.add(s)}return m},cx=c=>B.x1+.5+PZCW*(c+.5);
- Z.im.forEach((x,i)=>{if(x.dead)return;const out=x.out,px=out?B.x1+3+((i*5.3)%(B.x2-B.x1-6)):cx(x.cell)-.4,pz_=out?B.zc+2+(i%3)*1.3:B.zb+3.2,m=mk({c1:'#ff8c1a',c2:'#ff8c1a',d:0,pc:'#ff8c1a'},pzLook(x.n),px,pz_,out?Math.PI*((i%4)/2):0,x.n.split(' ')[0]);O.push({k:'pzinm',n:x.n,ix:i,x:px,z:pz_,m,pzw:out?{wait:Math.random()*4}:null})});
- Z.gd.forEach((g,i)=>{const gx=B.x1+8+i*18,gz=B.zc+4.2,m=mk({c1:'#3d5a80',c2:'#cfd8dc',d:0,pc:'#1b263b'},pzLook(g.n),gx,gz,Math.PI,g.n);bx(.62,.14,.62,0x0d1b2a,0,2.72,0,m);O.push({k:'pzgrd',n:g.n,ix:i,x:gx,z:gz,m,pat:{dir:i?-1:1}})});
+ Z.im.forEach((x,i)=>{if(x.dead)return;const out=x.out,px=out?B.x1+3+((i*5.3)%(B.x2-B.x1-6)):cx(x.cell)-.4,pz_=out?B.zc+2.2+(i%3)*1.8:B.zb+4.2,m=mk({c1:'#ff8c1a',c2:'#ff8c1a',d:0,pc:'#ff8c1a'},pzLook(x.n),px,pz_,out?Math.PI*((i%4)/2):0,x.n.split(' ')[0]);O.push({k:'pzinm',n:x.n,ix:i,x:px,z:pz_,m,pzw:out?{wait:Math.random()*4}:null})});
+ Z.gd.forEach((g,i)=>{const gx=B.x1+8+i*22,gz=B.zc+5,m=mk({c1:'#3d5a80',c2:'#cfd8dc',d:0,pc:'#1b263b'},pzLook(g.n),gx,gz,Math.PI,g.n);bx(.62,.14,.62,0x0d1b2a,0,2.72,0,m);O.push({k:'pzgrd',n:g.n,ix:i,x:gx,z:gz,m,pat:{dir:i?-1:1}})});
  O.push({k:'pzexit',n:'Cell block door',x:0,z:B.zf-.8})}
 PZROOMS.cell.build=function(p){const B=pzCellBlock(p);pzPeople(B,p);LR_B=B;return B};
 let LR_B=null;
