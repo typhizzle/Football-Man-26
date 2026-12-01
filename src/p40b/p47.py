@@ -1247,3 +1247,5 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m272.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 # ---- overtime v3: one set of rules for pro / college / high school (m273) ----
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m273.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- PLM: nobody is ever on two rosters (m274) ----
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m274.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
