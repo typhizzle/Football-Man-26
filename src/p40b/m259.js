@@ -11,7 +11,7 @@ Object.assign(CRZ,{pot:[0,9,14,19,24,29],saleCop:0,dlvMin:40000,dlvMax:70000,pxD
 CRZ.off.theft={n:'Theft',lo:0,hi:12,minor:1};CRZ.off.gtheft={n:'Grand theft',lo:6,hi:36};
 const CRG={b1:{n:'Basic Bong',p:65,t:'bong',d:'Clear plastic. It works.',c:'#4fc3f7'},b2:{n:'Standard Bong',p:350,t:'bong',d:'Thick green glass beaker.',c:'#66bb6a'},b3:{n:'Premium Bong',p:500,t:'bong',d:'Purple glass with a percolator.',c:'#ab47bc'},b4:{n:'Luxury Bong',p:1500,t:'bong',d:'Black glass, gold rings, gold mouthpiece.',c:'#212121'},b5:{n:'Ultimate Luxury Bong',p:15000,t:'bong',d:'Solid gold. Diamond-studded crystal chamber. Ridiculous.',c:'#ffd54f'},
  pipe:{n:'Silicone Pipe',p:30,t:'pipe',d:'Bendy, unbreakable, bright teal.',c:'#26c6da'},jt:{n:'Joint',p:5,pk:5,t:'cons',d:'Pack of 5 rolling papers. Each joint uses 0.5g.',c:'#fafafa',g:.5},rl:{n:'Rillo',p:10,pk:5,t:'cons',d:'Pack of 5 cigarillo wraps. Each rillo uses 1g.',c:'#8d6e63',g:1}};
-window.CRG=CRG;const CRG_G={bong:.25,pipe:.25};
+window.CRG=CRG;const CRG_G={bong:.5,pipe:.5};
 const crPot=q=>CRZ.pot[q];window.crPot=crPot;
 // ---------- one inventory ----------
 (()=>{const _ce=crEns;crEns=function(){const c=_ce.apply(this,arguments);if(!c)return c;if(!c.wd){c.wd=[0,0,0,0,0,0];c.wcb=[0,0,0,0,0,0];const I=c.inv||{},B=c.cb||{};for(let q=1;q<=5;q++){const a=(I.p&&I.p[q])||0,b=(I.w&&I.w[q])||0;c.wd[q]=a+b;c.wcb[q]=a+b>0?((a*((B.p&&B.p[q])||0))+(b*((B.w&&B.w[q])||0)))/(a+b):0}c.wst={buy:[0,0,0,0,0,0],use:[0,0,0,0,0,0],sold:[0,0,0,0,0,0]};c.inv={p:[0,0,0,0,0,0],w:[0,0,0,0,0,0]};c.cb={p:[0,0,0,0,0,0],w:[0,0,0,0,0,0]}}
@@ -124,7 +124,7 @@ window.crHomeBack=function(){ovHide()};
 function crHighWord(q){return ['','Mild buzz','Light high','Solid high','Strong high','Very strong high'][q]}
 window.crSmoke=function(){const c=crEns(),q=CRSMK.q,e=CRSMK.e;if(!q||!crEqOk(c,e))return crSmokeMenu();const G=CRG[e],need=G.g||CRG_G[G.t];if(c.wd[q]+1e-9<need)return crSmokeMenu();
  c.wd[q]=+(c.wd[q]-need).toFixed(2);c.wst.use[q]+=need;if(G.t=='cons')c.gear[e]--;c.gsel=G.t=='cons'?c.gsel:e;c.smk=(c.smk||0)+1;save();
- const done=()=>{crHighAdd(q);save()};if(LR&&LR.home&&LR.pm){crHomeBack();crSmoke3D(e,done)}else crSmoke2D(e,q,done)};
+ const done=()=>{crHighAdd(q,need);save()};if(LR&&LR.home&&LR.pm){crHomeBack();crSmoke3D(e,done)}else crSmoke2D(e,q,done)};
 // 2D: a little scene with the right gear in hand and smoke rising
 function crSmoke2D(e,q,done){const G=CRG[e];ovShow(`<style>@keyframes crpuff{0%{transform:translate(0,0) scale(.4);opacity:.0}15%{opacity:.85}100%{transform:translate(var(--dx),-120px) scale(2.4);opacity:0}}@keyframes crhand{0%,100%{transform:translateY(18px) rotate(${G.t=='bong'?0:-10}deg)}35%,60%{transform:translateY(0) rotate(0)}}@keyframes crglow{0%,30%,70%,100%{fill:#ff7043}40%,60%{fill:#ffeb3b}}.crp{position:absolute;left:150px;top:70px;width:26px;height:26px;border-radius:50%;background:radial-gradient(#fff,#fff0 70%);animation:crpuff 2.6s ease-out infinite}</style>
  <div style="position:relative;width:260px;height:190px;margin:0 auto;overflow:hidden"><svg viewBox="0 0 260 190" width="260" height="190" style="position:absolute;inset:0"><circle cx="110" cy="80" r="46" fill="#d7a77a" stroke="#000" stroke-width="3"/><ellipse cx="96" cy="72" rx="6" ry="4" fill="#222"/><ellipse cx="124" cy="72" rx="6" ry="4" fill="#222"/><path d="M118 100q16 -2 22 4" stroke="#7a2e2e" stroke-width="4" fill="none"/><rect x="70" y="124" width="80" height="70" rx="18" fill="${hexOf((S.T&&S.T[0]&&S.T[0].c1)||'#335')}" stroke="#000" stroke-width="3"/></svg>
@@ -227,7 +227,8 @@ let CRNEWV='on',CRPEND=0;
 CRZ.potBand=[null,[10,30],[31,50],[51,70],[71,84],[85,100]];CRZ.lvPerPot=.755;CRZ.hiDur=[0,30,45,60];CRZ.hiRise=4;CRZ.hiFadeMin=3;
 const crRollPot=q=>{const b=CRZ.potBand[q];return b[0]+Math.floor(Math.random()*(b[1]-b[0]+1))};window.crRollPot=crRollPot;
 const crHiDur=n=>CRZ.hiDur[Math.min(3,Math.max(1,n))]*60000;window.crHiDur=crHiDur;
-crHighAdd=function(q){const c=crEns(),pot=crRollPot(q);let h=c.high;if(!h||h.v!==2)h=c.high={v:2,n:0,lv:0,cur:0,act:0,last:Date.now(),q};h.n++;h.dur=crHiDur(h.n);h.lv=Math.min(100,h.lv+pot*CRZ.lvPerPot);h.pot=pot;h.q=Math.max(h.q||0,q);(c.hiN=(c.hiN||0)+1);CRZ.lastPot=pot;crToast('💨 Potency '+pot+' · HIGH LEVEL heading to '+Math.round(h.lv)+'%');save();return pot};
+CRZ.gramF=g=>g>=1?1:g>=.5?.6:.6*g/.5;   // Tyler 2026-12-01: a 1 g rillo of Ultra Bowl OG = 64%+, a 1/2 g joint/bong/pipe hit = about 40-45%
+crHighAdd=function(q,gr){const c=crEns(),pot=crRollPot(q);let h=c.high;if(!h||h.v!==2)h=c.high={v:2,n:0,lv:0,cur:0,act:0,last:Date.now(),q};h.n++;h.dur=crHiDur(h.n);h.lv=Math.min(100,h.lv+pot*CRZ.lvPerPot*CRZ.gramF(gr==null?1:gr));h.pot=pot;h.q=Math.max(h.q||0,q);(c.hiN=(c.hiN||0)+1);CRZ.lastPot=pot;crToast('💨 Potency '+pot+' · HIGH LEVEL heading to '+Math.round(h.lv)+'%');save();return pot};
 window.crHighAdd=crHighAdd;
 function crHiFade(h){const rem=h.dur-h.act,win=Math.max(CRZ.hiFadeMin*60000,h.dur*.2);return rem>=win?1:Math.max(0,rem/win)}
 crHigh=function(){try{const h=S&&S.cr&&S.cr.high;if(!h||h.v!==2)return 0;return Math.max(0,Math.min(100,h.cur*crHiFade(h)))/100}catch(e){return 0}};window.crHigh=crHigh;

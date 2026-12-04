@@ -64,8 +64,10 @@ window.pzInspect=pzInspect;
 const pzRT=x=>x.rel>=4?'🤝 Friend':x.rel<=-4?'😠 Enemy':x.rel>=2?'Friendly':x.rel<=-2?'Cold':'Stranger';
 pzTalk=function(i,msg){const p=pzEns(),x=p.pz.im[i];if(!x)return ovHide();const fr=x.rel>=4;
  talk('mate',x.n,msg||crPick(x.rel<=-4?['What do you want?','Walk away.','You got some nerve coming over here.']:fr?['My guy! What is good?','You good in here? Anybody bothering you?','Yo, saved you a seat at chow.']:x.per==='quiet'?['…','Hm.']:x.per==='aggressive'?['You lost?','What you looking at?']:['You new?','Yeah?','What?']),x.rel<=-4?'angry':fr?'happy':'smug',
- [['💬 Talk',`pzDo(${i},'talk')`],['🤝 Be friendly',`pzDo(${i},'friend')`],['😤 Become enemies',`pzDo(${i},'enemy')`],['👊 Fight',`pzFightGo(${i})`],['🚨 Crime',`pzCrime(${i})`],...(fr?[['🙏 Ask for help',`pzAsk(${i})`]]:[]),['What are you in for?',`pzDo(${i},'why')`],['⏳ How long is your sentence?',`pzDo(${i},'sent')`],['Walk away','ovHide()']],pzRT(x)+' · '+x.per)};
+ [['💬 Talk',`pzTalkM(${i})`],['👊 Fight',`pzFightGo(${i})`],['🚨 Crime',`pzCrime(${i})`],...(fr?[['🙏 Ask for help',`pzAsk(${i})`]]:[]),['What are you in for?',`pzDo(${i},'why')`],['⏳ How long is your sentence?',`pzDo(${i},'sent')`],['Walk away','ovHide()']],pzRT(x)+' · '+x.per)};
 window.pzTalk=pzTalk;
+// Tyler 2026-12-04: friendly / enemies live inside Talk
+window.pzTalkM=function(i){const x=pzEns().pz.im[i];if(!x)return ovHide();talk('mate',x.n,'What do you want to say?','smug',[['🗣 Chat',`pzDo(${i},'talk')`],['🤝 Be friendly',`pzDo(${i},'friend')`],['😤 Become enemies',`pzDo(${i},'enemy')`],['Back',`pzTalk(${i})`]],pzRT(x))};
 pzDo=function(i,a){const p=pzEns(),x=p.pz.im[i],P=PZP[x.per],w=x.w;let say='',d=0;
  if(a==='why'){say='I got '+x.yrs+' year'+(x.yrs>1?'s':'')+' for '+x.cr+'. '+(w>.2?'Long story.':'Mind your business.')}
  else if(a==='sent'){const left=pzLeft(x);say=w<-.5&&x.rel<2?'Why you need to know?':'They gave me '+x.yrs+' year'+(x.yrs>1?'s':'')+'. '+(left<=7?'This is my last week. '+left+' day'+(left===1?'':'s')+' left.':'I got '+pzDur(left)+' left.')+(left<=7&&x.rel>=4?' I will hit you up when you get out.':'')}

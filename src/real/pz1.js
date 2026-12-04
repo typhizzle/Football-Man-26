@@ -8,7 +8,7 @@ const r=await pg.evaluate(j=>{const o={f:[]};const F=(c,m)=>{if(!c)o.f.push(m)};
  const nice=p.im.findIndex(x=>x.w>.4),mean=p.im.findIndex(x=>x.w<-.4);o.ws=p.im.map(x=>x.w);
  if(nice>=0){for(let k=0;k<6;k++)pzDo(nice,'friend');o.niceRel=p.im[nice].rel}
  const t=p.im.findIndex((x,i)=>i!==nice);for(let k=0;k<3;k++)pzDo(t,'enemy');o.trashRel=p.im[t].rel;F(p.im[t].rel<=-4,'trash talk did not make an enemy');
- pzTalk(0);F(/Become enemies/.test(ov.innerHTML)&&/Be friendly/.test(ov.innerHTML)&&/Fight/.test(ov.innerHTML)&&/Crime/.test(ov.innerHTML),'talk options');ovHide();
+ pzTalk(0);F(/💬 Talk/.test(ov.innerHTML)&&/Fight/.test(ov.innerHTML)&&/Crime/.test(ov.innerHTML),'talk options');{const m_=ov.innerHTML.match(/pzTalkM\((\d+)\)/);if(m_){pzTalkM(+m_[1])}F(/Be friendly/.test(ov.innerHTML)&&/Become enemies/.test(ov.innerHTML)&&/Chat/.test(ov.innerHTML),'friendly / enemies inside Talk')};ovHide();
  lrAct(LR.O.find(x=>x.k==='pzinm'));F(/Talk/.test(ov.innerHTML),'inmate talk via walk');ovHide();
  }catch(e){o.err=e.message+' '+(e.stack||'').slice(0,300)}return o},j);
 const ok=!r.err&&!r.f.length;console.log(JSON.stringify({ok,...r}));await b.close();process.exit(ok?0:1)})();

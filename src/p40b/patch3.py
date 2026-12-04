@@ -1,5 +1,6 @@
 import re
-P='/mnt/user-data/outputs/football-man.html'
+import os
+P=os.environ.get('OUTP','/mnt/user-data/outputs/football-man.html')
 h=open('/home/claude/p40b/v40pub.html').read()
 def r(a,b,n=1):
     global h
@@ -104,11 +105,11 @@ exec(open('/home/claude/p40b/p45.py').read())
 exec(open('/home/claude/p40b/p46.py').read())
 exec(open('/home/claude/p40b/p47.py').read())
 open(P,'w').write(h)
-m=re.search(r'<script>\n(.*)</script>',h,re.S);open('/home/claude/game.js','w').write(m.group(1))
+m=re.search(r'<script>\n(.*)</script>',h,re.S);open(os.environ.get('OUTJS','/home/claude/game.js'),'w').write(m.group(1))
 # A syntax error here ships a game that does not start at all, so the build refuses to
 # finish until node can parse the script.
 import subprocess as _sp
-_chk=_sp.run(['node','-e','const fs=require("fs");try{new Function(fs.readFileSync("/home/claude/game.js","utf8"));console.log("SYNTAX_OK")}catch(e){console.log("SYNTAX_FAIL "+e.message);process.exit(1)}'],capture_output=True,text=True)
+_chk=_sp.run(['node','-e','const fs=require("fs");try{new Function(fs.readFileSync("'+os.environ.get('OUTJS','/home/claude/game.js')+'","utf8"));console.log("SYNTAX_OK")}catch(e){console.log("SYNTAX_FAIL "+e.message);process.exit(1)}'],capture_output=True,text=True)
 if 'SYNTAX_OK' not in _chk.stdout:
     raise SystemExit('BUILD REFUSED - '+(_chk.stdout+_chk.stderr).strip())
 print('ok',len(h),'| syntax checked')

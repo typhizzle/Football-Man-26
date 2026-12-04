@@ -1195,7 +1195,7 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m250.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m251.js').replace('__BLOB__',open('/home/claude/p40b/camfix.json').read())+"addEventListener('resize',resize);addEventListener('orientationchange'")
-h=h.replace("V 0.0.1.0011","V 0.0.2.0000")  # Tyler 2026-11-29: stays 0.0.2.0000 until he says change
+h=h.replace("V 0.0.1.0011","V 0.0.2.0001")  # Tyler 2026-12-04: bug fixes = 0.0.2.0001
 
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m253.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m254.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
@@ -1249,3 +1249,21 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m273.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 # ---- PLM: nobody is ever on two rosters (m274) ----
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m274.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- contracts: QB max 65->90, RB 35->65 by calendar, length by age (m275) ----
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m275.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# ---- running back mode stage 1 (m276) + the few source edits it needs ----
+#r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m276.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("const cu=P.car===q?((P.call.t=='run'&&!P.handed)?null:q):null;\nif(cu){const l=Math.hypot(inp.x,inp.y);","const cu=(window.rbOn&&rbOn())?rbCU(P):(P.car===q?((P.call.t=='run'&&!P.handed)?null:q):null);\nif(cu&&cu.me){if(rbMove(cu,dt))return}else if(cu){const l=Math.hypot(inp.x,inp.y);")
+r("P.wr.forEach(w=>{if(w===P.car)return;let tx,ty,sp=w.sp;","P.wr.forEach(w=>{if(w===P.car||(w.me&&w.uc))return;let tx,ty,sp=w.sp;")
+r("const c=P.car;if(c&&c!==q){let ax=0,ay=1.3;","const c=P.car;if(c&&c!==q&&!c.me){let ax=0,ay=1.3;")
+r("const qq=P&&P.qb,qx=qq?qq.x-26.5:0;","const qq=P&&((window.rbOn&&rbOn())?P.rb:P.qb),qx=qq?qq.x-26.5:0;")
+r("sline=s=>`${s.cmp}/${s.att}","sline=s=>(window.rbSline&&window.rbCareer&&rbCareer())?rbSline(s):`${s.cmp}/${s.att}")
+r("gsc=(st,w)=>{const at=","gsc=(st,w)=>{if(window.rbGsc&&window.rbCareer&&rbCareer())return rbGsc(st,w);const at=")
+#r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m277.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("if(a=='h.0')L[0]={n:S.name,pos:'QB',num:+S.num,ovr:qo(S.q),qp:1};","if(a=='h.0')L[0]={n:S.name,pos:(S.q&&S.q.rb)?'RB':'QB',num:+S.num,ovr:qo(S.q),qp:1};")
+r("mine=q&&!g.sw&&!g.injW&&!pbo_;","mine=(window.rbOn&&rbOn())?!!o.me:(q&&!g.sw&&!g.injW&&!pbo_);")
+# ---- 0.0.2.0001 fixes: watched drive stops at 0:00, prison talk button steady (m278) ----
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m278.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("(g.sw?[]:P.wr).forEach(w=>{if(w===P.car)return;const sp=Math.min","(g.sw||(window.rbOn&&rbOn())?[]:P.wr).forEach(w=>{if(w===P.car)return;const sp=Math.min")
+r("if(!g.sw)ring(pj(P.qb.x,P.qb.y),'#ff6a1f');","if(!g.sw){const me_=(window.rbOn&&rbOn())?P.rb:P.qb;ring(pj(me_.x,me_.y),'#ff6a1f')}")
+#r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m279.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
