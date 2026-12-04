@@ -150,7 +150,7 @@ function hub(){try{lkFloor();cheerFix();pkRen()}catch(e){}relTick();try{spWeek()
 dv=[0,1,2,3,4].sort((a,b)=>T[b].w-T[a].w||T[b].ovr-T[a].ovr),
 nx=e.t=='comp'?'QB competition vs '+S.bu.n:e.t=='bench'?'Benched: '+S.bu.n+' starts vs '+T[e.o].n:e.t=='bye'?'Bye week':e.t=='reg'?`Week ${S.wk+1} vs ${T[e.o].n} (team rating ${T[e.o].ovr})${rvTag(e.o)}`:e.t=='po'?`Playoffs · ${rn[S.po.r]} vs ${T[e.o].n}${rvTag(e.o)}`:'Season complete';
 const N={acc:'Accuracy',pow:'Throw power',awr:'Awareness',mob:'Speed',sec:'Carrying',trk:'Truck'};
-ui.style.display='block';HM='';ui.innerHTML=`<div><div class=sp></div><h2>${S.name} #${S.num} · QB ${qo(Q)}</h2><div style="font-weight:700;color:#7bed9f;margin:-4px 0 4px">💵 $${(S.cash||0).toLocaleString()}</div>${relTop()}<p><small>${m.n} · Year ${Math.min(S.yr||1,4)} of 4 · ${S.stars}★ prospect · ${S.home?'from '+S.home+', '+S.hst+' · ':''}${S.arch||'QB'}${potTxt()} · throws ${(S.hand||'Right').toLowerCase()} · team rating ${m.ovr}</small></p>
+ui.style.display='block';HM='';ui.innerHTML=`<div><div class=sp></div><h2>${S.name} #${S.num} · ${(Q&&Q.rb)?'RB':'QB'} ${qo(Q)}</h2><div style="font-weight:700;color:#7bed9f;margin:-4px 0 4px">💵 $${(S.cash||0).toLocaleString()}</div>${relTop()}<p><small>${m.n} · Year ${Math.min(S.yr||1,4)} of 4 · ${S.stars}★ prospect · ${S.home?'from '+S.home+', '+S.hst+' · ':''}${S.arch||'QB'}${potTxt()} · throws ${(S.hand||'Right').toLowerCase()} · team rating ${m.ovr}</small></p>
 <div class=card>${HM2?`<p><b>${HM2}</b></p>`:''}<p>Coach grade: <b>${S.gs.length?gl(avg(S.gs)):'-'}</b> <small>· Fans ${fans(S.pop||40).toLocaleString()} · Coach trust ${S.trust||50}</small> ${S.bench?'<small>BENCHED · backup '+S.bu.n+' ('+S.bu.ovr+')</small>':S.gs.length>=3&&avg(S.gs.slice(-3))<55?'<small>⚠ benching risk (D or below)</small>':''}</p><b>${nx}</b>${e.t=='sum'?sumHtml():''}<br><button onclick=play()>${e.t=='comp'?'Play scrimmage':e.t=='bench'?'Watch from the bench':e.t=='bye'?'Skip bye week':e.t=='sum'?(S.yr<4?'Start year '+(S.yr+1):'Finish high school'):injOut()&&e.t!='bye'&&e.t!='sum'&&e.t!='comp'?'🚑 Sim game (you are hurt)':gsOk()?gsLbl():'Play game'}</button>${e.t!='bye'&&e.t!='sum'&&e.t!='comp'?injWB():''}${(e.t=='reg'||e.t=='po')&&!injOut()?'<button class=g onclick=simUser()>Sim this game</button>':''}</div>
 ${offTop()}${gsH()}${lrInfo()}${myCard()}${bracket()}${leaders()}<div class=card><b>Training points: ${S.pts} · Cash: $${S.cash.toLocaleString()}</b> <small>${tc()?tc()+' points = +1 rating':'You are at your ceiling'}. Earned from games.</small>${hundInfo()}${Object.keys(N).map(k=>`<div class=row><span>${N[k]}</span><b>${Q[k]}</b>${Q[k]>=qCap(k)?'<small>MAX</small>':`<button class=g onclick="up('${k}')">+1${typeof upCostTxt=='function'?upCostTxt(k):''}</button>`}</div>`).join('')}</div>
 <div class=card><b>Division</b> <small>top 2 reach the 16-team playoffs</small>${dv.map(i=>`<div class=row><span>${i==0?'▶ ':''}${T[i].n}</span><b>${T[i].w}-${T[i].l}</b></div>`).join('')}</div>
@@ -285,8 +285,8 @@ S.T.forEach((t,i)=>{const pi=pIdx(t),W=t.w;rost('h.'+i).forEach((x,k)=>{if(i==0&
 const c={n:x.n,a:abbr(x.n),tm:TA[pi]||tAb(t),pos:x.pos,pi,k};let off=0,mv=0,df=0,ln='';
 if(v&&g=='q'){off=v[0]/25+v[1]*4-v[2]*2;mv=off+W*5;ln=`${v[0]} yds, ${v[1]} TD, ${v[2]} INT`+(v[4]?` · ${v[4]} rush yds${v[5]?', '+v[5]+' rush TD':''}`:'')}else if(v&&g=='r'){const _ty=v[0]+(v[2]||0),_td=v[1]+(v[3]||0);off=_ty/12+_td*6;mv=_ty/14+_td*5+W*3-12;ln=`${v[0]} rush yds, ${v[1]} TD`+(v[2]?` · ${v[2]} rec yds${v[3]?', '+v[3]+' TD':''} · ${v[0]+v[2]} total yds`:'')}else if(v&&g=='w'){off=v[0]/12+v[1]*6;mv=v[0]/18+v[1]*5+W*2-28;ln=`${v[0]} rec yds, ${v[1]} TD`}else if(g=='d'||x.pos=='CB'||x.pos=='S'){df=(v?v[0]*(g=='b'?15:9):0)+x.ovr*.6+W+R()*6-(g=='d'?0:8);ln=v?(g=='b'?`${v[0]} INT, ${v[1]} tackles`:`${v[0]} sacks`):`${x.ovr} OVR`}
 if(mv)C.MVP.push({...c,s:mv,ln});if(off)C.OPOY.push({...c,s:off,ln});if(df)C.DPOY.push({...c,s:df,ln});if(rk&&off)C.OROY.push({...c,s:off,ln});if(rk&&df)C.DROY.push({...c,s:df,ln});if(i===ch&&(off||df))SB.push({...c,s:(off||df/3)+(g=='q'?40:0)+R()*15,ln})})});
-const us=S.ssr&&S.ssrk==='pro'+S.py?S.ssr:Z(),uo=us.g?us.yds/25+us.td*4-us.int*2:0,me={n:S.name,a:abbr(S.name),tm:tAb(S.T[0]),pos:'QB',me:1,ln:`${us.yds} yds, ${us.td} TD, ${us.int} INT`+(us.ry?` · ${us.ry} rush yds${us.rtd?', '+us.rtd+' rush TD':''}`:'')};
-if(us.g){C.MVP.push({...me,s:uo+S.T[0].w*5});C.OPOY.push({...me,s:uo});if(S.py==1)C.OROY.push({...me,s:uo})}if(ch===0&&us.g)SB.push({...me,s:uo+40});C.SBMVP=SB;
+const us=S.ssr&&S.ssrk==='pro'+S.py?S.ssr:Z(),rbU=!!(window.rbCareer&&rbCareer()),uo=us.g?(rbU?((us.ry||0)+(us.recy||0))/12+((us.rtd||0)+(us.rectd||0))*6:us.yds/25+us.td*4-us.int*2):0,me={n:S.name,a:abbr(S.name),tm:tAb(S.T[0]),pos:rbU?'RB':'QB',me:1,ln:rbU?`${us.ry||0} rush yds, ${us.rtd||0} TD · ${us.recy||0} rec yds${us.rectd?', '+us.rectd+' TD':''} · ${(us.ry||0)+(us.recy||0)} total yds`:`${us.yds} yds, ${us.td} TD, ${us.int} INT`+(us.ry?` · ${us.ry} rush yds${us.rtd?', '+us.rtd+' rush TD':''}`:'')};
+if(us.g){C.MVP.push({...me,s:rbU?((us.ry||0)+(us.recy||0))/14+((us.rtd||0)+(us.rectd||0))*5+S.T[0].w*3-12:uo+S.T[0].w*5});C.OPOY.push({...me,s:uo});if(S.py==1)C.OROY.push({...me,s:uo})}if(ch===0&&us.g)SB.push({...me,s:uo+(rbU?0:40)});C.SBMVP=SB;
 const out={yr,w:{},c:{}};for(const a in C){const L=C[a].sort((p,q)=>q.s-p.s).slice(0,6);out.c[a]=L;const mine=AWU[a]&&uaw.includes(AWN[a]=='Offensive Rookie of the Year'?'Offensive Rookie of the Year':AWN[a]);let w=mine?L.find(z=>z.me)||{...me}:L.find(z=>!z.me&&!(a=='OPOY'&&out.w.MVP&&z.n==out.w.MVP.n));if(!w)continue;out.w[a]=w;if(!w.me)lawBump(w,a,1)}
 if(ch!=null){S.T[ch]&&rost('h.'+ch).forEach((x,k)=>{if(ch===0&&k==0)return;x.aw=x.aw||{};x.aw.r=(x.aw.r||0)+1;recTry('pro','ring',2,x.aw.r,abbr(x.n),0,'thru '+yr)})}
 (S.law=S.law||{})[S.py]=out;const L=lgcy();[['ring',L.rings],['sbm',L.sbm],['mvp',L.mvp],['opoy',L.parts[3][1]]].forEach(([c,v])=>recTry('pro',c,2,v,abbr(S.name),1,recSpan('pro')));recMsg()}
@@ -938,7 +938,7 @@ function nextYr(){if(S.yr>4)return gradGo('hs',endC);injClear();famYearAll();S.t
 S.T.forEach(t=>{t.w=t.l=0;t.ovr=cl(t.ovr+ri(-4,4),42,92)});{const f=gf();for(const k in S.q)S.q[k]=cl(S.q[k]+Math.round((ri(0,2)+(S.stars>3?1:0)+(td>20?1:0))*f),30,99)}save();hub()}
 /* ---------- college career ---------- */
 const csc=i=>{const t=S.T[i];return (t.w-t.l*1.4)*10+t.ovr*.45+((S.cch||[]).includes(i)?6:0)},rankAll=()=>crRank(),isStarter=()=>!!S.instS||qo(S.q)>=S.sq-2,CRN=['First Round','Quarterfinals','Semifinals','National Championship'];
-function endC(){ovHide();scene('lock');const L=colPick();ui.innerHTML=`<div><div class=sp></div><h2>High school career complete</h2><div class=card>${S.name} · ${S.stars}★ · QB ${qo(S.q)}<br>${sline(S.cs)}<br>Record ${S.cs.w}-${S.cs.l}${S.cs.t?"-"+S.cs.t:""}<br>${S.aw.join('<br>')||'No awards'}</div><div class=card><b>Choose your college</b><br><small>You start college as a freshman. A starter is already on the roster: earn the job with your ratings.</small>${L.length?L.map(o=>`<div class=row><span>${S.commit==o.n?'✔ ':''}${o.n} <small>${cfShort(o.conf)} ${cfBadge(S.col[o.ci]||cfOf(o.n),1)} · team rating ${o.ovr}${S.commit==o.n?' · <b>your commitment</b>':''}</small></span><button class="${S.commit==o.n?'':'g'}" onclick="enrollAsk('${q_(o.n)}')">Enroll</button></div>`).join(''):'<p>No scholarship offers. You can walk on at a small program.</p><button onclick=enroll()>Walk on</button>'}</div>${lrB()}<button class=g onclick=trophyV()>🏆 Trophy case</button>${agBtn()}${shopBtn()}<button class=g onclick=gpV()>📺 GSPN${gpNew()?' <span class=gnew>NEW</span>':''}</button>${lgsB()}<button class=g onclick=rosv()>Rosters</button><button class=g onclick=txV()>🧾 Transactions</button><button class=g onclick="recV()">🏆 Record book</button><button class=g onclick="lhV()">📜 League history</button>${S.stage=='pro'?'<button class=g onclick=ctV()>💰 Contracts & salary cap</button>':'<button class=g onclick=goatV()>🐐 GOAT list & legacy</button><button class=g onclick="lbV()">📊 All-time leaders</button>'}${npxVis()?'<button class=g onclick=npxV()>🌟 Draft class</button>':''}${S.stage=='pro'?'<button class=g onclick=faV()>'+(offFA()?'🖊 Free agents · signing week':'📋 Upcoming free agents')+'</button>':''}<button class=g onclick=settings()>Settings</button><button class=g onclick=career()>Career stats</button></div>`}
+function endC(){ovHide();scene('lock');const L=colPick();ui.innerHTML=`<div><div class=sp></div><h2>High school career complete</h2><div class=card>${S.name} · ${S.stars}★ · ${(S.q&&S.q.rb)?'RB':'QB'} ${qo(S.q)}<br>${sline(S.cs)}<br>Record ${S.cs.w}-${S.cs.l}${S.cs.t?"-"+S.cs.t:""}<br>${S.aw.join('<br>')||'No awards'}</div><div class=card><b>Choose your college</b><br><small>You start college as a freshman. A starter is already on the roster: earn the job with your ratings.</small>${L.length?L.map(o=>`<div class=row><span>${S.commit==o.n?'✔ ':''}${o.n} <small>${cfShort(o.conf)} ${cfBadge(S.col[o.ci]||cfOf(o.n),1)} · team rating ${o.ovr}${S.commit==o.n?' · <b>your commitment</b>':''}</small></span><button class="${S.commit==o.n?'':'g'}" onclick="enrollAsk('${q_(o.n)}')">Enroll</button></div>`).join(''):'<p>No scholarship offers. You can walk on at a small program.</p><button onclick=enroll()>Walk on</button>'}</div>${lrB()}<button class=g onclick=trophyV()>🏆 Trophy case</button>${agBtn()}${shopBtn()}<button class=g onclick=gpV()>📺 GSPN${gpNew()?' <span class=gnew>NEW</span>':''}</button>${lgsB()}<button class=g onclick=rosv()>Rosters</button><button class=g onclick=txV()>🧾 Transactions</button><button class=g onclick="recV()">🏆 Record book</button><button class=g onclick="lhV()">📜 League history</button>${S.stage=='pro'?'<button class=g onclick=ctV()>💰 Contracts & salary cap</button>':'<button class=g onclick=goatV()>🐐 GOAT list & legacy</button><button class=g onclick="lbV()">📊 All-time leaders</button>'}${npxVis()?'<button class=g onclick=npxV()>🌟 Draft class</button>':''}${S.stage=='pro'?'<button class=g onclick=faV()>'+(offFA()?'🖊 Free agents · signing week':'📋 Upcoming free agents')+'</button>':''}<button class=g onclick=settings()>Settings</button><button class=g onclick=career()>Career stats</button></div>`}
 function colSched(){const cc_={},T=S.T,rs=rng((S.seed||1)*7+(S.cy||1)*101),W=Array.from({length:13},()=>[]),played=new Set(),pk=(a,b)=>a<b?a+','+b:b+','+a,byC={};
 T.forEach((t,i)=>(byC[t.cf]=byC[t.cf]||[]).push(i));Object.values(byC).forEach(L=>confRounds(L,rs).forEach((rd,k)=>rd.forEach(([a,b])=>{if(a>=0&&b>=0&&(cc_[a]||0)<ccap(a)&&(cc_[b]||0)<ccap(b)){cc_[a]=(cc_[a]||0)+1;cc_[b]=(cc_[b]||0)+1;W[[3,4,5,6,7,8,9,10,11,12].filter(x=>x!=cskW(L))[k]].push([a,b]);played.add(pk(a,b))}})));Object.values(byC).forEach(L=>{const sw=cskW(L);for(let p=0;p<3;p++){const need=L.filter(i=>(cc_[i]||0)<ccap(i));for(let x=0;x<need.length;x++)for(let y=x+1;y<need.length;y++){const a=need[x],b=need[y];if((cc_[a]||0)>=ccap(a)||(cc_[b]||0)>=ccap(b)||played.has(pk(a,b)))continue;const w=[3,4,5,6,7,8,9,10,11,12].find(w=>w!=sw&&!W[w].some(q=>q[0]==a||q[1]==a||q[0]==b||q[1]==b));if(w==null)continue;W[w].push([a,b]);cc_[a]=(cc_[a]||0)+1;cc_[b]=(cc_[b]||0)+1;played.add(pk(a,b))}}});rvPairs().forEach(([a,b])=>{if(played.has(pk(a,b)))return;if(T[a]&&T[b]&&T[a].cf==T[b].cf&&((cc_[a]||0)>=ccap(a)||(cc_[b]||0)>=ccap(b)))return;for(let w=0;w<13;w++){const bz=new Set(W[w].flat());if(!bz.has(a)&&!bz.has(b)){W[w].push([a,b]);played.add(pk(a,b));break}}});{const rp=rvPairs().find(p=>p[0]==0||p[1]==0);if(rp){const wk=W.findIndex(w=>w.some(p=>(p[0]==rp[0]&&p[1]==rp[1])||(p[0]==rp[1]&&p[1]==rp[0])));if(wk>=0&&wk!=12){const x=W[wk];W[wk]=W[12];W[12]=x}}}
 const gc=T.map(()=>0);W.forEach(wk=>wk.forEach(([a,b])=>{gc[a]++;gc[b]++}));const skw=T.map((t,i)=>cskW(byC[t.cf]||[i]));for(const w of [0,1,2,...[3,4,5,6,7,8,9,10,11,12].sort(()=>rs()-.5)]){const busy=new Set(W[w].flat()),fr=T.map((t,i)=>i).filter(i=>!busy.has(i)&&skw[i]!=w).sort(()=>rs()-.5);for(let i=0;i<fr.length;i++){const a=fr[i];if(busy.has(a)||gc[a]>=12)continue;for(let j=i+1;j<fr.length;j++){const b=fr[j];if(busy.has(b)||gc[b]>=12||T[a].cf==T[b].cf||played.has(pk(a,b)))continue;W[w].push([a,b]);busy.add(a);busy.add(b);played.add(pk(a,b));gc[a]++;gc[b]++;break}}}return W}
@@ -988,7 +988,7 @@ ui.innerHTML=`<div><div class=sp></div><h2>College career complete</h2><div clas
 function chub(){if(S.cdone)return cEndScreen();scene('lock');const T=S.T,m=T[0],Q=S.q,e=cevt();if(e.t=='sum'&&!S.csum)mkCsum();const rk=rankAll(),my=rk.indexOf(0)+1,st=isStarter(),H2=injTag(HM);HM='';
 const N={acc:'Accuracy',pow:'Throw power',awr:'Awareness',mob:'Speed',sec:'Carrying',trk:'Truck'},kf=i=>(T[i].cw-T[i].cl)*10+(T[i].w-T[i].l),cf=T.map((t,i)=>i).filter(i=>T[i].cf==m.cf).sort((a,b)=>kf(b)-kf(a)),
 nx=e.t=='sum'?'Season complete':e.t=='bye'?'Bye week':e.t=='cfpbye'?'CFP first-round bye':({reg:'Week '+(S.wk+1),cc:'Conference championship',cfp:(bwCur()?bwNm(bwCur())+' · ':'')+'CFP '+(S.cb?CRN[S.cb.r]:'')})[e.t]+' vs '+tnr(T[e.o])+' (team '+T[e.o].ovr+')'+rvTag(e.o);
-ui.style.display='block';ui.innerHTML=`<div><div class=sp></div><h2>${S.name} #${S.num} · QB ${qo(Q)}</h2><div style="font-weight:700;color:#7bed9f;margin:-4px 0 4px">💵 $${(S.cash||0).toLocaleString()}</div>${relTop()}<p><small>${m.n} · College year ${S.cy}/4 · ${S.arch||'QB'}${potTxt()} · ranked #${my} · ${m.w}-${m.l}${m.t?"-"+m.t:""} (${m.cw}-${m.cl} conf)</small></p>
+ui.style.display='block';ui.innerHTML=`<div><div class=sp></div><h2>${S.name} #${S.num} · ${(Q&&Q.rb)?'RB':'QB'} ${qo(Q)}</h2><div style="font-weight:700;color:#7bed9f;margin:-4px 0 4px">💵 $${(S.cash||0).toLocaleString()}</div>${relTop()}<p><small>${m.n} · College year ${S.cy}/4 · ${S.arch||'QB'}${potTxt()} · ranked #${my} · ${m.w}-${m.l}${m.t?"-"+m.t:""} (${m.cw}-${m.cl} conf)</small></p>
 <div class=card>${H2?`<p><b>${H2}</b></p>`:''}<p>${st?'<b>Starting QB</b>':'<b>Backup QB</b> <small>starter '+S.sq+' vs you '+qo(Q)+': train to earn the job</small>'} · Coach grade <b>${S.gs.length?gl(avg(S.gs)):'-'}</b></p><b>${nx}</b>${e.t=='sum'?csumHtml():''}<br><button onclick=play()>${e.t=='sum'?(S.cy<4?'Start year '+(S.cy+1):'Go to the pro draft'):e.t=='bye'||e.t=='cfpbye'?'Continue':st?(gsOk()?gsLbl():'Play game'):'Watch from the bench (sim)'}</button>${e.t!='bye'&&e.t!='sum'&&e.t!='cfpbye'?injWB():''}${(e.t=='reg'||e.t=='cc'||e.t=='cfp')&&st?'<button class=g onclick=simUser()>Sim this game</button>':''}</div>
 ${gsH()}${lrInfo()}${myCard()}${S.cb?cfpSvg():''}<div class=card><b>Training points: ${S.pts} · Cash: $${S.cash.toLocaleString()}</b> <small>${tc()?tc()+' pts = +1':'at your ceiling'}</small>${hundInfo()}${Object.keys(N).map(k=>`<div class=row><span>${N[k]}</span><b>${Q[k]}</b>${Q[k]>=qCap(k)?'<small>MAX</small>':`<button class=g onclick="up('${k}')">+1${typeof upCostTxt=='function'?upCostTxt(k):''}</button>`}</div>`).join('')}</div>
 <button onclick=crV()>🏆 Top 25 & playoff picture</button><button onclick=hwV()>🏅 Heisman watch</button><div class=card><b>Top 12 poll</b>${rk.slice(0,12).map((i,n)=>`<div class=row style="font-size:18px;gap:6px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">${n+1}. ${i==0?'▶ ':''}${T[i].n}</span><small style="flex:none;white-space:nowrap">${T[i].w}-${T[i].l}</small></div>`).join('')}${my>12?`<div class=row style="gap:6px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">${my}. ▶ ${m.n}</span><small style="flex:none;white-space:nowrap">${m.w}-${m.l}${m.t?"-"+m.t:""}</small></div>`:''}</div>
@@ -1045,7 +1045,7 @@ B.hist.push(H);B.r++;B.out=B.out||(inR&&!H.some(x=>x[2]==0));if(B.r>=4){B.done=1
 function ppHtml(){const B=S.pb,T=S.T,sn=i=>{for(const c of ['RFC','LFC']){const k=B.sd[c].indexOf(i);if(k>=0)return c+' '+(k+1)}return ''},lab=i=>`${i==0?'▶ ':''}<small>${sn(i)}</small> ${T[i].n}`;let h='';
 for(let r=0;r<4;r++){const H=B.hist[r];h+=`<p><b style="color:#ffe93b">${PRN[r]}</b></p>`+(H?H.map(([a,b,w,sa,sb])=>`<div class=row style="font-size:17px;gap:4px"><span>${w==a?'<b>':''}${lab(a)} ${sa}${w==a?'</b>':''}</span><span>${w==b?'<b>':''}${sb} ${lab(b)}${w==b?'</b>':''}</span></div>`).join(''):B.r==r&&!B.done?B.pairs.map(([a,b])=>`<div class=row style="font-size:17px"><span>${lab(a)}</span><span>vs ${lab(b)}</span></div>`).join(''):'<small>to be decided</small>')}
 return `<div class=card><b>PFL playoffs</b> <small>7 teams per conference · No. 1 seeds get a bye</small>${B.done?'<p>🏆 The '+tn(T[B.champ])+' win the Ultra Bowl</p>':''}${h}</div>`}
-function mkPsum(){const s=S.ss,T=S.T,sc=s.td*2.2+s.yds/60-s.int*3+T[0].w*4+s.rtd*2,aw=[];if(s.g>=10){if(T[0].w>=11&&sc>180+R()*25)aw.push('MVP');if(sc>165+R()*25)aw.push('Offensive Player of the Year');if(sc>=165)aw.push('All-Pro');if((typeof pbMe=='function'&&pbMe()!==null)?pbMe():(sc>=135||(S.gs.length&&avg(S.gs)>=78)))aw.push('Pro Bowl')}
+function mkPsum(){const s=S.ss,T=S.T,sc=(window.rbCareer&&rbCareer())?((s.ry||0)+(s.recy||0))/22+((s.rtd||0)+(s.rectd||0))*3+T[0].w*4:s.td*2.2+s.yds/60-s.int*3+T[0].w*4+s.rtd*2,aw=[];if(s.g>=10){if(T[0].w>=11&&sc>180+R()*25)aw.push('MVP');if(sc>165+R()*25)aw.push('Offensive Player of the Year');if(sc>=165)aw.push('All-Pro');if((typeof pbMe=='function'&&pbMe()!==null)?pbMe():(sc>=135||(S.gs.length&&avg(S.gs)>=78)))aw.push('Pro Bowl')}
 if(S.py==1&&s.g>=8&&sc>95+R()*25)aw.push('Offensive Rookie of the Year');const ch=S.pb&&S.pb.champ===0;if(ch){aw.push('Ultra Bowl Champion');if(pStarter())aw.push('Ultra Bowl MVP')}
 S.aw.push(...aw.map(a=>'Pro yr '+S.py+': '+a));if(typeof h100BackOk!='function'&&aw.includes('MVP')&&S.e100&&qo(S.q)==99&&ageCap(S.age||0)>=100){for(const k in S.q)S.q[k]=100;S.aw.push('Pro yr '+S.py+': Earned back 100 OVR');S.fmsg='💯 MVP while rated 99: you earned your 100 OVR back.'}const c=S.ct,pay=Math.round(c.sal*1e6)+(aw.includes('Pro Bowl')&&c.inc?Math.round(c.inc*1e6):0);S.cash+=pay;S.earn=(S.earn||0)+pay;S.pop=cl((S.pop||40)+aw.length*4+(ch?8:0),0,100);
 S.psum={aw,pay,rec:T[0].w+'-'+T[0].l,champ:S.pb&&S.pb.champ!=null?tn(T[S.pb.champ]):'-'};try{lgAwards(aw)}catch(e){console.log('awards',e)}gpSeason(aw)}
@@ -1073,7 +1073,7 @@ if(e.t=='fa')main=`<b>Free agency</b><p><small>Your contract is up. Pick your ne
 else if(e.t=='sum'){const s=S.psum;main=`<b>Season ${S.py} complete</b><p>Record ${s.rec} · Ultra Bowl champion: ${s.champ}<br>${s.aw.length?'Awards: '+s.aw.join(', '):'No awards this season.'}<br>Paid this season: $${s.pay.toLocaleString()}</p>${lawHtml()}${proOffHtml()}${S.py>=3&&!S.extd&&S.ct.yrs>0?'<button class=g onclick=negotiate()>Negotiate an extension</button>':''}${S.py>=2&&S.treq!=S.py?'<button class=g onclick=treq()>Request a trade</button>':''}<button class=g onclick=retireNow()>Retire</button>`}
 else{const nx=e.t=='pbw'?'🌴 Pro Bowl week · the Ultra Bowl is next week':e.t=='bye'?'Bye week':e.t=='ppbye'?'Playoff bye (No. 1 seed)':(e.t=='pp'?PRN[S.pb.r]:'Week '+(S.wk+1))+' vs '+tn(T[e.o])+' (team rating '+T[e.o].ovr+')'+rvTag(e.o);main=`<b>${nx}</b><br><button onclick=play()>${e.t=='bye'||e.t=='ppbye'||e.t=='pbw'?'Continue':st?(gsOk()?gsLbl():'Play game'):'Watch from the bench (sim)'}</button>${e.t!='bye'&&e.t!='ppbye'&&e.t!='pbw'?injWB():''}${(e.t=='pro'||e.t=='pp')&&st?'<button class=g onclick=simUser()>Sim this game</button>':''}${st&&typeof restBtn=='function'?restBtn(e):''}`}
 const D={};T.forEach((t,i)=>(D[t.dv]=D[t.dv]||[]).push(i));const dl=Object.keys(D).sort((a,b)=>(b==m.dv)-(a==m.dv));
-ui.style.display='block';ui.innerHTML=`<div><div class=sp></div><h2>${S.name} #${S.num} · QB ${qo(Q)}</h2><div style="font-weight:700;color:#7bed9f;margin:-4px 0 4px">💵 $${(S.cash||0).toLocaleString()}</div>${relTop()}<p><small>${tn(m)} · Pro season ${S.py} · age ${S.age} · ${S.arch||'QB'}${potTxt()}<br>Contract $${S.ct.sal}M/yr · ${S.ct.yrs} yr${S.ct.yrs==1?'':'s'} left · record ${m.w}-${m.l}${m.t?"-"+m.t:""}</small></p>
+ui.style.display='block';ui.innerHTML=`<div><div class=sp></div><h2>${S.name} #${S.num} · ${(Q&&Q.rb)?'RB':'QB'} ${qo(Q)}</h2><div style="font-weight:700;color:#7bed9f;margin:-4px 0 4px">💵 $${(S.cash||0).toLocaleString()}</div>${relTop()}<p><small>${tn(m)} · Pro season ${S.py} · age ${S.age} · ${S.arch||'QB'}${potTxt()}<br>Contract $${S.ct.sal}M/yr · ${S.ct.yrs} yr${S.ct.yrs==1?'':'s'} left · record ${m.w}-${m.l}${m.t?"-"+m.t:""}</small></p>
 <div class=card>${H2?`<p><b>${H2}</b></p>`:''}<p>${st?'<b>Starting QB</b>':'<b>Backup QB</b> <small>'+S.vet+' starts ('+S.sq+') vs you '+qo(Q)+'</small>'} · Coach grade <b>${S.gs.length?gl(avg(S.gs)):'-'}</b><br><small>Head ${cLine(T[0])}</small></p>${main}</div>${S.gsave?gsH():''}${lrInfo()}${myCard()}
 ${S.pb?ppHtml():''}<div class=card><b>Training points: ${S.pts} · Cash: $${S.cash.toLocaleString()}</b> <small>${c?c+' pts = +1':'at your ceiling'}</small>${hundInfo()}${Object.keys(N).map(k=>`<div class=row><span>${N[k]}</span><b>${Q[k]}</b>${Q[k]>=qCap(k)?'<small>MAX</small>':`<button class=g onclick="up('${k}')">+1${typeof upCostTxt=='function'?upCostTxt(k):''}</button>`}</div>`).join('')}</div>
 ${dl.map(d=>`<div class=card><b>${d}</b>${D[d].sort((a,b)=>pRec(b)-pRec(a)).map(i=>`<div class=row style="font-size:18px"><span>${i==0?'▶ ':''}${tnr(T[i])}</span><small>${T[i].w}-${T[i].l}</small></div>`).join('')}</div>`).join('')}
@@ -1561,9 +1561,9 @@ function coverTick(t,por,dt){const m=PL.cv;if(!m)return;coverQB(m,t);
 const att=PL.cvm!='menu',sw=Math.sin(t*.22)*.14,push=att?Math.sin(t*.18)*.6:0,a=PL.cry-.75+sw,D=(att?(por?11.5:12.5):(por?19:12.5))-push,cx=-Math.sin(a)*D,cz=-46-Math.cos(a)*D,cy=att?(por?2.7:2.6):(por?3.2:2.9),F=[0,2.5,-46],fv=por?58:42;
 const dx=F[0]-cx,dz=F[2]-cz,dl=Math.hypot(dx,dz),rx=-dz/dl,rz=dx/dl,nx=att?(por?0:.32):(por?0:-.66),ny=att?(por?-.06:-.04):(por?.4:-.02),th=Math.tan(fv*Math.PI/360),asp=W/H;
 cm.fov=fv;cm.position.set(cx,cy,cz);cm.lookAt(F[0]-rx*dl*nx*th*asp,F[1]-dl*(ny-(PL.dy||0))*th,F[2]-rz*dl*nx*th*asp);cm.updateMatrixWorld();cm.updateProjectionMatrix();ttlFit()}
-let MENU0=1;function menu(){scene('cover');if(!MENU0)return menuMain();MENU0=0;PL.cvm='att';ui.style.display='block';ui.innerHTML=`<div class=att onclick=menuMain()><div class="ttl sm"><span class=t1>FOOTBALL</span><span class=t2>MAN</span></div><div class=splash>${SP[Math.random()*SP.length|0]}</div><div style="flex:1"></div><div class=cov>⭐ COVER ATHLETE<br><b>JARSH FALLON #17</b><br><small>Buffalo Chills · QB</small></div><div class=tap>TAP TO START</div><small style="opacity:.6">V 0.0.2.0001</small></div>`;ui.scrollTop=0}
-function menuMain(){PL.cvm='menu';let s='';for(let i=1;i<=NSLOT;i++){const d=load(i);s+=d?`<button onclick="SLOT=${i};S=load(${i});LRNEXT=1;hub()">Slot ${i}: ${d.name} · ${d.stage=='pro'?(d.ret?'Retired':'Pro yr '+d.py):d.stage=='draft'?'Pro draft':d.stage=='col'?'College yr '+Math.min(d.cy,4):'HS yr '+Math.min(d.yr,4)} · QB ${qo(d.q)}</button><button class=g style="margin-top:-4px;padding:6px;font-size:14px" onclick="slotDel(${i})">🗑 Delete Slot ${i}</button>`:`<button class=g onclick="SLOT=${i};newC()">Slot ${i}: New career</button>`}if(trashL().length)s+=`<button class=g onclick=trashV()>♻️ Recently deleted (${trashL().length})</button>`;
-ui.innerHTML=`<div style="text-align:center"><div class="ttl sm"><span class=t1>FOOTBALL</span><span class=t2>MAN</span></div><div class=splash>${SP[Math.random()*SP.length|0]}</div><div style="height:${W<H?'30vh':'0'}"></div><div class=mpan><div class=cov style="position:static;transform:none;margin:0 0 10px">⭐ COVER ATHLETE · <b>JARSH FALLON #17</b></div>${(typeof hwkBar=='function'?hwkBar():'')}${hwMenuBar()}${s}<button class=g onclick=menuEdit()>Edit rosters &amp; teams</button><button class=g onclick=impScreen()>Import a save code</button><div class=card style="text-align:left;margin-top:10px"><b>Save files</b> <small>(cloud backup: ${CL?'ON, survives updates':'off'+(CLerr?' · '+CLerr:'')})</small> <small>V 0.0.2.0001</small><br><small>5 player files, auto-saved after every game and when you leave. High school, college, the pro draft and the pro career are all playable.</small></div><button class=g onclick="MENU0=1;menu()">◀ Title screen</button></div></div>`;ui.scrollTop=0;scrH()}
+let MENU0=1;function menu(){scene('cover');if(!MENU0)return menuMain();MENU0=0;PL.cvm='att';ui.style.display='block';ui.innerHTML=`<div class=att onclick=menuMain()><div class="ttl sm"><span class=t1>FOOTBALL</span><span class=t2>MAN</span></div><div class=splash>${SP[Math.random()*SP.length|0]}</div><div style="flex:1"></div><div class=cov>⭐ COVER ATHLETE<br><b>JARSH FALLON #17</b><br><small>Buffalo Chills · QB</small></div><div class=tap>TAP TO START</div><small style="opacity:.6">V 0.0.3.0000</small></div>`;ui.scrollTop=0}
+function menuMain(){PL.cvm='menu';let s='';for(let i=1;i<=NSLOT;i++){const d=load(i);s+=d?`<button onclick="SLOT=${i};S=load(${i});LRNEXT=1;hub()">Slot ${i}: ${d.name} · ${d.stage=='pro'?(d.ret?'Retired':'Pro yr '+d.py):d.stage=='draft'?'Pro draft':d.stage=='col'?'College yr '+Math.min(d.cy,4):'HS yr '+Math.min(d.yr,4)} · ${(d.q&&d.q.rb)?'RB':'QB'} ${qo(d.q)}</button><button class=g style="margin-top:-4px;padding:6px;font-size:14px" onclick="slotDel(${i})">🗑 Delete Slot ${i}</button>`:`<button class=g onclick="SLOT=${i};newC()">Slot ${i}: New career</button>`}if(trashL().length)s+=`<button class=g onclick=trashV()>♻️ Recently deleted (${trashL().length})</button>`;
+ui.innerHTML=`<div style="text-align:center"><div class="ttl sm"><span class=t1>FOOTBALL</span><span class=t2>MAN</span></div><div class=splash>${SP[Math.random()*SP.length|0]}</div><div style="height:${W<H?'30vh':'0'}"></div><div class=mpan><div class=cov style="position:static;transform:none;margin:0 0 10px">⭐ COVER ATHLETE · <b>JARSH FALLON #17</b></div>${(typeof hwkBar=='function'?hwkBar():'')}${hwMenuBar()}${s}<button class=g onclick=menuEdit()>Edit rosters &amp; teams</button><button class=g onclick=impScreen()>Import a save code</button><div class=card style="text-align:left;margin-top:10px"><b>Save files</b> <small>(cloud backup: ${CL?'ON, survives updates':'off'+(CLerr?' · '+CLerr:'')})</small> <small>V 0.0.3.0000</small><br><small>5 player files, auto-saved after every game and when you leave. High school, college, the pro draft and the pro career are all playable.</small></div><button class=g onclick="MENU0=1;menu()">◀ Title screen</button></div></div>`;ui.scrollTop=0;scrH()}
 // a clear "scroll for more" hint whenever a screen runs past the bottom
 function scrH(){let e=$('#scrh');if(!e){e=document.createElement('div');e.id='scrh';e.innerHTML='▼ Scroll for more ▼';e.onclick=()=>ui.scrollBy({top:ui.clientHeight*.7,behavior:'smooth'});document.body.appendChild(e)}const show=ui.style.display!='none'&&!(typeof LR!='undefined'&&LR)&&cv.style.display!='block'&&ui.scrollHeight-ui.clientHeight-ui.scrollTop>40;e.style.display=show?'block':'none'}
 function scene(m){M=m;SPIN=0;const ind=m=='lock'||m=='iv'||m=='drf';FLD.visible=EZ.visible=!ind;LOK.visible=ind;if(m!='lock'&&$('#lrw')){$('#lrw').style.display='none';LR=null}if(m!='cmb'){const cw=$('#cmbw');if(cw)cw.style.display='none'}DYN.visible=m=='game';CHR.visible=m=='game';PL.visible=m!='game';LOSm.visible=FDm.visible=m=='game';scn.background=m=='lock'?new T3.Color(0x24323f):ind?new T3.Color(0x07080b):m=='cover'?NIGHT:SKY;scn.fog=ind?null:m=='cover'?new T3.Fog(0x0b1730,70,220):new T3.Fog(0xcdeeff,90,240);{const hm=scn.children.find(c=>c instanceof T3.HemisphereLight);if(hm)hm.intensity=m=='cover'?.5:.95;sun.intensity=m=='cover'?.35:.7}if(m=='lock')lockP();else if(m=='field')pract();else if(m=='cover')coverP()}
@@ -3413,9 +3413,9 @@ function hwRace(){if(!S.T)return[];const T=S.T,C=crCalc(),ord=C.ord,set=new Set(
  const out=[];set.forEach(ti=>{const t=T[ti],gl=C.gl[ti]||[],L=rost('h.'+ti),pk=C.pos[ti]||99,P4=S.col[t.cf]&&cfP4(S.col[t.cf].n),un=(t.l||0)==0&&(t.w||0)>=10,
   tm=(t.w||0)*9-(t.l||0)*(P4?6:13)+(pk<=4?30:pk<=12?18:pk<=25?8:0)-(P4?0:un?14:32);if(!gl.length&&ti!=0)return;
   const qb=L[0]||{},rb=L[1]||{},wr=[2,3,4].map(k=>L[k]).filter(Boolean).sort((a,b)=>(b.ovr||0)-(a.ovr||0))[0],ovr={q:qb.ovr||70,r:rb.ovr||70,mob:qb.npx!=null&&S.npx&&(S.npx.find(z=>z.id===qb.npx)||{}).n&&(NPXR[(S.npx.find(z=>z.id===qb.npx)||{}).n]||{}).mob};
-  if(ti==0){if(isStarter()&&S.ss&&S.ss.g){const s={...S.ss},gs_=(S.gs||[]).slice(-(s.g||0)),bd=gs_.filter(x=>x<60).length,md=gs_.filter(x=>x>=60&&x<72).length,full=(s.g||0)>=gl.length;out.push({n:S.name,me:1,pos:'QB',ti,s,line:hwLine(s,'QB'),cls:hwClass(0,{me:1},0),v:hwQ(s,s.g||1,bd,md,P4,full?S.ssub||0:0)+tm})}}
+  if(ti==0&&window.rbCareer&&rbCareer()){if(isStarter()&&S.ss&&S.ss.g){const s={...S.ss,car:S.ss.rc||0};out.push({n:S.name,me:1,pos:'RB',ti,s,line:hwLine(s,'RB')+((s.recy||0)?` · ${s.recy} rec yds`:''),cls:hwClass(0,{me:1},0),v:(HWP(s,'RB')+(s.rectd||0)*5.5)*(P4?1:.86)+tm*.85})}}else if(ti==0){if(isStarter()&&S.ss&&S.ss.g){const s={...S.ss},gs_=(S.gs||[]).slice(-(s.g||0)),bd=gs_.filter(x=>x<60).length,md=gs_.filter(x=>x>=60&&x<72).length,full=(s.g||0)>=gl.length;out.push({n:S.name,me:1,pos:'QB',ti,s,line:hwLine(s,'QB'),cls:hwClass(0,{me:1},0),v:hwQ(s,s.g||1,bd,md,P4,full?S.ssub||0:0)+tm})}}
   else{const s=hwSeason(ti,0,qb,ovr);out.push({n:qb.n,pos:'QB',ti,s,line:hwLine(s,'QB'),cls:hwClass(ti,qb,0),v:hwQ(s,s.g,s.bad,s.mid,P4,0)+tm,npx:qb.npx})}
-  [[rb,1,'RB'],[wr,2,'WR']].forEach(([p,sl,pos])=>{if(!p||!p.n)return;const s=hwSeason(ti,sl,p,ovr);out.push({n:p.n,pos,ti,s,line:hwLine(s,pos),cls:hwClass(ti,p,sl),v:HWP(s,pos)*(P4?1:.86)+tm*.85,npx:p.npx})})});
+  [[rb,1,'RB'],[wr,2,'WR']].forEach(([p,sl,pos])=>{if(!p||!p.n)return;if(ti==0&&sl==1&&window.rbCareer&&rbCareer()&&isStarter())return;const s=hwSeason(ti,sl,p,ovr);out.push({n:p.n,pos,ti,s,line:hwLine(s,pos),cls:hwClass(ti,p,sl),v:HWP(s,pos)*(P4?1:.86)+tm*.85,npx:p.npx})})});
  return out.sort((a,b)=>b.v-a.v)}
 // QB Heisman case: production on a season pace (total yards / total TDs), bad and so-so games hurt, outside the Power 4 you need to be clearly better
 function hwQ(s,G,bad,mid,P4,sub){const g=Math.max(1,G),f=1+.3*Math.min(1,(sub||0)/g),ty=((s.yds||0)+(s.ry||0))*f,tt=((s.td||0)+(s.rtd||0))*f,pY=ty/g*13,pT=tt/g*13;
@@ -4141,7 +4141,7 @@ function babyYear(){if(!S.preg)return;const g=S.preg.g,n=(g=='b'?NF[ri(0,NF.leng
 function kidsHtml(){const K=S.kids||[];if(!K.length&&!S.preg)return '';return `<div class=card><b>👶 Your kids</b>${S.preg?'<p><small>A baby '+(S.preg.g=='b'?'boy':'girl')+' is on the way.</small></p>':''}${K.map((k,i)=>`<div class=row style="font-size:16px"><span>${esc(k.n)} <small>${k.g=='b'?'Son':'Daughter'} · age ${k.age}</small></span><button class=g onclick="kidName(${i})">Rename</button></div>`).join('')}</div>`}
 function kidName(i){const k=(S.kids||[])[i];if(!k)return famV();const n=prompt('Name your '+(k.g=='b'?'son':'daughter')+':',k.n.split(' ')[0]);if(n&&n.trim())k.n=n.trim().slice(0,20)+' '+lastN();save();famV()}
 function kidsYear(){(S.kids||[]).forEach(k=>k.age++)}
-// ===================== V 0.0.2.0001 · nicer 3D homes (cutaway walls + decor) =====================
+// ===================== V 0.0.3.0000 · nicer 3D homes (cutaway walls + decor) =====================
 // Walls between the camera and you drop down to a short stub (dollhouse view), so you can always see inside.
 function hmCut(L,C){(L.hw||[]).forEach(w=>{const out=w.ax=='z'?(C.z-w.v)*w.sg>-.2:(C.x-w.v)*w.sg>-.2;if(out===w.cut)return;w.cut=out;w.m.scale.y=out?.12:1;w.m.position.y=out?w.h*.06:w.h/2;(w.ex||[]).forEach(e=>e.visible=!out)})}
 function hmDecor(id,sz,W,D,x1,x2,zb,zf,z0,pal,hw,O){const P=PL,wb=hw[0],wL=hw[1],wR=hw[2],on=(w,m)=>{(w.ex=w.ex||[]).push(m);return m};
@@ -13861,8 +13861,8 @@ window.clkBnr=function(t,sec){try{if(g){g.flash=t;g.ft=sec||1.8}}catch(e){}};
 ['applyO','applyU'].forEach(n=>{try{const f=window[n];window[n]=function(){try{const r_=g&&g.r;if(r_&&Array.isArray(r_.pl)){const o=r_.pl.filter(p=>p.oob).length,t=r_.pl.filter(p=>p.to).length,bits=[];if(t)bits.push(t+' timeout'+(t>1?'s':''));if(o)bits.push(o+' out of bounds');if(bits.length&&!/timeout|out of bounds/.test(r_.res))r_.res+=' ('+bits.join(', ')+')'}}catch(e){}return f.apply(this,arguments)}}catch(e){}});
 // ===== 🏷 BUILD STAMP (Tyler 2026-11-17: "put it as 0012 just to confirm") =====
 // A small label in the bottom-left corner of every screen so you can tell exactly which copy of the game is running.
-window.BUILD='20001';   /* Tyler 2026-11-29: V 0.0.2.0000 — keep until he says change. Number form 2xxxx so it sorts above 0.0.1.00NN */
-(()=>{try{return;   /* Tyler 2026-11-29: no corner label (the title screen shows the version) */if(document.getElementById('bldstamp'))return;const d=document.createElement('div');d.id='bldstamp';d.textContent='V 0.0.2.0001';d.style.cssText='position:fixed;left:6px;bottom:4px;font:11px/1 monospace;color:#fff;background:#0009;padding:2px 5px;border-radius:4px;z-index:99999;pointer-events:none;opacity:.85';(document.body||document.documentElement).appendChild(d)}catch(e){}})();
+window.BUILD='30000';   /* Tyler 2026-11-29: V 0.0.2.0000 — keep until he says change. Number form 2xxxx so it sorts above 0.0.1.00NN */
+(()=>{try{return;   /* Tyler 2026-11-29: no corner label (the title screen shows the version) */if(document.getElementById('bldstamp'))return;const d=document.createElement('div');d.id='bldstamp';d.textContent='V 0.0.3.0000';d.style.cssText='position:fixed;left:6px;bottom:4px;font:11px/1 monospace;color:#fff;background:#0009;padding:2px 5px;border-radius:4px;z-index:99999;pointer-events:none;opacity:.85';(document.body||document.documentElement).appendChild(d)}catch(e){}})();
 // one label: the title screen shows its own, so the corner one hides there
 setInterval(()=>{try{const d=document.getElementById('bldstamp');if(d)d.style.display=document.querySelector('.tap')?'none':''}catch(e){}},400);
 // ===== 🏈 CAMERON NUGENT: BACK TO THE START OF OVERTIME (Tyler 2026-11-17) =====
@@ -15088,7 +15088,7 @@ window.pzzRoll=pzzRoll;window.pzzRollTick=pzzRollTick;
  window.slotFail=function(n,why){try{let el=document.getElementById('slotErr');if(!el){el=document.createElement('div');el.id='slotErr';document.body.appendChild(el)}
   el.style.cssText='position:fixed;left:12px;right:12px;top:18%;z-index:99999;background:#1b1f2a;color:#fff;border:2px solid #f5b301;border-radius:14px;padding:16px;font:15px system-ui;box-shadow:0 8px 30px #000a';
   const cl=!!(window.CL&&CL.d);
-  el.innerHTML=`<b>⚠️ Slot ${n} didn't open</b><p style="margin:8px 0;opacity:.9">Your save is safe; nothing was changed. Try one of these. If none works, screenshot this box and send it.</p><p style="font:12px monospace;background:#0006;padding:6px;border-radius:6px;word-break:break-all">${String(why||'').replace(/</g,'&lt;')} · V 0.0.2.0001</p>
+  el.innerHTML=`<b>⚠️ Slot ${n} didn't open</b><p style="margin:8px 0;opacity:.9">Your save is safe; nothing was changed. Try one of these. If none works, screenshot this box and send it.</p><p style="font:12px monospace;background:#0006;padding:6px;border-radius:6px;word-break:break-all">${String(why||'').replace(/</g,'&lt;')} · V 0.0.3.0000</p>
   <button onclick="slotErrX();slotOpen(${n})">Try again</button> <button onclick="slotErrX();slotOpen(${n},1)">Open without the locker room</button>${cl?` <button onclick="slotErrX();slotCloud(${n})">Use the cloud copy</button>`:''} <button class=g onclick="slotErrX()">Close</button>`}catch(e){}};
  window.slotErrX=function(){try{const el=document.getElementById('slotErr');if(el)el.remove()}catch(e){}};
  window.slotCloud=async function(n){try{const cs=await cdGet2(CL.d,CL.p+'slot'+n);if(!cs||!cs.T)return slotFail(n,'no cloud copy of slot '+n);(window.CLOFF=window.CLOFF||{})[n]={ts:cs.ts||0};await cloOffer(n,true);setTimeout(()=>slotOpen(n),300)}catch(e){slotFail(n,'cloud: '+say(e))}};
@@ -15466,7 +15466,211 @@ window.ctYears=function(pos,age,ovr,base){const G=capGrp(pos),a=age||26,o=ovr||6
 // league signings and extensions
 (()=>{const _l=lgCtNew;lgCtNew=function(x,yrs,sal,how){try{if(x&&(capGrp(x.pos)==='QB'||capGrp(x.pos)==='RB')&&how!=='real')yrs=ctYears(x.pos,x.age,x.ovr,yrs)}catch(e){}return _l.call(this,x,yrs,sal,how)};window.lgCtNew=lgCtNew})();
 })();
-// ===== 🔧 0.0.2.0001 FIXES (Tyler 2026-12-04) =====
+// ===== 🏃 RUNNING BACK MODE — STAGE 1 (Tyler 2026-12-01) =====
+// A new career as a running back. Same career as QB mode, you just play running back:
+//  • Create: Position (Quarterback / Running back) and a running back type (Power, Elusive, Speed, Receiving, All-around)
+//    that shapes the ratings: Speed, Acceleration, Agility, Strength, Carrying, Vision, Catching, Elusiveness, Trucking, Stiff arm.
+//  • On the field you ARE the running back. Your team's QB is a real player on your roster (CPU): he takes the snap, hands off,
+//    and on pass plays drops back, reads the field and throws (sometimes to you). You run your route; 🙋 I'm open calls for it
+//    (he weighs it against coverage; it never guarantees the ball).
+//  • After the handoff or a catch you control the back: acceleration and agility shape your cuts, sprint button, jukes (right
+//    stick / swipe), spin, truck (strength + trucking), stiff arm (strength + stiff arm), dive (falls forward), hurdle (hard,
+//    risky). Carrying sets your fumble odds. Vision shows the hole the blocking is opening: sooner, more accurate and with
+//    cutback lanes the higher your vision. It never steers you.
+//  • Your stats are your rushing and receiving, the QB gets his passing, in the game, the box score, the season and career.
+// Player Lives Matter: nobody is removed or renamed; your QB and backs keep their own records; no invented stats.
+(()=>{
+// ---------------- ratings ----------------
+const RBK=['spd','acl','agi','str','car','vis','cth','elu','trk','sta'];
+const RBN={spd:'Speed',acl:'Acceleration',agi:'Agility',str:'Strength',car:'Carrying',vis:'Vision',cth:'Catching',elu:'Elusiveness',trk:'Trucking',sta:'Stiff arm'};
+const RBW={spd:.17,acl:.12,agi:.11,str:.08,car:.12,vis:.14,cth:.08,elu:.08,trk:.05,sta:.05};
+const RBT=[{n:'All-around back',a:{}},{n:'Power back',a:{str:9,trk:10,sta:8,car:4,spd:-5,agi:-4,elu:-4}},{n:'Elusive back',a:{agi:9,elu:10,acl:4,str:-6,trk:-7,sta:-4}},{n:'Speed back',a:{spd:9,acl:8,str:-5,trk:-5,vis:-3}},{n:'Receiving back',a:{cth:11,agi:3,vis:2,str:-5,trk:-6,sta:-5}}];
+window.RBK=RBK;window.RBN=RBN;window.RBT=RBT;
+window.rbCareer=()=>!!(window._rbSim||(typeof S!=='undefined'&&S&&S.q&&S.q.rb));
+window.rbcOvr=q=>{let s=0;for(const k of RBK)s+=(q[k]||50)*RBW[k];return Math.round(s)};
+// the overall everywhere in the game (save list, hub, recruiting) reads qo(); an RB's ratings use the RB weights
+(()=>{const _w=window.qoW;window.qoW=function(q,v){if(q&&q.rb)return rbcOvr(q);return typeof _w==='function'?_w(q,v):null}})();
+// attribute names for training / boosts follow your position
+const ANQB={...AN};function rbAN(){try{const want=rbCareer()?RBN:ANQB;if(Object.keys(AN).join()===Object.keys(want).join())return;Object.keys(AN).forEach(k=>delete AN[k]);Object.assign(AN,want)}catch(e){}}
+window.rbAN=rbAN;
+// ---------------- career creation ----------------
+(()=>{const _n=newC;newC=function(){const r=_n.apply(this,arguments);try{const card=ui.querySelector('.card');if(card&&!document.getElementById('pos')){const l=document.createElement('label');l.innerHTML='Position<select id=pos onchange="rbPosUI()"><option value=QB>Quarterback<option value=RB>Running back</select>';card.insertBefore(l,card.firstChild);
+  const t=document.createElement('label');t.id='rbtL';t.style.display='none';t.innerHTML='Running back type<select id=rbt>'+RBT.map((a,i)=>`<option value=${i}>${a.n}`).join('')+'</select>';const ar=document.getElementById('ar');if(ar&&ar.parentElement)ar.parentElement.after(t);else card.appendChild(t)}}catch(e){}rbAN();return r};window.newC=newC})();
+window.rbPosUI=function(){const rb=($('#pos')||{}).value==='RB';const h=ui.querySelector('h2');if(h)h.textContent=rb?'Create your running back':'Create your quarterback';['hd','ar'].forEach(id=>{const e=document.getElementById(id);if(e&&e.parentElement)e.parentElement.style.display=rb?'none':''});const t=document.getElementById('rbtL');if(t)t.style.display=rb?'':'none';
+ ui.querySelectorAll('button').forEach(b=>{if(/existing (pro|college) QB/.test(b.textContent))b.style.display=rb?'none':''});const nu=document.getElementById('nu');if(nu&&rb&&nu.value==='7')nu.value='22'};
+(()=>{const _s=start;start=function(){const rb=($('#pos')||{}).value==='RB',ti=+(($('#rbt')||{}).value||0),st=+(($('#st')||{}).value||3);const r=_s.apply(this,arguments);try{if(rb)rbInit(ti,st)}catch(e){console.warn('rb init',e)}return r};window.start=start})();
+function rbInit(ti,st){const b=40+st*7,A=RBT[ti].a,v=k=>cl(b+(A[k]||0)+ri(-4,4),30,99),q={rb:1};RBK.forEach(k=>q[k]=v(k));if(S.gen)RBK.forEach(k=>q[k]=cl(q[k]+5,30,99));
+ // the QB-only ratings stay (low) so nothing that still asks for them breaks
+ q.mob=q.spd;q.sec=q.car;q.acc=40;q.pow=40;q.awr=q.vis;S.q=q;S.pos='RB';S.arch=RBT[ti].n;
+ // your team: you are the back; the generated back becomes your team's starting quarterback (a brand-new save: nobody has a record yet)
+ // your team's quarterback is the QB already on file for your team (S.bu); nobody on the roster changes
+ S.bu=S.bu||{n:'Team QB',ovr:55};if(!S.bu.num)S.bu.num=ri(1,19);rbAN();save()}
+window.rbInit=rbInit;
+// ---------------- who is who on your team ----------------
+// your team's QB: the best QB on your roster who is not you (a career that has none falls back to the backup on file)
+function rbQB(L){let bi=-1,bo=-1;(L||[]).forEach((x,i)=>{if(x&&x.pos==='QB'&&x.n!==S.name&&(x.ovr||0)>bo){bo=x.ovr||0;bi=i}});return bi}
+window.rbQB=rbQB;
+// the QB himself: a QB on your roster, or the QB on file for your team
+function rbTQ(L){const i=rbQB(L);if(i>=0)return L[i];const b=S.bu||{n:'Team QB',ovr:55};return {n:b.n,pos:'QB',ovr:b.ovr||55,num:b.num||12,qbv:1}}
+window.rbTQ=rbTQ;
+// run fn with your roster lined up QB-first (slot 0 = your QB, slot 1 = you), then put everything back exactly
+function rbView(L,fn){if(!rbCareer()||!Array.isArray(L)||!L[0]||L[0].n!==S.name)return fn();const qi=rbQB(L),keep=L.slice();
+ try{const me=L[0],qb=qi>=0?L[qi]:rbTQ(L),old1=L[1];L[0]=qb;L[1]=me;if(qi>=0&&qi!==1)L[qi]=old1;return fn()}finally{L.splice(0,L.length,...keep)}}
+window.rbView=rbView;
+// ---------------- on the field ----------------
+window.rbOn=()=>{try{return rbCareer()&&g&&g.pl&&!g.sw&&!g.watch}catch(e){return false}};
+(()=>{const _s=setup;setup=function(sw){if(!(rbCareer()&&!sw))return _s.apply(this,arguments);const L=rost('h.0');const r=rbView(L,()=>_s.apply(this,arguments));
+ try{const P=g.pl,q=S.q,rb=P.rb,QB=P.qb;rb.me=1;rb.fn=S.name;rb.nm=String(S.name).split(' ').lnPop().toUpperCase().slice(0,13);rb.num=S.num;delete rb.ri;
+  rb.sp=6.9+q.spd*.026;rb.acl=q.acl;rb.agi=q.agi;rb.elu=Math.round(q.elu*.6+q.str*.25+q.agi*.15);rb.hands=q.cth;rb.sec=q.car;rb.str=q.str;
+  const qL=rbTQ(L);QB.qovr=qL.ovr||60;QB.fn=qL.n;QB.nm=String(qL.n).split(' ').lnPop().toUpperCase().slice(0,13);QB.num=qL.num!=null?qL.num:12;QB.sp=5+(qL.ovr||60)*.02;QB.me=0;P.cfp=0}catch(e){console.warn('rb setup',e)}return r};window.setup=setup})();
+// the user controls the back (never the QB) in RB mode
+window.rbCU=function(P){const rb=P.rb;if(P.car===rb&&rb.me)return rb;if(rb.me&&!P.passed&&P.car===P.qb&&P.call.t!=='run'&&(Math.hypot(inp.x,inp.y)>.3||rb.uc)){rb.uc=1;return rb}return null};
+// movement: acceleration and agility shape your cuts; sprint; stumbles, trucks, stiff arms, dives, hurdles
+window.RBIN={spr:0,cfp:0};
+window.rbMove=function(c,dt){const P=g.pl,Q=S.q,t=P.t;
+ if(c.dv){c.dv-=dt;c.y+=4.5*dt;c.vx*=.9;if(c.dv<=0){c.dv=0;c.kn=1;return endPlay(Math.min(100,c.y+.6),c.y+.6>=100?'TOUCHDOWN! (dive)':'DIVE',{}),true}return false}
+ const l=Math.hypot(inp.x,inp.y),spr=RBIN.spr?1:.9,ts=c.sp*spr*(c.stum>0?.55:1)*(c.mv>0&&c.mt==='truck'?1.12:1)*(c.huT>t?.85:1);
+ let dvx=l>.05?inp.x/l*ts*Math.min(1,l):0,dvy=l>.05?inp.y/l*ts*Math.min(1,l):0;
+ // a pass is coming to you: you track the ball (a light stick still catches it; you can still run away from it on purpose)
+ const A=P.air;if(A&&A.tgt===c){const ax=A.lx-c.x,ay=A.ly-c.y,ad=Math.hypot(ax,ay);if(ad>.2){const tt=Math.max(.15,(A.T-A.t)),need=Math.min(ts*1.05,ad/tt*1.05),bx=ax/ad*need,by=ay/ad*need,f=(l<.55||tt<.7)?1:.75;dvx=dvx*(1-f)+bx*f;dvy=dvy*(1-f)+by*f}else{dvx*=.3;dvy*=.3}}
+ // acceleration toward the new direction; a sharp cut costs more for a low-agility back
+ const sp0=Math.hypot(c.vx||0,c.vy||0),dot=sp0>.5&&l>.05?((c.vx||0)*dvx+(c.vy||0)*dvy)/(sp0*ts):1,turn=dot<.4?(.45+(Q.agi||60)/180):1;
+ const k=Math.min(1,dt*(2.4+(Q.acl||60)*.05)*turn);c.vx=(c.vx||0)+(dvx-(c.vx||0))*k;c.vy=(c.vy||0)+(dvy-(c.vy||0))*k;
+ c.x+=c.vx*dt;c.y+=c.vy*dt;if(c.stum>0)c.stum-=dt;if(c.mv>0)c.mv-=dt;
+ if(P.car!==c)return false;   // running your route before the ball comes
+ if(c.x<0||c.x>53.3||c.y<-10){endPlay(c.y,'OUT OF BOUNDS',{oob:1});return true}
+ if(c.y>=100){endPlay(100,P.passed?'TOUCHDOWN CATCH!':'TOUCHDOWN RUN!');return true}
+ if(c.y>g.los+.6)P.run=true;return false};
+// moves (all three control types call these)
+const live=()=>{try{const P=g.pl;return rbOn()&&g.ph==='live'&&P&&P.car===P.rb&&P.rb.me&&!P.done}catch(e){return false}};
+window.rbStiff=function(){if(!live())return;const c=g.pl.rb;if(c.saCd>g.pl.t)return;c.sa=g.pl.t+.7;c.saCd=g.pl.t+1.4;g.flash='STIFF ARM';g.ft=.6};
+window.rbDive=function(){if(!live())return;const c=g.pl.rb;if(c.dv)return;c.dv=.35;g.flash='DIVE!';g.ft=.6};
+window.rbHurdle=function(){if(!live())return;const c=g.pl.rb;if(c.huCd>g.pl.t)return;c.huT=g.pl.t+.55;c.huCd=g.pl.t+2.2;g.flash='HURDLE!';g.ft=.6;
+ // nobody there to jump over: you just lose your balance a little
+ const near=g.pl.def.some(d=>Math.hypot(d.x-c.x,d.y-c.y)<2.6&&d.y>c.y-.5);if(!near)c.stum=.5};
+window.rbSpin=function(){if(!live())return;try{mvmove(1,-1)}catch(e){}};
+window.rbTruck=function(){if(!live())return;try{mvmove(0,-1)}catch(e){}};
+window.rbJuke=function(s){if(!live())return;try{mvmove(s,0)}catch(e){}};
+window.rbCall=function(){try{const P=g.pl;if(!rbOn()||g.ph!=='live'||P.passed||P.call.t==='run'||P.cfp)return;P.cfp=P.t;g.flash='🙋 I\'M OPEN!';g.ft=.8}catch(e){}};
+// contact: stiff arm, hurdle and trucking use your ratings; carrying sets fumbles
+(()=>{const _h=hit;hit=function(d){try{const P=g.pl,c=P&&P.car;if(rbOn()&&c&&c.me&&!P.ir&&!P.done){const Q=S.q,t=P.t;
+  if(c.sa>t&&Math.hypot(d.x-c.x,d.y-c.y)<1.6){const p=cl(.32+((Q.sta||60)*.5+(Q.str||60)*.5-(d.tkl||70))/110,.1,.78);c.sa=0;if(Math.random()<p){d.stun=1.1;d.cd=1.1;const dx=d.x-c.x,dy=d.y-c.y,dd=Math.hypot(dx,dy)||1;d.x+=dx/dd*1.8;d.y+=dy/dd*1.2;g.flash='STIFF ARM!';g.ft=.8;(g.st.btk=(g.st.btk||0)+1);return}}
+  if(c.huT>t){const p=cl(.12+((Q.agi||60)+(Q.elu||60))/2/260-(/CB|S$/.test(d.pos||'')?.08:0),.05,.45);if(Math.random()<p){d.cd=.9;g.flash='HURDLED HIM!';g.ft=.9;(g.st.btk=(g.st.btk||0)+1);return}c.huT=0}
+  if(c.mv>0&&c.mt==='truck'&&!c.trkU){c.trkU=1;const p=cl((.1+(Q.trk||60)*.0035+(Q.str||60)*.0015)*(c.eff||1)*Math.pow(.5,c.trkN||0)-((d.str||70)-70)*.004,.05,.7);c.trkN=(c.trkN||0)+1;
+   if(Math.random()<p){d.stun=1.4;d.cd=1.4;d.kn=1;setTimeout(()=>{try{d.kn=0}catch(e){}},1200);c.stum=.25;g.flash='TRUCKED!';g.ft=.9;g.sh=.25;(g.st.btk=(g.st.btk||0)+1);return}}}}catch(e){console.warn('rb hit',e)}return _h.apply(this,arguments)};window.hit=hit})();
+// ---------------- the QB runs the offense ----------------
+// on pass plays he drops back, reads, and throws to the open man (sometimes you); pressure speeds him up; call for pass counts
+function rbOpen(w,P){let m=99;P.def.forEach(d=>{const x=Math.hypot(d.x-w.x,d.y-w.y);if(x<m)m=x});return m}
+function rbQBTick(dt){const P=g.pl,q=P.qb;if(!rbOn()||g.ph!=='live'||P.done||P.air||P.passed||P.car!==q||P.call.t==='run')return;
+ if(P.qbT==null){P.qbT=1.5+Math.random()*1.3+(P.call.t==='pa'?.5:0)}
+ const press=P.dl.some(d=>d.beat&&Math.hypot(d.x-q.x,d.y-q.y)<2.4);if(P.t<P.qbT&&!(press&&P.t>.9))return;
+ const L=P.wr.filter(w=>w&&!w.out),score=w=>{const o=rbOpen(w,P),dp=Math.max(0,w.y-g.los);let s=o*1.2+Math.min(dp,25)*.08;if(w===P.rb){s+=.6;if(P.cfp&&o>2.6)s+=1.8}if(o<1.2)s-=3;if(w.y>106||w.x<1.5||w.x>51.8)s-=3;return s};
+ const best=L.slice().sort((a,b)=>score(b)-score(a))[0];if(!best)return;
+ // nobody open and still clean: hold a moment more; under pressure: throw it away or get sacked
+ if(score(best)<-2&&!press&&P.t<P.qbT+1.2)return;
+ const QO=q.qovr||60,v=16+QO*.1;let T=Math.hypot(best.x-q.x,best.y-q.y)/v;for(let k=0;k<3;k++)T=Math.hypot(best.x+(best.vx||0)*T-q.x,best.y+(best.vy||0)*T-q.y)/v;
+ const ld=best===P.rb?.45:1;let lx=best.x+(best.vx||0)*T*ld,ly=best.y+(best.vy||0)*T*ld;lx=cl(lx,2,51.3);ly=Math.min(ly,108.5);if(score(best)<-2){lx=best.x<26.5?-2:55.3;ly=Math.min(best.y,g.los+8)}
+ const Q=S.q,sa=[Q.acc,Q.pow];window._rbAI=1;try{Q.acc=QO;Q.pow=QO;g.qst=g.qst||{att:0,cmp:0,yds:0,td:0,int:0,sk:0};g.qst.att++;if(best===P.rb)g.st.tgt=(g.st.tgt||0)+1;P.rbTgt=best===P.rb;const kq=['att','cmp','yds','td','int','sk'].map(k=>g.st[k]);try{doThrow(best,lx,ly)}finally{['att','cmp','yds','td','int','sk'].forEach((k,i)=>{g.st[k]=kq[i]})}}catch(e){console.warn('rb qb throw',e)}finally{Q.acc=sa[0];Q.pow=sa[1];window._rbAI=0}}
+window.rbQBTick=rbQBTick;
+// you never throw in RB mode (swipes, buttons, the aim box all belong to the QB)
+(()=>{const _d=doThrow;doThrow=function(){if(rbOn()&&!window._rbAI)return;return _d.apply(this,arguments)};window.doThrow=doThrow})();
+['ctlThrow','ctlPA','swThrow'].forEach(n=>{try{const f=window[n];if(typeof f==='function')window[n]=function(){if(rbOn())return;return f.apply(this,arguments)}}catch(e){}});
+// ---------------- per play: carries, the QB, your control ----------------
+(()=>{const QK=['att','cmp','yds','td','int','sk'];const _u=upd;upd=function(dt){const P=g.pl;if(!rbOn()||!P)return _u.apply(this,arguments);
+ const keep=QK.map(k=>g.st[k]);let r;try{r=_u.apply(this,arguments)}finally{QK.forEach((k,i)=>{g.st[k]=keep[i]})}try{if(!P.done){if(P.handed&&!P.rbCC&&P.car===P.rb){P.rbCC=1;g.st.rc=(g.st.rc||0)+1}rbQBTick(dt)}}catch(e){console.warn('rb upd',e)}return r};window.upd=upd})();
+// ---------------- stats: your rushing and receiving, his passing ----------------
+(()=>{const _e=endPlay;endPlay=function(ye,tx,o){const P=g.pl;if(!rbOn()||!P||P.done)return _e.apply(this,arguments);o=o||{};const real=g.st,c=P.car,me=!!(c&&c.me),passed=!!P.passed,tgtMe=!!P.rbTgt,wasInt=!!(o&&o.int)||!!P.ir;
+ g.st={...real};const r=_e.call(this,ye,tx,o);const out=g.out||{},gn=Math.round(Math.min(ye,100)-g.los);g.st=real;
+ try{const Q=g.qst=g.qst||{att:0,cmp:0,yds:0,td:0,int:0,sk:0};if(o.sk)Q.sk++;
+  if(passed){if(wasInt)Q.int++;else if(!o.inc&&c&&c!==P.qb){Q.cmp++;Q.yds+=gn;if(out.k==='td')Q.td++}}
+  if(me&&!wasInt){if(o.fum)real.fum=(real.fum||0)+1;
+   if(!passed){real.ry=(real.ry||0)+gn;if(out.k==='td')real.rtd=(real.rtd||0)+1;real.lng=Math.max(real.lng||0,gn)}
+   else{real.rec=(real.rec||0)+1;real.recy=(real.recy||0)+gn;if(out.k==='td')real.rectd=(real.rectd||0)+1;real.lngr=Math.max(real.lngr||0,gn)}}
+  if(tgtMe&&o.inc&&o.drp)real.drp=(real.drp||0)+1;real.rbm=1}catch(e){console.warn('rb stats',e)}return r};window.endPlay=endPlay})();
+})();
+// ===== 🏃 RUNNING BACK MODE — STAGE 1, part 2: the coach's call, buttons, controller & keyboard, vision, stats =====
+(()=>{
+const rbOnL=()=>{try{return rbOn()&&g.ph==='live'}catch(e){return false}};
+// ---------------- the coach calls the play (realistic mix; you just hike it) ----------------
+function rbChoose(){const pick=t=>{const out=[];for(const c in PB)PB[c].forEach((p,i)=>{if(t.includes(p[1]))out.push([c,i])});return out[Math.floor(Math.random()*out.length)]};
+ const rem=(g.clk<1800?1800:3600)-g.clk,lead=g.s[0]-g.s[1];let pr=.56;
+ if(g.two||g.tg<=2)pr=.72;else if(g.dn===3&&g.tg>=7)pr=.22;else if(g.dn===2&&g.tg>=9)pr=.42;
+ if(g.clk>=3000&&lead<0&&rem<300)pr=.25;if(g.clk>=3000&&lead>0&&rem<360)pr=.8;if(100-g.y<=5)pr=Math.max(pr,.62);
+ return Math.random()<pr?pick(['run']):pick(['pass','pa','screen'])}
+window.rbChoose=rbChoose;
+const RTX={swing:'swing route out of the backfield',flat:'flat route',screen:'screen: let the blockers set up in front of you',stay:'stay in and block, then release as a checkdown',drag:'drag across the middle',wheel:'wheel route up the sideline'};
+(()=>{const _p=pui;pui=function(){try{if(rbOn()&&g.ph==='pre'&&g.stage==='call'&&(g.dn<4||g.two||g.d4ok)){const key=[g.s,g.clk,g.y,g.dn,g.two].join('|');if(g.rbcK!==key||!g.rbc){g.rbc=rbChoose();g.rbcK=key}if(g.rbc)return pick(g.rbc[0],g.rbc[1])}}catch(e){console.warn('rb call',e)}const r=_p.apply(this,arguments);
+ try{if(rbOn()&&g.ph==='pre'&&g.stage==='line'&&g.rbc){const lb=document.getElementById('lb'),pl=PB[g.rbc[0]][g.rbc[1]];if(lb){lb.querySelectorAll('button').forEach(b=>{const oc=b.getAttribute('onclick')||'';if(/aud\(|setTab|pick\(/.test(oc))b.remove()});
+   {let d=lb.querySelector('.rbcall');if(!d){d=document.createElement('div');d.className='rbcall';lb.insertBefore(d,lb.firstChild)}d.style.cssText='background:#0d47a1;color:#fff;border-radius:10px;padding:8px 10px;margin:4px 0;font:600 15px system-ui';
+    const run=pl[1]==='run',rt=String(pl[2]).split(',')[4]||'stay';d.innerHTML='📋 Coach\'s call: <b>'+pl[0]+'</b><br><small style="font-weight:400">'+(run?'Run: take the handoff and hit the hole your line opens. Your vision shows you where it is.':'Pass: you run a '+(RTX[rt]||rt+' route')+'. Tap 🙋 I\'m open to call for the ball.')+'</small> <button onclick="rbHelp()" style="margin:4px 0 0;padding:4px 8px;font-size:12px;width:auto">🎮 RB controls</button>'}}}}catch(e){}return r};window.pui=pui})();
+window.rbHelp=function(){ovShow(`<h2>🎮 Running back controls</h2><div class=card style="text-align:left;font-size:14px"><b>Touch</b><br>Drag anywhere to run · hold SPRINT · swipe left/right or ◀ JUKE ▶ · SPIN · STIFF (stiff arm) · TRUCK · DIVE · HURDLE · 🙋 OPEN (call for the pass before the throw)<br><br><b>Controller</b><br>Left stick run · R2 sprint · right stick left/right juke, up truck · B spin · A stiff arm · X / Square dive · Y / Triangle hurdle · R1 call for pass · A hikes the ball<br><br><b>Keyboard</b><br>WASD / arrows run · Shift sprint · Z / C juke left/right · Q spin · E stiff arm · F truck · X dive · V hurdle · R call for pass</div><p><small>The green arrows show the hole your blockers are opening; yellow is a cutback lane (vision 78+). Better vision = sooner and more accurate.</small></p><button onclick=ovHide()>Got it</button>`)};
+// ---------------- on-screen buttons (touch) ----------------
+function bar(){let b=document.getElementById('rbbar');if(!b){b=document.createElement('div');b.id='rbbar';b.style.cssText='position:fixed;right:8px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:none;grid-template-columns:repeat(3,62px);gap:6px;touch-action:none';
+  const B=[['SPRINT','',1],['SPIN','rbSpin()'],['STIFF','rbStiff()'],['TRUCK','rbTruck()'],['DIVE','rbDive()'],['HURDLE','rbHurdle()'],['◀ JUKE','rbJuke(-1)'],['JUKE ▶','rbJuke(1)'],['🙋 OPEN','rbCall()']];
+  b.innerHTML=B.map(([t,f,h])=>`<button data-rb="${t}" style="margin:0;padding:10px 2px;font:800 12px system-ui;border-radius:12px;background:${h?'#2e7d32':'#263238cc'};color:#fff;border:2px solid #ffffff55" ${f?`onclick="${f}"`:''}>${t}</button>`).join('');document.body.appendChild(b);
+  const sp=b.querySelector('[data-rb="SPRINT"]');['pointerdown','touchstart'].forEach(ev=>sp.addEventListener(ev,e=>{RBIN.spr=1;e.stopPropagation()},{passive:true}));['pointerup','pointercancel','pointerleave','touchend'].forEach(ev=>sp.addEventListener(ev,()=>{RBIN.spr=0}));
+  b.querySelectorAll('button').forEach(x=>['pointerdown','touchstart','mousedown'].forEach(ev=>x.addEventListener(ev,e=>e.stopPropagation(),{passive:true})))}return b}
+window.rbBar=bar;
+function barTick(){try{const b=bar(),on=rbOnL(),P=g&&g.pl;b.style.display=on?'grid':'none';if(!on)return;const mine=P.car===P.rb,pre=!P.passed&&P.call.t!=='run'&&P.car===P.qb;
+ b.querySelectorAll('button').forEach(x=>{const t=x.dataset.rb;x.style.visibility=(t==='🙋 OPEN'?pre&&!P.cfp:mine||t==='SPRINT')?'visible':'hidden'})}catch(e){}}
+// ---------------- keyboard ----------------
+const KEYS={q:'rbSpin()',e:'rbStiff()',f:'rbTruck()',z:'rbJuke(-1)',c:'rbJuke(1)',x:'rbDive()',v:'rbHurdle()',r:'rbCall()'};
+addEventListener('keydown',e=>{try{if(!rbOnL()||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='Shift'){RBIN.spr=1;return}const f=KEYS[String(e.key).toLowerCase()];if(f&&!e.repeat){e.preventDefault();(new Function(f))()}}catch(x){}});
+addEventListener('keyup',e=>{if(e.key==='Shift')RBIN.spr=0});
+// ---------------- controller: A stiff arm, B spin (built in), X dive, Y hurdle, R1 call for pass, R2 sprint, right stick juke/truck (built in) ----------------
+const PADP={};(()=>{const _c=window.ctlStep;window.ctlStep=function(){const r=typeof _c==='function'?_c.apply(this,arguments):undefined;try{if(!rbOnL())return r;const pad=[...(navigator.getGamepads?navigator.getGamepads():[])].find(p=>p&&p.connected);if(!pad)return r;
+ const prs=i=>!!(pad.buttons[i]&&(pad.buttons[i].pressed||pad.buttons[i].value>.4)),edge=i=>{const v=prs(i),w=!PADP[i]&&v;PADP[i]=v;return w};
+ RBIN.spr=prs(7)?1:(RBIN.padSpr?0:RBIN.spr);RBIN.padSpr=prs(7);
+ if(edge(0))rbStiff();if(edge(2))rbDive();if(edge(3))rbHurdle();if(edge(5))rbCall()}catch(e){}return r}})();
+// ---------------- vision: where the hole is (sooner, sharper and with cutbacks the better your vision) ----------------
+function laneScore(P,x,y0,c){let t=0;P.def.forEach(d=>{const dd=Math.hypot(d.x-x,d.y-y0);if(dd>7)return;const held=d.pb&&!d.beat;t+=(held?.35:1)*Math.exp(-dd/(held?1.2:2.2))});return t+Math.abs(x-c.x)*.035}
+function vision(P){const c=P.rb,v=(S.q.vis||60),now=P.t;if(!P.vis)P.vis={t:-9,x:c.x,cb:null};const V=P.vis,every=.12+(100-v)*.009;if(now-V.t<every)return V;V.t=now;
+ const y0=g.los+1.2;let best=null,bs=1e9;for(let x=Math.max(3,c.x-11);x<=Math.min(50.3,c.x+11);x+=.75){const s=laneScore(P,x,y0,c);if(s<bs){bs=s;best=x}}
+ const err=(100-v)/9*(Math.random()*2-1);V.x=cl(best+err,2,51.3);V.cb=null;
+ if(v>=78){let cb=null,cs=1e9;for(let x=Math.max(3,c.x-14);x<=Math.min(50.3,c.x+14);x+=.75){if(Math.sign(x-c.x)===Math.sign(best-c.x)||Math.abs(x-best)<5)continue;const s=laneScore(P,x,y0,c);if(s<cs){cs=s;cb=x}}if(cb!=null&&cs<bs*1.35)V.cb=cb}
+ return V}
+window.rbVision=vision;
+function chev(x,y,col,a,lab){const p=pj(x,y,.05);if(!p)return;const s=Math.max(10,Math.min(26,sc*1.2||14));cx.save();cx.globalAlpha=a;cx.fillStyle=col;cx.strokeStyle='#00000088';cx.lineWidth=2;
+ for(let k=0;k<2;k++){const yy=p[1]-k*s*.8;cx.beginPath();cx.moveTo(p[0]-s,yy+s*.35);cx.lineTo(p[0],yy-s*.4);cx.lineTo(p[0]+s,yy+s*.35);cx.lineTo(p[0]+s*.6,yy+s*.55);cx.lineTo(p[0],yy-s*.05);cx.lineTo(p[0]-s*.6,yy+s*.55);cx.closePath();cx.fill();cx.stroke()}
+ if(lab){cx.font='700 12px system-ui';cx.textAlign='center';cx.fillStyle='#fff';cx.fillText(lab,p[0],p[1]+s)}cx.restore()}
+(()=>{const _d=draw;draw=function(){const r=_d.apply(this,arguments);try{barTick();const P=g&&g.pl;if(rbOnL()&&P&&P.call&&P.call.t==='run'&&P.rb.me&&!P.done&&P.rb.y<g.los+4){const V=vision(P),y0=g.los+1.2;chev(V.x,y0,'#00e676',.82,'');if(V.cb!=null)chev(V.cb,y0,'#ffeb3b',.6,'cutback')}}catch(e){}return r};window.draw=draw})();
+// ---------------- stat lines and the coach's grade for a running back ----------------
+window.rbSline=s=>{const c=s.rc||0,y=s.ry||0;return `${c} car · ${y} rush yds${c?' ('+(y/c).toFixed(1)+')':''} · ${s.rtd||0} rush TD · ${s.rec||0} rec · ${s.recy||0} rec yds · ${s.rectd||0} rec TD · ${s.fum||0} fum`};
+window.rbGsc=(st,w)=>{if(!st.rbm&&!st.rc&&window._rbLast)st=window._rbLast;const c=st.rc||0,y=st.ry||0;return cl(Math.round(50+(y-50)/5+(st.rtd||0)*7+(st.recy||0)/7+(st.rectd||0)*6+(c>=5?(y/c-4)*3:0)-(st.fum||0)*9-(st.drp||0)*2+(w?6:-4)),0,100)};
+// career totals: the new keys start at zero (QB careers are untouched)
+const RBS=['rc','rec','recy','rectd','tgt','btk'];
+(()=>{const _a=addStats;addStats=function(st,w,post){try{if(rbCareer()){if(!st.rbm)st=rbSimLine(st,w);const sg=S.stage||'hs';S.cst=S.cst||{};const B=(S.cst[sg]=S.cst[sg]||{reg:Z(),post:Z()})[post?'post':'reg'];
+  [S.ss,S.cs,B,S.ssr].forEach(o=>{if(o)RBS.concat(['ry','rtd','fum','drp']).forEach(k=>{if(o[k]==null)o[k]=0})});['lng','lngr'].forEach(k=>delete st[k]);delete st.rbm}}catch(e){console.warn('rb addStats',e)}return _a.call(this,st,w,post)};window.addStats=addStats})();
+// a simulated game for a running back: carries, yards and catches from your ratings (same idea as a QB's simmed line); never passing
+function rbSimLine(st,w){const Q=window._rbQ||S.q,bk=window._rbStarter===false,o=rbcOvr(Q),car=bk?ri(2,7):ri(13,23),ypc=cl(3.3+(o-60)/14+(typeof gs==='function'?gs():0)*.7,1.8,8.5),ry=Math.round(car*ypc),rtd=Math.random()<cl(.25+(o-60)/80,.1,.7)?(Math.random()<.35?2:1):0,rec=bk?ri(0,1):ri(0,4),recy=rec?Math.round(rec*cl(6+(Q.cth-60)/12+(Math.random()-.5)*4,2,14)):0;
+ const out={...Z(),rc:car,ry,rtd,rec,recy,rectd:rec&&Math.random()<.12?1:0,fum:Math.random()<cl(.12-(Q.car-60)/400,.02,.2)?(bk?0:1):0};window._rbLast=out;return out}
+window.rbSimLine=rbSimLine;
+// the box score of a simmed game shows exactly your simmed line (so your season page and the box scores agree)
+function rbSimBox(w,oi,sc,L){const B=bxMake(w,0,oi,sc[0],sc[1],null);if(!B||!B.A)return;const A=B.A;
+ let me=(A.rush||[]).find(x=>x.n===S.name);if(!me){me={n:S.name,p:'RB'};A.rush=[me].concat(A.rush||[])}Object.assign(me,{c:L.rc,y:L.ry,td:L.rtd});A.ry=(A.rush||[]).reduce((a,x)=>a+(x.y||0),0);
+ let rc=(A.rec||[]).find(x=>x.n===S.name);if(L.rec){if(!rc){rc={n:S.name,p:'RB'};A.rec=(A.rec||[]).concat([rc])}Object.assign(rc,{c:L.rec,y:L.recy,td:L.rectd})}else if(rc)A.rec=A.rec.filter(x=>x!==rc);
+ const oth=(A.rec||[]).filter(x=>x.n!==S.name),left=Math.max(0,(A.py||0)-(L.recy||0)),ot=oth.reduce((a,x)=>a+(x.y||0),0)||1;oth.forEach(x=>{x.y=Math.round((x.y||0)*left/ot)});
+ A.cmp=Math.max(A.cmp||0,(A.rec||[]).reduce((a,x)=>a+(x.c||0),0));A.tot=(A.py||0)+A.ry;S.bx=S.bx||{};S.bx[bxKey(w,0,oi)]=B}
+window.rbSimBox=rbSimBox;
+(()=>{const _s=simUser;simUser=function(){window._rbLast=null;const w0=S.wk||0;
+ // a running back's simmed game: the team plays with its real QB; you start if you are as good as the other backs
+ let swap=null;if(rbCareer()){try{const L=rost('h.0'),qb=rbTQ(L),qo_=qb.ovr||60,me=rbcOvr(S.q),st=!!S.instS||me>=(typeof rbRoomTop==='function'?rbRoomTop():50)-2;window._rbQ=S.q;window._rbStarter=st;
+  swap={q:S.q,sq:S.sq};window._rbSim=1;const k=st?qo_:qo_-12;S.q={acc:k,pow:k,awr:k,mob:k,sec:k,trk:k};S.sq=st?qo_-20:qo_}catch(e){swap=null}}
+ let r;try{r=_s.apply(this,arguments)}finally{if(swap){S.q=swap.q;S.sq=swap.sq;window._rbQ=null;window._rbSim=0}}try{if(rbCareer()&&window._rbLast&&g&&g.s&&g.oi!=null&&(S.stage||'hs')==='hs')rbSimBox(w0,g.oi,g.s,window._rbLast)}catch(e){console.warn('rb sim box',e)}try{if(rbCareer()&&window._rbLast&&typeof HM==='string'){const s=window._rbLast;HM=HM.replace(/· \d+\/\d+, \d+ yds, \d+ TD, \d+ INT/,'· '+s.rc+' car, '+s.ry+' yds, '+(s.rtd)+' TD, '+s.rec+' rec, '+s.recy+' yds')}}catch(e){}return r};window.simUser=simUser})();
+// hub: your attribute names follow your position
+(()=>{const _h=hub;hub=function(){try{rbAN()}catch(e){}return _h.apply(this,arguments)};window.hub=hub})();
+// ---------------- box scores: you on the rushing and receiving lines, your QB on the passing line ----------------
+(()=>{const _b=bxSide;bxSide=function(ti){if(ti===0&&rbCareer()){const L=rost('h.0');return rbView(L,()=>_b.apply(this,arguments))}return _b.apply(this,arguments)};window.bxSide=bxSide})();
+// catches by everyone else on your team, for the real box score
+(()=>{const _e=endPlay;endPlay=function(ye,tx,o){const P=g.pl;let rc=null;try{if(rbOn()&&P&&!P.done&&P.passed&&!(o&&(o.int||o.inc))&&P.car&&P.car!==P.qb&&!P.car.me)rc=[P.car.fn||P.car.nm,Math.round(Math.min(ye,100)-g.los),ye>=100]}catch(e){}const r=_e.apply(this,arguments);try{if(rc){g.rcv=g.rcv||{};const x=g.rcv[rc[0]]=g.rcv[rc[0]]||{c:0,y:0,td:0};x.c++;x.y+=rc[1];if(rc[2])x.td++}}catch(e){}return r};window.endPlay=endPlay})();
+(()=>{const _e=endGame;endGame=function(){let pre=null;try{if(rbCareer()&&g&&!g.iwF)pre={w:S.wk||0,oi:g.oi,st:{...g.st},q:{...(g.qst||{att:0,cmp:0,yds:0,td:0,int:0,sk:0})},rcv:JSON.parse(JSON.stringify(g.rcv||{}))}}catch(e){}const r=_e.apply(this,arguments);
+ try{if(pre&&S.bx){const k=bxKey(pre.w,0,pre.oi),B=S.bx[k];if(B&&B.A){const A=B.A,L=rost('h.0'),qn=rbTQ(L).n,Q=pre.q,st=pre.st;
+  A.pass=[{n:qn,c:Q.cmp,a:Q.att,y:Q.yds,td:Q.td,i:Q.int}];A.py=Q.yds;A.cmp=Q.cmp;A.att=Q.att;A.int=Q.int;A.sk=Q.sk;
+  A.rush=[{n:S.name,p:'RB',c:st.rc||0,y:st.ry||0,td:st.rtd||0}];A.ry=st.ry||0;
+  const rec=[];if(st.rec)rec.push({n:S.name,p:'RB',c:st.rec,y:st.recy||0,td:st.rectd||0});Object.entries(pre.rcv).forEach(([n,x])=>{const p=(L.find(y=>y&&y.n===n)||{}).pos||'WR';rec.push({n,p,c:x.c,y:x.y,td:x.td})});A.rec=rec;
+  A.tot=A.py+A.ry;A.rbReal=1;save()}}}catch(e){console.warn('rb box',e)}return r};window.endGame=endGame})();
+})();
+// ===== 🔧 0.0.3.0000 FIXES (Tyler 2026-12-04) =====
 (()=>{
 // 1. 0:00 means 0:00 (Tyler: "Zero is on the clock. They're still going, they're still calling timeouts"). A watched drive stops the
 //    moment the half / the game runs out, at every level: no more plays, no timeouts, and a score from a play that would have come
@@ -15498,6 +15702,152 @@ const clkOn=()=>!g.ot||(g.otT&&typeof otPlayoff==='function'&&!otPlayoff());   /
 //    numbers already retired stay). The retired-numbers screen wraps long names instead of running off the screen.
 (()=>{try{const _c=cpuRet;cpuRet=function(x,t){const n0=(S.rjc||[]).length;const r=_c.apply(this,arguments);try{const C=S.rjc||[];for(let k=n0;k<C.length;k++){const z=C[k];if((z.pk||0)<91||(z.ny||0)<10)z.rec=0}}catch(e){}return r};window.cpuRet=cpuRet}catch(e){}})();
 (()=>{try{const _v=rjV;rjV=function(){const r=_v.apply(this,arguments);try{ui.querySelectorAll('.row,label.row').forEach(el=>{el.style.flexWrap='wrap';el.style.maxWidth='100%'});ui.querySelectorAll('.row span,label.row span').forEach(sp=>{sp.style.flex='1 1 0';sp.style.minWidth='0';sp.style.overflowWrap='anywhere';sp.style.wordBreak='break-word';sp.style.whiteSpace='normal'});ui.querySelectorAll('select').forEach(x=>{x.style.maxWidth='100%'})}catch(e){}return r};window.rjV=rjV}catch(e){}})();
+})();
+// ===== 🏃 RUNNING BACK MODE — college & pro basics =====
+// • You start when you are at least as good as the other backs on your team (the QB competition is for QBs). Your roster spot reads RB.
+// • Simmed college/pro games give you a running back line (from m277); the team plays with its real QB.
+(()=>{
+const meIdx=L=>(L||[]).findIndex(x=>x&&x.n===S.name);
+window.rbRoomTop=function(){try{const L=rost('h.0');let best=0;(L||[]).forEach(x=>{if(x&&x.pos==='RB'&&x.n!==S.name&&(x.ovr||0)>best)best=x.ovr||0});return best||50}catch(e){return 50}};
+function rbSync(){try{if(!rbCareer()||!S.T)return;const st=S.stage||'hs';if(st==='hs')return;const L=rost('h.0'),i=meIdx(L);if(i>=0&&L[i].pos!=='RB')L[i].pos='RB';
+ // the "starter" bar is the best other back on your team
+ S.sq=rbRoomTop()}catch(e){}}
+window.rbSync=rbSync;
+(()=>{const _h=hub;hub=function(){rbSync();return _h.apply(this,arguments)};window.hub=hub})();
+['enroll','proStart'].forEach(n=>{try{const f=window[n];if(typeof f!=='function')return;window[n]=function(){const r=f.apply(this,arguments);rbSync();return r}}catch(e){}});
+})();
+// ===== 🏃 RUNNING BACK MODE — the draft (Tyler 2026-12-04: "this draft process should be the same as quarterback ... the only thing
+//        different in this career is the playing style, little less money ... a different position") =====
+// Same board, same picks, same green room, same guaranteed-round rule from your coach grades as a QB. What changes for a back:
+//  • you are listed as an RB with your running back overall;
+//  • your college résumé counts yards from scrimmage (rushing + receiving) and total touchdowns instead of passing touchdowns,
+//    plus the same awards (each Heisman and each national title counts) and the same coach grades;
+//  • a team whose starting back is weak values a back a little more (the QB-need bump stays for QBs);
+//  • projections say "RB No." and count running backs.
+(()=>{
+const RBC=()=>{try{return typeof rbCareer==='function'&&rbCareer()}catch(e){return false}};
+// résumé bonus for a back, on the same scale as the QB one (QB: min(9, awards*1.5 + Heisman 4 + passTD/40) + grade term)
+window.rbDraftB=function(){const aw=(S.aw||[]).filter(a=>a.startsWith('College')),cs=(S.cst&&S.cst.col&&S.cst.col.reg)||S.cs||{},
+ cg=(S.cgs||[]).length?avg(S.cgs):(S.gs&&S.gs.length?avg(S.gs):64),ysc=(cs.ry||0)+(cs.recy||0),td=(cs.rtd||0)+(cs.rectd||0),
+ hz=aw.filter(a=>a.includes('Heisman Trophy')).length,nc=aw.filter(a=>a.includes('National Champions')).length;
+ const prod=cl(ysc/1500,0,4)+cl(td/22,0,3);   // ~5,500 yds from scrimmage & 60 TD ≈ the QB passing-TD term at its best
+ return Math.min(10,aw.length*1.2+(hz?4+(hz-1)*1.5:0)+Math.max(0,nc-1)*.8+prod)+cl((cg-64)/4,-5,7)};
+// the user's line on the board
+(()=>{const _d=draftStart;draftStart=function(){const was=S&&S.stage;const r=_d.apply(this,arguments);
+ try{if(RBC()&&was==='col'&&S.dr&&Array.isArray(S.dr.P)){const me=S.dr.P.find(p=>p.me);if(me){me.pos='RB';me.ovr=qo(S.q);me.b=rbDraftB();if(!S.dr.pk)delete S.dr.ev;save();try{hub()}catch(e){}}}}catch(e){console.warn('rb draft',e)}
+ return r};window.draftStart=draftStart})();
+// rescaling your ratings for the pros keeps the running-back flag
+(()=>{const _r=rescaleTo;rescaleTo=function(T){const rb=S&&S.q&&S.q.rb;const r=_r.apply(this,arguments);if(rb)S.q.rb=rb;return r};window.rescaleTo=rescaleTo})();
+// team need: a weak starting back makes a team lean toward a back (small, like the QB bump; never over the best player by itself)
+(()=>{const _s=dSel;dSel=function(){const s=_s.apply(this,arguments);try{const D=S.dr;if(!s||!RBC()||!D)return s;const me=D.P.findIndex(p=>p.me);if(me<0||D.P[me].tk||s.i===me)return s;
+  if(D.guar&&!D.mine&&D.pk==D.guar*32-1)return s;
+  const L=rost('p.'+s.ti),rb=(L||[]).filter(x=>x&&x.pos==='RB').reduce((a,x)=>Math.max(a,x.ovr||0),0);if(rb>=76)return s;
+  const p=D.P[s.i],mp=D.P[me];if(dsc(mp)+3+(R()-.5)*3>dsc(p)+((p.pos==='QB'&&rost('p.'+s.ti)[0].ovr<72)?5:0))return{ti:s.ti,i:me}}catch(e){}return s};window.dSel=dSel})();
+// projections: RB rank among running backs
+(()=>{const _g=gpDraftProj;gpDraftProj=function(){const r=_g.apply(this,arguments);try{if(!RBC()||!r)return r;
+  if(S.stage=='draft'&&S.dr&&S.dr.P){const D=S.dr,me=D.P.find(p=>p.me);if(me){r.qb=D.P.filter(p=>p.pos=='RB'&&!p.me&&dsc(p)>dsc(me)).length+1;r.rb=r.qb}return r}
+  const ds=projPro()+rbDraftB(),ov=ds>=83?1:cl(Math.round(32*Math.pow((83-ds)/12,1/.55)-1),1,260);Object.assign(r,{ov,qb:Math.min(1+Math.floor((ov-1)/16),15),rd:ov<=224?Math.ceil(ov/32):8,ds});r.rb=r.qb}catch(e){}return r};window.gpDraftProj=gpDraftProj})();
+// words: "QB No. 3" -> "RB No. 3" wherever the draft / prospect lines are drawn
+const fixTxt=()=>{try{if(!RBC()||!ui)return;const st=S.stage;if(st!=='col'&&st!=='draft')return;ui.querySelectorAll('.card,small,b,span,p,div').forEach(el=>{if(el.children.length>3)return;for(const n of el.childNodes){if(n.nodeType===3&&/\bQB No\./.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/\bQB No\./g,'RB No.')}})}catch(e){}};
+(()=>{const _h=hub;hub=function(){const r=_h.apply(this,arguments);fixTxt();return r};window.hub=hub})();
+// green room friend: a former teammate at running back must never take YOUR name (Player Lives Matter: one name, one man)
+(()=>{const _p=palPick;palPick=function(){const D=S.dr,nm=D&&D.P?D.P.map(p=>p.n):null;const r=_p.apply(this,arguments);try{if(nm&&D.pal!=null){const p=D.P[D.pal];if(p&&!p.me&&p.n===S.name)p.n=nm[D.pal]}}catch(e){}return r};window.palPick=palPick})();
+})();
+// ===== 🏃 RUNNING BACK MODE — money and awards (Tyler: "same as quarterback ... little less money") =====
+// • Contracts: every user-contract screen (extension, free agency, "demand the max") uses the RUNNING BACK max ($35M in 2026 rising
+//   to $65M, m275) instead of the QB max; market value scales the same way. CPU quarterbacks' money is untouched.
+// • College: you are on the Heisman ballot as a back (rushing + receiving), "All-American RB", and the best back in the country
+//   wins the Doak Walkin' Award. The QB-only awards (Golden Arm, O'Brine) are never given to a back.
+// • Pros: MVP / OPOY / OROY / Ultra Bowl MVP ballots read your running back line (see p47 lgAwards patch); you are left off the
+//   QB rankings and put on the MVP ladder as a back.
+(()=>{
+const RBC=()=>{try{return typeof rbCareer==='function'&&rbCareer()}catch(e){return false}};
+// --- contracts: the QB max inside the user's own contract screens means the RB max
+(()=>{const _c=capMax;capMax=function(p,n){if(window._rbCt&&p==='QB')return _c.call(this,'RB',n);return _c.apply(this,arguments)};window.capMax=capMax})();
+['mval','negOffer','negUI','negAct','faV','faSign','negotiate'].forEach(nm=>{try{const f=window[nm];if(typeof f!=='function')return;const w=function(){if(!RBC())return f.apply(this,arguments);const was=window._rbCt;window._rbCt=1;try{return f.apply(this,arguments)}finally{window._rbCt=was}};window[nm]=w;try{eval(nm+'=w')}catch(e){}}catch(e){}});
+// the words on the extension screen
+(()=>{const _n=window.negUI;const w=function(){const r=_n.apply(this,arguments);try{if(RBC()&&ui){ui.innerHTML=ui.innerHTML.replace('only for elite quarterbacks','only for elite running backs').replace(/The QB max goes up to \$[\d.]+M next offseason \(top: \$90M\)\.|The QB max is at its top \(\$90M\)\./,()=>{const a=capMax('RB'),b=capMax('RB',(typeof capN==='function'?capN():0)+1);return a>=65?'The RB max is at its top ($65M).':`The RB max goes up to $${b}M next offseason (top: $65M).`})}}catch(e){}return r};window.negUI=w;try{negUI=w}catch(e){}})();
+// --- college awards
+(()=>{const _m=mkCsum;mkCsum=function(){const n0=(S.aw||[]).length;const r=_m.apply(this,arguments);try{if(!RBC())return r;const tag='College yr '+S.cy+': ';
+  for(let i=n0;i<S.aw.length;i++)if(S.aw[i]===tag+'All-American QB')S.aw[i]=tag+'All-American RB';
+  if(S.csum&&S.csum.aw)S.csum.aw=S.csum.aw.map(a=>a==='All-American QB'?'All-American RB':a);
+  const L=hwRace().filter(x=>x.pos==='RB'),b=L[0];if(b&&S.csum){S.csum.ra=b.n;if(b.me&&!S.aw.includes(tag+"Doak Walkin' Award (best RB)")){S.aw.push(tag+"Doak Walkin' Award (best RB)");if(S.csum.aw)S.csum.aw.push("Doak Walkin' Award (best RB)")}}save()}catch(e){console.warn('rb csum',e)}return r};window.mkCsum=mkCsum})();
+(()=>{const _h=csumHtml;csumHtml=function(){let h=_h.apply(this,arguments);try{if(RBC()&&S.csum&&S.csum.ra)h=h.replace('<br>Heisman race:',`<br>Doak Walkin' Award (best RB): ${S.csum.ra}<br>Heisman race:`)}catch(e){}return h};window.csumHtml=csumHtml})();
+// --- pro rankings / MVP ladder
+(()=>{const _q=gpQBR;gpQBR=function(){const L=_q.apply(this,arguments);try{if(RBC())return L.filter(x=>!x.me)}catch(e){}return L};window.gpQBR=gpQBR})();
+(()=>{const _m=gpMVP;gpMVP=function(){let L=_m.apply(this,arguments);try{if(RBC()&&S.stage==='pro'){const s=S.ss||{},y=(s.ry||0)+(s.recy||0),td=(s.rtd||0)+(s.rectd||0),W=(S.T[0]||{}).w||0;
+  L=L.concat([{n:S.name,tm:tAb(S.T[0]),ovr:qo(S.q),y,td,int:0,g:s.g||0,me:1,rb:1,mv:y/14+td*5+W*3-12}]).sort((a,b)=>b.mv-a.mv).slice(0,5)}}catch(e){}return L};window.gpMVP=gpMVP})();
+// --- simmed pro games: the team plays with its real QB (same as college/HS sims in m277); the result line shows your RB line
+(()=>{const _p=psim;psim=function(){if(!RBC())return _p.apply(this,arguments);window._rbLast=null;let swap=null;
+ try{const L=rost('h.0'),qb=rbTQ(L),qo_=qb.ovr||60,me=rbcOvr(S.q),st=!!S.instS||me>=(typeof rbRoomTop==='function'?rbRoomTop():50)-2;window._rbQ=S.q;window._rbStarter=st;
+  swap={q:S.q,sq:S.sq};window._rbSim=1;const k=st?qo_:qo_-12;S.q={acc:k,pow:k,awr:k,mob:k,sec:k,trk:k};S.sq=st?qo_-20:qo_}catch(e){swap=null}
+ let r;try{r=_p.apply(this,arguments)}finally{if(swap){S.q=swap.q;S.sq=swap.sq;window._rbQ=null;window._rbSim=0}}
+ try{if(window._rbLast&&typeof HM==='string'){const s=window._rbLast;HM=HM.replace(/· \d+\/\d+, \d+ yds, \d+ TD, \d+ INT/,'· '+s.rc+' car, '+s.ry+' yds, '+s.rtd+' TD, '+s.rec+' rec, '+s.recy+' yds')}}catch(e){}return r};window.psim=psim})();
+// --- energy (Tyler's RB spec, kept simple): every carry or catch tires you a little, more on a long run; you get it back while
+//     the clock runs and you are not carrying (the other team's drives, timeouts, between quarters). Tired = up to 12% slower.
+//     Shown as ⚡ next to the move buttons. Starts full every game.
+(()=>{const _s=setup;setup=function(sw){const r=_s.apply(this,arguments);try{if(rbOn()&&g.pl&&g.pl.rb&&g.pl.rb.me){const t=g.clk||0;if(g.rbF==null){g.rbF=0;g.rbFt=t}
+  g.rbF=Math.max(0,g.rbF-Math.max(0,t-(g.rbFt||0))/60*8);g.rbFt=t;g.pl.rb.sp*=1-.12*g.rbF/100;g.pl.rbF0=g.rbF}}catch(e){}return r};window.setup=setup})();
+(()=>{const _e=endPlay;endPlay=function(){const P=g&&g.pl;let mine=false;try{mine=rbOn()&&P&&!P.done&&P.rb&&P.rb.me&&P.car===P.rb}catch(e){}const r=_e.apply(this,arguments);
+  try{if(mine){g.rbF=Math.min(100,(g.rbF||0)+5+(P.t>6?3:0));g.rbFt=g.clk||0}}catch(e){}return r};window.endPlay=endPlay})();
+(()=>{const _d=draw;draw=function(){const r=_d.apply(this,arguments);try{let e=document.getElementById('rbfat');const b=document.getElementById('rbbar'),on=b&&b.style.display!=='none'&&g&&g.rbF!=null;
+  if(!e&&on){e=document.createElement('div');e.id='rbfat';e.style.cssText='position:fixed;right:10px;z-index:31;font:700 13px system-ui;color:#fff;text-shadow:0 1px 2px #000;pointer-events:none';document.body.appendChild(e)}
+  if(e){e.style.display=on?'block':'none';if(on){const v=Math.round(100-g.rbF);e.textContent='⚡ '+v+'%';e.style.color=v<40?'#ff6b6b':v<70?'#ffd166':'#7bed9f';const rc=b.getBoundingClientRect();e.style.bottom=(innerHeight-rc.top+4)+'px'}}}catch(x){}return r};window.draw=draw})();
+})();
+// ===== 🏃 RUNNING BACK MODE — play as an existing running back (Tyler: "Should be able to play as any existing running backs too,
+//        from college to pro. Same things as quarterbacks pretty much. Just remember to maintain PLM") =====
+// With "Running back" picked on the new-career screen, the two "existing player" buttons list running backs instead of QBs.
+//  • Pro: every team's back. You become him: his team, age, rating, number, and his stats so far (his recorded seasons when the save
+//    has them, otherwise estimated like the QB version). His roster spot is filled by the best free-agent back, who signs with the
+//    team (a real player moving, nobody made up, nobody deleted); only if there is no free-agent back does the team sign a rookie.
+//  • College: pick the school, then the back. You become him (his class, rating, number); his spot goes to a walk-on.
+//  Player Lives Matter: one man, one record. The man you take over is you now; he never appears twice.
+(()=>{
+const isRBsel=()=>(($('#pos')||{}).value==='RB');
+const nm=()=>NF[Math.random()*NF.length|0]+' '+NL[Math.random()*NL.length|0];
+const freshName=L=>{const have=new Set();try{for(const k in S.ro){const R_=S.ro[k];if(Array.isArray(R_))R_.forEach(x=>x&&have.add(x.n))}}catch(e){}(L||[]).forEach(x=>x&&have.add(x.n));let n=nm(),g=0;while((have.has(n)||n===S.name)&&g++<50)n=nm();return n};
+function fitOvr(t){const b0={...S.q};let lo=31,hi=160,best=null;for(let k=0;k<30;k++){const m=(lo+hi)/2;S.q={...b0};rescaleTo(m);const o=qo(S.q);if(!best||Math.abs(o-t)<Math.abs(qo(best)-t))best={...S.q};if(o<t)lo=m;else if(o>t)hi=m;else break}S.q=best;S.q.rb=1}
+// ---------- pro ----------
+window.rbTkList=function(){const out=[];try{(S.pro||[]).forEach((t,i)=>{const L=rost('p.'+i);(L||[]).forEach((x,k)=>{if(x&&x.pos==='RB'&&x.n)out.push({i,k,n:x.n,ovr:x.ovr||60,age:x.age||25,team:tn(t)})})})}catch(e){}return out.sort((a,b)=>b.ovr-a.ovr)};
+window.rbTkStart=function(){try{start()}catch(e){console.warn(e)}setTimeout(rbTkPick,60)};
+window.rbTkPick=function(){const L=rbTkList();ui.style.display='block';ovHide();ui.innerHTML=`<div><h2>🎭 Play as an existing pro RB</h2><div class=card><small>You take over his career where it is right now: his team, age, rating and number. Your career starts at week 1 of the season.</small></div>
+ <div class=card>${L.map(e=>`<div class=row style="font-size:16px;gap:6px"><span><b>${esc(e.n)}</b> <small>${esc(e.team)}</small><br><small>RB ${e.ovr} · age ${e.age}</small></span><button class=g style="width:auto;flex:none" onclick="rbTkGo(${e.i},${e.k})">Play</button></div>`).join('')}</div><button class=g onclick=menuMain()>Back</button></div>`;ui.scrollTop=0};
+window.rbTkGo=function(ti,k){try{const L0=rost('p.'+ti),x=L0&&L0[k];if(!x||x.pos!=='RB')return;const me={...x};
+ // his spot: the best free-agent back signs; otherwise a rookie
+ let rep=null;try{const fa=S.ro&&Array.isArray(S.ro.fa)?S.ro.fa:[];let bi=-1;fa.forEach((z,i)=>{if(z&&z.pos==='RB'&&(bi<0||(z.ovr||0)>(fa[bi].ovr||0)))bi=i});if(bi>=0){rep=fa.splice(bi,1)[0];rep.tm=rep.tm||[]}}catch(e){}
+ if(!rep)rep={n:freshName(L0),pos:'RB',num:me.num===20?21:20,ovr:cl((me.ovr||70)-14,52,72),cls:0,age:22,pot:cl((me.ovr||70)-6,55,80),qp:1,ny:0,h:[],cs:{},tm:[],aw:{}};
+ L0[k]=rep;
+ S.name=me.n;S.age=me.age||25;S.num=me.num||S.num;S.y0=2026-(S.hist||[]).length;S.dr={done:0,pk:224,P:[],picks:[]};S.npxd=1;
+ const was=TKGO;TKGO=1;try{proStart(ti,-1)}catch(e){console.warn(e)}finally{TKGO=was}ovHide();
+ fitOvr(me.ovr||70);const yrs=Math.max(1,(me.age||25)-21);S.py=yrs;S.tkY=yrs;S.tk=me.n;S.tkyf=1;S.tkRB=1;
+ try{const L=rost('h.0');if(L[0]&&L[0].n===S.name){L[0].ovr=qo(S.q);L[0].num=me.num||L[0].num;L[0].pos='RB';L[0].age=S.age}}catch(e){}
+ try{rbSync()}catch(e){}
+ const o=me.ovr||70,sal=+Math.min(capMax('RB'),Math.max(1,(o-68)*1.15)).toFixed(1);S.ct={yrs:2+(o>=90?1:0),sal,gtd:o>=88?70:35,inc:0,team:tn(S.T[0])};
+ S.cash=Math.round(yrs*Math.max(sal,(o-68)*.9)*.42*1e6/1000)*1000;S.pop=cl(Math.round(50+(o-80)*1.5),35,100);S.aw=o>=90?['Pro yr '+yrs+': Pro Bowl']:[];
+ // his numbers so far: his recorded seasons if the save has them, else an estimate from age and rating
+ const n=yrs-1,rec=(me.pre22x&&me.pre22x.h)||[];let ry=0,rtd=0,recy=0,rectd=0;rec.forEach(v=>{ry+=v[2]||0;rtd+=v[3]||0;recy+=v[4]||0;rectd+=v[5]||0});(me.h||[]).forEach(v=>{ry+=v[2]||0;rtd+=v[3]||0;recy+=v[4]||0;rectd+=v[5]||0});
+ const sz=rec.length+(me.h||[]).length,ny=Math.max(n,sz);if(!sz&&n){ry=Math.round(n*cl(700+(o-75)*45,250,1700));rtd=Math.round(n*cl(6+(o-75)*.35,1,16));recy=Math.round(n*cl(220+(o-75)*12,60,700));rectd=Math.round(n*cl(1+(o-75)*.08,0,5))}
+ const g=ny*16,w=Math.round(g*.5),rc=Math.round(ry/cl(4+(o-75)/40,3.6,5.4)),rcv=Math.round(recy/8.5);
+ S.cst={pro:{reg:{...Z(),g,w,l:g-w,rc,ry,rtd,rec:rcv,recy,rectd,fum:Math.round(ny*2)},post:{...Z()}}};S.cs={...S.cst.pro.reg};
+ S.hz=S.cash>=30e6?'estate':S.cash>=9e6?'mansion':S.cash>=2.5e6?'lux':S.cash>=750000?'house2':'apt';S.hzo=[S.hz];
+ HM='🎭 You are now '+me.n+', running back for the '+tn(S.T[0])+'. '+(rep?rep.n+' takes over your old spot on the depth chart. ':'')+'Career totals before today are '+(sz?'his recorded seasons.':'estimated from his age and rating.');save();hub()}catch(e){console.warn('rb takeover',e);hub()}};
+// ---------- college ----------
+window.rbTcStart=function(){try{start()}catch(e){console.warn(e)}setTimeout(rbTcPick,60)};
+window.rbTcPick=function(){const T=[];try{(S.col||[]).forEach((c,ci)=>(c.t||[]).forEach(t=>T.push({n:t.n,ovr:t.ovr||70,ci,cf:c.n})))}catch(e){}T.sort((a,b)=>b.ovr-a.ovr);ui.style.display='block';ovHide();
+ ui.innerHTML=`<div><h2>🎓 Play as an existing college RB</h2><div class=card><small>Pick the school, then pick the running back. You take over his college career where it is right now: his school, his class and his rating. Your career starts at week 1 of this college season.</small></div>
+ <div class=card>${T.map(t=>`<div class=row style="font-size:16px;gap:6px"><span><b>${esc(t.n)}</b><br><small>${esc(t.cf)} · team ${t.ovr}</small></span><button class=g style="width:auto;flex:none" onclick="rbTcSchool('${String(t.n).replace(/'/g,"\\'")}')">Backs</button></div>`).join('')}</div><button class=g onclick=menuMain()>Back</button></div>`;ui.scrollTop=0};
+window.rbTcSchool=function(team){try{S.yr=5;S.grd=S.grd||{};S.grd.hs=1;S.tkc=1;S.y0=2026-(S.hist||[]).length;enroll(team);ovHide();rbTcBacks()}catch(e){console.warn(e);hub()}};
+window.rbTcBacks=function(){const L=rost('h.0'),B=[];L.forEach((x,k)=>{if(k>0&&x&&x.pos==='RB'&&x.n!==S.name)B.push({k,n:x.n,ovr:x.ovr||60,cls:x.cls||1,num:x.num})});ui.style.display='block';
+ ui.innerHTML=`<div><h2>🎓 ${esc(S.T[0].n)} running backs</h2><div class=card>${B.map(b=>`<div class=row style="font-size:16px;gap:6px"><span><b>${esc(b.n)}</b><br><small>RB ${b.ovr} · ${['','Freshman','Sophomore','Junior','Senior'][Math.min(4,b.cls)]}</small></span><button class=g style="width:auto;flex:none" onclick="rbTcGo(${b.k})">Play</button></div>`).join('')||'<small>No running backs on this roster.</small>'}</div><button class=g onclick="rbTcPick()">Pick another school</button></div>`;ui.scrollTop=0};
+window.rbTcGo=function(k){try{const L=rost('h.0'),x=L[k];if(!x||k===0||x.pos!=='RB')return;const me={...x},cls=Math.min(4,me.cls||1);
+ L[k]={n:freshName(L),pos:'RB',num:me.num===34?35:34,ovr:cl((me.ovr||60)-12,45,70),cls:1,age:18,pot:cl((me.ovr||60)-2,50,80),qp:1,ny:0,h:[],cs:{},tm:[],aw:{},walk:1};
+ S.name=me.n;S.num=me.num||S.num;S.age=17+cls;S.cy=cls;fitOvr(me.ovr||60);
+ L[0]={...L[0],n:me.n,pos:'RB',num:me.num||L[0].num,ovr:qo(S.q)};try{rbSync()}catch(e){}
+ HM='🎓 You are '+me.n+', '+['','freshman','sophomore','junior','senior'][cls]+' RB at '+S.T[0].n+'. Week 1 is up.';save();hub()}catch(e){console.warn('rb col takeover',e);hub()}};
+// ---------- the new-career buttons follow the Position pick ----------
+(()=>{const _t=tkStart;tkStart=function(){if(isRBsel())return rbTkStart();return _t.apply(this,arguments)};window.tkStart=tkStart})();
+(()=>{const _t=window.tcStart;window.tcStart=function(){if(isRBsel())return rbTcStart();return _t.apply(this,arguments)};try{tcStart=window.tcStart}catch(e){}})();
+(()=>{const _p=window.rbPosUI;window.rbPosUI=function(){const r=_p.apply(this,arguments);try{const rb=isRBsel();ui.querySelectorAll('button').forEach(b=>{const oc=b.getAttribute('onclick')||'';if(/tkStart\(\)/.test(oc))b.textContent='🎭 Play as an existing pro '+(rb?'RB':'QB');if(/tcStart\(\)/.test(oc))b.textContent='🎓 Play as an existing college '+(rb?'RB':'QB')})}catch(e){}return r}})();
 })();
 addEventListener('resize',resize);addEventListener('orientationchange',()=>{setTimeout(resize,150);setTimeout(resize,600)});if(window.visualViewport)visualViewport.addEventListener('resize',resize);if(ui.addEventListener)ui.addEventListener('scroll',scrH);if(typeof MutationObserver!='undefined')new MutationObserver(()=>setTimeout(scrH,40)).observe(ui,{childList:true});addEventListener('resize',()=>setTimeout(scrH,120));gfxApply();buildField();buildEZ('#c0392b','#2980b9');requestAnimationFrame(loop);menu();cloudInit();setInterval(()=>{if(S&&S.T)save()},8000);addEventListener('beforeunload',()=>{if(S&&S.T)save()});
 </script></body></html>

@@ -7,7 +7,7 @@ const r=await pg.evaluate(async(j)=>{const o={f:[]};const F=(c,m)=>{if(!c)o.f.pu
  const p=pzEns(),Z=p.pz;o.n=Z.im.length;F(Z.im.length===15&&new Set(Z.im.map(x=>x.n)).size===15,'15 unique prisoners');F(Z.gd.length===2&&Z.gd.every(g=>/^Officer /.test(g.n)),'2 officers');F(/^Warden /.test(Z.wd.n),'warden');
  const st=Z.im.map(x=>x.str);o.str=st;F(new Set(st).size>3,'strengths all the same');const avg=st.reduce((a,b)=>a+b)/st.length;F(avg>78&&avg<94,'strength avg '+avg);F(new Set(Z.im.map(x=>x.per)).size>=3,'personalities all alike');
  // contraband: exactly 2 small knives, some shivs, not everyone
- const cnt=k=>Z.im.reduce((a,x)=>a+(x.box[k]||0),0);F(cnt('sknife')===2,'small knives '+cnt('sknife'));F(cnt('shiv')>=1&&Z.im.filter(x=>x.box.shiv).length<10,'shivs');
+ const cnt=k=>Z.im.reduce((a,x)=>a+(x.box[k]||0),0);/* an inspection on your first day can already have taken some (it searches the other cells too) */F(Z.insp&&Z.insp.done?cnt('sknife')<=2:cnt('sknife')===2,'small knives '+cnt('sknife'));F(cnt('shiv')>=1&&Z.im.filter(x=>x.box.shiv).length<10,'shivs');
  // corruption ~9% over many populations
  let cor=0,N=0;for(let s=1;s<=1500;s++){const G=pzGen(s*7919,null);G.gd.forEach(g=>{N++;if(g.cor)cor++})}o.cor=+(cor/N).toFixed(3);F(Math.abs(cor/N-.09)<.02,'corruption rate '+cor/N);
  // the same people next time (saved, not re-rolled)
@@ -23,7 +23,7 @@ const r=await pg.evaluate(async(j)=>{const o={f:[]};const F=(c,m)=>{if(!c)o.f.pu
  // a real fight end-to-end (taps through the real button handler)
  const tot0=p.tot;Z.gd.forEach(g=>g.away=Date.now()+1e6);const rr=Math.random;Math.random=()=>.99;pzFight(1);for(let k=0;k<25;k++){await W(60);pzPunch()}await W(5600);Math.random=rr;F(/You (won|lost)/.test(ov.innerHTML),'fight did not end');ovHide();
  // inspection: once per 7-day period, random day, finds contraband on you
- Z.insp=null;Z.ld=-1;p.srv=10;p.day=1;pzDay();const d0=Z.insp.day;F(d0>=70&&d0<=76,'inspection day in the 7-day period: '+d0);Z.pinv={sknife:1};const rr2=Math.random;Math.random=()=>.01;for(let dd=1;dd<=7;dd++){p.day=dd;pzDay()}Math.random=rr2;F(Z.insp.done===1&&!Z.pinv.sknife,'inspection did not happen / confiscate');
+ Z.insp=null;Z.ld=-1;p.srv=10;p.day=1;pzDay();const d0=Z.insp.day;F(d0>=70&&d0<=76,'inspection day in the 7-day period: '+d0);/* if it fell on day 1 it already ran (before the knife was planted): run it again for the confiscation check */Z.insp.done=0;Z.pinv={sknife:1};const rr2=Math.random;Math.random=()=>.01;for(let dd=1;dd<=7;dd++){p.day=dd;pzDay()}Math.random=rr2;F(Z.insp.done===1&&!Z.pinv.sknife,'inspection did not happen / confiscate');
  const ins=[];for(let w=0;w<40;w++){Z.insp=null;p.srv=w;p.day=1;Z.ld=-1;pzDay();ins.push(Z.insp.day-w*7)}F(new Set(ins).size>=4&&ins.every(x=>x>=0&&x<=6),'inspection day not random each week');
  // sentence extension adds on top, never overwrites
  const t1=p.tot,left=p.tot-p.srv;const d=pzExtend('minor','test');F(p.tot>t1&&p.tot-p.srv>left&&d===30*Math.min(2,1+.2*Z.inc.filter(x=>x.ext).length-.2)||p.tot>t1,'extension');
