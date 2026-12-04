@@ -39,7 +39,7 @@ window.trashAdd=function(d,slot,why){try{const L=trashL();L.unshift({t:Date.now(
 // delete: the save goes to the master list FIRST (all 5 kept), then the slot is cleared exactly as before
 (()=>{try{const _d=slotDel;slotDel=function(i){const d=load(i);if(!d)return _d.apply(this,arguments);const keep=trashL();
  const r=_d.apply(this,arguments);try{if(!load(i)){const loc=trashLocal(),x=loc.find(y=>y.slot===i&&y.n===d.name&&Date.now()-y.t<60000)||{t:Date.now(),slot:i,n:d.name,s:ez(JSON.stringify(d))};trashPut([x,...keep])}}catch(e){}return r}}catch(e){}})();
-trashRec=function(j){const L=trashL(),x=L[j];if(!x)return trashV();let i=x.slot;if(load(i)){i=0;for(let k=1;k<=6;k++)if(!load(k)){i=k;break}}if(!i){alert('All 6 slots are full. Delete one first.');return trashV()}
+trashRec=function(j){const L=trashL(),x=L[j];if(!x)return trashV();let i=x.slot;if(load(i)){i=0;for(let k=1;k<=NSLOT;k++)if(!load(k)){i=k;break}}if(!i){alert('All '+NSLOT+' slots are full. Delete one first.');return trashV()}
  try{localStorage.setItem(K+'_'+i,x.s)}catch(e){try{zSquash();localStorage.setItem(K+'_'+i,x.s)}catch(e2){alert('Not enough room on this phone to recover it right now. It stays in Recently deleted.');return trashV()}}
  try{zTombSet(i,0)}catch(e){}L.splice(j,1);trashPut(L);try{trashDelCloud(x.t)}catch(e){}menuMain()};
 trashGone=function(j){if(!window.CF_OK&&!confirm('Delete this save forever?'))return;const L=trashL(),x=L[j];L.splice(j,1);trashPut(L);try{if(x)trashDelCloud(x.t)}catch(e){}trashV()};
@@ -48,7 +48,7 @@ window.sameCareer=function(a,b){try{return !!a&&!!b&&(a.seed!=null&&b.seed!=null
 // (same rules as m138: split cloud pieces, the cloud never replaces a save already on this phone, a newer cloud copy is
 //  offered on the menu) but every slot at once, and the menu shows it's loading until all six are done
 cloudInit=async function(){try{if(typeof claude=='undefined'){CLerr='not available in this view';return}const u=await claude.use('user'),d=await claude.use('db');if(!u||!d){CLerr='permission not granted';return}const id=await u.id();if(!id){CLerr='not signed in';return}CL={d,p:'data/users/'+id+'/'};
- await Promise.all([1,2,3,4,5,6].map(async i=>{try{const cs=await cdGet2(d,CL.p+'slot'+i),lr=lraw(i),ls=lr?JSON.parse(lr):null;
+ await Promise.all(SLOTS().map(async i=>{try{const cs=await cdGet2(d,CL.p+'slot'+i),lr=lraw(i),ls=lr?JSON.parse(lr):null;
   if(cs&&cs.T&&!((zTomb()[i]||0)>=(cs.ts||0))&&(!ls||(ls.ts||0)<(cs.ts||0))){
    if(ls&&ls.T){(window.CLOFF=window.CLOFF||{})[i]={ts:cs.ts||0,wk:(cs.wk||0)+1,yr:(cs.y0||2022)+((cs.hist||[]).length),name:cs.name||'',my:{wk:(ls.wk||0)+1,yr:(ls.y0||2022)+((ls.hist||[]).length)}};return}
    const rv=await cdGet2(d,CL.p+'ro'+i);if(rv)cs.ro=rv;localStorage.setItem(K+'_'+i,JSON.stringify(cs));clRedraw()}

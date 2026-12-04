@@ -8,8 +8,8 @@ function zFlush(){clearTimeout(ZTM);const P=ZPEND;if(!P)return;ZPEND=null;try{co
  let ok=lsSet(k,z);
  // storage full: drop old raw (uncompressed) backups and the oldest "recently deleted" saves first, then other slots' extra backups
  if(!ok){zSquash();ok=lsSet(k,z)}
- if(!ok){const L=trashL();while(!ok&&L.length){L.pop();try{localStorage.setItem(DELK(),JSON.stringify(L))}catch(e){}ok=lsSet(k,z)}}
- if(!ok)for(const s of [1,2,3,4,5,6]){for(const x of ['_b2','_b']){if(s==P.slot&&x=='_b')continue;localStorage.removeItem(K+'_'+s+x);if(lsSet(k,z)){ok=true;break}}if(ok)break}
+ if(!ok){const L=trashL();while(!ok&&L.length){const x_=L.pop();try{if(x_&&x_.s&&window.kpPut&&window.kpInfoV){const f_=kpInfoV(x_.s);if(f_)kpPut('del_'+(x_.slot||0)+'_'+Date.now(),x_.s,f_)}}catch(e){}try{localStorage.setItem(DELK(),JSON.stringify(L))}catch(e){}ok=lsSet(k,z)}}
+ if(!ok)for(const s of SLOTS()){for(const x of ['_b2','_b']){if(s==P.slot&&x=='_b')continue;localStorage.removeItem(K+'_'+s+x);if(lsSet(k,z)){ok=true;break}}if(ok)break}
  SAVEFAIL=ok?0:1;if(!ok)LASTJ=''}catch(e){}}
 // re-store any old uncompressed save so it takes a fraction of the space
 function zSquash(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||k.indexOf(K+'_')!=0)continue;const v=localStorage.getItem(k);if(v&&v.length>4000&&v[0]=='{'){try{localStorage.setItem(k,zPack(v))}catch(e){}}}}catch(e){}}

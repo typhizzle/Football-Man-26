@@ -13,7 +13,7 @@
   if(s.hwHat&&!L.includes(s.hwHat))L.push(s.hwHat);return L.length}catch(e){return 0}};
  window.hwPicksUsed=function(){let n=hwKept().length;
   try{if(typeof S!='undefined'&&S)n=Math.max(n,owned(S))}catch(e){}
-  for(let i=1;i<=6;i++){let d=null;try{d=load(i)}catch(e){d=null}n=Math.max(n,owned(d))}
+  for(let i=1;i<=NSLOT;i++){let d=null;try{d=load(i)}catch(e){d=null}n=Math.max(n,owned(d))}
   return n};
  window.hwPicksLeft=()=>Math.max(0,hwPicksOwed()-hwPicksUsed());
 }catch(e){}})();

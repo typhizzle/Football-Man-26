@@ -13,7 +13,7 @@ window.CLKEEPMAX=24;
 window.cdOrphans=async function(d,k,n){try{for(let i=Math.max(1,n);i<n+CLKEEPMAX;i++){const sn=await d.doc(k+'~'+i).get();if(!sn||!sn.exists){if(i>n+2)break;continue}await d.doc(k+'~'+i).delete()}}catch(e){}};
 window.myCodes=function(){try{return JSON.parse(localStorage.getItem(K+'_codes')||'[]')}catch(e){return []}};
 window.cloudSweep=async function(){try{if(!CL)return;const d=CL.d;
- for(let i=1;i<=6;i++){const local=lraw(i);for(const b of ['slot','ro']){const k=CL.p+b+i;try{const sn=await d.doc(k).get(),dd=sn&&sn.exists?(typeof sn.data=='function'?sn.data():sn.data):null;
+ for(let i=1;i<=NSLOT;i++){const local=lraw(i);for(const b of ['slot','ro']){const k=CL.p+b+i;try{const sn=await d.doc(k).get(),dd=sn&&sn.exists?(typeof sn.data=='function'?sn.data():sn.data):null;
   if(!local&&(zTomb()[i]||0)>0){if(dd){await cdOrphans(d,k,1);await d.doc(k).delete()}continue}   /* a slot you deleted */
   await cdOrphans(d,k,dd&&dd.n?dd.n:1)}catch(e){}}}
  try{const t=await d.doc(CL.p+'trashidx').get();if(t&&t.exists){const idx=JSON.parse((typeof t.data=='function'?t.data():t.data).j||'[]');for(const x of idx){await cdOrphans(d,CL.p+'trash_'+x.t,1);await d.doc(CL.p+'trash_'+x.t).delete()}await d.doc(CL.p+'trashidx').delete()}}catch(e){}

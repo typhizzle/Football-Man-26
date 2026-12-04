@@ -31,7 +31,7 @@ window.kpHw=function(i){try{return JSON.parse(localStorage.getItem(K+'_hw'+i)||'
 window.KPWARN={};
 const _kpSet=Storage.prototype.setItem,_kpGet=Storage.prototype.getItem;
 const kpHwSet=(i,f)=>{try{_kpSet.call(localStorage,K+'_hw'+i,JSON.stringify({key:f.key,p:f.p,yr:f.yr,wk:f.wk,name:f.name,ts:Date.now()}))}catch(e){}};
-window.kpSlotOf=function(k){if(typeof k!=='string'||typeof K!=='string'||k.indexOf(K+'_')!==0)return 0;const m=/^_([1-6])$/.exec(k.slice(K.length));return m?+m[1]:0};
+window.kpSlotOf=function(k){if(typeof k!=='string'||typeof K!=='string'||k.indexOf(K+'_')!==0)return 0;const m=/^_([1-9][0-9]?)$/.exec(k.slice(K.length));return m&&+m[1]<=NSLOT?+m[1]:0};
 Storage.prototype.setItem=function(k,v){
  const i=this===localStorage?kpSlotOf(k):0;
  if(i){try{
@@ -59,7 +59,7 @@ window.kpTrim=function(i){return kpAll().then(L=>{const w=L.filter(x=>String(x.i
 (()=>{try{const _zf=zFlush;zFlush=function(){try{const P=ZPEND;window.KPCUR=(P&&S&&SLOT===P.slot)?{slot:P.slot,f:kpInfo(S)}:null;return _zf.apply(this,arguments)}finally{window.KPCUR=null}}}catch(e){}})();
 
 // on start: learn the furthest point of saves that are already on the phone (no rewrite of anything)
-(()=>{try{for(let i=1;i<=6;i++){const v=_kpGet.call(localStorage,K+'_'+i);if(!v)continue;const f=kpInfoV(v);const hw=kpHw(i);if(f&&(!hw||hw.key!==f.key||f.p>hw.p))kpHwSet(i,f);
+(()=>{try{for(let i=1;i<=NSLOT;i++){const v=_kpGet.call(localStorage,K+'_'+i);if(!v)continue;const f=kpInfoV(v);const hw=kpHw(i);if(f&&(!hw||hw.key!==f.key||f.p>hw.p))kpHwSet(i,f);
  if(f&&hw&&hw.key===f.key&&f.p<hw.p)KPWARN[i]={had:hw,now:f}}}catch(e){}})();
 
 // ---- main menu: say it out loud when a slot is behind where it got to ----
@@ -67,7 +67,7 @@ window.kpTrim=function(i){return kpAll().then(L=>{const w=L.filter(x=>String(x.i
  p.insertAdjacentHTML('afterbegin',`<div class=card data-kpw="${i}" style="border-color:#ff6b6b"><b>⚠️ Slot ${i} is behind where you got to</b><br><small>${esc(w.had.name)} reached ${w.had.yr} week ${w.had.wk}; the slot now holds ${w.now.yr} week ${w.now.wk}. Your furthest copy is kept.</small><button class=g onclick="bkV()">🛟 See saved copies</button></div>`)})}catch(e){}return r}}catch(e){}})();
 
 // ---- restore screen: the furthest copy and the checkpoints, below the device backups ----
-const kpLbl=id=>id.indexOf('top_')===0?'⭐ furthest you reached':id.indexOf('end_')===0?'end of season':id.indexOf('pre_')===0?'before a restore':'checkpoint';
+const kpLbl=id=>id.indexOf('top_')===0?'⭐ furthest you reached':id.indexOf('end_')===0?'end of season':id.indexOf('pre_')===0?'before a restore':id.indexOf('del_')===0?'recently deleted, moved here to make room':'checkpoint';
 (()=>{try{const _v=bkV;window.bkV=function(){const r=_v.apply(this,arguments);try{const host=ui.querySelector('.card:last-of-type')||ui.firstElementChild;
  kpAll().then(L=>{if(!L.length||!host||!host.isConnected)return;L.sort((a,b)=>(b.m&&b.m.p||0)-(a.m&&a.m.p||0));
   const rows=L.filter(x=>x.m).map(x=>{const i=String(x.id).split('_')[1];return `<div class=row style="font-size:16px;gap:6px;align-items:flex-start"><span style="min-width:0"><b>Slot ${i}</b> <small>(${kpLbl(String(x.id))})</small><br>${esc(x.m.name)} · ${x.m.yr} · week ${x.m.wk}<br><small>kept ${new Date(x.t).toLocaleString()}</small></span><button class=g style="width:auto;flex:none" onclick="kpUse('${x.id}')">Restore</button></div>`}).join('');

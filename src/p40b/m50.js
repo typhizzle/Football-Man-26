@@ -2,7 +2,7 @@
 // ===================== YOUR PLACE IN 3D: walk around, use your stuff, see your family =====================
 const DOGC={'Cairn Terrier':['#b08d57',.6],'Dachshund':['#7a4a2a',.55],'Corgi':['#d98b3a',.6],'Pit Bull':['#8a8a8a',.85],'Bulldog':['#c9b08a',.75],'German Shepherd':['#6b4a2a',1],'Great Dane':['#4a4a4a',1.35],'Standard Poodle':['#f2efe6',1],'Golden Retriever':['#d9a84a',1],'Siberian Husky':['#9aa3ad',.95],'French Bulldog':['#5a5048',.6]};
 function dogM(b,x,z){const G=new T3.Group(),c=DOGC[b]||['#8a6a4a',.8],s=c[1],col=hexC(c[0]);bx(.5*s,.45*s,1.1*s,col,0,.55*s,0,G);bx(.42*s,.4*s,.42*s,col,0,.85*s,.62*s,G);bx(.2*s,.16*s,.2*s,0x222222,0,.8*s,.86*s,G);[[-.18,-.38],[.18,-.38],[-.18,.38],[.18,.38]].forEach(([a,b2])=>bx(.14*s,.4*s,.14*s,col,a*s,.2*s,b2*s,G));bx(.08*s,.3*s,.08*s,col,0,.8*s,-.6*s,G);G.position.set(x,0,z);PL.add(G);return G}
-function homeWalk(){ovHide();const id=hzEns()[0],H=hzOf(id),sz=H[5],fam=S.fam||famEns(),own=S.hzi||[],k=wkKey();
+function homeWalk(){if(window.hvOk&&hvOk())return hvWalk();ovHide();const id=hzEns()[0],H=hzOf(id),sz=H[5],fam=S.fam||famEns(),own=S.hzi||[],k=wkKey();
  ui.style.display='none';cv.style.display=hud.style.display='none';['#lb','#camb','#pb','#spk'].forEach(s=>{const e=$(s);if(e)e.style.display='none'});scene('field');M='walk';clr(PL);CHR.visible=false;FLD.visible=EZ.visible=false;scn.fog=null;scn.background=new T3.Color(0x9fd3ff);
  const W=id=='garage'?12:id=='parents'?18:id=='dorm'?10:12+sz*4,D=id=='garage'?10:id=='parents'?14:id=='dorm'?8:10+sz*3,z0=-48,x1=-W/2,x2=W/2,zb=z0-D/2,zf=z0+D/2,
   pal=id=='garage'?[0x8c8c8c,0xb0a89a]:id=='parents'?[0xb98b5e,0xf1e3c6]:id=='dorm'?[0x9a8f80,0xdfe7ee]:sz>=6?[0xe8e4dc,0xfaf8f2]:sz>=4?[0x6b4a2b,0xf2efe8]:[0xa47b52,0xe9e1d3],

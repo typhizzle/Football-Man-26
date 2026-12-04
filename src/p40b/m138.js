@@ -20,7 +20,7 @@ window.cloudWarn=function(e){try{CLerr=String(e&&e.message||e).slice(0,80);if(S)
 cdocPut=cdPut2;
 cloudQ=function(){if(!CL)return;clearTimeout(cq);cq=setTimeout(async()=>{try{const c={...S},ro=c.ro;delete c.ro;const i=SLOT;await cdPut2(CL.d,CL.p+'slot'+i,c);if(ro)await cdPut2(CL.d,CL.p+'ro'+i,ro);if(S)S.cloudOk=Date.now()}catch(e){cloudWarn(e)}},1500)};
 cloudInit=async function(){try{if(typeof claude=='undefined'){CLerr='not available in this view';return}const u=await claude.use('user'),d=await claude.use('db');if(!u||!d){CLerr='permission not granted';return}const id=await u.id();if(!id){CLerr='not signed in';return}CL={d,p:'data/users/'+id+'/'};
- for(let i=1;i<=6;i++){try{const cs=await cdGet2(d,CL.p+'slot'+i),lr=lraw(i),ls=lr?JSON.parse(lr):null;
+ for(let i=1;i<=NSLOT;i++){try{const cs=await cdGet2(d,CL.p+'slot'+i),lr=lraw(i),ls=lr?JSON.parse(lr):null;
   // Tyler, 2026-11-14: "Make sure no Cloud backup bullshit restarts my seasons". The cloud NEVER
   // replaces a save that is on this device. If the device has no save in that slot, the cloud copy is
   // brought in. If the cloud's copy is newer (another device), the main menu ASKS, and the device copy
@@ -32,7 +32,7 @@ cloudInit=async function(){try{if(typeof claude=='undefined'){CLerr='not availab
  if(!g&&ui.querySelector('.mpan'))menuMain()}catch(e){CLerr=String(e&&e.message||e).slice(0,60)}};
 // ---- short save codes: the same pieces ----
 (()=>{try{const _mc=mkCode;mkCode=async function(){const full=await _mc.apply(this,arguments);
- try{if(!window._lastShortCode&&full&&full.startsWith('FMZ1')&&window.claude&&claude.use){const db=await claude.use('db');if(db){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let code='';for(let i=0;i<5;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+ try{if(!window._lastShortCode&&!window._scNoRand&&full&&full.startsWith('FMZ1')&&window.claude&&claude.use){const db=await claude.use('db');if(db){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let code='';for(let i=0;i<5;i++)code+=chars[Math.floor(Math.random()*chars.length)];
   const P=cdChunks(full.slice(4)),tag=Date.now().toString(36);for(let i=1;i<P.length;i++)await db.doc('codes/'+code+'~'+i).set({d:P[i],tag});await db.doc('codes/'+code).set({d:P[0],n:P.length,tag,t:Date.now(),n2:(S&&S.name)||''});window._lastShortCode=code}}}catch(e){cloudWarn(e)}
  return full}}catch(e){}})();
 (()=>{try{const _rc=readCode;readCode=async function(t){t=(t||'').trim();

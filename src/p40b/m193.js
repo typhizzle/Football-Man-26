@@ -29,7 +29,7 @@ window.kpCopies=async function(i){try{const db=await kpDb();if(!db)return [];con
  const out=[];for(const id of keys){if(!new RegExp('^(top|end|wk|pre|cl)_'+i+'(_|$)').test(String(id)))continue;const x=await kpGet(id);if(!x||!x.v)continue;try{const s=JSON.parse(dz(x.v));if(s&&s.T)out.push({id,s})}catch(e){}}return out.sort((a,b)=>(b.s.ts||0)-(a.s.ts||0))}catch(e){return []}};
 // ---- store a save on the phone compressed; make room the same way a normal save does ----
 window.clStore=function(i,s){const k=K+'_'+i,z=ez(JSON.stringify(s));if(lsSet(k,z))return true;try{zSquash()}catch(e){}if(lsSet(k,z))return true;
- for(const x of ['_b2','_b'])for(const t of [1,2,3,4,5,6]){localStorage.removeItem(K+'_'+t+x);if(lsSet(k,z))return true}
+ for(const x of ['_b2','_b'])for(const t of SLOTS()){localStorage.removeItem(K+'_'+t+x);if(lsSet(k,z))return true}
  try{kpPut('cl_'+i,z,{name:s.name,ts:s.ts})}catch(e){}return false};
 window.CLST={};window.CLFAIL={};
 window.clSlot=async function(i){const d=CL&&CL.d;if(!d)return;CLST[i]='loading';delete CLFAIL[i];clRedraw();try{
@@ -46,10 +46,10 @@ window.clSlot=async function(i){const d=CL&&CL.d;if(!d)return;CLST[i]='loading';
   const c={...ls},ro=c.ro;delete c.ro;await cdPut2(d,CL.p+'slot'+i,c);if(ro)await cdPut2(d,CL.p+'ro'+i,ro)}
  CLST[i]='ok'}catch(e){CLST[i]=CLST[i]==='ok'?'ok':'fail';if(CLST[i]==='fail'){let nm='';try{const sn=await d.doc(CL.p+'slot'+i).get();nm=sn&&sn.exists?'a career':''}catch(_){}if(nm)CLFAIL[i]={name:'',why:String(e&&e.message||e).slice(0,80)};else CLST[i]='ok'}cloudWarn(e)}finally{clRedraw()}};
 cloudInit=async function(){try{if(typeof claude=='undefined'){CLerr='not available in this view';return}const u=await claude.use('user'),d=await claude.use('db');if(!u||!d){CLerr='permission not granted';return}const id=await u.id();if(!id){CLerr='not signed in';return}CL={d,p:'data/users/'+id+'/'};
- [1,2,3,4,5,6].forEach(i=>{if(!load(i))CLST[i]='loading'});clRedraw();await Promise.all([1,2,3,4,5,6].map(i=>clSlot(i)))}catch(e){CLerr=String(e&&e.message||e).slice(0,60)}
+ SLOTS().forEach(i=>{if(!load(i))CLST[i]='loading'});clRedraw();await Promise.all(SLOTS().map(i=>clSlot(i)))}catch(e){CLerr=String(e&&e.message||e).slice(0,60)}
  finally{CLREADY=true;try{await trashSync()}catch(e){}clRedraw()}};
 window.clRetry=async function(i){await clSlot(i);if(CLST[i]==='ok'&&load(i))HM='✅ Slot '+i+' loaded.';clRedraw()};
 // ---- the menu: every slot says what's going on; a slot with a career in the cloud is never "New career" ----
-(()=>{try{const _m=menuMain;menuMain=function(){const r=_m.apply(this,arguments);try{const pan=ui.querySelector('.mpan')||ui;[...pan.querySelectorAll('button')].forEach(b=>{const m=(b.getAttribute('onclick')||'').match(/SLOT=(\d);newC\(\)/);if(!m)return;const i=+m[1];
+(()=>{try{const _m=menuMain;menuMain=function(){const r=_m.apply(this,arguments);try{const pan=ui.querySelector('.mpan')||ui;[...pan.querySelectorAll('button')].forEach(b=>{const m=(b.getAttribute('onclick')||'').match(/SLOT=(\d+);newC\(\)/);if(!m)return;const i=+m[1];
   if(CLFAIL[i]){const f=CLFAIL[i];const c=document.createElement('div');c.className='card';c.style.borderColor='#e5534b';c.innerHTML=`<b>⚠️ Slot ${i}: ${esc(f.name||'your career')}${f.stage=='pro'&&f.py?' · Pro yr '+f.py:''}</b><br><small>It's in your cloud backup, but ${esc(f.why||'it did not finish loading')}. It is not deleted. Open the game on the device you last played it on (that device has the full save and will repair the cloud copy), or try again.</small><br><button onclick="clRetry(${i})">↻ Try again</button>`;b.replaceWith(c)}
   else if(CLST[i]==='loading'){b.disabled=true;b.style.opacity='.7';b.innerHTML='<span class=spin></span> Slot '+i+': checking your cloud backup…'}})}catch(e){}return r}}catch(e){}})();

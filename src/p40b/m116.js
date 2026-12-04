@@ -22,6 +22,7 @@ window.szBuild=function(){
                      car:0,ry:0,rtd:0,rec:0,recy:0,rectd:0,tkl:0,sck:0,intc:0,pd:0}};
  const side=(ti,A)=>{
   if(!A)return;const touched=[];
+  (A.gs||[]).forEach(n=>{if(!n)return;const r=get(ti,n,'');r.gs=(r.gs||0)+1;touched.push(n)});   // games started (2026-11-16)
   (A.pass||[]).forEach(p=>{if(!p||!p.n||!(p.a>0))return;const r=get(ti,p.n,'QB');
    r.pa+=p.a|0;r.pc+=p.c|0;r.py+=p.y|0;r.ptd+=p.td|0;r.pint+=p.i|0;touched.push(p.n)});
   (A.rush||[]).forEach(p=>{if(!p||!p.n||!(p.c>0))return;const r=get(ti,p.n,p.p);

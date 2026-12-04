@@ -69,10 +69,13 @@ const hwBtn=()=>{try{if(!hwOn())return '';const d=hwDay(),gift=d==1&&S&&!S.hwg&&
 (()=>{const _eg=endGame;endGame=function(){const c0=S?S.cash||0:0,wk=S?S.wk||0:0;const r=_eg.apply(this,arguments);try{if(hwOn()&&wk>=4&&wk<=8&&S.stage!='draft'){const got=Math.max(0,(S.cash||0)-c0),pay=S.stage=='pro'&&S.ct?S.ct.sal*1e6/17:0,b=Math.round(Math.max(got,pay)*.05);S.cash+=b;S.pop=cl((S.pop||40)+1,0,100);save();const c=ov.querySelector('.card');if(c&&b)c.insertAdjacentHTML('beforeend',`<p style="color:#ffb347"><b>🎃 October bonus:</b> +$${b.toLocaleString()} and +5% fans</p>`)}}catch(e){}return r}})();
 
 // ---------- house + dog extras from the daily rewards ----------
-(()=>{const _hw=homeWalk;homeWalk=function(){const r=_hw.apply(this,arguments);try{if(!LR||!LR.home)return r;const zf=LR.bd?LR.bd[3]:-40;
- if(S.hwdec){[-2.4,2.4].forEach(x=>{const P=new T3.Group();P.position.set(x,0,zf+1.6);PL.add(P);bx(.6,.5,.6,0xee7a12,0,.25,0,P);bx(.08,.14,.08,0x3c6e1f,0,.56,0,P);bx(.12,.08,.02,0xffd84a,-.12,.3,-.31,P);bx(.12,.08,.02,0xffd84a,.12,.3,-.31,P);bx(.3,.05,.02,0xffd84a,0,.16,-.31,P)});
-  const web=new T3.Mesh(new T3.PlaneGeometry(1.6,1.6),new T3.MeshBasicMaterial({map:tex('🕸️',110,'#ffffff'),transparent:true}));web.position.set(-1.2,4.2,zf-.2);PL.add(web)}
- if(S.dogBand)LR.O.forEach(o=>{if(o.k=='hdog'&&o.dm){const s=(DOGC[o.b]||['',.8])[1];bx(.46*s,.12*s,.16*s,0xff7518,0,.7*s,.42*s,o.dm);bx(.1*s,.16*s,.04*s,0x111111,0,.62*s,.52*s,o.dm)}})}catch(e){}return r}})();
+// Tyler 2026-12-04: "the pumpkins should be optional cause the Halloween event is not here. Maybe you can stash it in the inventory"
+window.hwDecOn=function(){try{return S.hwdOut!=null?!!S.hwdOut:hwOn()}catch(e){return false}};
+window.hwDecTog=function(){S.hwdOut=hwDecOn()?0:1;save();homeV()};
+(()=>{const _hw=homeWalk;homeWalk=function(){const r=_hw.apply(this,arguments);try{if(!LR||!LR.home)return r;const zf=LR.frontZ!=null?LR.frontZ:LR.bd?LR.bd[3]:-40,fx=LR.frontX||0;
+ if(S.hwdec&&hwDecOn()&&!(LR.hv2&&LR.frontZ==null)){[-2.4,2.4].forEach(x=>{const P=new T3.Group();P.position.set(fx+x,0,zf+1.6);PL.add(P);bx(.6,.5,.6,0xee7a12,0,.25,0,P);bx(.08,.14,.08,0x3c6e1f,0,.56,0,P);bx(.12,.08,.02,0xffd84a,-.12,.3,-.31,P);bx(.12,.08,.02,0xffd84a,.12,.3,-.31,P);bx(.3,.05,.02,0xffd84a,0,.16,-.31,P)});
+  const web=new T3.Mesh(new T3.PlaneGeometry(1.6,1.6),new T3.MeshBasicMaterial({map:tex('🕸️',110,'#ffffff'),transparent:true}));web.position.set(fx-1.2,LR.hv2?3.6:4.2,zf-.2);PL.add(web)}
+ if(S.dogBand&&hwDecOn())LR.O.forEach(o=>{if(o.k=='hdog'&&o.dm){const s=(DOGC[o.b]||['',.8])[1];bx(.46*s,.12*s,.16*s,0xff7518,0,.7*s,.42*s,o.dm);bx(.1*s,.16*s,.04*s,0x111111,0,.62*s,.52*s,o.dm)}})}catch(e){}return r}})();
 
 // ---------- 🎃 main menu: pumpkins in the sky + Fallon's Halloween headwear (◀ ▶) ----------
 const HATS=[['helmet','🏈 Helmet'],['pumpkin','🎃 Pumpkin hat'],['witch','🧙 Witch hat'],['clown','🤡 Clown wig'],['rock','🎸 Rockstar wig'],['swoop','💛 Golden swoop wig'],['skull','💀 Skull mask']];

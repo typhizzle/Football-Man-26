@@ -27,7 +27,7 @@ window.hwPicksLeft=()=>Math.max(0,hwPicksOwed()-hwKept().length);
 
 // ---- every save file that trick-or-treated ----
 window.hwkElig=function(){const out=[];
- for(let i=1;i<=6;i++){let d=null;try{d=load(i)}catch(e){d=null}
+ for(let i=1;i<=NSLOT;i++){let d=null;try{d=load(i)}catch(e){d=null}
   if(d&&hwTook(d))out.push({i,n:d.name||('Slot '+i)})}
  return out};
 window.hwkSlots=function(){return hwPicksLeft()>0?hwkElig():[]};
@@ -36,7 +36,7 @@ window.hwkSlots=function(){return hwPicksLeft()>0?hwkElig():[]};
 window.hwkSync=function(){
  const keep=hwKept();if(!keep.length)return 0;
  const oldSlot=SLOT,oldS=S,oldJ=(typeof LASTJ!='undefined'?LASTJ:'');let n=0;
- try{for(let i=1;i<=6;i++){let d=null;try{d=load(i)}catch(e){d=null}
+ try{for(let i=1;i<=NSLOT;i++){let d=null;try{d=load(i)}catch(e){d=null}
   if(!d||!hwTook(d))continue;
   const cur=Array.isArray(d.hwHats)?d.hwHats.slice():[];
   let chg=false;keep.forEach(k=>{if(!cur.includes(k)){cur.push(k);chg=true}});

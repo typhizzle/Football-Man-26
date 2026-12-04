@@ -54,7 +54,7 @@ qo=q=>{const v=[q.acc,q.pow,q.awr,q.mob,q.sec,q.trk==null?q.sec:q.trk];try{if(ty
 
 sline=s=>(window.rbSline&&window.rbCareer&&rbCareer())?rbSline(s):`${s.cmp}/${s.att}${s.att?' ('+Math.round(s.cmp/s.att*100)+'%)':''} · ${s.yds} yds · ${s.td} TD · ${s.int} INT · ${s.ry} rush yds · ${s.rtd} rush TD`;
 try{Object.defineProperty(Array.prototype,'lnPop',{value:function(){const l=this.pop();if(l!=null&&/^(II|III|IV|V|Jr\.?|Sr\.?)$/i.test(String(l))&&this.length)return this.pop()+' '+l;return l},enumerable:false,configurable:true})}catch(e){}
-window.NSLOT=8;window.SLOTS=()=>Array.from({length:NSLOT},(_,i)=>i+1);let S,g,W,H,sc,cam=0,inp={x:0,y:0},kb={x:0,y:0},joy=null,aim=null,last=0,hs='';
+window.NSLOT=15;window.SLOTS=()=>Array.from({length:NSLOT},(_,i)=>i+1);let S,g,W,H,sc,cam=0,inp={x:0,y:0},kb={x:0,y:0},joy=null,aim=null,last=0,hs='';
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 let LRNEXT=0,LASTS=[0,0],SLOT=1,HM='',CAMI=0,LY=0,LP=-.04,lk=null;
 let CL=null,cq=0,CLerr='';
@@ -1561,9 +1561,9 @@ function coverTick(t,por,dt){const m=PL.cv;if(!m)return;coverQB(m,t);
 const att=PL.cvm!='menu',sw=Math.sin(t*.22)*.14,push=att?Math.sin(t*.18)*.6:0,a=PL.cry-.75+sw,D=(att?(por?11.5:12.5):(por?19:12.5))-push,cx=-Math.sin(a)*D,cz=-46-Math.cos(a)*D,cy=att?(por?2.7:2.6):(por?3.2:2.9),F=[0,2.5,-46],fv=por?58:42;
 const dx=F[0]-cx,dz=F[2]-cz,dl=Math.hypot(dx,dz),rx=-dz/dl,rz=dx/dl,nx=att?(por?0:.32):(por?0:-.66),ny=att?(por?-.06:-.04):(por?.4:-.02),th=Math.tan(fv*Math.PI/360),asp=W/H;
 cm.fov=fv;cm.position.set(cx,cy,cz);cm.lookAt(F[0]-rx*dl*nx*th*asp,F[1]-dl*(ny-(PL.dy||0))*th,F[2]-rz*dl*nx*th*asp);cm.updateMatrixWorld();cm.updateProjectionMatrix();ttlFit()}
-let MENU0=1;function menu(){scene('cover');if(!MENU0)return menuMain();MENU0=0;PL.cvm='att';ui.style.display='block';ui.innerHTML=`<div class=att onclick=menuMain()><div class="ttl sm"><span class=t1>FOOTBALL</span><span class=t2>MAN</span></div><div class=splash>${SP[Math.random()*SP.length|0]}</div><div style="flex:1"></div><div class=cov>⭐ COVER ATHLETE<br><b>JARSH FALLON #17</b><br><small>Buffalo Chills · QB</small></div><div class=tap>TAP TO START</div><small style="opacity:.6">V 0.0.3.0000</small></div>`;ui.scrollTop=0}
+let MENU0=1;function menu(){scene('cover');if(!MENU0)return menuMain();MENU0=0;PL.cvm='att';ui.style.display='block';ui.innerHTML=`<div class=att onclick=menuMain()><div class="ttl sm"><span class=t1>FOOTBALL</span><span class=t2>MAN</span></div><div class=splash>${SP[Math.random()*SP.length|0]}</div><div style="flex:1"></div><div class=cov>⭐ COVER ATHLETE<br><b>JARSH FALLON #17</b><br><small>Buffalo Chills · QB</small></div><div class=tap>TAP TO START</div><small style="opacity:.6">V 0.0.3.0001</small></div>`;ui.scrollTop=0}
 function menuMain(){PL.cvm='menu';let s='';for(let i=1;i<=NSLOT;i++){const d=load(i);s+=d?`<button onclick="SLOT=${i};S=load(${i});LRNEXT=1;hub()">Slot ${i}: ${d.name} · ${d.stage=='pro'?(d.ret?'Retired':'Pro yr '+d.py):d.stage=='draft'?'Pro draft':d.stage=='col'?'College yr '+Math.min(d.cy,4):'HS yr '+Math.min(d.yr,4)} · ${(d.q&&d.q.rb)?'RB':'QB'} ${qo(d.q)}</button><button class=g style="margin-top:-4px;padding:6px;font-size:14px" onclick="slotDel(${i})">🗑 Delete Slot ${i}</button>`:`<button class=g onclick="SLOT=${i};newC()">Slot ${i}: New career</button>`}if(trashL().length)s+=`<button class=g onclick=trashV()>♻️ Recently deleted (${trashL().length})</button>`;
-ui.innerHTML=`<div style="text-align:center"><div class="ttl sm"><span class=t1>FOOTBALL</span><span class=t2>MAN</span></div><div class=splash>${SP[Math.random()*SP.length|0]}</div><div style="height:${W<H?'30vh':'0'}"></div><div class=mpan><div class=cov style="position:static;transform:none;margin:0 0 10px">⭐ COVER ATHLETE · <b>JARSH FALLON #17</b></div>${(typeof hwkBar=='function'?hwkBar():'')}${hwMenuBar()}${s}<button class=g onclick=menuEdit()>Edit rosters &amp; teams</button><button class=g onclick=impScreen()>Import a save code</button><div class=card style="text-align:left;margin-top:10px"><b>Save files</b> <small>(cloud backup: ${CL?'ON, survives updates':'off'+(CLerr?' · '+CLerr:'')})</small> <small>V 0.0.3.0000</small><br><small>5 player files, auto-saved after every game and when you leave. High school, college, the pro draft and the pro career are all playable.</small></div><button class=g onclick="MENU0=1;menu()">◀ Title screen</button></div></div>`;ui.scrollTop=0;scrH()}
+ui.innerHTML=`<div style="text-align:center"><div class="ttl sm"><span class=t1>FOOTBALL</span><span class=t2>MAN</span></div><div class=splash>${SP[Math.random()*SP.length|0]}</div><div style="height:${W<H?'30vh':'0'}"></div><div class=mpan><div class=cov style="position:static;transform:none;margin:0 0 10px">⭐ COVER ATHLETE · <b>JARSH FALLON #17</b></div>${(typeof hwkBar=='function'?hwkBar():'')}${hwMenuBar()}${s}<button class=g onclick=menuEdit()>Edit rosters &amp; teams</button><button class=g onclick=impScreen()>Import a save code</button><div class=card style="text-align:left;margin-top:10px"><b>Save files</b> <small>(cloud backup: ${CL?'ON, survives updates':'off'+(CLerr?' · '+CLerr:'')})</small> <small>V 0.0.3.0001</small><br><small>5 player files, auto-saved after every game and when you leave. High school, college, the pro draft and the pro career are all playable.</small></div><button class=g onclick="MENU0=1;menu()">◀ Title screen</button></div></div>`;ui.scrollTop=0;scrH()}
 // a clear "scroll for more" hint whenever a screen runs past the bottom
 function scrH(){let e=$('#scrh');if(!e){e=document.createElement('div');e.id='scrh';e.innerHTML='▼ Scroll for more ▼';e.onclick=()=>ui.scrollBy({top:ui.clientHeight*.7,behavior:'smooth'});document.body.appendChild(e)}const show=ui.style.display!='none'&&!(typeof LR!='undefined'&&LR)&&cv.style.display!='block'&&ui.scrollHeight-ui.clientHeight-ui.scrollTop>40;e.style.display=show?'block':'none'}
 function scene(m){M=m;SPIN=0;const ind=m=='lock'||m=='iv'||m=='drf';FLD.visible=EZ.visible=!ind;LOK.visible=ind;if(m!='lock'&&$('#lrw')){$('#lrw').style.display='none';LR=null}if(m!='cmb'){const cw=$('#cmbw');if(cw)cw.style.display='none'}DYN.visible=m=='game';CHR.visible=m=='game';PL.visible=m!='game';LOSm.visible=FDm.visible=m=='game';scn.background=m=='lock'?new T3.Color(0x24323f):ind?new T3.Color(0x07080b):m=='cover'?NIGHT:SKY;scn.fog=ind?null:m=='cover'?new T3.Fog(0x0b1730,70,220):new T3.Fog(0xcdeeff,90,240);{const hm=scn.children.find(c=>c instanceof T3.HemisphereLight);if(hm)hm.intensity=m=='cover'?.5:.95;sun.intensity=m=='cover'?.35:.7}if(m=='lock')lockP();else if(m=='field')pract();else if(m=='cover')coverP()}
@@ -4060,7 +4060,7 @@ function phBank(){ui.innerHTML=`<div><h2>💵 Bank</h2><div class=card><b>$${(S.
 // ===================== YOUR PLACE IN 3D: walk around, use your stuff, see your family =====================
 const DOGC={'Cairn Terrier':['#b08d57',.6],'Dachshund':['#7a4a2a',.55],'Corgi':['#d98b3a',.6],'Pit Bull':['#8a8a8a',.85],'Bulldog':['#c9b08a',.75],'German Shepherd':['#6b4a2a',1],'Great Dane':['#4a4a4a',1.35],'Standard Poodle':['#f2efe6',1],'Golden Retriever':['#d9a84a',1],'Siberian Husky':['#9aa3ad',.95],'French Bulldog':['#5a5048',.6]};
 function dogM(b,x,z){const G=new T3.Group(),c=DOGC[b]||['#8a6a4a',.8],s=c[1],col=hexC(c[0]);bx(.5*s,.45*s,1.1*s,col,0,.55*s,0,G);bx(.42*s,.4*s,.42*s,col,0,.85*s,.62*s,G);bx(.2*s,.16*s,.2*s,0x222222,0,.8*s,.86*s,G);[[-.18,-.38],[.18,-.38],[-.18,.38],[.18,.38]].forEach(([a,b2])=>bx(.14*s,.4*s,.14*s,col,a*s,.2*s,b2*s,G));bx(.08*s,.3*s,.08*s,col,0,.8*s,-.6*s,G);G.position.set(x,0,z);PL.add(G);return G}
-function homeWalk(){ovHide();const id=hzEns()[0],H=hzOf(id),sz=H[5],fam=S.fam||famEns(),own=S.hzi||[],k=wkKey();
+function homeWalk(){if(window.hvOk&&hvOk())return hvWalk();ovHide();const id=hzEns()[0],H=hzOf(id),sz=H[5],fam=S.fam||famEns(),own=S.hzi||[],k=wkKey();
  ui.style.display='none';cv.style.display=hud.style.display='none';['#lb','#camb','#pb','#spk'].forEach(s=>{const e=$(s);if(e)e.style.display='none'});scene('field');M='walk';clr(PL);CHR.visible=false;FLD.visible=EZ.visible=false;scn.fog=null;scn.background=new T3.Color(0x9fd3ff);
  const W=id=='garage'?12:id=='parents'?18:id=='dorm'?10:12+sz*4,D=id=='garage'?10:id=='parents'?14:id=='dorm'?8:10+sz*3,z0=-48,x1=-W/2,x2=W/2,zb=z0-D/2,zf=z0+D/2,
   pal=id=='garage'?[0x8c8c8c,0xb0a89a]:id=='parents'?[0xb98b5e,0xf1e3c6]:id=='dorm'?[0x9a8f80,0xdfe7ee]:sz>=6?[0xe8e4dc,0xfaf8f2]:sz>=4?[0x6b4a2b,0xf2efe8]:[0xa47b52,0xe9e1d3],
@@ -4141,7 +4141,7 @@ function babyYear(){if(!S.preg)return;const g=S.preg.g,n=(g=='b'?NF[ri(0,NF.leng
 function kidsHtml(){const K=S.kids||[];if(!K.length&&!S.preg)return '';return `<div class=card><b>👶 Your kids</b>${S.preg?'<p><small>A baby '+(S.preg.g=='b'?'boy':'girl')+' is on the way.</small></p>':''}${K.map((k,i)=>`<div class=row style="font-size:16px"><span>${esc(k.n)} <small>${k.g=='b'?'Son':'Daughter'} · age ${k.age}</small></span><button class=g onclick="kidName(${i})">Rename</button></div>`).join('')}</div>`}
 function kidName(i){const k=(S.kids||[])[i];if(!k)return famV();const n=prompt('Name your '+(k.g=='b'?'son':'daughter')+':',k.n.split(' ')[0]);if(n&&n.trim())k.n=n.trim().slice(0,20)+' '+lastN();save();famV()}
 function kidsYear(){(S.kids||[]).forEach(k=>k.age++)}
-// ===================== V 0.0.3.0000 · nicer 3D homes (cutaway walls + decor) =====================
+// ===================== V 0.0.3.0001 · nicer 3D homes (cutaway walls + decor) =====================
 // Walls between the camera and you drop down to a short stub (dollhouse view), so you can always see inside.
 function hmCut(L,C){(L.hw||[]).forEach(w=>{const out=w.ax=='z'?(C.z-w.v)*w.sg>-.2:(C.x-w.v)*w.sg>-.2;if(out===w.cut)return;w.cut=out;w.m.scale.y=out?.12:1;w.m.position.y=out?w.h*.06:w.h/2;(w.ex||[]).forEach(e=>e.visible=!out)})}
 function hmDecor(id,sz,W,D,x1,x2,zb,zf,z0,pal,hw,O){const P=PL,wb=hw[0],wL=hw[1],wR=hw[2],on=(w,m)=>{(w.ex=w.ex||[]).push(m);return m};
@@ -5348,7 +5348,7 @@ function zFlush(){clearTimeout(ZTM);const P=ZPEND;if(!P)return;ZPEND=null;try{co
  let ok=lsSet(k,z);
  // storage full: drop old raw (uncompressed) backups and the oldest "recently deleted" saves first, then other slots' extra backups
  if(!ok){zSquash();ok=lsSet(k,z)}
- if(!ok){const L=trashL();while(!ok&&L.length){L.pop();try{localStorage.setItem(DELK(),JSON.stringify(L))}catch(e){}ok=lsSet(k,z)}}
+ if(!ok){const L=trashL();while(!ok&&L.length){const x_=L.pop();try{if(x_&&x_.s&&window.kpPut&&window.kpInfoV){const f_=kpInfoV(x_.s);if(f_)kpPut('del_'+(x_.slot||0)+'_'+Date.now(),x_.s,f_)}}catch(e){}try{localStorage.setItem(DELK(),JSON.stringify(L))}catch(e){}ok=lsSet(k,z)}}
  if(!ok)for(const s of SLOTS()){for(const x of ['_b2','_b']){if(s==P.slot&&x=='_b')continue;localStorage.removeItem(K+'_'+s+x);if(lsSet(k,z)){ok=true;break}}if(ok)break}
  SAVEFAIL=ok?0:1;if(!ok)LASTJ=''}catch(e){}}
 // re-store any old uncompressed save so it takes a fraction of the space
@@ -5689,10 +5689,13 @@ const hwBtn=()=>{try{if(!hwOn())return (typeof hwHatBtn=='function'?hwHatBtn():'
 (()=>{const _eg=endGame;endGame=function(){const c0=S?S.cash||0:0,wk=S?S.wk||0:0;const r=_eg.apply(this,arguments);try{if(hwOn()&&wk>=4&&wk<=8&&S.stage!='draft'){const got=Math.max(0,(S.cash||0)-c0),pay=S.stage=='pro'&&S.ct?S.ct.sal*1e6/17:0,b=Math.round(Math.max(got,pay)*.05);S.cash+=b;S.pop=cl((S.pop||40)+1,0,100);save();const c=ov.querySelector('.card');if(c&&b)c.insertAdjacentHTML('beforeend',`<p style="color:#ffb347"><b>🎃 October bonus:</b> +$${b.toLocaleString()} and +5% fans</p>`)}}catch(e){}return r}})();
 
 // ---------- house + dog extras from the daily rewards ----------
-(()=>{const _hw=homeWalk;homeWalk=function(){const r=_hw.apply(this,arguments);try{if(!LR||!LR.home)return r;const zf=LR.bd?LR.bd[3]:-40;
- if(S.hwdec){[-2.4,2.4].forEach(x=>{const P=new T3.Group();P.position.set(x,0,zf+1.6);PL.add(P);bx(.6,.5,.6,0xee7a12,0,.25,0,P);bx(.08,.14,.08,0x3c6e1f,0,.56,0,P);bx(.12,.08,.02,0xffd84a,-.12,.3,-.31,P);bx(.12,.08,.02,0xffd84a,.12,.3,-.31,P);bx(.3,.05,.02,0xffd84a,0,.16,-.31,P)});
-  const web=new T3.Mesh(new T3.PlaneGeometry(1.6,1.6),new T3.MeshBasicMaterial({map:tex('🕸️',110,'#ffffff'),transparent:true}));web.position.set(-1.2,4.2,zf-.2);PL.add(web)}
- if(S.dogBand)LR.O.forEach(o=>{if(o.k=='hdog'&&o.dm){const s=(DOGC[o.b]||['',.8])[1];bx(.46*s,.12*s,.16*s,0xff7518,0,.7*s,.42*s,o.dm);bx(.1*s,.16*s,.04*s,0x111111,0,.62*s,.52*s,o.dm)}})}catch(e){}return r}})();
+// Tyler 2026-12-04: "the pumpkins should be optional cause the Halloween event is not here. Maybe you can stash it in the inventory"
+window.hwDecOn=function(){try{return S.hwdOut!=null?!!S.hwdOut:hwOn()}catch(e){return false}};
+window.hwDecTog=function(){S.hwdOut=hwDecOn()?0:1;save();homeV()};
+(()=>{const _hw=homeWalk;homeWalk=function(){const r=_hw.apply(this,arguments);try{if(!LR||!LR.home)return r;const zf=LR.frontZ!=null?LR.frontZ:LR.bd?LR.bd[3]:-40,fx=LR.frontX||0;
+ if(S.hwdec&&hwDecOn()&&!(LR.hv2&&LR.frontZ==null)){[-2.4,2.4].forEach(x=>{const P=new T3.Group();P.position.set(fx+x,0,zf+1.6);PL.add(P);bx(.6,.5,.6,0xee7a12,0,.25,0,P);bx(.08,.14,.08,0x3c6e1f,0,.56,0,P);bx(.12,.08,.02,0xffd84a,-.12,.3,-.31,P);bx(.12,.08,.02,0xffd84a,.12,.3,-.31,P);bx(.3,.05,.02,0xffd84a,0,.16,-.31,P)});
+  const web=new T3.Mesh(new T3.PlaneGeometry(1.6,1.6),new T3.MeshBasicMaterial({map:tex('🕸️',110,'#ffffff'),transparent:true}));web.position.set(fx-1.2,LR.hv2?3.6:4.2,zf-.2);PL.add(web)}
+ if(S.dogBand&&hwDecOn())LR.O.forEach(o=>{if(o.k=='hdog'&&o.dm){const s=(DOGC[o.b]||['',.8])[1];bx(.46*s,.12*s,.16*s,0xff7518,0,.7*s,.42*s,o.dm);bx(.1*s,.16*s,.04*s,0x111111,0,.62*s,.52*s,o.dm)}})}catch(e){}return r}})();
 
 // ---------- 🎃 main menu: pumpkins in the sky + Fallon's Halloween headwear (◀ ▶) ----------
 const HATS=[['helmet','🏈 Helmet'],['pumpkin','🎃 Pumpkin hat'],['witch','🧙 Witch hat'],['clown','🤡 Clown wig'],['rock','🎸 Rockstar wig'],['swoop','💛 Golden swoop wig'],['skull','💀 Skull mask']];
@@ -10219,7 +10222,7 @@ window.kpHw=function(i){try{return JSON.parse(localStorage.getItem(K+'_hw'+i)||'
 window.KPWARN={};
 const _kpSet=Storage.prototype.setItem,_kpGet=Storage.prototype.getItem;
 const kpHwSet=(i,f)=>{try{_kpSet.call(localStorage,K+'_hw'+i,JSON.stringify({key:f.key,p:f.p,yr:f.yr,wk:f.wk,name:f.name,ts:Date.now()}))}catch(e){}};
-window.kpSlotOf=function(k){if(typeof k!=='string'||typeof K!=='string'||k.indexOf(K+'_')!==0)return 0;const m=/^_([1-9])$/.exec(k.slice(K.length));return m&&+m[1]<=NSLOT?+m[1]:0};
+window.kpSlotOf=function(k){if(typeof k!=='string'||typeof K!=='string'||k.indexOf(K+'_')!==0)return 0;const m=/^_([1-9][0-9]?)$/.exec(k.slice(K.length));return m&&+m[1]<=NSLOT?+m[1]:0};
 Storage.prototype.setItem=function(k,v){
  const i=this===localStorage?kpSlotOf(k):0;
  if(i){try{
@@ -10255,7 +10258,7 @@ window.kpTrim=function(i){return kpAll().then(L=>{const w=L.filter(x=>String(x.i
  p.insertAdjacentHTML('afterbegin',`<div class=card data-kpw="${i}" style="border-color:#ff6b6b"><b>⚠️ Slot ${i} is behind where you got to</b><br><small>${esc(w.had.name)} reached ${w.had.yr} week ${w.had.wk}; the slot now holds ${w.now.yr} week ${w.now.wk}. Your furthest copy is kept.</small><button class=g onclick="bkV()">🛟 See saved copies</button></div>`)})}catch(e){}return r}}catch(e){}})();
 
 // ---- restore screen: the furthest copy and the checkpoints, below the device backups ----
-const kpLbl=id=>id.indexOf('top_')===0?'⭐ furthest you reached':id.indexOf('end_')===0?'end of season':id.indexOf('pre_')===0?'before a restore':'checkpoint';
+const kpLbl=id=>id.indexOf('top_')===0?'⭐ furthest you reached':id.indexOf('end_')===0?'end of season':id.indexOf('pre_')===0?'before a restore':id.indexOf('del_')===0?'recently deleted, moved here to make room':'checkpoint';
 (()=>{try{const _v=bkV;window.bkV=function(){const r=_v.apply(this,arguments);try{const host=ui.querySelector('.card:last-of-type')||ui.firstElementChild;
  kpAll().then(L=>{if(!L.length||!host||!host.isConnected)return;L.sort((a,b)=>(b.m&&b.m.p||0)-(a.m&&a.m.p||0));
   const rows=L.filter(x=>x.m).map(x=>{const i=String(x.id).split('_')[1];return `<div class=row style="font-size:16px;gap:6px;align-items:flex-start"><span style="min-width:0"><b>Slot ${i}</b> <small>(${kpLbl(String(x.id))})</small><br>${esc(x.m.name)} · ${x.m.yr} · week ${x.m.wk}<br><small>kept ${new Date(x.t).toLocaleString()}</small></span><button class=g style="width:auto;flex:none" onclick="kpUse('${x.id}')">Restore</button></div>`}).join('');
@@ -12105,7 +12108,7 @@ cloudInit=async function(){try{if(typeof claude=='undefined'){CLerr='not availab
  finally{CLREADY=true;try{await trashSync()}catch(e){}clRedraw()}};
 window.clRetry=async function(i){await clSlot(i);if(CLST[i]==='ok'&&load(i))HM='✅ Slot '+i+' loaded.';clRedraw()};
 // ---- the menu: every slot says what's going on; a slot with a career in the cloud is never "New career" ----
-(()=>{try{const _m=menuMain;menuMain=function(){const r=_m.apply(this,arguments);try{const pan=ui.querySelector('.mpan')||ui;[...pan.querySelectorAll('button')].forEach(b=>{const m=(b.getAttribute('onclick')||'').match(/SLOT=(\d);newC\(\)/);if(!m)return;const i=+m[1];
+(()=>{try{const _m=menuMain;menuMain=function(){const r=_m.apply(this,arguments);try{const pan=ui.querySelector('.mpan')||ui;[...pan.querySelectorAll('button')].forEach(b=>{const m=(b.getAttribute('onclick')||'').match(/SLOT=(\d+);newC\(\)/);if(!m)return;const i=+m[1];
   if(CLFAIL[i]){const f=CLFAIL[i];const c=document.createElement('div');c.className='card';c.style.borderColor='#e5534b';c.innerHTML=`<b>⚠️ Slot ${i}: ${esc(f.name||'your career')}${f.stage=='pro'&&f.py?' · Pro yr '+f.py:''}</b><br><small>It's in your cloud backup, but ${esc(f.why||'it did not finish loading')}. It is not deleted. Open the game on the device you last played it on (that device has the full save and will repair the cloud copy), or try again.</small><br><button onclick="clRetry(${i})">↻ Try again</button>`;b.replaceWith(c)}
   else if(CLST[i]==='loading'){b.disabled=true;b.style.opacity='.7';b.innerHTML='<span class=spin></span> Slot '+i+': checking your cloud backup…'}})}catch(e){}return r}}catch(e){}})();
 // ===== 🔙 BACK FROM RETIREMENT MEANS BACK ON THE FIELD · RESTART A SEASON · ROSTERS NEVER MISSING =====
@@ -13861,8 +13864,8 @@ window.clkBnr=function(t,sec){try{if(g){g.flash=t;g.ft=sec||1.8}}catch(e){}};
 ['applyO','applyU'].forEach(n=>{try{const f=window[n];window[n]=function(){try{const r_=g&&g.r;if(r_&&Array.isArray(r_.pl)){const o=r_.pl.filter(p=>p.oob).length,t=r_.pl.filter(p=>p.to).length,bits=[];if(t)bits.push(t+' timeout'+(t>1?'s':''));if(o)bits.push(o+' out of bounds');if(bits.length&&!/timeout|out of bounds/.test(r_.res))r_.res+=' ('+bits.join(', ')+')'}}catch(e){}return f.apply(this,arguments)}}catch(e){}});
 // ===== 🏷 BUILD STAMP (Tyler 2026-11-17: "put it as 0012 just to confirm") =====
 // A small label in the bottom-left corner of every screen so you can tell exactly which copy of the game is running.
-window.BUILD='30000';   /* Tyler 2026-11-29: V 0.0.2.0000 — keep until he says change. Number form 2xxxx so it sorts above 0.0.1.00NN */
-(()=>{try{return;   /* Tyler 2026-11-29: no corner label (the title screen shows the version) */if(document.getElementById('bldstamp'))return;const d=document.createElement('div');d.id='bldstamp';d.textContent='V 0.0.3.0000';d.style.cssText='position:fixed;left:6px;bottom:4px;font:11px/1 monospace;color:#fff;background:#0009;padding:2px 5px;border-radius:4px;z-index:99999;pointer-events:none;opacity:.85';(document.body||document.documentElement).appendChild(d)}catch(e){}})();
+window.BUILD='30001';   /* Tyler 2026-11-29: V 0.0.2.0000 — keep until he says change. Number form 2xxxx so it sorts above 0.0.1.00NN */
+(()=>{try{return;   /* Tyler 2026-11-29: no corner label (the title screen shows the version) */if(document.getElementById('bldstamp'))return;const d=document.createElement('div');d.id='bldstamp';d.textContent='V 0.0.3.0001';d.style.cssText='position:fixed;left:6px;bottom:4px;font:11px/1 monospace;color:#fff;background:#0009;padding:2px 5px;border-radius:4px;z-index:99999;pointer-events:none;opacity:.85';(document.body||document.documentElement).appendChild(d)}catch(e){}})();
 // one label: the title screen shows its own, so the corner one hides there
 setInterval(()=>{try{const d=document.getElementById('bldstamp');if(d)d.style.display=document.querySelector('.tap')?'none':''}catch(e){}},400);
 // ===== 🏈 CAMERON NUGENT: BACK TO THE START OF OVERTIME (Tyler 2026-11-17) =====
@@ -14484,8 +14487,8 @@ window.crHighCard=crHighCard;
 // ---------- the table & the package in your 3D house ----------
 function crHomeAdd(){const L=LR;if(!L||!L.home)return;const c=crEns();(L.crM||[]).forEach(m=>PL.remove(m));L.crM=[];L.O=L.O.filter(o=>o.k!='hweed'&&o.k!='hpkg');L.all=L.all.filter(o=>o.k!='hweed'&&o.k!='hpkg');
  const x1=L.bd[0]-.6,zb=L.bd[2]-.6,dr=L.O.find(o=>o.k=='hdoor'),zf=dr?dr.z+.4:L.bd[3]+.4,z0=(zb+zf)/2,add=m=>{L.crM.push(m);return m};
- if(c.pkg.length){const px=1.6,pz=zf-1.3,b=add(bx(.7,.5,.7,0xc69c6d,px,.25,pz,PL));add(bx(.72,.06,.12,0x6d4c41,px,.5,pz,PL));const o={k:'hpkg',n:'Package',x:px,z:pz+.9};L.O.push(o);L.all.push(o)}
- if(c.ever||crGrams()>0||Object.keys(c.gear.own).length){const tx=x1+3.4,tz=z0+.9,G=new T3.Group();G.position.set(tx,0,tz);PL.add(G);add(G);bx(2.6,.1,1.5,0x4e342e,0,.8,0,G);[[-1.2,-.65],[1.2,-.65],[-1.2,.65],[1.2,.65]].forEach(([x,z])=>bx(.1,.8,.1,0x3e2723,x,.4,z,G));
+ if(c.pkg.length){const px=L.pkgSpot?L.pkgSpot.x:1.6,pz=L.pkgSpot?L.pkgSpot.z:zf-1.3,py_=(L.pkgSpot&&L.pkgSpot.y)||0,b=add(bx(.7,.5,.7,0xc69c6d,px,py_+.25,pz,PL));add(bx(.74,.06,.12,0x6d4c41,px,py_+.5,pz,PL));const o={k:'hpkg',n:'Package',x:px,z:pz+.9,lv:L.hv2?((L.pkgSpot&&L.pkgSpot.lv)||0):undefined};L.O.push(o);L.all.push(o)}
+ if(c.ever||crGrams()>0||Object.keys(c.gear.own).length){const tx=L.crSpot?L.crSpot.x:x1+3.4,tz=L.crSpot?L.crSpot.z:z0+.9,G=new T3.Group();G.position.set(tx,(L.crSpot&&L.crSpot.y)||0,tz);PL.add(G);add(G);bx(2.6,.1,1.5,0x4e342e,0,.8,0,G);[[-1.2,-.65],[1.2,-.65],[-1.2,.65],[1.2,.65]].forEach(([x,z])=>bx(.1,.8,.1,0x3e2723,x,.4,z,G));
   // the weed tray (Tyler 2026-11-30): a rolling tray with your strains in jars, buds, a grinder, joints and rillos
   const TX=.65,TZ=-.15;bx(1.1,.04,.75,0x7b1fa2,TX,.87,TZ,G);bx(1.1,.07,.04,0x6a1b9a,TX,.9,TZ-.375,G);bx(1.1,.07,.04,0x6a1b9a,TX,.9,TZ+.375,G);bx(.04,.07,.75,0x6a1b9a,TX-.55,.9,TZ,G);bx(.04,.07,.75,0x6a1b9a,TX+.55,.9,TZ,G);
   let i=0;[1,2,3,4,5].forEach(q=>{if(c.wd[q]>0){const col=parseInt(CR_STR[q].c.slice(1),16),jx=TX-.4+i*.2;const jar=new T3.Mesh(new T3.CylinderGeometry(.075,.075,.2,12),new T3.MeshLambertMaterial({color:0xe0f7fa,transparent:true,opacity:.45}));jar.position.set(jx,.99,TZ-.2);G.add(jar);bx(.1,.1,.1,col,jx,.95,TZ-.2,G);bx(.16,.03,.16,0x212121,jx,1.1,TZ-.2,G);i++}});
@@ -14493,7 +14496,7 @@ function crHomeAdd(){const L=LR;if(!L||!L.home)return;const c=crEns();(L.crM||[]
   for(let k=0;k<Math.min(5,c.gear.jt||0);k++)bx(.26,.03,.03,0xfafafa,TX-.05,.91,TZ+.25-k*.05,G);for(let k=0;k<Math.min(5,c.gear.rl||0);k++)bx(.3,.05,.05,0x8d6e63,TX+.3,.91,TZ-.02-k*.07,G);
   // bongs and pipes stand on the table where you can see them
   let j=0;['b1','b2','b3','b4','b5','pipe'].forEach(k=>{if(c.gear.own[k]){const m=crGearMesh(k);m.position.set(-1.05+j*.3,.85,(j%2?.3:-.2));if(CRG[k].t=='bong')m.scale.set(.8,.8,.8);else m.scale.set(1.3,1.3,1.3);G.add(m);j++}});
-  const o={k:'hweed',n:'Your table',x:tx,z:tz+1.4};L.O.push(o);L.all.push(o);L.props=(L.props||[]).filter(p=>!p.cr);const pr=[tx-1.35,tx+1.35,tz-.8,tz+.8];pr.cr=1;L.props.push(pr)}}
+  const o={k:'hweed',n:'Your table',x:tx,z:tz+1.4,lv:L.hv2?((L.crSpot&&L.crSpot.lv)||0):undefined};L.O.push(o);L.all.push(o);L.props=(L.props||[]).filter(p=>!p.cr);const pr=[tx-1.35,tx+1.35,tz-.8,tz+.8];pr.cr=1;L.props.push(pr)}}
 window.crHomeAdd=crHomeAdd;
 (()=>{const _h=homeWalk;homeWalk=function(){const r=_h.apply(this,arguments);try{if(crOn())crHomeAdd()}catch(e){console.log(e)}return r}})();
 (()=>{const _a=hmAct;hmAct=function(o){if(o&&o.k=='hpkg')return crCollect();if(o&&o.k=='hweed')return crTableV();return _a.apply(this,arguments)}})();
@@ -15088,7 +15091,7 @@ window.pzzRoll=pzzRoll;window.pzzRollTick=pzzRollTick;
  window.slotFail=function(n,why){try{let el=document.getElementById('slotErr');if(!el){el=document.createElement('div');el.id='slotErr';document.body.appendChild(el)}
   el.style.cssText='position:fixed;left:12px;right:12px;top:18%;z-index:99999;background:#1b1f2a;color:#fff;border:2px solid #f5b301;border-radius:14px;padding:16px;font:15px system-ui;box-shadow:0 8px 30px #000a';
   const cl=!!(window.CL&&CL.d);
-  el.innerHTML=`<b>⚠️ Slot ${n} didn't open</b><p style="margin:8px 0;opacity:.9">Your save is safe; nothing was changed. Try one of these. If none works, screenshot this box and send it.</p><p style="font:12px monospace;background:#0006;padding:6px;border-radius:6px;word-break:break-all">${String(why||'').replace(/</g,'&lt;')} · V 0.0.3.0000</p>
+  el.innerHTML=`<b>⚠️ Slot ${n} didn't open</b><p style="margin:8px 0;opacity:.9">Your save is safe; nothing was changed. Try one of these. If none works, screenshot this box and send it.</p><p style="font:12px monospace;background:#0006;padding:6px;border-radius:6px;word-break:break-all">${String(why||'').replace(/</g,'&lt;')} · V 0.0.3.0001</p>
   <button onclick="slotErrX();slotOpen(${n})">Try again</button> <button onclick="slotErrX();slotOpen(${n},1)">Open without the locker room</button>${cl?` <button onclick="slotErrX();slotCloud(${n})">Use the cloud copy</button>`:''} <button class=g onclick="slotErrX()">Close</button>`}catch(e){}};
  window.slotErrX=function(){try{const el=document.getElementById('slotErr');if(el)el.remove()}catch(e){}};
  window.slotCloud=async function(n){try{const cs=await cdGet2(CL.d,CL.p+'slot'+n);if(!cs||!cs.T)return slotFail(n,'no cloud copy of slot '+n);(window.CLOFF=window.CLOFF||{})[n]={ts:cs.ts||0};await cloOffer(n,true);setTimeout(()=>slotOpen(n),300)}catch(e){slotFail(n,'cloud: '+say(e))}};
@@ -15670,7 +15673,7 @@ window.rbSimBox=rbSimBox;
   const rec=[];if(st.rec)rec.push({n:S.name,p:'RB',c:st.rec,y:st.recy||0,td:st.rectd||0});Object.entries(pre.rcv).forEach(([n,x])=>{const p=(L.find(y=>y&&y.n===n)||{}).pos||'WR';rec.push({n,p,c:x.c,y:x.y,td:x.td})});A.rec=rec;
   A.tot=A.py+A.ry;A.rbReal=1;save()}}}catch(e){console.warn('rb box',e)}return r};window.endGame=endGame})();
 })();
-// ===== 🔧 0.0.3.0000 FIXES (Tyler 2026-12-04) =====
+// ===== 🔧 0.0.3.0001 FIXES (Tyler 2026-12-04) =====
 (()=>{
 // 1. 0:00 means 0:00 (Tyler: "Zero is on the clock. They're still going, they're still calling timeouts"). A watched drive stops the
 //    moment the half / the game runs out, at every level: no more plays, no timeouts, and a score from a play that would have come
@@ -15848,6 +15851,38 @@ window.rbTcGo=function(k){try{const L=rost('h.0'),x=L[k];if(!x||k===0||x.pos!=='
 (()=>{const _t=tkStart;tkStart=function(){if(isRBsel())return rbTkStart();return _t.apply(this,arguments)};window.tkStart=tkStart})();
 (()=>{const _t=window.tcStart;window.tcStart=function(){if(isRBsel())return rbTcStart();return _t.apply(this,arguments)};try{tcStart=window.tcStart}catch(e){}})();
 (()=>{const _p=window.rbPosUI;window.rbPosUI=function(){const r=_p.apply(this,arguments);try{const rb=isRBsel();ui.querySelectorAll('button').forEach(b=>{const oc=b.getAttribute('onclick')||'';if(/tkStart\(\)/.test(oc))b.textContent='🎭 Play as an existing pro '+(rb?'RB':'QB');if(/tcStart\(\)/.test(oc))b.textContent='🎓 Play as an existing college '+(rb?'RB':'QB')})}catch(e){}return r}})();
+})();
+// ===== 🧑 CREATE YOUR PLAYER (Tyler 2026-12-04: "Position ... should honestly just be 2 icons ... quarterback and ... running back. Just
+//        because there's only 2 positions, no need for a drop down menu just yet. And then the ones that do have a drop down menu, maybe
+//        make the little drop down arrow white ... at the top it still says create your quarterback. Probably should say create your player") =====
+(()=>{
+// white dropdown arrows on every menu in the game
+try{const st=document.createElement('style');st.textContent=`select{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' viewBox='0 0 20 14'%3E%3Cpath d='M2 2l8 9 8-9' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px 13px;padding-right:40px!important}
+.rg select{background-position:right 6px center;background-size:12px 9px;padding-right:22px!important}
+.posb{display:flex;gap:8px;margin-top:6px}.posb button{flex:1;margin:0;padding:6px 4px;font:19px VT323,monospace;background:#1a1a1a;color:#fff;border:3px solid #000;box-shadow:inset 2px 2px #555;border-radius:0}
+.posb button.on{background:#ffd23f;color:#000;box-shadow:inset -3px -3px #c9a000}.posb button b{display:inline;font-size:18px;margin-right:4px}
+.slr{display:flex;gap:6px;align-items:stretch}.slr>button:first-child{flex:1;min-width:0}.slr>button.sldel{flex:none;width:52px;margin-top:0!important;padding:0!important;font-size:20px!important}`;document.head.appendChild(st)}catch(e){}
+const TITLE='Create your player';
+window.posPick=function(v){const s=document.getElementById('pos');if(!s)return;s.value=v;try{rbPosUI()}catch(e){}posMark()};
+window.posMark=function(){const s=document.getElementById('pos');document.querySelectorAll('.posb button').forEach(b=>b.classList.toggle('on',!!s&&b.dataset.v===s.value))};
+(()=>{const _n=newC;newC=function(){const r=_n.apply(this,arguments);try{const s=document.getElementById('pos');const h=ui.querySelector('h2');if(h)h.textContent=TITLE;
+  if(s&&!document.querySelector('.posb')){s.style.display='none';const d=document.createElement('div');d.className='posb';d.innerHTML='<button type=button data-v=QB onclick="posPick(\'QB\')"><b>🏈</b>Quarterback</button><button type=button data-v=RB onclick="posPick(\'RB\')"><b>🏃</b>Running back</button>';s.after(d);posMark()}}catch(e){console.warn('pos ui',e)}return r};window.newC=newC})();
+(()=>{const _p=window.rbPosUI;window.rbPosUI=function(){const r=_p.apply(this,arguments);try{const h=ui.querySelector('h2');if(h&&/^Create your (quarterback|running back)$/.test(h.textContent))h.textContent=TITLE;posMark()}catch(e){}return r}})();
+// ---- the save list (Tyler 2026-12-04: "since the 15 slots is going to be a long dragon thing ... make it to where you don't have to slide all the way down") ----
+// Each career is one row with a small 🗑 beside it. Empty slots fold into one "New career" button (it uses the first empty slot).
+// Slots that are still loading from the cloud, or that failed to load, are never folded away: they stay in the list as they are.
+window.slotNew=function(){for(let i=1;i<=NSLOT;i++){let d=null;try{d=load(i)}catch(e){d=null}if(d)continue;if(window.CLST&&CLST[i]&&CLST[i]!=='ok')continue;if(window.CLFAIL&&CLFAIL[i])continue;SLOT=i;return newC()}alert('All '+NSLOT+' slots have a career in them. Delete one first.')};
+(()=>{const _m=menuMain;menuMain=function(){const r=_m.apply(this,arguments);try{const pan=ui.querySelector('.mpan');if(!pan)return r;
+  [...pan.querySelectorAll('button')].forEach(b=>{const oc=b.getAttribute('onclick')||'';const m=/^slotDel\((\d+)\)$/.exec(oc);if(!m)return;const i=m[1],prev=b.previousElementSibling;
+   if(!prev||prev.tagName!=='BUTTON'||!new RegExp('SLOT='+i+';').test(prev.getAttribute('onclick')||''))return;const row=document.createElement('div');row.className='slr';prev.before(row);row.appendChild(prev);row.appendChild(b);b.classList.add('sldel');b.innerHTML='🗑<span style="display:none">Delete Slot '+i+'</span>';b.title='Delete Slot '+i});
+  const empt=[...pan.querySelectorAll('button')].filter(b=>/^SLOT=\d+;newC\(\)$/.test(b.getAttribute('onclick')||'')&&!b.disabled);
+  if(empt.length){const nb=document.createElement('button');nb.setAttribute('onclick','slotNew()');nb.innerHTML='➕ Start a new career <span style="opacity:.8">· '+empt.length+' empty slot'+(empt.length>1?'s':'')+'</span>';
+   const after=[...pan.querySelectorAll('button')].find(b=>/^(trashV\(\)|menuEdit\(\))$/.test(b.getAttribute('onclick')||''));if(after)after.before(nb);else empt[empt.length-1].after(nb);empt.forEach(b=>b.remove())}
+  pan.querySelectorAll('small').forEach(e=>{if(/^\d+ player files, auto-saved/.test(e.textContent))e.textContent=e.textContent.replace(/^\d+ player files/,NSLOT+' player files')})}catch(e){console.warn('slot list',e)}return r};window.menuMain=menuMain})();
+// ---- your stuff at home: the Halloween decorations wait in your inventory when the event is over ----
+(()=>{const _h=homeV;homeV=function(){const r=_h.apply(this,arguments);try{if(S&&(S.hwdec||S.dogBand)&&typeof hwDecOn=='function'){const on=hwDecOn(),c=document.createElement('div');c.className='card';
+  c.innerHTML='<b>🎒 Inventory</b><br><small>🎃 Halloween decorations ('+[S.hwdec?'jack-o\'-lanterns and a web by the door':'',S.dogBand?'your dog\'s pumpkin bandana':''].filter(Boolean).join(', ')+'): '+(on?'<b>out</b>':'stored away')+'.</small><button class=g onclick="hwDecTog()">'+(on?'📦 Put them away':'🎃 Put them out')+'</button>';
+  const cs=ui.querySelectorAll('.card');(cs[cs.length-1]||ui.firstElementChild).after(c)}}catch(e){}return r};window.homeV=homeV})();
 })();
 addEventListener('resize',resize);addEventListener('orientationchange',()=>{setTimeout(resize,150);setTimeout(resize,600)});if(window.visualViewport)visualViewport.addEventListener('resize',resize);if(ui.addEventListener)ui.addEventListener('scroll',scrH);if(typeof MutationObserver!='undefined')new MutationObserver(()=>setTimeout(scrH,40)).observe(ui,{childList:true});addEventListener('resize',()=>setTimeout(scrH,120));gfxApply();buildField();buildEZ('#c0392b','#2980b9');requestAnimationFrame(loop);menu();cloudInit();setInterval(()=>{if(S&&S.T)save()},8000);addEventListener('beforeunload',()=>{if(S&&S.T)save()});
 </script></body></html>

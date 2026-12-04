@@ -82,7 +82,7 @@ let TKB=null,TKVQ=null;
 function tkPost(){const n=S.name;try{const st=QBSTY[n];if(st&&AR.some(a=>a.n==st))S.arch=st;const o=qo(S.q),q=qbShape(n,o);if(q)S.q=q;const p=PLK[n];if(p){S.ap={...(S.ap||{}),...plAp(n,S.ap||{})}}
  const C=TKCOL[n];if(C){C.forEach(([a,y])=>{const s='College yr '+y+': '+a;if(!S.aw.includes(s))S.aw.unshift(s)})}}catch(e){}}
 // existing-player careers: finish a season with one to unlock the next; a created QB who finishes a pro season unlocks them all
-(()=>{const _ts=tkStart;tkStart=function(){try{let tk=0,ok=0;for(let i=1;i<=6;i++){if(i==SLOT)continue;const d=load(i);if(!d)continue;if(d.tk){if(!((d.py||0)>=2||d.ret))tk++}else if(d.stage=='pro'&&(d.py||0)>=2)ok=1}
+(()=>{const _ts=tkStart;tkStart=function(){try{let tk=0,ok=0;for(let i=1;i<=NSLOT;i++){if(i==SLOT)continue;const d=load(i);if(!d)continue;if(d.tk){if(!((d.py||0)>=2||d.ret))tk++}else if(d.stage=='pro'&&(d.py||0)>=2)ok=1}
  if(tk>=1&&!ok){ui.innerHTML=`<div><h2>🎭 Play as an existing QB</h2><div class=card><b>Finish a season with your existing QB first.</b><br><small>Play one full season with your current existing-QB career to unlock another one. Or take a QB you created all the way to the pros and finish a pro season: that unlocks as many existing-QB careers as you want.</small></div><button class=g onclick=menuMain()>Back</button></div>`;return}}catch(e){}return _ts.apply(this,arguments)}})();
 
 // ---------- new names ----------

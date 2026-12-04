@@ -168,8 +168,8 @@ window.crHighCard=crHighCard;
 // ---------- the table & the package in your 3D house ----------
 function crHomeAdd(){const L=LR;if(!L||!L.home)return;const c=crEns();(L.crM||[]).forEach(m=>PL.remove(m));L.crM=[];L.O=L.O.filter(o=>o.k!='hweed'&&o.k!='hpkg');L.all=L.all.filter(o=>o.k!='hweed'&&o.k!='hpkg');
  const x1=L.bd[0]-.6,zb=L.bd[2]-.6,dr=L.O.find(o=>o.k=='hdoor'),zf=dr?dr.z+.4:L.bd[3]+.4,z0=(zb+zf)/2,add=m=>{L.crM.push(m);return m};
- if(c.pkg.length){const px=1.6,pz=zf-1.3,b=add(bx(.7,.5,.7,0xc69c6d,px,.25,pz,PL));add(bx(.72,.06,.12,0x6d4c41,px,.5,pz,PL));const o={k:'hpkg',n:'Package',x:px,z:pz+.9};L.O.push(o);L.all.push(o)}
- if(c.ever||crGrams()>0||Object.keys(c.gear.own).length){const tx=x1+3.4,tz=z0+.9,G=new T3.Group();G.position.set(tx,0,tz);PL.add(G);add(G);bx(2.6,.1,1.5,0x4e342e,0,.8,0,G);[[-1.2,-.65],[1.2,-.65],[-1.2,.65],[1.2,.65]].forEach(([x,z])=>bx(.1,.8,.1,0x3e2723,x,.4,z,G));
+ if(c.pkg.length){const px=L.pkgSpot?L.pkgSpot.x:1.6,pz=L.pkgSpot?L.pkgSpot.z:zf-1.3,py_=(L.pkgSpot&&L.pkgSpot.y)||0,b=add(bx(.7,.5,.7,0xc69c6d,px,py_+.25,pz,PL));add(bx(.74,.06,.12,0x6d4c41,px,py_+.5,pz,PL));const o={k:'hpkg',n:'Package',x:px,z:pz+.9,lv:L.hv2?((L.pkgSpot&&L.pkgSpot.lv)||0):undefined};L.O.push(o);L.all.push(o)}
+ if(c.ever||crGrams()>0||Object.keys(c.gear.own).length){const tx=L.crSpot?L.crSpot.x:x1+3.4,tz=L.crSpot?L.crSpot.z:z0+.9,G=new T3.Group();G.position.set(tx,(L.crSpot&&L.crSpot.y)||0,tz);PL.add(G);add(G);bx(2.6,.1,1.5,0x4e342e,0,.8,0,G);[[-1.2,-.65],[1.2,-.65],[-1.2,.65],[1.2,.65]].forEach(([x,z])=>bx(.1,.8,.1,0x3e2723,x,.4,z,G));
   // the weed tray (Tyler 2026-11-30): a rolling tray with your strains in jars, buds, a grinder, joints and rillos
   const TX=.65,TZ=-.15;bx(1.1,.04,.75,0x7b1fa2,TX,.87,TZ,G);bx(1.1,.07,.04,0x6a1b9a,TX,.9,TZ-.375,G);bx(1.1,.07,.04,0x6a1b9a,TX,.9,TZ+.375,G);bx(.04,.07,.75,0x6a1b9a,TX-.55,.9,TZ,G);bx(.04,.07,.75,0x6a1b9a,TX+.55,.9,TZ,G);
   let i=0;[1,2,3,4,5].forEach(q=>{if(c.wd[q]>0){const col=parseInt(CR_STR[q].c.slice(1),16),jx=TX-.4+i*.2;const jar=new T3.Mesh(new T3.CylinderGeometry(.075,.075,.2,12),new T3.MeshLambertMaterial({color:0xe0f7fa,transparent:true,opacity:.45}));jar.position.set(jx,.99,TZ-.2);G.add(jar);bx(.1,.1,.1,col,jx,.95,TZ-.2,G);bx(.16,.03,.16,0x212121,jx,1.1,TZ-.2,G);i++}});
@@ -177,7 +177,7 @@ function crHomeAdd(){const L=LR;if(!L||!L.home)return;const c=crEns();(L.crM||[]
   for(let k=0;k<Math.min(5,c.gear.jt||0);k++)bx(.26,.03,.03,0xfafafa,TX-.05,.91,TZ+.25-k*.05,G);for(let k=0;k<Math.min(5,c.gear.rl||0);k++)bx(.3,.05,.05,0x8d6e63,TX+.3,.91,TZ-.02-k*.07,G);
   // bongs and pipes stand on the table where you can see them
   let j=0;['b1','b2','b3','b4','b5','pipe'].forEach(k=>{if(c.gear.own[k]){const m=crGearMesh(k);m.position.set(-1.05+j*.3,.85,(j%2?.3:-.2));if(CRG[k].t=='bong')m.scale.set(.8,.8,.8);else m.scale.set(1.3,1.3,1.3);G.add(m);j++}});
-  const o={k:'hweed',n:'Your table',x:tx,z:tz+1.4};L.O.push(o);L.all.push(o);L.props=(L.props||[]).filter(p=>!p.cr);const pr=[tx-1.35,tx+1.35,tz-.8,tz+.8];pr.cr=1;L.props.push(pr)}}
+  const o={k:'hweed',n:'Your table',x:tx,z:tz+1.4,lv:L.hv2?((L.crSpot&&L.crSpot.lv)||0):undefined};L.O.push(o);L.all.push(o);L.props=(L.props||[]).filter(p=>!p.cr);const pr=[tx-1.35,tx+1.35,tz-.8,tz+.8];pr.cr=1;L.props.push(pr)}}
 window.crHomeAdd=crHomeAdd;
 (()=>{const _h=homeWalk;homeWalk=function(){const r=_h.apply(this,arguments);try{if(crOn())crHomeAdd()}catch(e){console.log(e)}return r}})();
 (()=>{const _a=hmAct;hmAct=function(o){if(o&&o.k=='hpkg')return crCollect();if(o&&o.k=='hweed')return crTableV();return _a.apply(this,arguments)}})();
