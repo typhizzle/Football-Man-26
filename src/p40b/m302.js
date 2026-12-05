@@ -72,7 +72,7 @@ function asRB(fn){const P=g.pl,q0=S.q,i0=inp,R0=window.RBIN,o0=window.rbOn;try{S
 window.mpAsRB=asRB;
 try{const _u=upd;upd=function(dt){if(g&&g.mpF)return mpFTick(dt);const P=g&&g.pl;if(!AUTH()||!P||P.done||!P.rb||!P.rb.me)return _u.apply(this,arguments);const q=P.qb,rb=P.rb;
  if(!live()){rb.me=0;rb.uc=0;return _u.apply(this,arguments)}   // link dropped mid-play: the back finishes this play on his own
- const stick=Math.hypot(RI.x||0,RI.y||0);const carry=P.car===rb,route=!carry&&!P.passed&&P.car===q&&P.call.t!=='run'&&(rb.uc||stick>.3);
+ const stick=Math.hypot(RI.x||0,RI.y||0);const carry=P.car===rb,after=!carry&&(P.passed||P.air||(P.car&&P.car!==q)),route=after||(!carry&&!P.passed&&P.car===q&&P.call.t!=='run'&&(rb.uc||stick>.3));   // after the throw he still has his back (go get it, or block)
  if(route)rb.uc=1;
  // count his carries
  if(P.handed&&!P.mpCC&&P.car===rb){P.mpCC=1;const D=g.mpRb=g.mpRb||{};D.rc=(D.rc||0)+1}

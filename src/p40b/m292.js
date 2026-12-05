@@ -60,7 +60,7 @@ function rbRoomFix(t){if(!RB())return;const si=rbSI(t),hs=(S.stage||'hs')==='hs'
 // 8. Cameras: First-person and Flick view are the quarterback's throwing views; a back cycles Behind the play / All-22 / TV broadcast,
 //    and the button never says "Behind QB" to a back.
 (()=>{const _c=camb;camb=function(){if(!(window.rbOn&&rbOn()&&!(g&&g.watch)))return _c.apply(this,arguments);const ok=[0,3,5];CAMI=ok[(ok.indexOf(CAMI)+1)%ok.length];LY=0;LP=-.04;const e=$('#camb');if(e)e.textContent='🎥 '+(CAMI===0?'Behind the play':CN4[CAMI])};window.camb=camb})();
-(()=>{const _s=setup;setup=function(sw){const r=_s.apply(this,arguments);try{if(window.rbOn&&rbOn()){if(CAMI===1||CAMI===2)CAMI=0;const e=$('#camb');if(e&&CAMI===0)e.textContent='🎥 Behind the play'}}catch(e){}return r};window.setup=setup})();
+(()=>{const _s=setup;setup=function(sw){const r=_s.apply(this,arguments);try{if(window.rbOn&&rbOn()){if(CAMI===2)CAMI=0;/* first-person (1) is a running-back camera now (m299): it stays put play after play (Tyler 2026-12-05: 'camera switches after every play') */const e=$('#camb');if(e&&CAMI===0)e.textContent='🎥 Behind the play'}}catch(e){}return r};window.setup=setup})();
 
 // 9. "as a All-around back" → "as an All-around back"
 (()=>{const _a=lrAdv;lrAdv=function(){const s=_a.apply(this,arguments);return typeof s==='string'?s.replace(/ as a ([AEIOU])/g,' as an $1'):s};window.lrAdv=lrAdv})();
