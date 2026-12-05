@@ -8,7 +8,7 @@ const tap=async(fn)=>{await pg.evaluate(fn=>{const el=eval(fn);if(el)el.scrollIn
 const B=re=>`[...document.querySelectorAll('button')].filter(b=>b.offsetParent!==null&&${re}.test(b.textContent)).pop()`;
 await pg.evaluate(()=>{localStorage.clear();window.confirm=()=>true;window.alert=()=>{};menuMain()});await w(500);
 // A. create a running back by tapping (the yellow "scroll for more" pill used to sit on "Start career", so the tap scrolled instead)
-let r=await tap(B('/Start a new career/'));ok(!r.cov,'A new-career button covered: '+r.cov);
+let r=await tap(B('/Start a new career/'));ok(!r.cov,'A new-career button covered: '+r.cov);r=await tap(B('/Single-player career/'));ok(!r.cov&&!r.err,'A single-player button '+JSON.stringify(r));
 r=await tap(`document.querySelector('.posb button[data-v=RB]')`);ok(!r.cov,'A RB button covered: '+r.cov);
 r=await tap(B('/^Start career$/'));ok(!r.cov,'A create Start career covered: '+r.cov);
 let st=await pg.evaluate(()=>(ui.querySelector('h2')||{}).textContent);ok(/Design your jersey/.test(st),'A Start career tap did not reach the jersey screen: '+st);

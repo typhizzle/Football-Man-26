@@ -57,7 +57,7 @@ try{const _p=play;play=function(){if(!isDuo())return _p.apply(this,arguments);
  if(amRB()){window.__mpRBwait=1;return waitScr('🏈 Game day','The '+(S.T&&S.T[0]?S.T[0].n:'team')+' play together: '+ptName()+' (your QB) starts the game from their device. Stay on this screen; you\'ll be pulled onto the field the moment they do.')}
  if(!live()||!S.mp.pt)return waitScr('🏈 Waiting for your running back',ptName()+' isn\'t connected. Duo games are played together, so this game waits for them (nobody plays their running back for them). Ask them to open Football Man → 👥 Multiplayer → Continue.');
  window.__mpQBstart=1;try{return _p.apply(this,arguments)}finally{window.__mpQBstart=0}};window.play=play}catch(e){}
-mpOn('status',()=>{const e=document.getElementById('mpst2');if(e)e.innerHTML=MPN.st==='on'?'🟢 Connected':'🔴 Not connected · '+(MPN.why||'reconnecting…')});
+mpOn('status',()=>{try{if(g&&g.mpF&&cv.style.display==='block'){if(MPN.st!=='on'){g.flash='📶 Lost '+String(ptName()).split(' ')[0]+'\'s device · reconnecting…';g.ft=99}else if(g.ft>50){g.flash='📶 Back on';g.ft=1.2}}}catch(e){}const e=document.getElementById('mpst2');if(e)e.innerHTML=MPN.st==='on'?'🟢 Connected':'🔴 Not connected · '+(MPN.why||'reconnecting…')});
 // ---------------- the game: QB device (authority) ----------------
 let RI={x:0,y:0,spr:0,t:0},seq=0;window.MPRI=RI;
 const AUTH=()=>amQB()&&g&&g.mpA;
@@ -102,8 +102,13 @@ function snap(){const P=g.pl;const o={t:'d.s',gid:g.mpGid,ph:g.ph,s:g.s,clk:Math
 let lastSnap=0;
 setInterval(()=>{try{if(AUTH()&&live()&&cv.style.display==='block'&&g&&g.st&&!g.mpEnd){const t=performance.now();if(t-lastSnap>=62){lastSnap=t;send(snap())}}}catch(e){}},20);
 // end of game: his line goes to his device, then the world after the week
-try{const _f=fin;fin=function(){if(g&&g.mpF){return _f.apply(this,arguments)}if(!(AUTH()&&g)){return _f.apply(this,arguments)}g.mpEnd=1;const pkt={t:'d.ge',gid:g.mpGid,s:g.s,w:g.w,kind:g.kind,oi:g.oi,rb:g.mpRb||{rbm:1},q:{att:g.st.att||0,cmp:g.st.cmp||0,yds:g.st.yds||0,td:g.st.td||0,int:g.st.int||0,sk:g.st.sk||0}};
- const r=_f.apply(this,arguments);try{S.mp.wv=(S.mp.wv||1)+1;save()}catch(e){}pkt.W=mpWorldOf();pkt.wv=S.mp.wv;pkt.qb=myInfo();send(pkt);(S.mp.out=S.mp.out||[]).push({gid:pkt.gid});return r};window.fin=fin}catch(e){}
+try{const _f=fin;fin=function(){if(g&&g.mpF){LRNEXT=1;try{cv.style.display=hud.style.display='none';ovHide()}catch(e){}g.ph='ovr';try{save()}catch(e){}return hub()}if(!(AUTH()&&g)){return _f.apply(this,arguments)}g.mpEnd=1;const pkt={t:'d.ge',gid:g.mpGid,s:g.s,w:g.w,kind:g.kind,oi:g.oi,rb:g.mpRb||{rbm:1},q:{att:g.st.att||0,cmp:g.st.cmp||0,yds:g.st.yds||0,td:g.st.td||0,int:g.st.int||0,sk:g.st.sk||0}};
+ const r=_f.apply(this,arguments);try{S.mp.wv=(S.mp.wv||1)+1;save()}catch(e){}const keep={...pkt};S.mp.outq=S.mp.outq||{};S.mp.outq[pkt.gid]=keep;try{save()}catch(e){}   // kept until his device says it has it
+ pkt.W=mpWorldOf();pkt.wv=S.mp.wv;pkt.qb=myInfo();send(pkt);return r};window.fin=fin}catch(e){}
+// his device was offline at the final whistle: his line waits on this device and goes out (with today's world) when he's back
+function resend(){try{if(!amQB()||!live()||!S.mp.outq)return;Object.keys(S.mp.outq).sort((a,b)=>a-b).forEach(k=>{const p={...S.mp.outq[k],W:mpWorldOf(),wv:S.mp.wv,qb:myInfo()};send(p)})}catch(e){}}
+mpOn('d.ack',m=>{if(!amQB()||m.gid==null||!S.mp.outq)return;if(S.mp.outq[m.gid]){delete S.mp.outq[m.gid];try{save()}catch(e){}}});
+mpOn('hi',()=>setTimeout(resend,1500));mpOn('open',()=>setTimeout(resend,1500));
 // ---------------- the game: RB device (follower) ----------------
 const F={t0:0,last:null,gid:0};window.MPF=F;
 mpOn('d.gs',m=>{if(!amRB())return;if(S.mp.done&&S.mp.done[m.gid])return;try{if(LR)lrExit()}catch(e){}try{ovHide()}catch(e){}window.__mpRBwait=0;F.gid=m.gid;if(m.wk!=null)S.wk=m.wk;
@@ -134,9 +139,13 @@ setInterval(()=>{try{if(!(amRB()&&g&&g.mpF&&live()))return;const s=(kb&&(kb.x||k
  if(k!==lastI||t-sentAt>120){lastI=k;sentAt=t;send({t:'d.i',x,y,s:sp})}}catch(e){}},33);
 Object.entries(MOVES).forEach(([k,n])=>{try{const f=window[n];if(typeof f!=='function')return;window[n]=function(a){if(typeof g!=='undefined'&&g&&g.mpF){send({t:'d.m',k,a});if(k==='call'&&g.pl)g.pl.cfp=1;return}return f.apply(this,arguments)}}catch(e){}});
 // the final whistle: record HIS line through the normal end of game, then take the world after the week
-mpOn('d.ge',m=>{if(!amRB())return;S.mp.done=S.mp.done||{};if(S.mp.done[m.gid])return;
- const fin_=()=>{try{if(!g||!g.mpF||g.mpGid!==m.gid){try{startGame0(m.oi,m.kind)}catch(e){}g.mpF=1;g.mpGid=m.gid}g.s=m.s;g.w=m.w;g.st={...Z(),...(m.rb||{}),rbm:1};g.qst=m.q;window._rbLast=null;g.mpEnd=1;fin()}catch(e){console.warn('mp follow fin',e)}};
- fin_();S.mp.done[m.gid]=1;if(m.W&&m.qb)applyWorld(m.W,m.qb,m.wv);try{save()}catch(e){}send({t:'d.ack',wv:m.wv,gid:m.gid})});
+mpOn('d.ge',m=>{if(!amRB())return;S.mp.done=S.mp.done||{};if(S.mp.done[m.gid]){if(m.W&&m.qb&&(m.wv||0)>(S.mp.wv||0))applyWorld(m.W,m.qb,m.wv);send({t:'d.ack',wv:m.wv,gid:m.gid});return}
+ // his own end of game: the normal results screen grades HIS line and adds it to HIS season (stats, grade, points, cash), exactly
+ // like a single-player RB game; the week itself (every score in the league, the standings, the calendar) comes from the QB device
+ try{if(!g||!g.mpF||g.mpGid!==m.gid){try{startGame0(m.oi,m.kind)}catch(e){}g.mpF=1;g.mpGid=m.gid}try{if(LR)lrExit()}catch(e){}
+  g.s=m.s;g.w=m.w;g.st={...Z(),...(m.rb||{}),rbm:1};g.qst=m.q;window._rbLast=null;g.mpEnd=1;g.pl=null;
+  try{cv.style.display=hud.style.display='none'}catch(e){}try{endGame()}catch(e){console.warn('mp follow end',e)}}catch(e){console.warn('mp follow fin',e)}
+ S.mp.done[m.gid]=1;if(m.W&&m.qb&&(m.wv||0)>=(S.mp.wv||0))applyWorld(m.W,m.qb,m.wv);try{save()}catch(e){}send({t:'d.ack',wv:m.wv,gid:m.gid})});
 // the partner's look on the field
 try{const _sl=window.slLook;if(typeof _sl==='function')window.slLook=function(o){try{const pt=S&&S.mp&&S.mp.pt;if(pt&&pt.ap&&o&&o.n===pt.name)return pt.ap}catch(e){}return _sl.apply(this,arguments)}}catch(e){}
 })();

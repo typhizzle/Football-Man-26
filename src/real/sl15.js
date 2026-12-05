@@ -19,7 +19,7 @@ const B2=await pg.evaluate(async j=>{const s=mig(JSON.parse(j));s.name='Fourteen
 ok(B2.warn&&B2.top,'slot 14 going backwards was not caught '+JSON.stringify(B2));
 // C: a slot still loading from the cloud, or whose cloud copy failed, is never folded into "new career" and never picked for a new career
 const C=await pg.evaluate(()=>{localStorage.removeItem(K+'_14');S=null;CLST[12]='loading';CLFAIL[13]={name:'Cloud Guy',stage:'pro',py:3,why:'test'};menuMain();const t=ui.innerText;
- const spin=/Slot 12: checking your cloud backup/.test(t),warn=/⚠️ Slot 13: Cloud Guy/.test(t);let picked=0;const _n=newC;newC=function(){picked=SLOT};slotNew();newC=_n;delete CLST[12];delete CLFAIL[13];return {spin,warn,picked}});
+ const spin=/Slot 12: checking your cloud backup/.test(t),warn=/⚠️ Slot 13: Cloud Guy/.test(t);let picked=0;const _n=newC;newC=function(){picked=SLOT};slotNew();newC=_n;if(!picked&&/Single-player career/.test(ui.textContent))picked=SLOT;delete CLST[12];delete CLFAIL[13];return {spin,warn,picked}});
 ok(C.spin,'loading slot hidden');ok(C.warn,'failed cloud slot hidden');ok(C.picked===9,'new career went to slot '+C.picked+' (should skip loading/failed slots and use 9)');
 // D: create screen: "Create your player", two position buttons, running back hides QB-only menus and the QB takeover buttons
 const D=await pg.evaluate(()=>{SLOT=9;newC();const h=ui.querySelector('h2').textContent,b=[...document.querySelectorAll('.posb button')];const q=b.map(x=>x.classList.contains('on'));posPick('RB');

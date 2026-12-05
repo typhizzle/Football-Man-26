@@ -32,7 +32,7 @@ const CHECK=async(tag,o)=>{await busy();const r=await pg.evaluate(async(o)=>{con
   hub();return {f,name:S.name,jy:S.jy&&S.jy.nm,where:Object.fromEntries(Object.entries(where).map(([k,v])=>[k,v.slice(0,3)]))}},o);
  r.f.forEach(x=>F.push(tag+': '+x));console.error(tag,JSON.stringify(r).slice(0,300));return r};
 const fresh=async(pos)=>{await pg.evaluate(()=>{try{if(LR)lrExit()}catch(e){}localStorage.clear();window.confirm=()=>true;window.alert=()=>{};S=null;menuMain()});await w(400);
- let r=await tap(B('/Start a new career/'));ok(!r.cov&&!r.err,'new-career button '+JSON.stringify(r));r=await tap(`document.querySelector('.posb button[data-v=${pos}]')`);ok(!r.cov&&!r.err,pos+' button '+JSON.stringify(r));
+ let r=await tap(B('/Start a new career/'));ok(!r.cov&&!r.err,'new-career button '+JSON.stringify(r));r=await tap(B('/Single-player career/'));ok(!r.cov&&!r.err,'single-player button '+JSON.stringify(r));r=await tap(`document.querySelector('.posb button[data-v=${pos}]')`);ok(!r.cov&&!r.err,pos+' button '+JSON.stringify(r));
  return pg.evaluate(()=>S&&S.name||($('#nm')||{}).value||'')};
 // A. pro RB takeover through the buttons
 let stale=await fresh('RB');let r=await tap(B('/existing pro RB/'));ok(!r.cov&&!r.err,'A existing pro RB button '+JSON.stringify(r));await busy();await w(800);
