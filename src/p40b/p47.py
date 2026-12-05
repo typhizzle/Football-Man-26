@@ -1295,7 +1295,7 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m298.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m299.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m300.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
-r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m301lib.js')+M('m301.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m301lib.js')+M('m301.js')+M('m302.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 # RB mode (Tyler 2026-12-05 "a little target circle"): while a pass is in the air, the camera slides toward where it comes down, so the circle stays on screen
 r("fxs+=((P?(P.car||P.qb).x-26.5:0)-fxs)*.08;","fxs+=((P?((window.rbOn&&rbOn()&&P.air&&P.air.lx!=null)?P.air.lx:(P.car||P.qb).x)-26.5:0)-fxs)*.08;")
 r("if((CAMI==1||CAMI==2)&&!slBoxHit(x,y)){if(!lk)lk=","if((CAMI==1||CAMI==2)&&!(window.rbOn&&rbOn()&&CAMI==1)&&!slBoxHit(x,y)){if(!lk)lk=")

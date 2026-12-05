@@ -32,10 +32,17 @@ const N={peer:null,conn:null,sid:null,role:null,st:'off',lastRx:0,h:{},tries:0,t
 const emit=(t,m)=>{(N.h[t]||[]).slice().forEach(f=>{try{f(m)}catch(e){console.warn('mp',t,e)}})};
 window.mpOn=(t,f)=>{(N.h[t]=N.h[t]||[]).push(f);return ()=>{N.h[t]=(N.h[t]||[]).filter(x=>x!==f)}};
 const setSt=(st,why)=>{if(N.st===st&&N.why===(why||''))return;N.st=st;N.why=why||'';emit('status',{st,why:N.why});try{mpPill()}catch(e){}};
-window.mpSend=function(o){try{if(N.conn&&N.conn.open){N.conn.send(o);return true}}catch(e){}return false};
+// big messages (the whole league after a game) are cut into pieces: the link carries at most ~16 KB per message (4000 characters is
+// at most ~12 KB even if every character were 3 bytes)
+const CK=4000;N.ck={};
+window.mpSend=function(o){try{if(N.conn&&N.conn.open){const s=JSON.stringify(o);if(s.length<=CK){N.conn.send(o);return true}
+ const id=Math.random().toString(36).slice(2,10),n=Math.ceil(s.length/CK);for(let i=0;i<n;i++)N.conn.send({t:'_ck',id,i,n,d:s.slice(i*CK,(i+1)*CK)});return true}}catch(e){console.warn('mp send',e)}return false};
+function unck(m){if(m.t!=='_ck')return m;const b=N.ck[m.id]=N.ck[m.id]||{n:m.n,p:[],got:0,ts:Date.now()};if(b.p[m.i]==null){b.p[m.i]=m.d;b.got++}
+ for(const k in N.ck)if(Date.now()-N.ck[k].ts>120000)delete N.ck[k];
+ if(b.got<b.n)return null;delete N.ck[m.id];try{return JSON.parse(b.p.join(''))}catch(e){return null}}
 function attach(c){if(N.conn&&N.conn!==c){try{N.conn.close()}catch(e){}}N.conn=c;
  c.on('open',()=>{N.lastRx=Date.now();setSt('on');mpSend({t:'hi',v:MPV,b:window.BUILD||'',me:mpMe(),sid:N.sid,role:N.role});emit('open',{})});
- c.on('data',m=>{N.lastRx=Date.now();if(N.st!=='on')setSt('on');if(!m||typeof m!=='object'||typeof m.t!=='string')return;if(m.t==='hb')return;emit('msg',m);emit(m.t,m)});
+ c.on('data',m=>{N.lastRx=Date.now();if(N.st!=='on')setSt('on');if(!m||typeof m!=='object'||typeof m.t!=='string')return;m=unck(m);if(!m||typeof m.t!=='string')return;if(m.t==='hb')return;emit('msg',m);emit(m.t,m)});
  c.on('close',()=>{if(N.conn===c){N.conn=null;setSt(!N.peer?'off':N.role==='host'?'waiting':'lost',N.role==='host'?'':'closed');emit('close',{});if(N.role==='guest')retry()}});
  c.on('error',e=>{console.warn('mp conn',e)})}
 function hb(){clearInterval(N.hb);N.hb=setInterval(()=>{if(!N.peer)return;if(N.conn&&N.conn.open){mpSend({t:'hb'});if(Date.now()-N.lastRx>7000){setSt('lost','no answer');try{N.conn.close()}catch(e){}}}},1500)}
