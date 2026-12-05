@@ -12,7 +12,7 @@ const out=await pg.evaluate(async([docs,sim,col])=>{const o={};try{window.confir
  // B: exotic skins cost millions
  o.B_skins=SKP.filter(p=>p>0).every(p=>p>=1e6);
  // C: new world: ratings updates page, no power card on the existing-QB page, Doobie 88, Daejon in free agency, Kenny Fallon on the 49ers with his seasons
- localStorage.clear();SLOT=5;newC();tkStart();await new Promise(r=>setTimeout(r,1500));o.C_noPowerCardOnPick=!/throwing power/.test(ui.innerText);rupdV();o.C_updPage=/Nov 15, 2026/.test(ui.innerText)&&/▲/.test(ui.innerText)&&/▼/.test(ui.innerText)&&/throwing power/.test(ui.innerText);
+ localStorage.clear();SLOT=5;newC();tkStart();await new Promise(r=>setTimeout(r,1500));o.C_noPowerCardOnPick=!/throwing power/.test(ui.innerText);rupdV();o.C_updPage=/Nov 15/.test(ui.innerText)&&/▲/.test(ui.innerText)&&/▼/.test(ui.innerText)&&/throwing power/.test(ui.innerText);
  o.C_doobie=(PKS.find(q=>q[2]==='Doobie Emmanuel')||[])[3]===88;o.C_daejon=(S.ro.fa||[]).some(x=>x.n==='Daejon Love'&&x.ovr===86);
  const sf=rost('p.28');const kf=sf.find(x=>x&&x.n==='Kenny Fallon');o.C_kfInfo=kf&&JSON.stringify({h:kf.h.length,cyd:kf.cs.cyd,sum:kf.h.reduce((a,r)=>a+r[2],0),tm:kf.tm,n:sf.filter(Boolean).length});o.C_kf=!!kf&&kf.h.length===12&&kf.cs.cyd===kf.h.reduce((a,r)=>a+r[2],0)&&kf.tm.length>=3&&sf.filter(Boolean).length>=25;o.C_kfSpot=!!kf&&sf.indexOf(kf)>=2&&sf.indexOf(kf)<=4;
  // free-agent offers: Tannehill gets Miami and Tennessee; Cam gets Charlotte

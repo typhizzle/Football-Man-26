@@ -1,7 +1,7 @@
 // Glitch hunter: open every screen, look for the defect CLASSES that have bitten before.
 const H=require('/home/claude/real/h.js'),fs=require('fs');
 (async()=>{
- const {b,pg,errs}=await H.open({w:390,h:844,dpr:1});
+ const {b,pg,errs}=await H.open({w:390,h:844,dpr:1,file:process.env.SW_FILE});
  const save=fs.readFileSync('/tmp/claude-0/-home-claude/c57e6934-02ef-509f-85a1-506e72ebaaa1/scratchpad/saveX.json','utf8');
  const o=await pg.evaluate(async(j)=>{
   const s=await readCode(j);S=s;SLOT=1;LASTJ='';

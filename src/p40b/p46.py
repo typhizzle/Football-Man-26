@@ -419,7 +419,7 @@ _i=h.find("<p style=\"font-size:14px;text-align:left\"><b>${kind=='cb'?'Combine 
 assert _i>0 and _j>_i
 h=h[:_i]+h[_j:]
 # celebrity name fixes
-h=h.replace("'Kanye Yeast','yeastzy'","'Kanye Westley','kanyewestley'").replace("'Yeastzy'","'Westzy'").replace("['diddly','Diddly','diddlyy'","['diddly','Didd-E','didde'")
+h=h.replace("'Kanye Yeast','yeastzy'","'Kanye Westley','kanyewestley'").replace("'Yeastzy'","'Yeezers'").replace("['diddly','Diddly','diddlyy'","['diddly','Didd-E','didde'")
 # Tweeter lives in the phone only; "Walk around home" right under the locker room
 r("<button class=g onclick=twV()>🐦 Tweeter${twUn()?' · '+twUn()+' new':''}</button>`;","`;")
 r("'<button onclick=lroom()>🚪 Enter the locker room</button>'}","'<button onclick=lroom()>🚪 Enter the locker room</button><button class=g onclick=homeWalk()>🏠 Walk around home</button>'}")

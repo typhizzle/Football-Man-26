@@ -9,7 +9,7 @@ const out=await pg.evaluate(async(docs)=>{const o={};try{window.confirm=()=>true
  S=mig(JSON.parse(raw));SLOT=4;LASTJ='';hub();
  const L12=S.ro['h.12'],L1=S.ro['h.1'];o.A_macStarts=L12[0]&&L12[0].n==='Ricky MaClones';o.A_fallonStarts=L1[0]&&L1[0].n==='Jarsh Fallon';
  o.A_oldStartersKept=L12.some(x=>x&&x.n==='Jimmy Cattle')&&L1.some(x=>x&&x.n==='Makai Neal');
- let same=true;for(const k in pre){const now=(S.ro[k]||[]).filter(Boolean).map(x=>x.n).sort().join('|');if(now!==pre[k]){same=false;o.A_diff=k}}o.A_nobodyDropped=same;
+ let same=true;for(const k in pre){const now=(S.ro[k]||[]).filter(x=>x&&!x.pnt).map(x=>x.n).sort().join('|');   /* new punters (2026-11-16) are additions, not changes */if(now!==pre[k]){same=false;o.A_diff=k}}o.A_nobodyDropped=same;
  o.A_told=/back from retirement had been left on the bench/.test((S.fmsg||'')+(HM||'')+(ui.innerText||''));
  // B: you are never benched by it
  o.B_userStillStarts=Object.keys(S.ro).every(k=>{const L=S.ro[k];return !L.some((x,i)=>x&&x.n===S.name&&i>0&&L[0]&&L[0].pos==='QB'&&L[0].n!==S.name&&false)});

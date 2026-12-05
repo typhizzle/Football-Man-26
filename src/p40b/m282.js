@@ -10,6 +10,14 @@
 const isRBsel=()=>(($('#pos')||{}).value==='RB');
 const nm=()=>NF[Math.random()*NF.length|0]+' '+NL[Math.random()*NL.length|0];
 const freshName=L=>{const have=new Set();try{for(const k in S.ro){const R_=S.ro[k];if(Array.isArray(R_))R_.forEach(x=>x&&have.add(x.n))}}catch(e){}(L||[]).forEach(x=>x&&have.add(x.n));let n=nm(),g=0;while((have.has(n)||n===S.name)&&g++<50)n=nm();return n};
+// Tyler 2026-12-05: a takeover never puts anybody "in your spot". You ARE the man you took over, so you start. The empty roster slot he
+// leaves behind is filled the way a real team would: the best back already on the roster moves up into it, and the new man (a free
+// agent in the pros, a walk-on in college) joins at the end of the bench. No message about it.
+const keepMk=(old,nw)=>{if(old&&nw)['dn','qn','qp'].forEach(f=>{if(old[f]!==undefined)nw[f]=old[f]})};
+const benchRB=(L,k)=>{let bj=-1;(L||[]).forEach((z,j)=>{if(j>=23&&j!==k&&z&&z.pos==='RB'&&z.n!==S.name&&(bj<0||(z.ovr||0)>(L[bj].ovr||0)))bj=j});return bj};
+const fillSlot=(L,k,rep)=>{const j=k<23?benchRB(L,k):-1;if(j<0){keepMk(L[k],rep);L[k]=rep;return}const up=L[j];keepMk(L[j],rep);L[k]=up;L[j]=rep};
+window.rbFillSlot=fillSlot;
+const jyName=()=>{try{S.jy=S.jy||{};S.jy.nm=(typeof nmLast==='function'?nmLast(S.name):String(S.name).split(' ').lnPop()).toUpperCase();S.jyFor=S.name}catch(e){}};
 function fitOvr(t){const b0={...S.q};let lo=31,hi=160,best=null;for(let k=0;k<30;k++){const m=(lo+hi)/2;S.q={...b0};rescaleTo(m);const o=qo(S.q);if(!best||Math.abs(o-t)<Math.abs(qo(best)-t))best={...S.q};if(o<t)lo=m;else if(o>t)hi=m;else break}S.q=best;S.q.rb=1}
 // ---------- pro ----------
 window.rbTkList=function(){const out=[];try{(S.pro||[]).forEach((t,i)=>{const L=rost('p.'+i);(L||[]).forEach((x,k)=>{if(x&&x.pos==='RB'&&x.n)out.push({i,k,n:x.n,ovr:x.ovr||60,age:x.age||25,team:tn(t)})})})}catch(e){}return out.sort((a,b)=>b.ovr-a.ovr)};
@@ -20,8 +28,8 @@ window.rbTkGo=function(ti,k){try{const L0=rost('p.'+ti),x=L0&&L0[k];if(!x||x.pos
  // his spot: the best free-agent back signs; otherwise a rookie
  let rep=null;try{const fa=S.ro&&Array.isArray(S.ro.fa)?S.ro.fa:[];let bi=-1;fa.forEach((z,i)=>{if(z&&z.pos==='RB'&&(bi<0||(z.ovr||0)>(fa[bi].ovr||0)))bi=i});if(bi>=0){rep=fa.splice(bi,1)[0];rep.tm=rep.tm||[]}}catch(e){}
  if(!rep)rep={n:freshName(L0),pos:'RB',num:me.num===20?21:20,ovr:cl((me.ovr||70)-14,52,72),cls:0,age:22,pot:cl((me.ovr||70)-6,55,80),qp:1,ny:0,h:[],cs:{},tm:[],aw:{}};
- L0[k]=rep;
- S.name=me.n;S.age=me.age||25;S.num=me.num||S.num;S.y0=2026-(S.hist||[]).length;S.dr={done:0,pk:224,P:[],picks:[]};S.npxd=1;
+ fillSlot(L0,k,rep);
+ S.name=me.n;jyName();S.age=me.age||25;S.num=me.num||S.num;S.y0=2026-(S.hist||[]).length;S.dr={done:0,pk:224,P:[],picks:[]};S.npxd=1;
  const was=TKGO;TKGO=1;try{proStart(ti,-1)}catch(e){console.warn(e)}finally{TKGO=was}ovHide();
  fitOvr(me.ovr||70);const yrs=Math.max(1,(me.age||25)-21);S.py=yrs;S.tkY=yrs;S.tk=me.n;S.tkyf=1;S.tkRB=1;
  try{const L=rost('h.0');if(L[0]&&L[0].n===S.name){L[0].ovr=qo(S.q);L[0].num=me.num||L[0].num;L[0].pos='RB';L[0].age=S.age}}catch(e){}
@@ -34,7 +42,7 @@ window.rbTkGo=function(ti,k){try{const L0=rost('p.'+ti),x=L0&&L0[k];if(!x||x.pos
  const g=ny*16,w=Math.round(g*.5),rc=Math.round(ry/cl(4+(o-75)/40,3.6,5.4)),rcv=Math.round(recy/8.5);
  S.cst={pro:{reg:{...Z(),g,w,l:g-w,rc,ry,rtd,rec:rcv,recy,rectd,fum:Math.round(ny*2)},post:{...Z()}}};S.cs={...S.cst.pro.reg};
  S.hz=S.cash>=30e6?'estate':S.cash>=9e6?'mansion':S.cash>=2.5e6?'lux':S.cash>=750000?'house2':'apt';S.hzo=[S.hz];
- HM='🎭 You are now '+me.n+', running back for the '+tn(S.T[0])+'. '+(rep?rep.n+' takes over your old spot on the depth chart. ':'')+'Career totals before today are '+(sz?'his recorded seasons.':'estimated from his age and rating.');save();hub()}catch(e){console.warn('rb takeover',e);hub()}};
+ HM='🎭 You are now '+me.n+', the starting running back for the '+tn(S.T[0])+'. '+'Career totals before today are '+(sz?'his recorded seasons.':'estimated from his age and rating.');save();hub()}catch(e){console.warn('rb takeover',e);hub()}};
 // ---------- college ----------
 window.rbTcStart=function(){try{start()}catch(e){console.warn(e)}setTimeout(rbTcPick,60)};
 window.rbTcPick=function(){const T=[];try{(S.col||[]).forEach((c,ci)=>(c.t||[]).forEach(t=>T.push({n:t.n,ovr:t.ovr||70,ci,cf:c.n})))}catch(e){}T.sort((a,b)=>b.ovr-a.ovr);ui.style.display='block';ovHide();
@@ -44,8 +52,8 @@ window.rbTcSchool=function(team){try{S.yr=5;S.grd=S.grd||{};S.grd.hs=1;S.tkc=1;S
 window.rbTcBacks=function(){const L=rost('h.0'),B=[];L.forEach((x,k)=>{if(k>0&&x&&x.pos==='RB'&&x.n!==S.name)B.push({k,n:x.n,ovr:x.ovr||60,cls:x.cls||1,num:x.num})});ui.style.display='block';
  ui.innerHTML=`<div><h2>🎓 ${esc(S.T[0].n)} running backs</h2><div class=card>${B.map(b=>`<div class=row style="font-size:16px;gap:6px"><span><b>${esc(b.n)}</b><br><small>RB ${b.ovr} · ${['','Freshman','Sophomore','Junior','Senior'][Math.min(4,b.cls)]}</small></span><button class=g style="width:auto;flex:none" onclick="rbTcGo(${b.k})">Play</button></div>`).join('')||'<small>No running backs on this roster.</small>'}</div><button class=g onclick="rbTcPick()">Pick another school</button></div>`;ui.scrollTop=0};
 window.rbTcGo=function(k){try{const L=rost('h.0'),x=L[k];if(!x||k===0||x.pos!=='RB')return;const me={...x},cls=Math.min(4,me.cls||1);
- L[k]={n:freshName(L),pos:'RB',num:me.num===34?35:34,ovr:cl((me.ovr||60)-12,45,70),cls:1,age:18,pot:cl((me.ovr||60)-2,50,80),qp:1,ny:0,h:[],cs:{},tm:[],aw:{},walk:1};
- S.name=me.n;S.num=me.num||S.num;S.age=17+cls;S.cy=cls;fitOvr(me.ovr||60);
+ fillSlot(L,k,{n:freshName(L),pos:'RB',num:me.num===34?35:34,ovr:cl((me.ovr||60)-12,45,70),cls:1,age:18,pot:cl((me.ovr||60)-2,50,80),qp:1,ny:0,h:[],cs:{},tm:[],aw:{},walk:1});
+ S.name=me.n;jyName();S.num=me.num||S.num;S.age=17+cls;S.cy=cls;fitOvr(me.ovr||60);
  L[0]={...L[0],n:me.n,pos:'RB',num:me.num||L[0].num,ovr:qo(S.q)};try{rbSync()}catch(e){}
  HM='🎓 You are '+me.n+', '+['','freshman','sophomore','junior','senior'][cls]+' RB at '+S.T[0].n+'. Week 1 is up.';save();hub()}catch(e){console.warn('rb col takeover',e);hub()}};
 // ---------- the new-career buttons follow the Position pick ----------

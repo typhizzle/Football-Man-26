@@ -3,7 +3,7 @@ const H=require('/home/claude/real/h.js'),fs=require('fs');
 (async()=>{const {b,pg}=await H.open({});const j=fs.readFileSync('/home/claude/specs/tyler-save-snapshot-2026-11-07.json','utf8');
 const r=await pg.evaluate(async(j)=>{const out={};try{const s=await readCode(j);S=s;SLOT=1;LASTJ='';
  const cd=(a,b)=>{const p=h=>[1,3,5].map(i=>parseInt(String(h).slice(i,i+2),16)||0),A=p(a),B=p(b);return Math.hypot(A[0]-B[0],A[1]-B[1],A[2]-B[2])};
- const W='#f4f4f4',dal=S.T.findIndex(t=>t.city==='Dallas'&&t.n==='Wildcatters');let n=0,homes=0,oneWhite=0,clash=0,homeWhite=0,awayColored=0;const wk0=S.wk;
+ const W='#f4f4f4',dal=S.T.findIndex(t=>t.city==='Dallas'&&(t.n==='Wildcatters'||t.n==='Cattle Boys'));let n=0,homes=0,oneWhite=0,clash=0,homeWhite=0,awayColored=0;const wk0=S.wk;
  for(let o=1;o<S.T.length;o++){if(o===dal)continue;for(let w=0;w<17;w++){S.wk=w;g={oi:o,o:S.T[o],kind:'reg'};setMJ();n++;const h=g.home===0;if(h)homes++;
   const mw=g.mj.c1===W,ow=g.oj.c1===W;if(mw!==ow)oneWhite++;if(cd(g.mj.c1,g.oj.c1)<110)clash++;if(h&&!mw)homeWhite++;if(!h&&ow===false&&mw)awayColored++}}
  out.A_games=n;out.A_homeShare=+(homes/n).toFixed(2);out.B_exactlyOneInWhite=+(oneWhite/n).toFixed(2);out.C_clashes=clash;out.D_homeWearsColors=+(homeWhite/homes).toFixed(2);out.D_awayWearsWhite=+(awayColored/(n-homes)).toFixed(2);

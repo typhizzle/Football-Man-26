@@ -14,7 +14,7 @@ const out=await pg.evaluate(async([docs,sp])=>{const o={};try{window.confirm=()=
  let tot=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);tot+=localStorage.getItem(k).length}o.E_compressed=tot<1000000;o.E_chars=tot;
  // B: this device has a backup copy of Simmons (same career, older): its rosters are used, the career is the newer cloud one
  localStorage.clear();const cp=JSON.parse(sp);await kpPut('end_4_2037_t',JSON.stringify(cp),{name:cp.name,ts:cp.ts});({p}=await boot({...docs}));await p;const s4=load(4);
- o.B_loaded=!!(s4&&s4.name==='Simothy Simmons'&&s4.ro&&Object.keys(s4.ro).length>=30);o.B_careerIsNewest=!!(s4&&s4.ts===docs.slot4&&false)||!!(s4&&s4.wk===18);o.B_told=/rosters in the cloud copy were incomplete/.test(HM||'');
+ o.B_loaded=!!(s4&&s4.name==='Simothy Simmons'&&s4.ro&&Object.keys(s4.ro).length>=30);o.B_careerIsNewest=!!(s4&&s4.ts===docs.slot4&&false)||!!(s4&&s4.wk===18)||!!(s4&&s4.rs37&&s4.wk===0);   /* 2026-11-16: Tyler's season restarted once */o.B_told=/rosters in the cloud copy were incomplete/.test(HM||'');
  await kpDel('end_4_2037_t');
  // C: a backup cut off before the head switches over leaves the previous copy whole
  const st={};const d1=mkDb(st);await cdPut2(d1,'x/slot5',{name:'Old',T:[1],v:1,big:'a'.repeat(400000)});const d2=mkDb(st,{failHead:'slot5'});let threw=false;try{await cdPut2(d2,'x/slot5',{name:'New',T:[1],big:'b'.repeat(500000)})}catch(e){threw=true}

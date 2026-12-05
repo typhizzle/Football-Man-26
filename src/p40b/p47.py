@@ -1287,6 +1287,16 @@ if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resi
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m290.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m291.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m292.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m293.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m294.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m295.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m296.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m297.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m298.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m299.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# RB mode (Tyler 2026-12-05 "a little target circle"): while a pass is in the air, the camera slides toward where it comes down, so the circle stays on screen
+r("fxs+=((P?(P.car||P.qb).x-26.5:0)-fxs)*.08;","fxs+=((P?((window.rbOn&&rbOn()&&P.air&&P.air.lx!=null)?P.air.lx:(P.car||P.qb).x)-26.5:0)-fxs)*.08;")
+r("if((CAMI==1||CAMI==2)&&!slBoxHit(x,y)){if(!lk)lk=","if((CAMI==1||CAMI==2)&&!(window.rbOn&&rbOn()&&CAMI==1)&&!slBoxHit(x,y)){if(!lk)lk=")
 # RB sweep: a backup running back can't be "benched" (m292 rbBenchOk)
 assert h.count("if(!S.bench&&!S.instS&&S.gs.length>=3")==2
 h=h.replace("if(!S.bench&&!S.instS&&S.gs.length>=3","if(!S.bench&&!S.instS&&(!window.rbBenchOk||rbBenchOk())&&S.gs.length>=3")
@@ -1305,3 +1315,7 @@ h=h.replace("0.0.3.0000","0.0.3.0001")
 h=h.replace("0.0.3.0001","0.0.3.0002")
 # RB sweep 2026-12-05: pro "All players" page said "State stats"
 r("<h2>${S.stage=='col'?'College':'State'} stats</h2>","<h2>${S.stage=='pro'?'League':S.stage=='col'?'College':(S.hst||'State')} stats</h2>")
+# tap test 2026-12-05: in college/pro the "High school" tab of Leagues & teams could never open (lg sends h to the current league): hide it there
+r("${[['h','High school'],['c','College'],['p','Pro']].map(([x,n])=>`<button class=\"${x==k?'':'g'}\" onclick=\"lg('${x}')\">${n}</button>`).join('')}","${[['h','High school'],['c','College'],['p','Pro']].filter(([x])=>!(x=='h'&&(S.stage=='col'||S.stage=='pro'||S.stage=='draft'))).map(([x,n])=>`<button class=\"${x==k?'':'g'}\" onclick=\"lg('${x}')\">${n}</button>`).join('')}")
+# Tyler 2026-12-05: loading circle, tap test in the gate, real fan numbers + songs win/lose fans, backups at every position -> V 0.0.3.0003
+h=h.replace("0.0.3.0002","0.0.3.0003")

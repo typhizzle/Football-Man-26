@@ -51,7 +51,7 @@ console.error('H');const Hh=await pg.evaluate(()=>{hub();let e=evt();if(e.t=='by
   g.st.rc=8;g.st.ry=50;let grade='';const _o=ovShow;ovShow=function(h){grade=h;return _o.apply(this,arguments)};try{pm()}catch(x){grade='ERR '+x.message}ovShow=_o;
   setTimeout(()=>{CanvasRenderingContext2D.prototype.fillText=_f;clearTimeout(T0);res({cams,grade:(grade.match(/Coach grade this game: <b>[^<]*/)||[''])[0],thr:said.filter(s=>/TO THROW|= THROW/.test(s)).length,lbl:$('#camb').textContent})},600)}catch(x){clearTimeout(T0);CanvasRenderingContext2D.prototype.fillText=_f;res({err:x.message+' '+(x.stack||'').split('\n')[1]})}},1500)})});
 ok(!Hh.err,'H game section: '+Hh.err);if(Hh.err)Hh.cams=[];
-ok(!Hh.cams.includes(1)&&!Hh.cams.includes(2),'H RB camera cycles into QB views '+Hh.cams);ok(!/QB/.test(Hh.lbl),'H camera label '+Hh.lbl);
+ok(Hh.cams.includes(1)&&!Hh.cams.includes(2),'H RB camera: first-person must be in the cycle (Tyler 2026-12-05), the QB flick view must not '+Hh.cams);ok(!/QB/.test(Hh.lbl),'H camera label '+Hh.lbl);
 ok(/Coach grade this game: <b>[A-F]/.test(Hh.grade),'H paused grade for a back: '+Hh.grade);ok(Hh.thr===0,'H throw hint drawn for a back');
 // I. a pro back taken over through the real buttons: "Starting RB", no QB pass-type card; a QB's pass-type +1 with no points says why
 console.error('I: fresh page');await b.close();({b,pg,errs}=await H.open({file:process.env.F,w:390,h:844}));

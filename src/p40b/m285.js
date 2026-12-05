@@ -5,6 +5,9 @@
 // using them still needs the matching item from 🏠 Home, so happiness / training points / prices are unchanged.
 (()=>{
 window.HVP=window.HVP||{};
+// people at home are the size the houses are built for (Tyler 2026-12-05: "Everything has to fit your character"): 2.75 tall, so a door is
+// a bit taller than you, the bed a bit longer than you, counters at your waist, seats at your knees
+window.HVS=.9;
 window.hvOk=function(){try{if(window.HVOFF)return false;const id=hzEns()[0];return typeof HVP[id]==='function'}catch(e){return false}};
 const BUY=(what)=>'Buy the '+what+' in 🏠 Home to use it.';
 function mkCtx(id,H,own){const has=i=>own.includes(i),sz=H[5];
@@ -15,7 +18,7 @@ function mkCtx(id,H,own){const has=i=>own.includes(i),sz=H[5];
   bed(n,x,z,r,o={}){const P=HF.bed(n,x,z,r,o);const [ax,az]=P.at((o.king?1.5:o.single?.8:1.2)+(o.noStands?.9:1.6),0);if(!o.noAct&&!HV.K.O.some(q=>q.k=='hbed'))act(n,'hbed','Bed',ax,az);return P},
   mattress(n,x,z,r){const P=HF.mattress(n,x,z,r);const [ax,az]=P.at(0,2.4);act(n,'hbed','Mattress',ax,az);return P},
   tv(n,x,z,r,o={}){if(!tvL&&id!='garage')return null;const P=(id=='garage'&&!tvL)?HF.oldTv(n,x,z,r):HF.tv(n,x,z,r,{size:tvL||1,...o});const [ax,az]=P.at(0,o.d||2.6);if(!HV.K.O.some(q=>q.k=='htv'&&q.lv===n&&Math.hypot(q.x-ax,q.z-az)<4))act(n,'htv','TV',ax,az);return P},
-  kitchen(n,x,z,r,o={}){const chef=has('ch')&&sz>=3;const P=HF.kitchen(n,x,z,r,{...o,c:chef?(o.c||0x263238):o.c,top:chef?0xeeeeee:o.top});if(chef){P.b(1.4,.1,.8,0x212121,(o.len||5)*.2,1.2,0).b(1.6,.8,.6,0xb0b7bf,(o.len||5)*.2,2.6,-.1)}
+  kitchen(n,x,z,r,o={}){const chef=has('ch')&&sz>=3;const P=HF.kitchen(n,x,z,r,{...o,c:chef?(o.c||0x263238):o.c,top:chef?0xeeeeee:o.top});if(chef){P.b(1.4,.1,.8,0x212121,(o.len||5)*.2,1.42,0).b(1.6,.8,.6,0xb0b7bf,(o.len||5)*.2,2.95,-.1)}
    const [ax,az]=P.at(0,1.8);if(!HV.K.O.some(q=>q.k=='hfr'))act(n,'hfr',chef?'Chef kitchen':'Kitchen',ax,az);return P},
   gaming(n,x,z,r,o={}){const g=has('gm1')||has('gm2');if(g){const P=HF.gaming(n,x,z,r,{pro:has('gm2')});const [ax,az]=P.at(0,2.4);act(n,'hgame','Gaming setup',ax,az);return P}
    if(o.room){const P=HF.desk(n,x,z,r,{w:2.6});const [ax,az]=P.at(0,2.2);C.info(n,ax,az,'Gaming corner',BUY('Gaming setup'),'🎮 Gaming corner');return P}return null},
@@ -40,7 +43,7 @@ window.hvWalk=function(){ovHide();const id=hzEns()[0],H=hzOf(id),own=S.hzi||[],k
  const plv=R_.plv||0,ppl=HF.people({liv,fam:R_.fam,dog:R_.dog,guest:R_.guest,sib:R_.sib},{atParents:id=='parents'||id=='garage',lv:plv});
  const O=K.O.concat(ppl);if(!O.some(o=>o.k=='hbed'))O.push({k:'hbed',n:'Bed',x:sp.x,z:sp.z,lv:R_.lv0||0});
  const lv_=R_.leave||[sp.x,sp.z+3];O.push({k:'hdoor',n:'Front door',x:lv_[0],z:lv_[1],lv:R_.leaveLv!=null?R_.leaveLv:(R_.lv0||0),lab:R_.leaveLab||'🚪 Leave'});
- const pm=mk3({...DJ(),c1:'#2b2b2b',c2:'#ffffff'},1.2,0,{nm:'',num:''},AP(),1);PL.add(pm);
+ const pm=mk3({...DJ(),c1:'#2b2b2b',c2:'#ffffff'},HVS,0,{nm:'',num:''},AP(),1);PL.add(pm);
  LR={p:{x:sp.x,z:sp.z,ry:sp.ry||0},pm,O,all:[...O],walls:[],bd:R_.bd||[-60,60,-90,40],field:1,home:1,hk:k,near:null,tg:null,pend:null,joy:null,pd:null,hv2:K,lv:R_.lv0||0,propLv:plv,crSpot:R_.cr?{x:R_.cr[0],z:R_.cr[1],lv:plv,y:plv*HV.ST}:null,pkgSpot:R_.pkg?{x:R_.pkg[0],z:R_.pkg[1],lv:plv,y:plv*HV.ST}:null,frontZ:R_.front?R_.front[1]:null,frontX:R_.front?R_.front[0]:0,yaw:sp.yaw||0};
  HV.wire(LR);
  const el=$('#lrw');el.innerHTML=`<div class=top><button onclick="hmExit()">Leave</button><div id=lrs></div></div><div id=lrj><div id=lrk></div></div><div id=lra></div><div id=lrh>🏠 ${H[1]}. Walk around and tap things to use them.${K.stairs.length?' Walk up the stairs to go upstairs.':''}</div><div id=hvloc style="position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 62px);max-width:92px;background:rgba(0,0,0,.6);color:#fff;font:600 11px/1.3 sans-serif;padding:4px 7px;border-radius:10px;pointer-events:none;z-index:6"></div><div id=lrcap></div>`;el.style.display='block';lrPtr();lrStat();save()};

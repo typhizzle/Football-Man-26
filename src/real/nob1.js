@@ -1,0 +1,7 @@
+// NOBODY IS EVER BLANKED (2026-11-16): through a full season and the rollover no roster player and no retiree has an empty name or the stand-in position OUT (an unpublished version leaked blank stand-ins into rosters).
+const H=require('/home/claude/real/h.js');
+(async()=>{const {b,pg}=await H.open({file:process.env.F});
+await pg.evaluate(()=>{window.confirm=()=>true;window.alert=()=>{};localStorage.clear();SLOT=5;newC();tkStart()});await new Promise(r=>setTimeout(r,1500));
+console.log(await pg.evaluate(()=>{save=()=>{};const e0=tkList().find(x=>/Hilton/.test(x.n))||tkList()[0];tkGo(e0.i);ovHide();const scan=tag=>{const out=[];for(const k in S.ro){(S.ro[k]||[]).forEach&&(S.ro[k]||[]).forEach((x,j)=>{if(x&&(x.n===''||x.pos==='OUT'))out.push(k+'#'+j+' '+JSON.stringify(x).slice(0,120))})}(S.retq||[]).forEach((r,i)=>{if(r&&r.s&&(r.s.n===''||r.s.pos==='OUT'))out.push('retq#'+i+' '+JSON.stringify(r.s).slice(0,160))});return tag+': '+out.length+' '+out.slice(0,3).join(' || ')};
+ const o=[];let g_=0;while(g_++<70){const e=pevt();if(e.t=='pro'||e.t=='pp'||e.t=='pbw')psim(e);else if(e.t=='bye')pWeek(null);else if(e.t=='ppbye')ppAdv(0);else break;hub();if(g_%6==0)o.push(scan('wk'+S.wk))}
+ try{if(!S.psum)mkPsum()}catch(e){}o.push(scan('psum'));try{pNext()}catch(e){o.push('pNext '+e.message)}o.push(scan('next'));const bad=o.filter(l=>/: [1-9]/.test(l));return JSON.stringify({lines:o,bad:bad.length})}));await b.close()})();

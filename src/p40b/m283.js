@@ -7,9 +7,9 @@
 //  • a floor-height function for the stairs: walk onto the bottom step and you climb to the next storey; upstairs is a real floor;
 //  • the upper storeys and the roof hide while you are downstairs inside; walls between the camera and you drop (Sims-style cutaway);
 //  • doors swing open when you walk up; static furniture is merged into one draw call per colour (phones stay smooth).
-// Units: this game's (a person is ~2.3 tall). Storey 4.6 (walls 4.2 + slab). Doorways 2.2 wide, 3.3 tall.
+// Units: this game's (your character is 3.68 tall). Storey 4.6 (walls 4.2 + slab). Doorways 2.2 wide, 3.95 tall (your character is 3.68 tall).
 (()=>{
-const ST=4.6,WH=4.2,SL=.35,DW=2.2,DH=3.3;
+const ST=4.6,WH=4.2,SL=.35,DW=2.2,DH=3.95;   /* fit 2026-12-05: your character is 3.68 tall, so doorways clear your head */
 const HKM={};const mat=k=>{if(HKM[k])return HKM[k];let m;
  if(k==='glass')m=new T3.MeshLambertMaterial({color:0xa9dcff,transparent:true,opacity:.32,depthWrite:false});
  else if(k==='water')m=new T3.MeshLambertMaterial({color:0x1fa2e8,transparent:true,opacity:.82});
@@ -55,9 +55,9 @@ HV.wall=function(n,ax0,az0,ax1,az1,c,ops,o){o=o||{};const b=BG(K.cb,n),h=o.h||ST
  HV._zy=y0;const grp=new T3.Group(),M=MB(),W_={n,ax:alongX?'x':'z',v:alongX?az0:ax0,a0:Math.min(alongX?ax0:az0,alongX?ax1:az1),a1:Math.max(alongX?ax0:az0,alongX?ax1:az1),h,g:grp,cut:0,b};
  const put=(s0,s1,yb,yt,k,th)=>{if(s1-s0<.01||yt-yb<.01)return;const T_=th||t;if(o.ext&&alongX){if(s0<=1e-6)s0-=T_/2;if(s1>=len-1e-6)s1+=T_/2}const m=(s0+s1)/2,L_=s1-s0,cx=alongX?ax0+sgn*m:ax0,cz=alongX?az0:az0+sgn*m;mbox(M,k,alongX?L_:T_,yt-yb,alongX?T_:L_,cx,(yb+yt)/2,cz)};
  const colr=(s0,s1)=>{if(s1-s0<.01)return;const m=(s0+s1)/2,L_=s1-s0,cx=alongX?ax0+sgn*m:ax0,cz=alongX?az0:az0+sgn*m;LV(n).cols.push(alongX?[cx-L_/2,cx+L_/2,cz-t/2-.05,cz+t/2+.05]:[cx-t/2-.05,cx+t/2+.05,cz-L_/2,cz+L_/2])};
- const O=(ops||[]).map(q=>({a:q[0]-q[1]/2,b:q[0]+q[1]/2,k:q[2]||'door',sill:q[3]!=null?q[3]:(q[2]=='win'?1.2:0),head:q[4]!=null?q[4]:(q[2]=='win'?3.3:q[2]=='glass'||q[2]=='slide'?h-.25:DH)})).sort((p,q)=>p.a-q.a);
+ const O=(ops||[]).map(q=>({a:q[0]-q[1]/2,b:q[0]+q[1]/2,k:q[2]||'door',sill:q[3]!=null?q[3]:(q[2]=='win'?1.2:0),head:q[4]!=null?q[4]:(q[2]=='win'?3.7:q[2]=='glass'||q[2]=='slide'?h-.25:DH)})).sort((p,q)=>p.a-q.a);
  let s=0,cs=0;const trim=o.trim||0xf4f1ea,fr=o.frame||0x2b2f36;
- O.forEach(q=>{put(s,q.a,0,h,c);const walk=q.k=='door'||q.k=='double'||q.k=='open'||q.k=='slide';if(walk){colr(cs,q.a);cs=q.b}
+ O.forEach(q=>{put(s,q.a,0,h,c);const walk=q.k=='door'||q.k=='double'||q.k=='open'||q.k=='slide';if(walk){colr(cs,q.a);cs=q.b;{const m_=(q.a+q.b)/2,L_=q.b-q.a,cx_=alongX?ax0+sgn*m_:ax0,cz_=alongX?az0:az0+sgn*m_,lv_=LV(n);(lv_.lins=lv_.lins||[]).push({r:alongX?[cx_-L_/2,cx_+L_/2,cz_-t/2-.05,cz_+t/2+.05]:[cx_-t/2-.05,cx_+t/2+.05,cz_-L_/2,cz_+L_/2],y:y0+q.head-.12})}}   /* the wall above a doorway (its header): the camera never looks through it */
   put(q.a,q.b,q.head,h,c);if(q.sill>0)put(q.a,q.b,0,q.sill,c);
   const m=(q.a+q.b)/2,cx=alongX?ax0+sgn*m:ax0,cz=alongX?az0:az0+sgn*m,wd=q.b-q.a;
   if(q.k=='win'||q.k=='glass'||q.k=='slide'){ // frame + glass
@@ -134,7 +134,8 @@ HV.tick=function(L,dt){const H_=L.hv2;if(!H_)return;const p=L.p,lv=L.lv||0,top=L
   const colAt=(n,x,z,m)=>((H_.lv[n]||{cols:[]}).cols).some(c=>x>c[0]-m&&x<c[1]+m&&z>c[2]-m&&z<c[3]+m);
   const ceil=(x,z)=>(holeAt(x,z)?lc+2:lc+1)*ST-.55;
   const hAt=(d,x,z)=>{const c=ceil(x,z);return d<1.8?c:Math.min(c,base+1.75+d*.62)};
-  const okAt=(x,z,y)=>{if(!inR({x,z},inside,-.4)||y<base+1.3)return false;if(colAt(lc,x,z,M_))return false;
+  const linAt=(x,z,y,m)=>((H_.lv[lc]||{}).lins||[]).some(l=>y>l.y-m&&x>l.r[0]-m&&x<l.r[1]+m&&z>l.r[2]-m&&z<l.r[3]+m);
+  const okAt=(x,z,y)=>{if(!inR({x,z},inside,-.4)||y<base+1.3)return false;if(colAt(lc,x,z,M_)||linAt(x,z,y,M_))return false;
    if(y>(lc+1)*ST-.55){if(!holeAt(x,z)||colAt(lc+1,x,z,M_))return false}return true};
   const clear=yw=>{const dx=Math.sin(yw),dz=Math.cos(yw);for(let f=.15;f<=4.6;f+=.15){const x=p.x+dx*f,z=p.z+dz*f;if(!okAt(x,z,hAt(f,x,z)))return f-.45}return 4.6};
   L.hyT=(L.hyT||0)+dt;if(L.hyLast!=null&&Math.abs((L.yaw||0)-L.hyLast)>1e-4)L.hyUser=L.hyT;   // you turned the camera yourself: leave it
@@ -144,15 +145,22 @@ HV.tick=function(L,dt){const H_=L.hv2;if(!H_)return;const p=L.p,lv=L.lv||0,top=L
    if(best!=null){yw+=Math.sign(best)*Math.min(Math.abs(best),dt*(L.hcamIn?1.7:99));L.yaw=yw;d=clear(yw)}}
   L.hyLast=L.yaw||0;
   const dx=Math.sin(yw),dz=Math.cos(yw);let tx,tz,ty,dd=Math.min(d,4.2);
-  for(;dd>=.3;dd-=.1){tx=p.x+dx*dd;tz=p.z+dz*dd;ty=hAt(dd,tx,tz);if(okAt(tx,tz,ty))break}
-  if(dd<.3){dd=0;tx=p.x;tz=p.z;ty=ceil(p.x,p.z)}                       // boxed in on every side: straight above you, under the ceiling
-  const segOk=(x,z,y)=>{for(let q=1;q<=8;q++){const f=q/8,sx=p.x+(x-p.x)*f,sz=p.z+(z-p.z)*f,sy=base+1.9+(y-base-1.9)*f;if(colAt(lc,sx,sz,.12))return false;if(sy>(lc+1)*ST-.4&&(!holeAt(sx,sz)||colAt(lc+1,sx,sz,.12)))return false}return true};
+  const segOk=(x,z,y)=>{for(let q=1;q<=16;q++){const f=q/16,sx=p.x+(x-p.x)*f,sz=p.z+(z-p.z)*f,sy=base+1.9+(y-base-1.9)*f;if(colAt(lc,sx,sz,.12)||linAt(sx,sz,sy,.12))return false;if(sy>(lc+1)*ST-.4&&(!holeAt(sx,sz)||colAt(lc+1,sx,sz,.12)))return false}return true};
+  for(;dd>=.3;dd-=.1){tx=p.x+dx*dd;tz=p.z+dz*dd;ty=hAt(dd,tx,tz);if(okAt(tx,tz,ty)&&segOk(tx,tz,ty))break;const ty2=Math.max(base+1.6,Math.min(ty,base+2.1));if(ty2<ty&&okAt(tx,tz,ty2)&&segOk(tx,tz,ty2)){ty=ty2;break}}
+  if(dd<.3){dd=0;tx=p.x;tz=p.z;ty=ceil(p.x,p.z);
+   // standing in a doorway: look through it from a couple of steps back in one of the two rooms, under the header
+   const L_=((H_.lv[lc]||{}).lins||[]).find(l=>p.x>l.r[0]-.05&&p.x<l.r[1]+.05&&p.z>l.r[2]-.05&&p.z<l.r[3]+.05);
+   if(L_){const nx=(L_.r[1]-L_.r[0])<(L_.r[3]-L_.r[2]),hy=Math.max(base+1.6,L_.y-.22);let done=0;
+    for(const sd of [1,-1])for(const dist of [2.6,2.2,1.8]){if(done)break;const cx_=p.x+(nx?sd*dist:0),cz_=p.z+(nx?0:sd*dist);if(okAt(cx_,cz_,hy)&&segOk(cx_,cz_,hy)){tx=cx_;tz=cz_;ty=hy;dd=dist;done=1}}}}                       // boxed in on every side: straight above you, under the ceiling
+
   if(!L.hcamIn||!L.hcam)L.hcam={x:tx,y:ty,z:tz};const Hc=L.hcam,k=Math.min(1,dt*6);L.hcamIn=1;
   Hc.x+=(tx-Hc.x)*k;Hc.y+=(ty-Hc.y)*k;Hc.z+=(tz-Hc.z)*k;
   // the smoothing never drags it through anything: if the in-between spot is not a clean spot, jump straight to the clean one
   if(!(Math.hypot(Hc.x-p.x,Hc.z-p.z)<.35&&Hc.y>=base+1.3&&Hc.y<=ceil(Hc.x,Hc.z)+.01)&&!(okAt(Hc.x,Hc.z,Hc.y)&&segOk(Hc.x,Hc.z,Hc.y))){Hc.x=tx;Hc.y=ty;Hc.z=tz}
   const ah=dd<1.8?1.4:.5,ly=dd<1.8?base+.8:base+1.35;
-  cm.position.set(Hc.x,Hc.y,Hc.z);cm.lookAt(p.x-dx*ah,ly,p.z-dz*ah);L.cpos={x:Hc.x,y:Hc.y,z:Hc.z};L.hcd=dd}else L.hcamIn=0;
+  cm.position.set(Hc.x,Hc.y,Hc.z);cm.lookAt(p.x-dx*ah,ly,p.z-dz*ah);L.cpos={x:Hc.x,y:Hc.y,z:Hc.z};L.hcd=dd;
+  {const fv=W<H?88:62;if(cm.fov!==fv){cm.fov=fv;cm.updateProjectionMatrix()}}   // inside, a wider view on a phone held upright: the room around you, not a close-up of your back
+ }else L.hcamIn=0;
  const C=cm.position;
  // which storeys show: inside, all of them (you see the ceiling, the stairwell, the roof); outside, everything unless the building
  // stands between you and the camera (then its upper storeys and roof step aside so you are never lost behind it)
@@ -177,4 +185,18 @@ window.hvGo=function(li,si){ovHide();const L=LR,H_=L&&L.hv2;if(!H_)return;const 
 (()=>{const _l=lrLabel;lrLabel=function(o){if(o&&o.k=='hvlift')return '🛗 Elevator';if(o&&o.lab)return o.lab;if(o&&o.k=='hvinfo')return 'Look at the '+o.n.toLowerCase();return _l.apply(this,arguments)};window.lrLabel=lrLabel})();
 // leaving: clean up the storey getters
 (()=>{const _x=hmExit;hmExit=function(){try{const e=document.getElementById('hvloc');if(e)e.remove()}catch(x){}return _x.apply(this,arguments)};window.hmExit=hmExit})();
+})();
+// ---------- 🪑 sitting (Tyler 2026-12-05: "All furniture you can sit down in, you should be able to sit down in") ----------
+// Tap 🪑 Sit at a couch cushion, a chair, a stool, the gaming chair, a theater row, a lounge chair...: you sit on that seat, facing the
+// way it faces (knees bent, on the cushion, not floating or sunk into it). Push the stick or tap somewhere to walk and you stand back
+// up where you were standing. Every other button nearby (Watch TV...) still works while you sit.
+(()=>{
+window.hvStand=function(){const L=LR;if(!L||!L.sit)return;try{L.pm.L[0].rotation.x=L.pm.L[1].rotation.x=0}catch(e){}L.sit=null};
+window.hvSit=function(o){const L=LR;if(!L||!L.pm)return;if(L.sit&&L.sit.o===o){hvStand();return}hvStand();const pm=L.pm,v=new T3.Vector3();let hip=1.1;
+ try{pm.L[0].rotation.x=pm.L[1].rotation.x=0;pm.updateMatrixWorld(true);pm.L[0].getWorldPosition(v);hip=v.y-pm.position.y}catch(e){}
+ L.sit={o,hip};L.tg=null;L.pend=null;L.joy=null;try{crToast('🪑 You sit down. Move to get up.')}catch(e){}};
+(()=>{const _a=hmAct;hmAct=function(o){if(o&&o.k=='hsit')return hvSit(o);return _a.apply(this,arguments)};window.hmAct=hmAct})();
+(()=>{const _t=lrTick;lrTick=function(dt){const r=_t.apply(this,arguments);try{const L=LR;if(L&&L.sit&&L.pm){
+  if((L.joy&&Math.hypot(L.joy.x||0,L.joy.z||0)>.15)||L.tg)hvStand();
+  else{const o=L.sit.o,pm=L.pm,base=(o.lv||0)*HV.ST;pm.position.set(o.sx!=null?o.sx:o.x,base+o.sy+.04-L.sit.hip,o.sz!=null?o.sz:o.z);pm.rotation.y=o.ry;try{pm.L[0].rotation.x=pm.L[1].rotation.x=-1.45}catch(e){}}}}catch(e){}return r};window.lrTick=lrTick})();
 })();

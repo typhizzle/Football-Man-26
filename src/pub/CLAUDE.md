@@ -777,3 +777,11 @@ Tyler: balancing is for SIMULATED seasons only; games he plays keep what happene
 - m176 (after V0009 publish): throw power + speed own regression from 36 (PMRG d/c tables, rgPM skips them in the pNext
   loop and applies its own drop + age ceiling; qCap lets you train back to pmCap; hundInfo shows the ceilings; message
   "Throw power 99 → 96 (max 97 at 36)"). Speed ceiling at 36 is 94 (so 99 -> 94). pm1 test.
+
+## V 0.0.2.0000 (2026-11-29) — crime, drugs, gambling, weapons, drug testing & prison (m258, gate crime1). Label stays V 0.0.2.0000 until Tyler says change (BUILD='20000' so the GitHub self-update sorts it above 0.0.1.00NN).
+- Design + what was built: docs/crime-prison-design.md in the repo. All odds in `CRZ` at the top of m258 (NOT `CRC`: the game already has a `CRC` global).
+- ### TRAP: `window.x=function` silently REPLACES an existing game function of the same name, and ld.js does not catch it.
+  m249 (V 0.0.1.0012 banners) did `window.bnr=...` and broke the 3D place-name banner `bnr()` → Walk around home, graduation, party, gala,
+  celebrity room and studio all crashed from 0.0.1.0012 to 0.0.1.0016 (gate wk1/wo1 were red and it still shipped). Renamed to `clkBnr`.
+  Before adding any window.X, grep game.js for `function X(` and `X=`.
+- k100's version check now accepts any `V 0.0.N.NNNN` label (it hard-coded 0011 and had been failing).

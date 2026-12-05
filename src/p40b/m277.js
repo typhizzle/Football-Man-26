@@ -9,10 +9,23 @@ function rbChoose(){const pick=t=>{const out=[];for(const c in PB)PB[c].forEach(
  return Math.random()<pr?pick(['run']):pick(['pass','pa','screen'])}
 window.rbChoose=rbChoose;
 const RTX={swing:'swing route out of the backfield',flat:'flat route',screen:'screen: let the blockers set up in front of you',stay:'stay in and block, then release as a checkdown',drag:'drag across the middle',wheel:'wheel route up the sideline'};
-(()=>{const _p=pui;pui=function(){try{if(rbOn()&&g.ph==='pre'&&g.stage==='call'&&(g.dn<4||g.two||g.d4ok)){const key=[g.s,g.clk,g.y,g.dn,g.two].join('|');if(g.rbcK!==key||!g.rbc){g.rbc=rbChoose();g.rbcK=key}if(g.rbc)return pick(g.rbc[0],g.rbc[1])}}catch(e){console.warn('rb call',e)}const r=_p.apply(this,arguments);
- try{if(rbOn()&&g.ph==='pre'&&g.stage==='line'&&g.rbc){const lb=document.getElementById('lb'),pl=PB[g.rbc[0]][g.rbc[1]];if(lb){lb.querySelectorAll('button').forEach(b=>{const oc=b.getAttribute('onclick')||'';if(/aud\(|setTab|pick\(/.test(oc))b.remove()});
-   {let d=lb.querySelector('.rbcall');if(!d){d=document.createElement('div');d.className='rbcall';lb.insertBefore(d,lb.firstChild)}d.style.cssText='background:#0d47a1;color:#fff;border-radius:10px;padding:8px 10px;margin:4px 0;font:600 15px system-ui';
-    const run=pl[1]==='run',rt=String(pl[2]).split(',')[4]||'stay';d.innerHTML='📋 Coach\'s call: <b>'+pl[0]+'</b><br><small style="font-weight:400">'+(run?'Run: take the handoff and hit the hole your line opens. Your vision shows you where it is.':'Pass: you run a '+(RTX[rt]||rt+' route')+'. Tap 🙋 I\'m open to call for the ball.')+'</small> <button onclick="rbHelp()" style="margin:4px 0 0;padding:4px 8px;font-size:12px;width:auto">🎮 RB controls</button>'}}}}catch(e){}return r};window.pui=pui})();
+// Tyler 2026-12-05: "you still need to be able to call the plays like you're the quarterback" + the big coach's-call card "is in the way
+// and ... you can't get it off the screen" + "running back controls should just probably be in the main menu".
+// So: you call the play from the normal playbook (the coach's pick is one tap away at the top of it), and on the line a small note
+// says your job on that play; tap ✕ and it's gone. RB controls live in the pause menu and in Settings (m298).
+(()=>{const _p=pui;pui=function(){const r=_p.apply(this,arguments);try{if(rbOn())rbNote()}catch(e){}return r};window.pui=pui})();
+window.rbNote=function(){try{let d=document.getElementById('rbnote');const P_=typeof g!=='undefined'&&g;
+ const ovEl=document.getElementById('ov'),menu=(ovEl&&getComputedStyle(ovEl).display!=='none')||(ui&&ui.style.display!=='none'&&ui.innerHTML.length>0&&getComputedStyle(ui).display!=='none')||g.paused;
+ const show=P_&&!menu&&rbOn()&&g.ph==='pre'&&g.stage==='line'&&!g.am&&!(typeof TST!=='undefined'&&TST)&&g.sel&&PB[g.sel[0]]&&PB[g.sel[0]][g.sel[1]];
+ if(!show){if(d)d.style.display='none';return}
+ const pl=PB[g.sel[0]][g.sel[1]],key=[g.s,g.clk,g.y,g.dn,g.sel].join('|');if(g.rbnX===key){if(d)d.style.display='none';return}
+ if(!d){d=document.createElement('div');d.id='rbnote';d.className='rbcall';document.body.appendChild(d)}
+ const lb=document.getElementById('lb'),q=lb&&lb.style.display!=='none'?lb.getBoundingClientRect():null,top=q&&q.height?Math.round(q.bottom+6):Math.round(innerHeight*.12);
+ d.style.cssText='position:fixed;left:6px;top:'+top+'px;max-width:min(300px,62vw);z-index:6;background:#0d47a1e6;color:#fff;border-radius:10px;padding:5px 30px 5px 9px;font:600 13px/1.3 system-ui;box-shadow:0 2px 8px #0006';
+ const run=pl[1]==='run',st=pl[1]==='st',rt=String(pl[2]).split(',')[4]||'stay';
+ const job=st?'Special teams: stay on the sideline.':run?'Take the handoff, hit the hole.':'Your route: '+(RTX[rt]||rt)+'. 🙋 OPEN calls for the ball.';
+ d.innerHTML='<b>'+esc(pl[0])+'</b> · '+job+'<button aria-label="Close" onclick="g.rbnX=\''+key.replace(/'/g,'')+'\';rbNote()" style="position:absolute;right:2px;top:2px;width:26px;height:26px;margin:0;padding:0;border-radius:8px;background:#ffffff33;color:#fff;font:800 14px system-ui;border:0">✕</button>'}catch(e){}};
+setInterval(()=>{try{if(typeof g!=='undefined'&&g&&rbOn())rbNote();else{const d=document.getElementById('rbnote');if(d)d.style.display='none'}}catch(e){}},200);
 window.rbHelp=function(){ovShow(`<h2>🎮 Running back controls</h2><div class=card style="text-align:left;font-size:14px"><b>Touch</b><br>Drag anywhere to run · hold SPRINT · swipe left/right or ◀ JUKE ▶ · SPIN · STIFF (stiff arm) · TRUCK · DIVE · HURDLE · 🙋 OPEN (call for the pass before the throw)<br><br><b>Controller</b><br>Left stick run · R2 sprint · right stick left/right juke, up truck · B spin · A stiff arm · X / Square dive · Y / Triangle hurdle · R1 call for pass · A hikes the ball<br><br><b>Keyboard</b><br>WASD / arrows run · Shift sprint · Z / C juke left/right · Q spin · E stiff arm · F truck · X dive · V hurdle · R call for pass</div><p><small>The green arrows show the hole your blockers are opening; yellow is a cutback lane (vision 78+). Better vision = sooner and more accurate.</small></p><button onclick=ovHide()>Got it</button>`)};
 // ---------------- on-screen buttons (touch) ----------------
 function bar(){let b=document.getElementById('rbbar');if(!b){b=document.createElement('div');b.id='rbbar';b.style.cssText='position:fixed;right:8px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;display:none;grid-template-columns:repeat(3,62px);gap:6px;touch-action:none';

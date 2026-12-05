@@ -10,7 +10,7 @@ const r=await pg.evaluate(async(j,ovr0)=>{const out={};try{const s=await readCod
  const all=[];sealWalk(S,x=>all.push(x));const f=n=>all.find(x=>x.n===n);
  out.B_hilton=f('Jacque Hilton III')&&[f('Jacque Hilton III').pw,f('Jacque Hilton III').pwy];
  out.B_fallon=f('Jarsh Fallon')&&[f('Jarsh Fallon').pw,f('Jarsh Fallon').pwy];out.B_williams=f('Mallet Williams')&&[f('Mallet Williams').pw,f('Mallet Williams').pwy];
- out.B_ovrUnchanged=all.filter(x=>ovr0[x.n]!=null&&x.ovr!==ovr0[x.n]).map(x=>x.n).slice(0,5);
+ const RD_={};try{RUPDALL().forEach(([n,d])=>RD_[n]=d)}catch(e){}out.B_ovrUnchanged=all.filter(x=>ovr0[x.n]!=null&&x.ovr!==ovr0[x.n]&&!(RD_[x.n]!=null&&x.ovr-ovr0[x.n]===RD_[x.n])).map(x=>x.n).slice(0,5);   /* Tyler's ratings orders (exact amount) are the only allowed change */
  // upgrade costs by archetype
  const cost=(arch,k)=>{S.arch=arch;S.pts=100;S.q[k]=70;const p=S.pts;up(k);return p-S.pts};
  out.C_mobile={mob:cost('Mobile','mob'),pow:cost('Mobile','pow'),acc:cost('Mobile','acc')};

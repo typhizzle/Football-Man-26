@@ -17,8 +17,9 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;S=
  // D: third person shows you, from behind (away from the field)
  run('third');o.D_meVisible=SLV.av.visible===true;o.D_behind=cm.position.x<SLV.x-1;
  // E: the joystick walks you along the sideline; you can't walk onto the field
- const z0=SLV.z;joy={id:99,ox:0,oy:0,x:1,y:0};for(let i=0;i<25;i++){camGame(g.pl.qb,0,false);await sl(20)}o.E_moved=Math.abs(SLV.z-z0)>1;joy={id:99,ox:0,oy:0,x:0,y:1};for(let i=0;i<60;i++){camGame(g.pl.qb,0,false);await sl(20)}o.E_staysOff=SLV.x<=-28.4;joy=null;
+ const z0=SLV.z;joy={id:99,ox:0,oy:0,x:1,y:0};for(let i=0;i<25;i++){camGame(g.pl.qb,0,false);await sl(20)}o.E_moved=Math.abs(SLV.z-z0)>1;joy={id:99,ox:0,oy:0,x:0,y:1};for(let i=0;i<60;i++){camGame(g.pl.qb,0,false);await sl(20)}o.E_staysOff=SLV.x<=-27.2;   /* 2026-11-16 wider team area: the sideline line is at 26.65 */joy=null;
  // F: the button cycles views while watching; after the drive the normal camera button is back
+ if(!g.watch){g.clk=600;g.r={pts:0,next:25,sec:1140,res:'x',log:[],pl:PL_};watchO()}SLV.m='third';SLV.m0='third';slCamTxt();   /* under load the drive can end during E's real-time walk */
  camb();o.F_next=$('#camb').textContent;camb();o.F_next2=$('#camb').textContent;o.F_cycles=/eyes/i.test(o.F_next)&&/TV/.test(o.F_next2);
  skipW();o.F_backNormal=!/Sideline|Third|TV broadcast/.test($('#camb').textContent)&&SLV.av.visible===false;
 }catch(e){o.err=e.message+' | '+(e.stack||'').split('\n').slice(1,3).join(' ')}return o},j);

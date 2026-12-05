@@ -82,7 +82,7 @@ const SAVE='/tmp/claude-0/-home-claude/c57e6934-02ef-509f-85a1-506e72ebaaa1/scra
   playersChecked:out.checked,
   rostersNotYetGenerated:out.missing,
   changesToExistingData:out.diffs.length,
-  changes:out.diffs.slice(0,25),
+  changes:out.diffs.slice(0,400),
   addedByTheLoad:out.added,
   err:out.err
  },null,1));
