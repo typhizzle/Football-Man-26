@@ -51,5 +51,8 @@ window.rbTcGo=function(k){try{const L=rost('h.0'),x=L[k];if(!x||k===0||x.pos!=='
 // ---------- the new-career buttons follow the Position pick ----------
 (()=>{const _t=tkStart;tkStart=function(){if(isRBsel())return rbTkStart();return _t.apply(this,arguments)};window.tkStart=tkStart})();
 (()=>{const _t=window.tcStart;window.tcStart=function(){if(isRBsel())return rbTcStart();return _t.apply(this,arguments)};try{tcStart=window.tcStart}catch(e){}})();
-(()=>{const _p=window.rbPosUI;window.rbPosUI=function(){const r=_p.apply(this,arguments);try{const rb=isRBsel();ui.querySelectorAll('button').forEach(b=>{const oc=b.getAttribute('onclick')||'';if(/tkStart\(\)/.test(oc))b.textContent='🎭 Play as an existing pro '+(rb?'RB':'QB');if(/tcStart\(\)/.test(oc))b.textContent='🎓 Play as an existing college '+(rb?'RB':'QB')})}catch(e){}return r}})();
+(()=>{const _p=window.rbPosUI;window.rbPosUI=function(){const r=_p.apply(this,arguments);try{const rb=isRBsel();ui.querySelectorAll('button').forEach(b=>{const oc=b.getAttribute('onclick')||'';if(/tkStart\(\)/.test(oc)){b.textContent='🎭 Play as an existing pro '+(rb?'RB':'QB');b.style.display=''}if(/tcStart\(\)/.test(oc)){b.textContent='🎓 Play as an existing college '+(rb?'RB':'QB');b.style.display=''}})}catch(e){}return r}})();
+// Tyler 2026-12-04: "When you click on running back, there's no play as existing running back ... when you go back to click quarterback, the
+// play as existing quarterback goes away." The older QB-only rule (m276) hid these two buttons for RB; they are meant for both, so they always show.
+// Proven by pos2.js (tapping QB / RB back and forth, both buttons stay, say the right position and open the right list).
 })();

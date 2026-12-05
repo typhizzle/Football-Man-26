@@ -7,7 +7,7 @@ const H=require('/home/claude/real/h.js');
 const r=await pg.evaluate(async()=>{const o={f:[]};const F=(c,m)=>{if(!c)o.f.push(m)};const wait=ms=>new Promise(r=>setTimeout(r,ms));try{window.confirm=()=>true;
  // QB career first: untouched
  newC();start();F(!S.q.rb&&/\//.test(sline(S.ss)),'a QB career changed');
- newC();F(!!document.getElementById('pos'),'no position choice');pos.value='RB';rbPosUI();F(/running back/i.test(ui.querySelector('h2').textContent),'header');rbt.value='1';start();save=()=>{};
+ newC();F(!!document.getElementById('pos'),'no position choice');pos.value='RB';rbPosUI();F(/^Create your player$/.test(ui.querySelector('h2').textContent)&&/existing pro RB/.test(ui.innerText),'header (Tyler 2026-12-04: the title is "Create your player" for both positions)');rbt.value='1';start();save=()=>{};
  F(S.q.rb&&typeof qo(S.q)==='number'&&qo(S.q)>30,'RB overall');const L=rost('h.0');F(L[0].n===S.name&&L[0].pos==='RB','roster spot');F(AN.spd==='Speed'&&!AN.acc,'RB attribute names');
  S.wk=1;const e=evt();startGame0(e.o,e.t);ovHide();g.tossD=1;g.paused=0;g.s=[0,0];g.y=30;g.dn=1;g.tg=10;
  pre();await wait(500);F(rbOn()&&g.pl.rb.me&&g.pl.rb.fn===S.name&&g.pl.qb.fn&&g.pl.qb.fn!==S.name,'you are the back, the QB is someone else');

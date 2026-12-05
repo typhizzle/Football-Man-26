@@ -1285,6 +1285,14 @@ if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resi
 if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m288.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m289.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m290.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m291.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m292.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# RB sweep: a backup running back can't be "benched" (m292 rbBenchOk)
+assert h.count("if(!S.bench&&!S.instS&&S.gs.length>=3")==2
+h=h.replace("if(!S.bench&&!S.instS&&S.gs.length>=3","if(!S.bench&&!S.instS&&(!window.rbBenchOk||rbBenchOk())&&S.gs.length>=3")
+# RB sweep: the QB's throw hints never show to a running back (you can't throw)
+r("if(g.ph=='live'&&g.pl&&g.pl.car===g.pl.qb&&!g.pl.passed&&!aim&&g.pl.call.t!='run'&&g.pl.t<3&&!swp","if(!(window.rbOn&&rbOn())&&g.ph=='live'&&g.pl&&g.pl.car===g.pl.qb&&!g.pl.passed&&!aim&&g.pl.call.t!='run'&&g.pl.t<3&&!swp")
+r("if((CAMI==1||CAMI==2)&&g.ph=='live'&&!aim&&!swp){","if(!(window.rbOn&&rbOn())&&(CAMI==1||CAMI==2)&&g.ph=='live'&&!aim&&!swp){")
 # RB mode labels: your header / save list / HS summary say RB for a running back (Q.rb set only in running back careers)
 r("#${S.num} · QB ${qo(Q)}","#${S.num} · ${(Q&&Q.rb)?'RB':'QB'} ${qo(Q)}",3)
 r("· QB ${qo(d.q)}</button>","· ${(d.q&&d.q.rb)?'RB':'QB'} ${qo(d.q)}</button>")
@@ -1293,3 +1301,7 @@ r("· QB ${qo(S.q)}<br>${sline(S.cs)}","· ${(S.q&&S.q.rb)?'RB':'QB'} ${qo(S.q)}
 h=h.replace("0.0.2.0001","0.0.3.0000")
 # Tyler 2026-12-04: 15 save slots + Create your player (position buttons, white menu arrows) -> V 0.0.3.0001
 h=h.replace("0.0.3.0000","0.0.3.0001")
+# Tyler 2026-12-05: existing-player buttons + running back bug sweep -> V 0.0.3.0002 (houses move to the next number)
+h=h.replace("0.0.3.0001","0.0.3.0002")
+# RB sweep 2026-12-05: pro "All players" page said "State stats"
+r("<h2>${S.stage=='col'?'College':'State'} stats</h2>","<h2>${S.stage=='pro'?'League':S.stage=='col'?'College':(S.hst||'State')} stats</h2>")
