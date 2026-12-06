@@ -141,10 +141,10 @@ mpOn('d.ack',m=>{if(!amQB()||m.gid==null||!S.mp.outq)return;if(S.mp.outq[m.gid])
 mpOn('hi',()=>setTimeout(resend,1500));mpOn('open',()=>setTimeout(resend,1500));
 // ---------------- the game: RB device (follower) ----------------
 const F={t0:0,last:null,gid:0};window.MPF=F;
-mpOn('d.gs',m=>{if(!amRB())return;if(S.mp.done&&S.mp.done[m.gid])return;try{if(LR)lrExit()}catch(e){}try{ovHide()}catch(e){}window.__mpRBwait=0;F.gid=m.gid;if(m.wk!=null)S.wk=m.wk;
+mpOn('d.gs',m=>{if(!amRB())return;if(S.mp.done&&S.mp.done[m.gid])return;if(m.rj&&typeof g!=='undefined'&&g&&g.mpF&&g.mpGid===m.gid&&cv.style.display==='block'){g.flash='📶 Back on';g.ft=1.2;return}try{if(LR)lrExit()}catch(e){}try{ovHide()}catch(e){}window.__mpRBwait=0;F.gid=m.gid;if(m.wk!=null)S.wk=m.wk;
  try{startGame0(m.oi,m.kind)}catch(e){console.warn('mp follow start',e)}g.mpF=1;g.mpGid=m.gid;g.title=m.title||g.title;g.ph='pre';g.tk=0;g.paused=0;g.pl=null;
  try{cv.style.display=hud.style.display='block';ui.style.display='none'}catch(e){}try{const b=document.getElementById('pb');if(b)b.style.display='none'}catch(e){}
- g.flash='🏈 '+ptName()+' has the coin toss. You\'re the running back: get ready.';g.ft=4});
+ g.flash=m.rj?'📶 You\'re back in the game with '+ptName()+'. Next play is yours.':'🏈 '+ptName()+' has the coin toss. You\'re the running back: get ready.';g.ft=4;if(m.rj){try{const t='📶 You\'re back in the game with '+ptName()+'. Next play is yours.';window.__mpRjMsg=t;let d=document.getElementById('mprj');if(!d){d=document.createElement('div');d.id='mprj';d.style.cssText='position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:9998;background:#000c;color:#fff;font:16px system-ui;padding:8px 14px;border-radius:12px;pointer-events:none;max-width:86%;text-align:center';document.body.appendChild(d)}d.textContent=t;d.style.display='block';clearTimeout(d._t);d._t=setTimeout(()=>{d.style.display='none'},4500)}catch(e){}}});
 function buildP(m){try{newDyn()}catch(e){}const N=m.n,E=m.st.map((s,i)=>({pos:s[0],num:s[1],nm:s[2],fn:s[3],x:m.e[i][0],y:m.e[i][1],vx:0,vy:0,wp:[]}));let k=0;const take=n=>{const a=E.slice(k,k+n);k+=n;return a};
  const P={pid:m.pid,t:0,air:null,car:null,done:false,passed:false,run:false,call:m.call||{t:'pass'},mpF:1};P.qb=take(1)[0];P.ol=take(N[1]);P.dl=take(N[2]);P.wr=take(N[3]);P.lb=take(N[4]);P.db=take(N[5]);P.rb=E[m.rb]||P.wr[4];P.rb.me=1;P.rb.fn=S.name;P.rb.nm=String(S.name).split(' ').lnPop().toUpperCase().slice(0,13);P.rb.num=S.num;
  P.def=[...P.dl,...P.db,...P.lb];P.E=E;return P}
@@ -178,4 +178,23 @@ mpOn('d.ge',m=>{if(!amRB())return;S.mp.done=S.mp.done||{};if(S.mp.done[m.gid]){i
  S.mp.done[m.gid]=1;if(m.W&&m.qb&&(m.wv||0)>=(S.mp.wv||0))applyWorld(m.W,m.qb,m.wv);try{save()}catch(e){}send({t:'d.ack',wv:m.wv,gid:m.gid})});
 // the partner's look on the field
 try{const _sl=window.slLook;if(typeof _sl==='function')window.slLook=function(o){try{const pt=S&&S.mp&&S.mp.pt;if(pt&&pt.ap&&o&&o.n===pt.name)return pt.ap}catch(e){}return _sl.apply(this,arguments)}}catch(e){}
+
+// ---------------- MID-GAME REJOIN (2026-12-06) ----------------
+// If the RB's phone drops (bad signal, app closed, phone died) the QB's game keeps going (his back plays on his own meanwhile, nobody waits).
+// The moment the link is back, the QB's phone sends the game again: the RB's phone is pulled straight back onto the field, into the same
+// game, and the very next play the back is his again. His line for the game is counted on the QB's phone the whole time.
+const rejoin=()=>{try{if(!amQB()||!live()||typeof g==='undefined'||!g||!g.mpA||g.mpEnd||cv.style.display!=='block')return;send({t:'d.gs',oi:g.oi,kind:g.kind,gid:g.mpGid,wk:S.wk,stage:S.stage||'hs',title:g.title||'',rj:1})}catch(e){}};
+mpOn('open',()=>setTimeout(rejoin,900));mpOn('hi',()=>setTimeout(rejoin,1100));
+// ---------------- THE OFFSEASON, TOGETHER (2026-12-06) ----------------
+// One team means one calendar through the offseason too: bowl / playoffs, awards, the new season, the new schedule. The QB's phone is the
+// team, so whenever its calendar moves on (a new week, a new season, a new stage) it sends the team again; the RB's phone takes it (keeping
+// everything personal: his ratings, training, money, contract, house). Before any game starts, the QB's phone makes sure the RB's phone has
+// the current team (so the opponent and the schedule are the same on both).
+const calK=()=>[S.stage||'hs',S.yr||0,S.cy||0,S.py||0,S.wk||0,(S.T&&S.T[0]&&S.T[0].n)||''].join('|');
+mpOn('d.ack',m=>{if(amQB()&&m.wv)S.mp.ackWv=Math.max(S.mp.ackWv||0,m.wv)});
+mpOn('d.info',m=>{if(amQB()&&m.info&&m.wv!=null&&S.mp.linked)S.mp.ackWv=m.wv});
+const push=()=>{try{if(!amQB()||!live()||!S.mp.linked||!S.mp.pt||!linkable(S.mp.pt))return false;send({t:'d.world',W:mpWorldOf(),wv:S.mp.wv,qb:myInfo()});return true}catch(e){return false}};
+try{const _hb2=hub;hub=function(){const r=_hb2.apply(this,arguments);try{if(amQB()&&S.mp.linked&&!(typeof g!=='undefined'&&g&&g.mpA&&!g.mpEnd&&cv.style.display==='block')){const k=calK();if(S.mp.calK&&S.mp.calK!==k){S.mp.wv=(S.mp.wv||1)+1;S.mp.calK=k;try{save()}catch(e){}push()}else if(!S.mp.calK){S.mp.calK=k}}}catch(e){}return r};window.hub=hub}catch(e){}
+try{const _sg2=startGame0;startGame0=function(){try{if(amQB()&&live()&&S.mp.linked&&(S.mp.ackWv||0)<(S.mp.wv||0))push()}catch(e){}return _sg2.apply(this,arguments)};window.startGame0=startGame0}catch(e){}
+window.mpCalK=calK;
 })();
