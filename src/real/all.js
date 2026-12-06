@@ -197,6 +197,10 @@ const TESTS=[
  {f:'cops1.js', why:'COPS OFF (Tyler 2026-12-05: "turn off cops ... you can do anything illegal you want ... every day is the purge"): real taps on Settings > Cops; cops ON a murder arrest jails you (control); OFF no arrest screen, no investigation, no search, no escapee catch, no record; off while locked up frees you; kept in the save; ON again jails', check:o=>/PASS cops1/.test(o)?null:String(o).slice(-800)},
  {f:'mpstart1.js', why:'MULTIPLAYER START OPTIONS (Tyler 2026-12-05: "start as pro, or start in college, existing or new, just like qb, same for rb"): two browsers, real taps; college new+new on one school (RB creator locked to the QB level and school), existing pro QB + existing pro RB from another team (moved, exists once, contract + message), new pro + new pro (RB draft waits; the QB team drafts him)'},
  {f:'hvisit1.js', why:'HAVE YOUR TEAMMATE OVER (Tyler 2026-12-05: "invite whatever co-op player is in the league to your house"): two browsers, real taps; invite, accept, both walk in the host place seeing each other move; guest cannot use the host stuff, guest save untouched; Head home restores; host leaving sends the guest home; declining'},
+ {f:'uniq1.js', to:1500000, why:'ONE NAME, ONE PLAYER (2026-12-06, the old rare "same name twice", aud5): about 1 in 30 new leagues gave a random player the name of a named prospect QB (Archer Manny, Jameis Dubston, Marshawn Redd). 250 new careers: no name twice, named prospects and you keep your names, an existing save is never touched'},
+ {f:'duonm1.js', why:'DUO STAND-INS NEVER SHARE A NAME (2026-12-06): 400 stand-ins made in a full league with the name maker forced to offer taken names first: every new name is unused, your teammate appears exactly once'},
+ {f:'duo4.js', to:420000, why:'DUO GLITCH PACK 1 (Tyler 2026-12-06: "the last thing I want is for it to fuck up for one of my friends"): RB offline at the final whistle gets it once when back; QB app closes mid-game: RB leaves the dead game, told why, nothing counts; QB phone gone for good: Keep waiting / Back to the hub after 20 s; old or doubled messages never roll back or double count; same league on both, nobody lost or duplicated'},
+ {f:'duo5.js', to:420000, why:'DUO GLITCH PACK 2 (2026-12-06): a whole game on a laggy, out-of-order, doubled link; both tap Play at once = one game on both phones; host app closes during a house visit: guest sent home, his save never holds the host house; guest app closes: no ghost avatar, host can invite again'},
  {f:'duo3.js', why:'DUO REJOIN + OFFSEASON TOGETHER (2026-12-06): RB phone dies mid-game and is pulled back into the same game (human again next play); a new season on the QB phone reaches the RB phone at once; a team change right before kickoff reaches the RB first'},
  {f:'colpick1.js', why:'COLLEGE PICKER (found 2026-12-05): every school on the start-in-college/pros list exists in the league you get, and the pick is where you land'},
  {f:'rbmv2.js', why:'EVERY RB MOVE WITH A THUMB ON THE STICK (Tyler 2026-12-05: "sprint doesn\'t work, dive doesn\'t work, make sure all the moves work" + "see you holding the ball"): real two-finger touch; sprint held is faster and lifting it stops it; dive, both jukes, spin, stiff arm, truck, hurdle each work; first person shows arms, body and the ball'},
@@ -600,7 +604,10 @@ const TESTS=[
    out=(e.stdout||'')+(e.stderr||'');
    err='harness crashed: '+String(e.message).split('\n')[0];
   }
-  if(!err){try{err=t.check(out)}catch(e){err='check threw: '+e.message}}
+  // a test with no check of its own passes when it prints its PASS line (2026-12-06: these were all reported as 'check threw')
+  if(!err){try{err=typeof t.check==='function'?t.check(out):(/^PASS /m.test(out)?null:((out.match(/^FAIL .*$/m)||['no PASS line'])[0]+' '+out.slice(-300).replace(/\s+/g,' ')))}catch(e){err='check threw: '+e.message}}
+  // 2026-12-06: a test killed by timeout leaves its Chrome running and eating CPU, which made later tests crash. Reap every browser between tests (tests run one at a time).
+  try{require('child_process').execSync('pkill -9 -f chrome-linux64/chrome || true')}catch(e){}
   const secs=((Date.now()-t0)/1000).toFixed(0);
   const fn=t.f+(t.env&&t.env.ONLY?':'+t.env.ONLY:'');rows.push({f:fn,ok:!err,why:t.why,err,secs});
   if(err)failed++;

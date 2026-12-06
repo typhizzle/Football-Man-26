@@ -29,8 +29,11 @@ const ovrOf=q=>{try{return qo(q)}catch(e){return 60}};
 const myInfo=()=>({name:S.name,num:S.num,pos:S.mp.pos,ovr:ovrOf(S.q),q:clone(S.q),ap:clone(S.ap),stage:S.stage||'hs',team:(S.T&&S.T[0]&&S.T[0].n)||''});
 // ONE PLAYER, ONE PLACE (Player Lives Matter): a human who took over an existing college/pro player is on his duo team only. Anywhere else the
 // world still lists him (his old team in the other device's league), his spot goes to a stand-in back, exactly like a single-player takeover.
+// every name anywhere in this save (rosters, free agents, draft classes, recruits, retired...): a stand-in's new name is never one of them
+const allNames=()=>{const u=new Set();const walk=(v,d)=>{if(!v||d>3)return;if(Array.isArray(v)){v.forEach(x=>{if(x&&typeof x==='object'){if(typeof x.n==='string')u.add(x.n);if(d<3)walk(x,d+1)}})}else if(typeof v==='object'){for(const k in v){const x=v[k];if(x&&typeof x==='object')walk(x,d+1)}}};try{for(const k in S){if(k==='mp')continue;walk(S[k],0)}}catch(e){}return u};
+window.mpAllNames=allNames;
 const newNm=used=>{let n,k=0;do n=uNm(Math.random);while(used.has(n)&&k++<80);used.add(n);return n};
-function onlyOnce(name,keepL,keepI){if(!name||!S.ro)return 0;let n=0;const seen=new Set();const used=new Set();for(const k in S.ro){const L=S.ro[k];if(Array.isArray(L))L.forEach(x=>{if(x&&x.n)used.add(x.n)})}
+function onlyOnce(name,keepL,keepI){if(!name||!S.ro)return 0;let n=0;const seen=new Set();const used=allNames();
  for(const k in S.ro){const L=S.ro[k];if(!Array.isArray(L)||seen.has(L))continue;seen.add(L);
   for(let i=L.length-1;i>=0;i--){const x=L[i];if(!x||x.n!==name||(L===keepL&&i===keepI))continue;n++;
    if(k==='fa'){L.splice(i,1);continue}
@@ -197,4 +200,33 @@ const push=()=>{try{if(!amQB()||!live()||!S.mp.linked||!S.mp.pt||!linkable(S.mp.
 try{const _hb2=hub;hub=function(){const r=_hb2.apply(this,arguments);try{if(amQB()&&S.mp.linked&&!(typeof g!=='undefined'&&g&&g.mpA&&!g.mpEnd&&cv.style.display==='block')){const k=calK();if(S.mp.calK&&S.mp.calK!==k){S.mp.wv=(S.mp.wv||1)+1;S.mp.calK=k;try{save()}catch(e){}push()}else if(!S.mp.calK){S.mp.calK=k}}}catch(e){}return r};window.hub=hub}catch(e){}
 try{const _sg2=startGame0;startGame0=function(){try{if(amQB()&&live()&&S.mp.linked&&(S.mp.ackWv||0)<(S.mp.wv||0))push()}catch(e){}return _sg2.apply(this,arguments)};window.startGame0=startGame0}catch(e){}
 window.mpCalK=calK;
+
+// ---------------- THE QB'S PHONE DROPS MID-GAME (2026-12-06) ----------------
+// The game runs on the QB's phone. If that phone drops, the RB's phone says so right away and keeps waiting. After 20 seconds it also
+// offers a way off the field: "Back to the hub" (the game still finishes on the QB's phone and his line arrives when they reconnect).
+// If the QB's phone comes back but that game is gone (the app was closed mid-game), the RB's phone is told and leaves the field: nothing
+// from that game is counted on either phone.
+const qbGame=()=>{try{return typeof g!=='undefined'&&g&&g.mpA&&!g.mpEnd&&g.ph!=='ovr'?g.mpGid:null}catch(e){return null}};
+const nog=()=>{try{if(!amQB()||!live())return;const gid=qbGame();if(gid==null)send({t:'d.nog'})}catch(e){}};
+mpOn('open',()=>setTimeout(nog,1000));mpOn('hi',()=>setTimeout(nog,1200));
+const onField=()=>{try{return amRB()&&typeof g!=='undefined'&&g&&g.mpF&&!g.mpEnd&&cv.style.display==='block'}catch(e){return false}};
+const lostEl=()=>document.getElementById('mplost');
+const lostHide=()=>{const e=lostEl();if(e)e.remove()};
+window.mpLeaveField=function(msg){try{lostHide();clearTimeout(L.t);g.mpEnd=1;g.ph='ovr';LRNEXT=1;try{cv.style.display=hud.style.display='none';ovHide()}catch(e){}g=null;if(msg)HM=msg;try{save()}catch(e){}hub();if(msg)window.mpBanner(msg)}catch(e){console.warn('mp leave field',e)}};
+window.mpBanner=function(msg){try{window.__mpLeftMsg=msg;let d=document.getElementById('mpleft');if(d)d.remove();d=document.createElement('div');d.id='mpleft';d.style.cssText='position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:99999;background:rgba(10,14,24,.95);color:#fff;border:1px solid #f5a623;border-radius:12px;padding:12px 14px;font:14px/1.35 system-ui,sans-serif';d.textContent=msg;d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>{try{d.remove()}catch(e){}},9000)}catch(e){}};
+const L={t:0};
+const lostShow=()=>{if(!onField()||MPN.st==='on'||lostEl())return;const nm=String(ptName()).split(' ')[0];const d=document.createElement('div');d.id='mplost';
+ d.style.cssText='position:fixed;left:12px;right:12px;bottom:18%;z-index:99999;background:rgba(10,14,24,.94);color:#fff;border:1px solid #f5a623;border-radius:14px;padding:14px;font:15px/1.35 system-ui,sans-serif;text-align:center';
+ d.innerHTML='<div style="font-weight:700;margin-bottom:6px">📶 '+nm+'\'s phone dropped</div><div style="opacity:.85;margin-bottom:10px">The game is running on '+nm+'\'s phone. You\'ll be pulled straight back in when they reconnect. If you leave, the game still finishes on their phone and your stats arrive when you\'re both online.</div><button id="mplostw" style="margin:4px;padding:10px 16px;border-radius:10px;border:0;background:#2b3448;color:#fff;font-weight:700">Keep waiting</button><button id="mplostl" style="margin:4px;padding:10px 16px;border-radius:10px;border:0;background:#f5a623;color:#111;font-weight:700">Back to the hub</button>';
+ document.body.appendChild(d);d.querySelector('#mplostw').onclick=()=>{lostHide();clearTimeout(L.t);L.t=setTimeout(lostShow,20000)};d.querySelector('#mplostl').onclick=()=>mpLeaveField('📶 You left the game while '+nm+'\'s phone was offline. It finishes on their phone; your stats arrive when you\'re both online.')};
+mpOn('status',()=>{try{if(!onField()){lostHide();return}if(MPN.st!=='on'){if(!L.t&&!lostEl())L.t=setTimeout(()=>{L.t=0;lostShow()},20000)}else{clearTimeout(L.t);L.t=0;lostHide()}}catch(e){}});
+mpOn('d.nog',()=>{try{if(!onField())return;mpLeaveField('📶 '+String(ptName()).split(' ')[0]+'\'s app closed during your game, so that game didn\'t finish. Nothing from it counts. You\'ll play the next one together.')}catch(e){}});
+window.__mpLostShow=lostShow;
+
+// ---------------- A FINISHED DUO GAME NEVER COMES BACK AS "GAME RESUMED" (2026-12-06) ----------------
+// The mid-game snapshot (for "Resume game" after the app closes) must never be taken of a Duo game that is already over, and the RB's
+// phone never keeps one at all (the game lives on the QB's phone; his phone is pulled back in by the QB's phone instead).
+try{const _gs=gsnap;gsnap=function(){try{if(typeof g!=='undefined'&&g&&(g.mpEnd||g.mpF))return}catch(e){}return _gs.apply(this,arguments)};window.gsnap=gsnap}catch(e){}
+try{const _f2=fin;fin=function(){const duoQB=(()=>{try{return AUTH()&&g&&g.mpA}catch(e){return false}})();const r=_f2.apply(this,arguments);if(duoQB){try{S.gsave=null;save()}catch(e){}}return r};window.fin=fin}catch(e){}
+try{const _eg=endGame;endGame=function(){const r=_eg.apply(this,arguments);try{if(typeof g!=='undefined'&&g&&(g.mpA||g.mpF)&&S){S.gsave=null;save()}}catch(e){}return r};window.endGame=endGame}catch(e){}
 })();
