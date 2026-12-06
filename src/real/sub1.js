@@ -1,5 +1,5 @@
 // SUB-OUT RULES, EXACT (Tyler 2026-12-05): "up by 35 with 5:00 in the 3rd or after. Up by 31 with 10:00 in the 4th. Up by 28 with
-// 5:00 left. Up by 20 with 4:00 left, and 17 with 2:30 left" (+ the existing: down 35 in the second half, the coach pulls you).
+// 5:00 left [changed same day: 5:25]. Up by 20 with 4:00 left, and 17 with 2:30 left" (+ the existing: down 35 in the second half, the coach pulls you).
 // Each rule at its exact moment, one second before it, and one point short. Plus the running back hears it as a running back.
 const H=require('./h.js');(async()=>{const {b,pg,errs}=await H.open({file:process.env.F,w:390,h:844});const F=[];const ok=(c,m)=>{if(!c)F.push(m)};
 const run=(pos,cases)=>pg.evaluate((pos,cases)=>{localStorage.clear();window.alert=()=>{};window.confirm=()=>true;SLOT=3;S=null;newC();if(pos==='RB')posPick('RB');csGo();try{if(LR)lrExit()}catch(e){}save=()=>{};
@@ -7,7 +7,7 @@ const run=(pos,cases)=>pg.evaluate((pos,cases)=>{localStorage.clear();window.ale
 const C=[ // [lead, game clock elapsed of 3600, expected]
  [35,2400,1],[35,2399,0],[34,2400,0],            // 35 from 5:00 left in the 3rd
  [31,3000,1],[31,2999,0],[30,3000,0],            // 31 with 10:00 left
- [28,3300,1],[28,3299,0],[27,3300,0],            // 28 with 5:00 left
+ [28,3275,1],[28,3274,0],[27,3275,0],            // 28 with 5:25 left
  [20,3360,1],[20,3359,0],[19,3360,0],            // 20 with 4:00 left
  [17,3450,1],[17,3449,0],[16,3450,0],            // 17 with 2:30 left
  [-35,1800,1],[-35,1799,0],[-34,3000,0],         // down 35 in the second half

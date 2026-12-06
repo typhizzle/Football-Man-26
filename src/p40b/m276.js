@@ -61,7 +61,7 @@ window.rbCU=function(P){const rb=P.rb;if(P.car===rb&&rb.me)return rb;if(rb.me&&!
 window.RBIN={spr:0,cfp:0};
 window.rbMove=function(c,dt){const P=g.pl,Q=S.q,t=P.t;
  if(c.dv){c.dv-=dt;c.y+=4.5*dt;c.vx*=.9;if(c.dv<=0){c.dv=0;c.kn=1;return endPlay(Math.min(100,c.y+.6),c.y+.6>=100?'TOUCHDOWN! (dive)':'DIVE',{}),true}return false}
- const l=Math.hypot(inp.x,inp.y),spr=RBIN.spr?1:.9,ts=c.sp*spr*(c.stum>0?.55:1)*(c.mv>0&&c.mt==='truck'?1.12:1)*(c.huT>t?.85:1);
+ const l=Math.hypot(inp.x,inp.y),spr=RBIN.spr?1:.82,ts=c.sp*spr*(c.stum>0?.55:1)*(c.mv>0&&c.mt==='truck'?1.12:1)*(c.huT>t?.85:1);
  let dvx=l>.05?inp.x/l*ts*Math.min(1,l):0,dvy=l>.05?inp.y/l*ts*Math.min(1,l):0;
  // a pass is coming to you: you track the ball (a light stick still catches it; you can still run away from it on purpose)
  const A=P.air;if(A&&A.tgt===c){const ax=A.lx-c.x,ay=A.ly-c.y,ad=Math.hypot(ax,ay);if(ad>.2){const tt=Math.max(.15,(A.T-A.t)),need=Math.min(ts*1.05,ad/tt*1.05),bx=ax/ad*need,by=ay/ad*need,f=(l<.55||tt<.7)?1:.75;dvx=dvx*(1-f)+bx*f;dvy=dvy*(1-f)+by*f}else{dvx*=.3;dvy*=.3}}

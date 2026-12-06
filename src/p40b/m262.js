@@ -41,5 +41,8 @@ window.csOpts=function(){const m=document.getElementById('csmore');if(!m)return;
  const grp={};cols.forEach(c=>(grp[c.conf]=grp[c.conf]||[]).push(c.n));
  m.innerHTML=`<label>College<select id=cscol onchange="CSOPT.col=this.value"><option value=rand>Random</option>${Object.keys(grp).map(k=>`<optgroup label="${k}">${grp[k].sort().map(n=>`<option value="${String(n).replace(/"/g,'&quot;')}" ${CSOPT.col==n?'selected':''}>${n}</option>`).join('')}</optgroup>`).join('')}</select></label>${CSOPT.lv=='pro'?`<label>Years in college<select id=csyrs onchange="CSOPT.yrs=this.value"><option value=rand>Random (3 or 4)</option><option value=3 ${CSOPT.yrs=='3'?'selected':''}>3 (declared early)</option><option value=4 ${CSOPT.yrs=='4'?'selected':''}>4</option></select></label>`:''}`};
 // the create screen has no world yet: list the colleges from a preview of the league (the same schools a new career gets)
-function csPreview(){if(window.CSCOLS)return window.CSCOLS;const L=[];try{const keep=typeof S!='undefined'?S:null;const lg=mkLg(Date.now()%1e9);(lg.col||[]).forEach(c=>(c.t||[]).forEach(t=>L.push({n:t.n,conf:c.n})));try{S=keep}catch(e){}}catch(e){console.warn('csPreview',e)}return window.CSCOLS=L}
+// only the schools every new league has (a few smaller schools get made-up names per career; listing those let you pick a school that
+// then didn't exist, and you were silently sent somewhere random). Fixed 2026-12-05.
+function csPreview(){if(window.CSCOLS)return window.CSCOLS;let L=[];try{const keep=typeof S!='undefined'?S:null;const one=sd=>{const o=[];(mkLg(sd).col||[]).forEach(c=>(c.t||[]).forEach(t=>o.push({n:t.n,conf:c.n})));return o};
+ L=one(101);for(const sd of [2027,30331,404141,5051,616161,70707,818181]){const nx=new Set(one(sd).map(x=>x.n));L=L.filter(x=>nx.has(x.n))}try{S=keep}catch(e){}}catch(e){console.warn('csPreview',e)}return window.CSCOLS=L}
 window.csPreview=csPreview;

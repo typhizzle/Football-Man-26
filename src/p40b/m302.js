@@ -26,17 +26,31 @@ window.mpDuo=isDuo;window.mpAmQB=amQB;window.mpAmRB=amRB;
 const live=()=>MPN&&MPN.st==='on'&&MPN.sid===(S&&S.mp&&S.mp.sid);
 const clone=o=>o==null?o:JSON.parse(JSON.stringify(o));
 const ovrOf=q=>{try{return qo(q)}catch(e){return 60}};
-const myInfo=()=>({name:S.name,num:S.num,pos:S.mp.pos,ovr:ovrOf(S.q),q:clone(S.q),ap:clone(S.ap)});
+const myInfo=()=>({name:S.name,num:S.num,pos:S.mp.pos,ovr:ovrOf(S.q),q:clone(S.q),ap:clone(S.ap),stage:S.stage||'hs',team:(S.T&&S.T[0]&&S.T[0].n)||''});
+// ONE PLAYER, ONE PLACE (Player Lives Matter): a human who took over an existing college/pro player is on his duo team only. Anywhere else the
+// world still lists him (his old team in the other device's league), his spot goes to a stand-in back, exactly like a single-player takeover.
+const newNm=used=>{let n,k=0;do n=uNm(Math.random);while(used.has(n)&&k++<80);used.add(n);return n};
+function onlyOnce(name,keepL,keepI){if(!name||!S.ro)return 0;let n=0;const seen=new Set();const used=new Set();for(const k in S.ro){const L=S.ro[k];if(Array.isArray(L))L.forEach(x=>{if(x&&x.n)used.add(x.n)})}
+ for(const k in S.ro){const L=S.ro[k];if(!Array.isArray(L)||seen.has(L))continue;seen.add(L);
+  for(let i=L.length-1;i>=0;i--){const x=L[i];if(!x||x.n!==name||(L===keepL&&i===keepI))continue;n++;
+   if(k==='fa'){L.splice(i,1);continue}
+   L[i]={n:newNm(used),pos:x.pos||'RB',num:x.num,ovr:Math.max(45,Math.min(72,(x.ovr||65)-12)),cls:x.cls||1,age:x.age||22,pot:Math.max(50,Math.min(80,(x.ovr||65)-4)),qp:1,ny:0,h:[],cs:{},tm:[],aw:{}}}}
+ return n}
+window.mpOnlyOnce=onlyOnce;
+// both careers must be at the same point (high school, college or pros; draft day is not a team yet) before they share one team
+const linkable=pt=>{const a=S.stage||'hs',b=(pt&&pt.stage)||'hs';return a===b&&a!=='draft'};
+window.mpLinkable=linkable;
 // ---------------- one team: link the two careers ----------------
 // the QB device puts the RB player in the RB spot (index 1); the back who had it goes to the end of the roster (the bench)
 function qbSideRoster(pt){const L=S.ro&&S.ro['h.0'];if(!Array.isArray(L)||!pt)return;const at=L.findIndex(x=>x&&x.mpH==='RB');const me={n:pt.name,pos:'RB',num:pt.num,ovr:pt.ovr,mpH:'RB',cls:(L[1]&&L[1].cls)||0};
- if(at>=0){L[at]={...L[at],...me};return}const old=L[1];L[1]=me;if(old&&old.n&&old.n!==pt.name&&!L.slice(2).some(x=>x&&x.n===old.n))L.push(old)}
+ if(at>=0){L[at]={...L[at],...me};onlyOnce(pt.name,L,at);return}const old=L[1];L[1]=me;if(old&&old.n&&old.n!==pt.name&&!L.slice(2).some(x=>x&&x.n===old.n))L.push(old);onlyOnce(pt.name,L,1)}
 // the RB device's view of the same roster: you in slot 0 (that is how every RB career is laid out), the QB player as your team's QB
 function rbSideRoster(W,pt){const L=clone(W.ro&&W.ro['h.0'])||[];const qb=L[0]||{},rbI=L.findIndex(x=>x&&x.mpH==='RB');const rb=rbI>=0?L[rbI]:null;
  const me={n:S.name,pos:'RB',num:S.num,ovr:ovrOf(S.q),qp:1,mpH:'RB'};const q={...qb,n:pt.name,pos:'QB',num:pt.num,ovr:pt.ovr,mpH:'QB'};delete q.qp;
  L[0]=me;if(rbI>=0)L[rbI]=q;else L[1]=q;return L}
 window.mpWorldOf=()=>{const W={};WK.forEach(k=>{if(S[k]!==undefined)W[k]=clone(S[k])});return W};
-function applyWorld(W,pt,wv){WK.forEach(k=>{if(W[k]!==undefined)S[k]=clone(W[k]);else delete S[k]});S.ro=S.ro||{};S.ro['h.0']=rbSideRoster(W,pt);
+function applyWorld(W,pt,wv){const was=(S.T&&S.T[0]&&S.T[0].n)||'';WK.forEach(k=>{if(W[k]!==undefined)S[k]=clone(W[k]);else delete S[k]});S.ro=S.ro||{};S.ro['h.0']=rbSideRoster(W,pt);onlyOnce(S.name,S.ro['h.0'],0);
+ try{const now=S.T[0].n;if(S.ct&&S.stage==='pro')S.ct.team=now;if(was&&was!==now&&!S.mp.moved){S.mp.moved=1;HM='🤝 You joined the '+now+' to play with '+pt.name+' (your QB). It\'s one team now: same schedule, same locker room.'}}catch(e){}
  try{const t=S.T[0];if(S.jy&&t){S.jy.c1=t.c1;S.jy.c2=t.c2;if(t.pc)S.jy.pc=t.pc;if(t.d!=null)S.jy.d=t.d}}catch(e){}
  S.bu={n:pt.name,ovr:pt.ovr,num:pt.num};S.mp.wv=wv;S.mp.pt=pt;S.mp.linked=1;try{save()}catch(e){}}
 // messages
@@ -45,14 +59,30 @@ mpOn('open',()=>{if(!isDuo())return;send({t:'d.info',info:myInfo(),wv:S.mp.wv||0
 mpOn('hi',()=>{setTimeout(()=>{if(isDuo()&&live())send({t:'d.info',info:myInfo(),wv:S.mp.wv||0})},200)});
 mpOn('go',()=>{setTimeout(()=>{if(isDuo()&&live())send({t:'d.info',info:myInfo(),wv:S.mp.wv||0})},300)});
 mpOn('d.info',m=>{if(!isDuo()||!m.info)return;const pt=m.info;
- if(amQB()){S.mp.pt=pt;qbSideRoster(pt);S.mp.wv=S.mp.wv||1;S.mp.linked=1;try{save()}catch(e){}if((m.wv||0)<S.mp.wv||!m.wv)send({t:'d.world',W:mpWorldOf(),wv:S.mp.wv,qb:myInfo()});else send({t:'d.info',info:myInfo(),wv:S.mp.wv})}
- else if(amRB()){S.mp.pt=pt;try{save()}catch(e){}}});
-mpOn('d.world',m=>{if(!amRB()||!m.W||!m.qb)return;if((m.wv||0)<(S.mp.wv||0))return;applyWorld(m.W,m.qb,m.wv);send({t:'d.ack',wv:m.wv});try{mpToast('🤝 Team synced with '+m.qb.name)}catch(e){}});
+ if(amQB()){S.mp.pt=pt;if(!linkable(pt)){try{save()}catch(e){}send({t:'d.info',info:myInfo(),wv:S.mp.wv||0});return}qbSideRoster(pt);S.mp.wv=S.mp.wv||1;S.mp.linked=1;try{save()}catch(e){}if((m.wv||0)<S.mp.wv||!m.wv)send({t:'d.world',W:mpWorldOf(),wv:S.mp.wv,qb:myInfo()});else send({t:'d.info',info:myInfo(),wv:S.mp.wv})}
+ else if(amRB()){S.mp.pt=pt;try{save()}catch(e){}if(linkable(pt)&&(!S.mp.linked||(m.wv||0)>(S.mp.wv||0)))send({t:'d.info',info:myInfo(),wv:S.mp.linked?(S.mp.wv||0):0})}});
+mpOn('d.world',m=>{if(!amRB()||!m.W||!m.qb)return;S.mp.pt=m.qb;if(!linkable(m.qb))return;if((m.wv||0)<(S.mp.wv||0))return;applyWorld(m.W,m.qb,m.wv);send({t:'d.ack',wv:m.wv});try{mpToast('🤝 Team synced with '+m.qb.name)}catch(e){}});
+// why the two careers aren't one team yet (draft day comes first; then the RB joins the QB's team)
+const notYet=()=>{const pt=S.mp.pt||{},me=S.stage||'hs',him=pt.stage||'hs',n=ptName();
+ if(him==='draft'&&amRB())return n+' (your QB) has draft day first. Whichever team drafts him drafts you too, so you two are teammates. Open Football Man on both devices; you\'ll join his team as soon as his draft is done.';
+ if(me==='draft')return amRB()?'Draft day: do your draft first. '+(pt.team?'The '+pt.team+' ('+n+'\'s team) will draft you.':''):'Draft day: do your draft first. '+n+' joins the team that drafts you.';
+ if(him==='draft')return n+' (your RB) is on draft day. The '+((S.T&&S.T[0]&&S.T[0].n)||'team')+' draft him as soon as he does it, then you play together.';
+ return 'You two are at different points of your careers ('+me+' / '+him+'). Duo games start once you are both at the same level.'};
+// the RB's draft day: wait for the QB's draft; then the QB's team picks you with their first pick (nobody else can take you)
+const qbTeamIdx=()=>{const pt=S.mp&&S.mp.pt;if(!pt||pt.stage!=='pro'||!pt.team)return -1;return (S.pro||[]).findIndex(t=>t&&(t.n===pt.team||(()=>{try{return tn(t)===pt.team}catch(e){return false}})()))};
+window.mpQbTeamIdx=qbTeamIdx;
+try{const _dh=dhub;dhub=function(){if(amRB()&&qbTeamIdx()<0){try{ovHide()}catch(e){}ui.style.display='block';ui.innerHTML=`<div class=mpv><h2>🏈 Draft day</h2><div class=card>${notYet()}</div><div class=card id=mpst2>${MPN.st==='on'?'🟢 Connected':'🔴 Not connected · '+(MPN.why||'reconnecting…')}</div><button onclick="hub()">Check again</button><button class=g onclick="menu()">Main menu</button></div>`;return}return _dh.apply(this,arguments)};window.dhub=dhub}catch(e){}
+try{const _ds=dSel;dSel=function(){const tq=amRB()?qbTeamIdx():-1,D=S.dr;if(tq<0||!D||D.mine)return _ds.apply(this,arguments);const mi=D.P.findIndex(p=>p&&p.me);if(mi<0)return _ds.apply(this,arguments);
+ const ti=D.swap&&D.swap[D.pk]!=null?D.swap[D.pk]:D.ord[D.pk%32];if(ti===tq)return {ti,i:mi};const P=D.P[mi],m0=P.me,t0=P.tk;P.me=0;P.tk=1;try{return _ds.apply(this,arguments)}finally{P.me=m0;P.tk=t0}};window.dSel=dSel}catch(e){}
+// tell the other device every time your career moves on (draft done, new stage), so the link can happen
+try{const _hb=hub;hub=function(){const r=_hb.apply(this,arguments);try{if(isDuo()&&live()){const k=(S.stage||'hs')+'|'+((S.T&&S.T[0]&&S.T[0].n)||'');if(S.mp.sentK!==k){S.mp.sentK=k;send({t:'d.info',info:myInfo(),wv:S.mp.linked?(S.mp.wv||0):0})}}}catch(e){}return r};window.hub=hub}catch(e){}
+mpOn('status',()=>{try{if(MPN.st!=='on'&&S&&S.mp)S.mp.sentK=''}catch(e){}});
 window.mpToast=t=>{try{crToast(t)}catch(e){}};
 // ---------------- playing a week: together, or not at all ----------------
 const ptName=()=>(S.mp&&S.mp.pt&&S.mp.pt.name)||'your teammate';
 const waitScr=(h,b)=>{try{ovHide()}catch(e){}ui.style.display='block';ui.innerHTML=`<div class=mpv><h2>${h}</h2><div class=card>${b}</div><div class=card id=mpst2>${MPN.st==='on'?'🟢 Connected':'🔴 Not connected · '+(MPN.why||'reconnecting…')}</div><button class=g onclick="hub()">Back</button></div>`};
 try{const _p=play;play=function(){if(!isDuo())return _p.apply(this,arguments);
+ if(isDuo()&&S.mp.pt&&!linkable(S.mp.pt))return waitScr('🤝 Not on one team yet',notYet());
  if(amRB()&&!S.mp.linked)return waitScr('🤝 Joining your team','Waiting for '+ptName()+'\'s device to send the team, schedule and league. Both of you need Football Man open.');
  if(amRB()){window.__mpRBwait=1;return waitScr('🏈 Game day','The '+(S.T&&S.T[0]?S.T[0].n:'team')+' play together: '+ptName()+' (your QB) starts the game from their device. Stay on this screen; you\'ll be pulled onto the field the moment they do.')}
  if(!live()||!S.mp.pt)return waitScr('🏈 Waiting for your running back',ptName()+' isn\'t connected. Duo games are played together, so this game waits for them (nobody plays their running back for them). Ask them to open Football Man → 👥 Multiplayer → Continue.');

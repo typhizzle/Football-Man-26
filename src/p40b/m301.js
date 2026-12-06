@@ -68,7 +68,7 @@ window.mpOpen=function(sid,role){if(N.peer&&N.sid===sid&&N.role===role&&!N.peer.
   console.warn('mp peer',t,e)})};
 // ---------------- the lobby (authoritative on the host) ----------------
 let L=null;window.mpL=()=>L;
-const canStart=l=>{if(!l)return 'no lobby';if(!l.guest)return 'Waiting for your invited player to join.';if(!MODES[l.mode].pos&&l.host.pos&&l.guest.pos&&l.host.pos===l.guest.pos)return 'One of you is the QB and the other the RB: pick different positions.';if(!l.host.pl)return 'Create your player first.';if(!l.guest.pl)return (l.guest.name||'Your friend')+' is still creating their player.';
+const canStart=l=>{if(!l)return 'no lobby';if(!l.guest)return 'Waiting for your invited player to join.';if(!MODES[l.mode].pos&&l.host.pos&&l.guest.pos&&l.host.pos===l.guest.pos)return 'One of you is the QB and the other the RB: pick different positions.';if(!l.host.pl)return 'Create your player first.';if(!l.guest.pl)return (l.guest.name||'Your friend')+' is still creating their player.';if(l.mode==='duo'){const A=l.host.pl,B=l.guest.pl;if(A.lv&&B.lv&&A.lv!==B.lv)return 'A Duo plays on one team: both players must start at the same level ('+LVN(A.lv)+' vs. '+LVN(B.lv)+'). Re-create one player.';}
  const M=MODES[l.mode];if(M.pos){if(l.host.pl.pos!==M.pos||l.guest.pl.pos!==M.pos)return 'In '+M.n+' both players must be '+M.pos+'s.'}else{if(!l.host.pos||!l.guest.pos)return 'Both players pick a position.';if(l.host.pos===l.guest.pos)return 'One of you is the QB and the other the RB: pick different positions.';if(l.host.pl.pos!==l.host.pos||l.guest.pl.pos!==l.guest.pos)return 'Your players must match the positions you picked.'}
  if(l.guest.on===0)return (l.guest.name||'Your friend')+' is offline.';if(!l.host.ready||!l.guest.ready)return 'Both players tap Ready.';if(l.st!=='lobby')return 'Already started.';return true};
 window.mpCanStart=canStart;
@@ -84,7 +84,7 @@ mpOn('close',()=>{if(N.role!=='host'||!L||!L.guest)return;L.guest.on=0;if(L.st==
 mpOn('g',m=>{if(N.role!=='host'||!L||!L.guest)return;const G=L.guest,k=m.k,v=m.v;
  if(k==='accept'){G.inv='accepted'}else if(k==='decline'){G.inv='declined';L.lastDecl=G.name;L.guest=null;pub();try{N.conn&&N.conn.close()}catch(e){}return}
  else if(k==='pos'&&!MODES[L.mode].pos&&(v==='QB'||v==='RB')&&L.st==='lobby'){if(G.pl&&G.pl.pos!==v){pub();return}G.pos=v;G.ready=0;L.host.ready=0}
- else if(k==='pl'&&v&&typeof v==='object'&&L.st==='lobby'){G.pl={name:String(v.name||'').slice(0,40),pos:v.pos==='RB'?'RB':'QB',ovr:+v.ovr||0,home:String(v.home||'').slice(0,40),num:+v.num||0,team:String(v.team||'').slice(0,50),arch:String(v.arch||'').slice(0,30)};if(!MODES[L.mode].pos)G.pos=G.pl.pos;G.ready=0}
+ else if(k==='pl'&&v&&typeof v==='object'&&L.st==='lobby'){G.pl={name:String(v.name||'').slice(0,40),pos:v.pos==='RB'?'RB':'QB',ovr:+v.ovr||0,home:String(v.home||'').slice(0,40),num:+v.num||0,team:String(v.team||'').slice(0,50),arch:String(v.arch||'').slice(0,30),lv:['hs','col','pro'].includes(v.lv)?v.lv:'',stage:['hs','col','pro','draft'].includes(v.stage)?v.stage:''};if(!MODES[L.mode].pos)G.pos=G.pl.pos;G.ready=0}
  else if(k==='ready'&&L.st==='lobby'){G.ready=v?1:0}
  else if(k==='leave'){if(L.st==='lobby'){L.guest=null}else L.guest.on=0;pub();try{N.conn&&N.conn.close()}catch(e){}return}
  pub()});
@@ -109,7 +109,7 @@ window.mpHostMode=function(mode,slot){const me=mpMe(),sid=rnd(6);L={v:MPV,sid,mo
  regPut(sid,{L,mode,role:'host',slot});mpOpen(sid,'host');mpLobby()};
 const inviteURL=sid=>{try{const u=new URL(location.href);if(!/^https?:$/.test(u.protocol)||/claude|usercontent|anthropic/i.test(u.hostname))return '';u.search='';u.hash='';u.searchParams.set('join',sid);return u.toString()}catch(e){return ''}};
 window.mpInviteURL=inviteURL;
-const plTxt=p=>p?`${E(p.name)} · ${p.pos} ${p.ovr} OVR<br><small>${E(p.team||'')}${p.home?' · from '+E(p.home):''}</small>`:'<small>No player yet</small>';
+const plTxt=p=>p?`${E(p.name)} · ${p.pos} ${p.ovr} OVR<br><small>${p.lv?E(window.LVN(p.lv))+' · ':''}${p.stage==='draft'?'Draft day (from '+E(p.team||'')+')':E(p.team||'')}${p.home?' · from '+E(p.home):''}</small>`:'<small>No player yet</small>';
 window.mpLobby=function(){if(!L)return mpHome();const me=mpMe(),host=N.role==='host',M=MODES[L.mode],mine=host?L.host:L.guest,oth=host?L.guest:L.host;if(!mine&&!host)return mpHome();
  const cs=canStart(L),url=inviteURL(L.sid);
  const posPick=who=>{const P=who==='me'?mine:oth;if(M.pos)return `<b>${M.pos}</b>`;if(who!=='me')return P&&P.pos?`<b>${P.pos}</b>`:'<small>choosing…</small>';
@@ -127,7 +127,10 @@ window.mpLobby=function(){if(!L)return mpHome();const me=mpMe(),host=N.role==='h
  <button type=button class=g onclick="mpLeave()">${L.st==='lobby'?(host?'Close lobby':'Leave lobby'):'Back'}</button>`);
  window.__mpScr='lobby'};
 const rerender=()=>{if(window.__mpScr==='lobby'&&ui.querySelector('.mpv'))mpLobby()};
-mpOn('lobby',rerender);mpOn('status',()=>{const e=$('#mpst');if(e)e.innerHTML=stTxt()});
+mpOn('lobby',rerender);
+// the guest's player can be missing from the lobby if its message was lost on a reconnect: send it again (at most every 2 s)
+let plT=0;mpOn('lobby',()=>{try{if(N.role!=='guest'||!L||L.st!=='lobby'||!L.guest||L.guest.pl)return;if(!(S&&S.mp&&S.mp.sid===L.sid&&S.name))return;const t=Date.now();if(t-plT<2000)return;plT=t;ask('pl',plSum())}catch(e){}});
+mpOn('open',()=>{plT=0;setTimeout(()=>{try{if(N.role==='guest'&&L&&L.st==='lobby'&&L.guest&&!L.guest.pl&&S&&S.mp&&S.mp.sid===L.sid&&S.name)ask('pl',plSum())}catch(e){}},400)});mpOn('status',()=>{const e=$('#mpst');if(e)e.innerHTML=stTxt()});
 window.mpCopy=function(){const u=inviteURL(L.sid)||L.sid;const done=()=>{const b=$('#mpcopy');if(b)b.textContent='✅ Copied'};try{navigator.clipboard.writeText(u).then(done,()=>{const i=$('#mpurl');if(i){i.select();document.execCommand('copy');done()}})}catch(e){}};
 window.mpShare=function(){const u=inviteURL(L.sid);try{navigator.share({title:'Football Man',text:'Join my Football Man multiplayer career! Code: '+L.sid,...(u?{url:u}:{})})}catch(e){}};
 // your own choices: the host applies them directly, the guest asks the host
@@ -141,17 +144,33 @@ window.mpStart=function(){if(N.role!=='host'||canStart(L)!==true)return;L.st='st
 mpOn('go',m=>{if(N.role!=='guest'||!L||m.sid!==L.sid)return;L.st='started';regPut(L.sid,{L});emit('go',{});mpContinue()});
 // ---------------- creating your player (the normal creator, position locked, into an empty slot) ----------------
 window.mpCreate=function(){const host=N.role==='host',mine=host?L.host:L.guest,pos=MODES[L.mode].pos||mine.pos;if(!pos)return;
- let slot=(reg()[L.sid]||{}).slot;if(slot){let d=null;try{d=load(slot)}catch(e){}if(d&&!(d.mp&&d.mp.sid===L.sid))slot=0}if(!slot)slot=freeSlot();
+ let slot=(reg()[L.sid]||{}).slot;if(slot){let d=null;try{d=load(slot)}catch(e){}if(d&&!(d.mp&&d.mp.sid===L.sid)&&!(reg()[L.sid]||{}).pend)slot=0}if(!slot)slot=freeSlot();
  if(!slot)return scr(`<h2>No empty save slot</h2><div class=card>A multiplayer career needs its own save slot and all ${NSLOT} have careers in them. Your single-player saves are never touched: delete one you don't need first.</div><button onclick="mpLobby()">Back to the lobby</button>`);
  regPut(L.sid,{slot});SLOT=slot;window.MPCR={sid:L.sid,pos,mode:L.mode,role:N.role};window.__mpRawNew=1;try{newC()}finally{window.__mpRawNew=0}
  try{posPick(pos)}catch(e){}
- try{const host_=ui.firstElementChild||ui;host_.querySelectorAll('button').forEach(b=>{const oc=b.getAttribute('onclick')||'';if(/tkStart|tcStart/.test(oc))b.style.display='none';if(/posPick\('(QB|RB)'\)/.test(oc)&&!oc.includes("'"+pos+"'"))b.style.display='none';if(oc==='menu()'){b.setAttribute('onclick','MPCR=null;mpLobby()');b.textContent='Back to the lobby'}});
-  const h=host_.querySelector('h2');if(h)h.innerHTML='👥 Create your '+(pos==='RB'?'running back':'quarterback')+' <small>('+MODES[L.mode].n+')</small>'}catch(e){}};
-const plSum=()=>({name:S.name,pos:(S.q&&S.q.rb)?'RB':'QB',ovr:(()=>{try{return qo(S.q)}catch(e){return 0}})(),home:S.home||'',num:S.num||0,team:(S.T&&S.T[0]&&S.T[0].n)||'',arch:(S.arch&&S.arch.n)||S.arch||''});
+ try{const host_=ui.firstElementChild||ui;host_.querySelectorAll('button').forEach(b=>{const oc=b.getAttribute('onclick')||'';if(/posPick\('(QB|RB)'\)/.test(oc)&&!oc.includes("'"+pos+"'"))b.style.display='none';if(oc==='menu()'){b.setAttribute('onclick','MPCR=null;mpLobby()');b.textContent='Back to the lobby'}});
+  const h=host_.querySelector('h2');if(h)h.innerHTML='👥 Create your '+(pos==='RB'?'running back':'quarterback')+' <small>('+MODES[L.mode].n+')</small>'}catch(e){}
+ // Duo: one team. Once your teammate has a player, you start where he is: same level; in college the same school; in the pros his team drafts you
+ try{const oth=host?L.guest:L.host,op=oth&&oth.pl;if(L.mode==='duo'&&op&&op.lv){const lv=op.lv,sel=document.getElementById('cslv');
+  if(sel){sel.value=lv;CSOPT.lv=lv;sel.disabled=true;if(lv==='col'&&op.stage==='col'&&op.team)CSOPT.col=op.team;try{csOpts()}catch(e){}const cc=document.getElementById('cscol');if(cc&&lv==='col'&&op.stage==='col'){cc.value=op.team;cc.disabled=true}}
+  (ui.firstElementChild||ui).querySelectorAll('button').forEach(b=>{const oc=b.getAttribute('onclick')||'';if(/tkStart/.test(oc)&&lv!=='pro')b.style.display='none';if(/tcStart/.test(oc)&&lv!=='col')b.style.display='none'});
+  const c=document.createElement('div');c.className='card';c.id='mpduolv';
+  c.innerHTML='🤝 <b>Duo: one team.</b> '+E(op.name)+' starts in <b>'+LVN(lv)+'</b>'+(op.team?(op.stage==='draft'?' (draft day)':' with the <b>'+E(op.team)+'</b>'):'')+', so you do too. '+(pos==='RB'?(lv==='col'?'You enroll at his school (an existing college back you take over transfers there).':lv==='pro'?'Whichever team has '+E(op.name)+' drafts you (an existing pro back you take over is traded there).':'You play for his high school team.'):('The team is yours: '+E(op.name)+' (your running back) joins whatever '+(lv==='col'?'school':lv==='pro'?'team':'high school team')+' you play for.'));
+  const at=sel?sel.closest('.card'):null;if(at&&at.parentNode)at.parentNode.insertBefore(c,at);else (ui.firstElementChild||ui).insertBefore(c,(ui.firstElementChild||ui).children[1]||null)}}catch(e){console.warn('mp lv',e)}};
+window.LVN=v=>({hs:'high school',col:'college',pro:'the pros'})[v]||v;const LVN=window.LVN;
+const lvOf=st=>st==='col'?'col':(st==='pro'||st==='draft')?'pro':'hs';window.mpLvOf=lvOf;
+const plSum=()=>({lv:lvOf(S.stage),stage:S.stage||'hs',name:S.name,pos:(S.q&&S.q.rb)?'RB':'QB',ovr:(()=>{try{return qo(S.q)}catch(e){return 0}})(),home:S.home||'',num:S.num||0,team:(S.T&&S.T[0]&&S.T[0].n)||'',arch:(S.arch&&S.arch.n)||S.arch||''});
 window.mpPlSum=plSum;
 // the creator ends in hub(): for a multiplayer player, mark the save and go back to the lobby instead
 try{const _h=hub;hub=function(){const C=window.MPCR;if(C&&S&&S.T&&S.name&&!(S.mp&&S.mp.sid===C.sid)&&L&&L.sid===C.sid){window.MPCR=null;
-  S.mp={v:MPV,sid:C.sid,mode:C.mode,role:C.role,pos:(S.q&&S.q.rb)?'RB':'QB',slot:SLOT};try{save()}catch(e){}regPut(C.sid,{slot:SLOT});ask('pl',plSum());return mpLobby()}return _h.apply(this,arguments)};window.hub=hub}catch(e){}
+  S.mp={v:MPV,sid:C.sid,mode:C.mode,role:C.role,pos:(S.q&&S.q.rb)?'RB':'QB',slot:SLOT};try{save()}catch(e){}regPut(C.sid,{slot:SLOT,pend:0});ask('pl',plSum());return mpLobby()}
+  // until the career starts, the lobby is home (the college/pro/existing-player starts pass through hub() more than once)
+  try{if(S&&S.mp&&L&&S.mp.sid===L.sid&&L.st==='lobby'&&!window.MPCR){try{ask('pl',plSum())}catch(e){}return mpLobby()}}catch(e){}
+  return _h.apply(this,arguments)};window.hub=hub}catch(e){}
+// a multiplayer player being made: the half-made save belongs to this lobby (backing out reuses the slot, never fills another one),
+// and "Back" on the existing-player lists returns to the lobby
+try{const _st=start;start=function(){const r=_st.apply(this,arguments);try{const C=window.MPCR;if(C&&S)regPut(C.sid,{slot:SLOT,pend:1})}catch(e){}return r};window.start=start}catch(e){}
+try{const _mm=menuMain;window.menuMain=menuMain=function(){const C=window.MPCR;if(C&&L&&L.sid===C.sid&&window.__mpScr!=='home'){window.MPCR=null;return mpLobby()}return _mm.apply(this,arguments)}}catch(e){}
 // the main menu's quick "New career" (first empty slot) asks too
 try{const _sn=window.slotNew;if(typeof _sn==='function')window.slotNew=function(){const _n=newC;let hit=0;newC=function(){hit=1;newC=_n;return mpChoose(SLOT)};try{return _sn.apply(this,arguments)}finally{if(!hit)newC=_n}}}catch(e){}
 // ---------------- the Multiplayer home: join with a code, your multiplayer careers ----------------

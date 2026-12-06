@@ -48,7 +48,7 @@ await joinAs(B.pg,'Jordan',code);await until(B.pg,()=>/invited you/.test(documen
 await tap(A.pg,'🏈 QB','.mpchip');await w(400);await tap(B.pg,'🏈 QB','.mpchip');
 ok(await until(A.pg,()=>/different positions/.test(document.body.innerText)),'two QBs in a Duo must be blocked');await tap(B.pg,'🏃 RB','.mpchip');
 // 8. both create players through the real creator (position locked)
-const create=async(pg,nm)=>{await tap(pg,/Create your/);const lock=await pg.evaluate(()=>({h:(ui.querySelector('h2')||{}).textContent,ex:[...ui.querySelectorAll('button')].some(b=>b.offsetParent&&/existing/.test(b.textContent))}));ok(/Create your/.test(lock.h)&&!lock.ex,'creator should be the multiplayer one, no existing-player shortcuts '+JSON.stringify(lock));
+const create=async(pg,nm)=>{await tap(pg,/Create your/);const lock=await pg.evaluate(()=>{const l=mpL(),o=MPN.role==='host'?l.guest:l.host,op=o&&o.pl;return {h:(ui.querySelector('h2')||{}).textContent,ex:[...ui.querySelectorAll('button')].some(b=>b.offsetParent&&/existing/.test(b.textContent)),want:!(op&&op.lv==='hs')}});ok(/Create your/.test(lock.h)&&lock.ex===lock.want,'creator should be the multiplayer one, with the single-player existing-player choices (none once a Duo teammate is in high school) (Tyler 2026-12-05) '+JSON.stringify(lock));
  await type(pg,'#nm',nm);for(let k=0;k<6;k++){if(await pg.evaluate(()=>!!document.querySelector('.mpv')))break;await tap(pg,'Start career')}};
 await create(A.pg,'Tyler Gunn');await create(B.pg,'Jordan Dash');
 const pls=await A.pg.evaluate(()=>{const l=mpL();return [l.host.pl,l.guest&&l.guest.pl]});ok(pls[0]&&pls[0].pos==='QB'&&pls[0].name==='Tyler Gunn','host player '+JSON.stringify(pls[0]));

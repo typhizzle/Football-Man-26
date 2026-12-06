@@ -1009,7 +1009,7 @@ r("Charlotte|Queens","Charlotte|Black Cats")
 r("(S.stage=='col'||S.stage=='pro')?'<button class=g onclick=\"shopV()\">🛍️ Shop</button>':''","'<button class=g onclick=\"shopV()\">🛍️ Shop</button>'")
 r("pm.rotation.y=Math.atan2(-ux,-uz)+Math.PI;","pm.rotation.y=Math.atan2(-ux,-uz);")
 r("o.m.rotation.y=Math.atan2(ux,uz)+Math.PI;","o.m.rotation.y=Math.atan2(ux,uz);")
-r("ok=(q4&&d>=25&&rem<=300)||(q4&&d>=17&&rem<=180)||(d>=34&&g.clk>=2580)||(d>=50&&g.clk>=1800)||(d<=-35&&g.clk>=1800);","ok=(d>=35&&g.clk>=2400)||(d>=31&&rem<=600)||(d>=28&&rem<=300)||(d>=20&&rem<=240)||(d>=17&&rem<=150)||(d<=-35&&g.clk>=1800);")   # Tyler 2026-12-05: up 35 from 5:00 left in the 3rd, up 31 with 10:00 left, 28 with 5:00, 20 with 4:00, 17 with 2:30 (any time after counts too)
+r("ok=(q4&&d>=25&&rem<=300)||(q4&&d>=17&&rem<=180)||(d>=34&&g.clk>=2580)||(d>=50&&g.clk>=1800)||(d<=-35&&g.clk>=1800);","ok=(d>=35&&g.clk>=2400)||(d>=31&&rem<=600)||(d>=28&&rem<=325)||(d>=20&&rem<=240)||(d>=17&&rem<=150)||(d<=-35&&g.clk>=1800);")   # Tyler 2026-12-05: up 35 from 5:00 left in the 3rd, up 31 with 10:00 left, 28 with 5:25, 20 with 4:00, 17 with 2:30 (any time after counts too)
 r("nmLast=n=>{const p=String(n||'').split(' ').filter(Boolean);let l=p.pop()||'';if(/^(II|III|IV|Jr\\.?|Sr\\.?)$/i.test(l)&&p.length)l=p.pop();return l.toUpperCase().slice(0,12)};",
   "nmLast=n=>{const p=String(n||'').split(' ').filter(Boolean);let l=p.pop()||'';if(/^(II|III|IV|V|Jr\\.?|Sr\\.?)$/i.test(l)&&p.length)l=p.pop()+' '+l;return l.toUpperCase().slice(0,14)};")
 r("let S,g,W,H,sc,cam=0","try{Object.defineProperty(Array.prototype,'lnPop',{value:function(){const l=this.pop();if(l!=null&&/^(II|III|IV|V|Jr\\.?|Sr\\.?)$/i.test(String(l))&&this.length)return this.pop()+' '+l;return l},enumerable:false,configurable:true})}catch(e){}\nlet S,g,W,H,sc,cam=0")
@@ -1295,7 +1295,7 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m298.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m299.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m300.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
-r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m303.js')+M('m301lib.js')+M('m301.js')+M('m302.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m303.js')+M('m304.js')+M('m301lib.js')+M('m301.js')+M('m302.js')+M('m305.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 # RB mode (Tyler 2026-12-05 "a little target circle"): while a pass is in the air, the camera slides toward where it comes down, so the circle stays on screen
 r("fxs+=((P?(P.car||P.qb).x-26.5:0)-fxs)*.08;","fxs+=((P?((window.rbOn&&rbOn()&&P.air&&P.air.lx!=null)?P.air.lx:(P.car||P.qb).x)-26.5:0)-fxs)*.08;")
 r("if((CAMI==1||CAMI==2)&&!slBoxHit(x,y)){if(!lk)lk=","if((CAMI==1||CAMI==2)&&!(window.rbOn&&rbOn()&&CAMI==1)&&!slBoxHit(x,y)){if(!lk)lk=")
