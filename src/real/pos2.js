@@ -13,7 +13,10 @@ const R=await pg.evaluate(()=>{window.confirm=()=>true;window.alert=()=>{};local
  return {seq}});
 // the buttons open the right list (the list builds a moment after the tap, so wait for it like a person would)
 R.L={};for(const [k,v,fn] of [['proRB','RB','tkStart'],['colRB','RB','tcStart'],['proQB','QB','tkStart'],['colQB','QB','tcStart']]){
- await pg.evaluate((v,fn)=>{SLOT=3;S=null;menuMain();newC();document.querySelector('.posb button[data-v='+v+']').click();[...ui.querySelectorAll('button')].find(b=>new RegExp(fn+'\\(\\)').test(b.getAttribute('onclick')||'')).click()},v,fn);
+ await pg.evaluate(()=>{SLOT=3;S=null;menuMain();newC()});await new Promise(r=>setTimeout(r,600));   // a person taps once the screen is up
+ await pg.evaluate(v=>document.querySelector('.posb button[data-v='+v+']').click(),v);await new Promise(r=>setTimeout(r,400));
+ const pv=await pg.evaluate(()=>($('#pos')||{}).value);ok(pv===v,k+': tapping '+v+' did not select it (got '+pv+')');
+ await pg.evaluate(fn=>[...ui.querySelectorAll('button')].find(b=>new RegExp(fn+'\\(\\)').test(b.getAttribute('onclick')||'')).click(),fn);
  let t='';for(let i=0;i<40;i++){await new Promise(r=>setTimeout(r,250));t=await pg.evaluate(()=>ui.innerText.slice(0,400));if(!/Design your jersey/.test(t))break}R.L[k]=t}
 R.seq.forEach((x,i)=>{const want=x.pos;ok(x.proV&&x.colV,'step '+i+' ('+want+'): an existing-player button is hidden '+JSON.stringify(x));
  ok(new RegExp('existing pro '+want+'$').test(x.pro)&&new RegExp('existing college '+want+'$').test(x.col),'step '+i+': buttons name the wrong position '+JSON.stringify(x));

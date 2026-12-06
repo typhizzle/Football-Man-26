@@ -207,7 +207,7 @@ window.mpCalK=calK;
 // If the QB's phone comes back but that game is gone (the app was closed mid-game), the RB's phone is told and leaves the field: nothing
 // from that game is counted on either phone.
 const qbGame=()=>{try{return typeof g!=='undefined'&&g&&g.mpA&&!g.mpEnd&&g.ph!=='ovr'?g.mpGid:null}catch(e){return null}};
-const nog=()=>{try{if(!amQB()||!live())return;const gid=qbGame();if(gid==null)send({t:'d.nog'})}catch(e){}};
+const nog=()=>{try{if(!amQB()||!live())return;const gid=qbGame();if(gid==null)send({t:'d.nog',sv:S.gsave?1:0})}catch(e){}};
 mpOn('open',()=>setTimeout(nog,1000));mpOn('hi',()=>setTimeout(nog,1200));
 const onField=()=>{try{return amRB()&&typeof g!=='undefined'&&g&&g.mpF&&!g.mpEnd&&cv.style.display==='block'}catch(e){return false}};
 const lostEl=()=>document.getElementById('mplost');
@@ -220,7 +220,7 @@ const lostShow=()=>{if(!onField()||MPN.st==='on'||lostEl())return;const nm=Strin
  d.innerHTML='<div style="font-weight:700;margin-bottom:6px">📶 '+nm+'\'s phone dropped</div><div style="opacity:.85;margin-bottom:10px">The game is running on '+nm+'\'s phone. You\'ll be pulled straight back in when they reconnect. If you leave, the game still finishes on their phone and your stats arrive when you\'re both online.</div><button id="mplostw" style="margin:4px;padding:10px 16px;border-radius:10px;border:0;background:#2b3448;color:#fff;font-weight:700">Keep waiting</button><button id="mplostl" style="margin:4px;padding:10px 16px;border-radius:10px;border:0;background:#f5a623;color:#111;font-weight:700">Back to the hub</button>';
  document.body.appendChild(d);d.querySelector('#mplostw').onclick=()=>{lostHide();clearTimeout(L.t);L.t=setTimeout(lostShow,20000)};d.querySelector('#mplostl').onclick=()=>mpLeaveField('📶 You left the game while '+nm+'\'s phone was offline. It finishes on their phone; your stats arrive when you\'re both online.')};
 mpOn('status',()=>{try{if(!onField()){lostHide();return}if(MPN.st!=='on'){if(!L.t&&!lostEl())L.t=setTimeout(()=>{L.t=0;lostShow()},20000)}else{clearTimeout(L.t);L.t=0;lostHide()}}catch(e){}});
-mpOn('d.nog',()=>{try{if(!onField())return;mpLeaveField('📶 '+String(ptName()).split(' ')[0]+'\'s app closed during your game, so that game didn\'t finish. Nothing from it counts. You\'ll play the next one together.')}catch(e){}});
+mpOn('d.nog',m=>{try{if(!onField())return;const nm=String(ptName()).split(' ')[0];mpLeaveField(m&&m.sv?'📶 '+nm+'\'s app closed during your game. The game is saved on '+nm+'\'s phone: when they tap Resume game, you\'ll be pulled right back in where it stopped.':'📶 '+nm+'\'s app closed during your game, so that game didn\'t finish. Nothing from it counts. You\'ll play the next one together.')}catch(e){}});
 window.__mpLostShow=lostShow;
 
 // ---------------- A FINISHED DUO GAME NEVER COMES BACK AS "GAME RESUMED" (2026-12-06) ----------------

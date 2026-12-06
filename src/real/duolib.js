@@ -27,10 +27,12 @@ const link=async()=>{
  if(!await until(A.pg,()=>{const b=document.getElementById('mpstart');return b&&!b.disabled}))await bail('start never unlocked');
  await tap(A.pg,'Start career','#mpstart');
  if(!await until(B.pg,()=>S&&S.mp&&S.mp.linked,null,25000))await bail('RB device never linked');
+ // random drug tests / crime events would stop a player's Play at a screen a real player taps through; these tests are about the link, so crime is off
+ for(const pg of [A.pg,B.pg])await pg.evaluate(()=>{try{S.noCrime=1;save()}catch(e){}});
  return {code,sid:await A.pg.evaluate(()=>S.mp.sid)}};
 // both onto the field; QB device runs turbo
 const kick=async()=>{await B.pg.evaluate(()=>{try{play()}catch(e){}});await A.pg.evaluate(()=>{try{if(LR)lrExit()}catch(e){}play()});
- for(let k=0;k<20;k++){const st=await A.pg.evaluate(()=>!!(typeof g!=='undefined'&&g&&g.mpA));if(st)break;await A.pg.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.offsetParent&&/Play|Kick ?off|Start|Go/i.test(x.textContent));if(b)b.click()});await w(400)}
+ for(let k=0;k<20;k++){const st=await A.pg.evaluate(()=>!!(typeof g!=='undefined'&&g&&g.mpA&&!g.mpEnd));if(st)break;await A.pg.evaluate(()=>{const V=[...document.querySelectorAll('button')].filter(x=>{if(!x.offsetParent||x.disabled||/Sim|Skip|Back|Quit|Abandon|Delete/i.test(x.textContent))return false;const r=x.getBoundingClientRect();if(r.width<2||r.height<2)return false;const cx=Math.min(innerWidth-1,Math.max(0,r.left+r.width/2)),cy=Math.min(innerHeight-1,Math.max(0,r.top+r.height/2));const t=document.elementFromPoint(cx,cy);return t===x||x.contains(t)});const b=V.find(x=>/Play game|Kick ?off|Resume|Take the field|Start game|Let.?s go/i.test(x.textContent))||V.find(x=>/Player menu/i.test(x.textContent))||V.find(x=>/^Play|Go to|Field|Got it|OK\b|Continue|Next|Done|Close|Start/i.test(x.textContent.trim()));if(b)b.click()});await w(400)}
  const r=await until(B.pg,()=>typeof g!=='undefined'&&g&&g.mpF&&cv.style.display==='block',null,15000);
  if(!r){const sa=await A.pg.evaluate(()=>({a:typeof g!=='undefined'&&!!g&&!!g.mpA,end:typeof g!=='undefined'&&g&&g.mpEnd,gid:typeof g!=='undefined'&&g&&g.mpGid,cv:cv.style.display,st:MPN.st,wv:S.mp.wv,ack:S.mp.ackWv,pt:!!S.mp.pt,t:document.body.innerText.slice(0,160)}));
   const sb=await B.pg.evaluate(()=>({f:typeof g!=='undefined'&&!!g&&!!g.mpF,gid:typeof g!=='undefined'&&g&&g.mpGid,cv:cv.style.display,st:MPN.st,wv:S.mp.wv,linked:S.mp.linked,done:Object.keys(S.mp.done||{}),stage:S.stage,t:document.body.innerText.slice(0,160)}));

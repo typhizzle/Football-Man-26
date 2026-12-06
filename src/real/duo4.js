@@ -29,8 +29,16 @@ await A.pg.reload();await w(1500);
 ok(await until(B.pg,()=>/Lost/.test((g&&g.flash)||''),null,20000),'2: RB phone shows the QB phone dropped');
 await resume(A.pg);
 ok(await until(B.pg,()=>!(typeof g!=='undefined'&&g&&g.mpF&&cv.style.display==='block'),null,25000),'2: RB phone leaves the dead game '+JSON.stringify(await B.pg.evaluate(()=>({st:MPN.st,cv:cv.style.display,g:typeof g!=='undefined'&&!!g}))));
-ok(/didn.t finish/i.test(await B.pg.evaluate(()=>((document.getElementById('mpleft')||{}).textContent||''))),'2: and is told why (banner on screen)');
+const m2=await B.pg.evaluate(()=>((document.getElementById('mpleft')||{}).textContent||''));const sv2=await A.pg.evaluate(()=>!!S.gsave);
+ok(sv2?/saved/.test(m2)&&/Resume game/.test(m2):/didn.t finish/i.test(m2),'2: and is told the truth (saved on the QB phone: '+sv2+') '+m2);
 ok(await B.pg.evaluate(w=>S.wk===w&&S.name==='Jordan Dash',wk2),'2: nothing counted on the RB phone');
+if(sv2){// the QB taps Resume game: the RB phone is pulled straight back in, same score
+ const sc=await A.pg.evaluate(()=>S.gsave.s.join('-'));await A.pg.evaluate(()=>{LRNEXT=1;hub()});await w(600);ok(await A.pg.evaluate(()=>typeof gsOk==='function'&&gsOk()&&/Resume game/.test(gsLbl())),'2: the QB Play button offers Resume game');await A.pg.evaluate(()=>{try{if(LR)lrExit()}catch(e){}play()});
+ for(let k=0;k<20;k++){if(await A.pg.evaluate(()=>!!(typeof g!=='undefined'&&g&&g.mpA&&!g.mpEnd)))break;await A.pg.evaluate(()=>{const V=[...document.querySelectorAll('button')].filter(x=>{if(!x.offsetParent||x.disabled||/Sim|Skip|Back|Quit|Abandon|Delete/i.test(x.textContent))return false;const r=x.getBoundingClientRect();if(r.width<2||r.height<2)return false;const cx=Math.min(innerWidth-1,Math.max(0,r.left+r.width/2)),cy=Math.min(innerHeight-1,Math.max(0,r.top+r.height/2));const t=document.elementFromPoint(cx,cy);return t===x||x.contains(t)});const b=V.find(x=>/Play game|Kick ?off|Resume|Take the field|Start game|Let.?s go/i.test(x.textContent))||V.find(x=>/Player menu/i.test(x.textContent))||V.find(x=>/^Play|Go to|Field|Got it|OK\b|Continue|Next|Done|Close|Start/i.test(x.textContent.trim()));if(b)b.click()});await w(400)}
+ ok(await until(B.pg,()=>typeof g!=='undefined'&&g&&g.mpF&&!g.mpEnd&&cv.style.display==='block',null,20000),'2: Resume game pulls the RB phone back in');
+ ok(await A.pg.evaluate(s=>typeof g!=='undefined'&&g&&g.mpA&&g.s.join('-')===s,sc),'2: the resumed game is the same game (score kept) '+JSON.stringify(await A.pg.evaluate(()=>({g:typeof g!=='undefined'&&!!g,s:typeof g!=='undefined'&&g&&g.s,gs:S.gsave&&S.gsave.s,t:document.body.innerText.slice(0,200)}))));
+ const gr=await A.pg.evaluate(()=>{if(typeof g==='undefined'||!g)return -1;g.s=[14,10];const gid=g.mpGid;fin();return gid});ok(await until(B.pg,gid=>S.mp.done&&S.mp.done[gid],gr,20000),'2: the resumed game ends on both phones');
+ await T.turbo(0);await A.pg.evaluate(()=>{try{cv.style.display=hud.style.display='none';ovHide()}catch(e){}LRNEXT=1;hub()});await B.pg.evaluate(()=>{try{cv.style.display=hud.style.display='none';ovHide()}catch(e){}LRNEXT=1;g=null;hub()});await w(800)}
 // ---- 3. the QB's phone dies mid-game and stays gone ----
 await A.pg.evaluate(()=>{try{cv.style.display=hud.style.display='none';ovHide()}catch(e){}LRNEXT=1;hub()});await w(500);
 if(!await T.kick())await T.bail('game 3: RB never on the field');await T.turbo();await w(1500);
