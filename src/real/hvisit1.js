@@ -26,7 +26,7 @@ await until(A.pg,()=>{const l=mpL();return l.guest&&l.guest.pl});await tap(A.pg,
 if(!await until(A.pg,()=>{const b=document.getElementById('mpstart');return b&&!b.disabled}))await bail('start never unlocked');await tap(A.pg,'Start career','#mpstart');
 if(!await until(B.pg,()=>S&&S.mp&&S.mp.linked,null,25000))await bail('never linked');
 // different places: QB has a mansion, RB the apartment
-await A.pg.evaluate(()=>{S.hz='mansion';S.hzo=['mansion'];S.cash=5e6;save()});await B.pg.evaluate(()=>{S.hz='apt';S.hzo=['apt'];save()});
+await A.pg.evaluate(()=>{S.hz='mansion';S.hzo=['mansion'];S.cash=5e6;S.noCrime=0;const c=crEns();c.wd[3]=7;c.gear.jt=3;c.ever=1;save()});await B.pg.evaluate(()=>{S.noCrime=0;crEns();save()});await B.pg.evaluate(()=>{S.hz='apt';S.hzo=['apt'];save()});
 const before=await B.pg.evaluate(()=>{try{zFlush()}catch(e){}const d=load(SLOT)||{};const c={...d};delete c.ts;return JSON.stringify({n:Object.keys(d).length,hz:d.hz,name:d.name,c:JSON.stringify(c)})});
 // ---- 1. invite (real tap in the house) ----
 await A.pg.evaluate(()=>{hub();homeWalk()});await w(800);
@@ -47,12 +47,21 @@ await B.pg.evaluate(()=>{kb.x=0;kb.y=1});await w(1500);await B.pg.evaluate(()=>{
 const ga=await B.pg.evaluate(()=>({x:LR.p.x,z:LR.p.z})),gb=await A.pg.evaluate(()=>{const m=PL.children.find(c=>c.__who);return {x:m.position.x,z:m.position.z}});
 ok(Math.hypot(ga.x-gb.x,ga.z-gb.z)<.6,'the host sees the guest where he really is: '+JSON.stringify(ga)+' seen at '+JSON.stringify(gb));
 await B.pg.screenshot({path:'/tmp/claude-0/-home-user-Football-Man-26/5e6d261b-7bbf-5295-ac15-f9b161a4792b/scratchpad/visit_guest.png'});
-// ---- 3. guest can't use the host's stuff; nothing of the visit is saved ----
-const use=await B.pg.evaluate(()=>{const o=LR.O.find(o=>o.k&&o.k!=='hdoor'&&/^h/.test(o.k));const c0=S.cash;try{hmAct(o)}catch(e){}return {k:o&&o.k,lrh:document.getElementById('lrh').textContent,cash:S.cash===c0}});
-ok(/guest/.test(use.lrh),'using the host stuff is refused politely '+JSON.stringify(use));
+// ---- 3. the guest uses the host's stuff: weed comes off the HOST's table, the high/happiness go to the guest; the host sees captions ----
+const g0=await B.pg.evaluate(()=>{const r=mpVisit().real;return {wd:(r.cr&&r.cr.wd||[]).slice(),smk:(r.cr&&r.cr.smk)||0,hap:r.hap}});
+const tb=await B.pg.evaluate(()=>{const o=LR.O.find(o=>o.k==='hweed');if(!o)return null;hmAct(o);return [...document.querySelectorAll('#ov button')].filter(b=>b.offsetParent).map(b=>b.textContent)});
+ok(tb&&tb.some(b=>/Smoke/.test(b))&&!tb.some(b=>/Stash/.test(b)),'guest at the host weed table can smoke, not sell the host stash '+JSON.stringify(tb));
+await B.pg.evaluate(()=>{ovHide();const c=crEns();CRSMK.q=3;CRSMK.e='jt';crSmoke()});
+ok(await until(A.pg,()=>Math.abs(S.cr.wd[3]-6.5)<.01&&S.cr.gear.jt===2,null,15000),'the joint came off the HOST table: '+JSON.stringify(await A.pg.evaluate(()=>({wd:S.cr.wd,jt:S.cr.gear.jt}))));
+ok(await until(A.pg,()=>(window.__hvCap||[]).some(t=>/Jordan smoked .*Joint|Jordan smoked .*joint/i.test(t)),null,4000),'host caption says the guest smoked his weed '+JSON.stringify(await A.pg.evaluate(()=>window.__hvCap)));
+ok(await A.pg.evaluate(()=>{const d=document.getElementById('hvcap');const r=d&&d.getBoundingClientRect();return !!(r&&r.top>innerHeight*.75)}),'the caption sits toward the bottom');
+await w(7000);await B.pg.evaluate(()=>{try{mpVisitSync()}catch(e){}});
+const g1=await B.pg.evaluate(()=>{const r=mpVisit().real;return {wd:(r.cr&&r.cr.wd||[]).slice(),smk:(r.cr&&r.cr.smk)||0,hi:JSON.stringify(r.cr&&(r.cr.hi||r.cr.high||null))}});
+ok(g1.smk===g0.smk+1,'the guest\'s own career records the smoke '+JSON.stringify([g0,g1]));ok(JSON.stringify(g1.wd)===JSON.stringify(g0.wd),'the guest\'s own stash untouched');
+await B.pg.evaluate(()=>{hmEat()});ok(await until(A.pg,()=>(window.__hvCap||[]).some(t=>/Jordan ate from your kitchen/.test(t)),null,5000),'host caption: ate from your kitchen');
 await B.pg.evaluate(()=>{try{save()}catch(e){}});
 const during=await B.pg.evaluate(()=>{try{zFlush()}catch(e){}const d=load(SLOT)||{};const c={...d};delete c.ts;return JSON.stringify({n:Object.keys(d).length,hz:d.hz,name:d.name,c:JSON.stringify(c)})});
-{const a=JSON.parse(before),b=JSON.parse(during);let diff=[];try{const x=JSON.parse(a.c),y=JSON.parse(b.c);diff=[...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>JSON.stringify(x[k])!==JSON.stringify(y[k]))}catch(e){}ok(a.c===b.c&&b.n>0&&b.hz==='apt','the guest save is untouched during the visit; changed: '+diff.join(','))}
+{const a=JSON.parse(before),b=JSON.parse(during);let diff=[];try{const x=JSON.parse(a.c),y=JSON.parse(b.c);diff=[...new Set([...Object.keys(x),...Object.keys(y)])].filter(k=>JSON.stringify(x[k])!==JSON.stringify(y[k]))}catch(e){}ok(b.n>0&&b.hz==='apt'&&!diff.some(k=>['hz','hzo','hzi','fam','gf','tro','aw','stage','name'].includes(k)),'the guest save never takes the host house; changed only: '+diff.join(','))}
 // ---- 4. Head home ----
 await tap(B.pg,'Head home');
 ok(await until(B.pg,()=>!mpVisit()&&S.hz==='apt'&&!LR,null,6000),'Head home puts the guest career back '+JSON.stringify(await B.pg.evaluate(()=>({v:!!mpVisit(),hz:S.hz,LR:!!LR}))));
@@ -64,8 +73,13 @@ ok(await until(B.pg,()=>!!(mpVisit()&&LR&&LR.home),null,10000),'second visit sta
 await tap(A.pg,'Leave');
 ok(await until(B.pg,()=>!mpVisit()&&S.hz==='apt',null,8000),'host leaving sends the guest home');
 ok(/left, so you headed home/.test(await B.pg.evaluate(()=>String(typeof HM==='string'?HM:'')+document.body.innerText)),'guest is told why');
-// ---- 6. declining ----
-await A.pg.evaluate(()=>{hub();homeWalk()});await w(800);await tap(A.pg,'👥 Invite');ok(await until(B.pg,()=>!!document.getElementById('hvinv'),null,8000),'third invitation');await tap(B.pg,'Not now','#hvno');
+// ---- 6. no invites while the teammate is in a game ----
+await A.pg.evaluate(()=>{hub();homeWalk()});await w(800);await B.pg.evaluate(()=>mpSend({t:'h.st',g:1}));
+ok(await until(A.pg,()=>{const b=document.getElementById('hvinvb');return b&&b.disabled&&/in a game/.test(b.textContent)},null,4000),'invite button says the teammate is in a game and is off');
+await A.pg.evaluate(()=>mpHouseInvite());await w(1500);ok(!await B.pg.evaluate(()=>!!document.getElementById('hvinv')),'no invitation reaches a teammate in a game');
+await B.pg.evaluate(()=>mpSend({t:'h.st',g:0}));ok(await until(A.pg,()=>{const b=document.getElementById('hvinvb');return b&&!b.disabled},null,4000),'button back on after the game');
+// ---- 7. declining ----
+await tap(A.pg,'👥 Invite');ok(await until(B.pg,()=>!!document.getElementById('hvinv'),null,8000),'third invitation');await tap(B.pg,'Not now','#hvno');
 ok(await until(A.pg,()=>/can't come over/.test((document.getElementById('lrh')||{}).textContent||''),null,6000),'host told no');
 const after=await B.pg.evaluate(()=>S.hz+'|'+S.name);ok(after==='apt|Jordan Dash','guest career intact '+after);
 const pe=[...A.errs,...B.errs].filter(e=>!/peer|WebRTC|Could not connect|ICE|ERR_FAILED/i.test(e));ok(!pe.length,'page errors '+pe.slice(0,3));
