@@ -29,3 +29,8 @@ try{const _f=fpArms;fpArms=function(P){const r=_f.apply(this,arguments);try{
  if(g.pl.qb&&g.pl.qb.m&&g.pl.qb!==me){const o=g.pl.qb;const d=Math.hypot(o.x-26.5-c.x,-o.y-c.z);if(d<NEAR&&(o.m.visible||o.m.__fpH)){o.m.visible=false;o.m.__fpH=1;keep.push(o.m)}}
  hid.forEach(m=>{if(!keep.includes(m)&&m.__fpH){m.__fpH=0;m.visible=true}});hid=keep}catch(e){}return r};window.fpArms=fpArms}catch(e){}
 })();
+// ---- "Sim this game" when there is no game this week (a second tap on a stale button: bye, season over, CFP bye) ----
+// It used to crash on the missing opponent (found by carry1, 2026-12-11, in the live version too). Now the tap just shows the
+// hub for where the career really is; nothing is simmed twice and nothing is lost.
+(()=>{try{const _s=simUser;simUser=function(){try{if(S&&S.T&&!(S.gsave)){const st=S.stage||'hs';const e=st==='pro'&&window.pevt?pevt():st==='col'&&window.cevt?cevt():(st==='hs'||!st)?evt():null;
+ if(e&&(e.o==null||!S.T[e.o])&&(st==='pro'||st==='col'||st==='hs')){try{hub()}catch(x){}return}}}catch(x){}return _s.apply(this,arguments)};window.simUser=simUser}catch(e){}})();
