@@ -43,7 +43,7 @@ function lux(C){const x=X(),EX=0xf5f5f2,EX2=0x37474f,IN=0xf7f6f2,TR=0xffffff,OAK
  // gourmet kitchen: wall run, two islands
  C.kitchen(0,2,-25.4,0,{len:9,c:DK,top:0xfafafa});HF.island(0,-.5,-19.6,0,{w:4.4,c:DK,top:0xfafafa});HF.island(0,5.6,-19.6,0,{w:3.2,c:OAK,top:0xfafafa});
  // theater, gaming room, gym, bathroom
- C.theater(0,16.5,-20,0,{w:13,d:11});C.gaming(0,-18,-16.6,2,{room:1});HF.sofa(0,-18,-21,0,{len:3.6,c:0x263238});HF.poolTable(0,-14.6,-21,0);HF.bar(0,-22.9,-21,1,{w:4});
+ HF.theater(0,16.5,-20,0,{w:13,d:11});C.gaming(0,-18,-16.6,2,{room:1});HF.sofa(0,-18,-21,0,{len:3.6,c:0x263238});HF.poolTable(0,-14.6,-21,0);HF.bar(0,-22.9,-21,1,{w:4});
  C.gym(0,19.5,-9.4,2,{room:1});HF.gym(0,19.5,-3.4,0,{pro:1});A.bath(0,g[8],'e',{});
  // garage: cars
  HF.car(26.4,-6,0,{c:TC()});HF.car(30.2,-6,0,{c:0x212121});HF.car(33.8,-6,0,{c:0xb71c1c});
@@ -55,7 +55,7 @@ function lux(C){const x=X(),EX=0xf5f5f2,EX2=0x37474f,IN=0xf7f6f2,TR=0xffffff,OAK
  HF.sectional(1,8.5,-7,0,{len:4,c:0x6d4c41});C.tv(1,8.5,-.6,2,{d:4});HF.bookshelf(1,11.6,-5,3,{w:2.4});
  HF.art(1,-14,-15.73,2,{w:2.6,h:1.6});A.lights(1,u[3],'flat',{sp:7});A.lights(0,g[2],'flat',{sp:8});A.lights(0,g[3],'flat',{sp:8});
  // the back: terrace, pool, loungers, outdoor lounge
- HV.site(0,-30,0).b(48,.08,8,0xd7ccc8,0,.04,0);C.pool(0,0,-40,18,7,{built:1});[-6,-3,0,3,6].forEach(q=>HF.lounger(q,-46,0));
+ HV.site(0,-30,0).b(48,.08,8,0xd7ccc8,0,.04,0);HF.pool(0,-40,18,7,{built:1});[-6,-3,0,3,6].forEach(q=>HF.lounger(q,-46,0));
  HF.sectional(0,-16,-31,0,{len:5,c:0xeeeeee});HF.grill(12,-29.6,0);HF.patio(18,-31);
  HF.hedge(-30,-56,40,-56,{h:2});[[-28,-50],[28,-50],[-34,-36],[36,-30]].forEach(([p,q])=>HF.palm(p,q));
  C.dogPark(-40,-52,-30,-42);

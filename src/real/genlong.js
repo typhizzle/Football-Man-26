@@ -12,6 +12,8 @@ const H=require('/home/claude/real/h.js');
   if(typeof S=='undefined'||!S||!S.seed)return{fatal:'no career',log,warn};
   log.push('career started, seed '+S.seed);
 
+  let hsJ=null;{let g0=0;while(S.stage=='hs'&&g0++<40){const e=T_('hevt',()=>typeof hevt=='function'?hevt():null);if(!e)break;if(e.o!=null)T_('simUser',()=>simUser());else break}}
+  hsJ=JSON.stringify(S);
   // HS -> college
   T_('jumpCol',()=>jumpCol());
   T_('enroll',()=>{const L=colPick();enroll(L&&L.length?L[0].n:undefined)});
@@ -26,6 +28,7 @@ const H=require('/home/claude/real/h.js');
    else if(e.o!=null){ T_('simUser',()=>simUser()); }
    else { T_('cWeek',()=>cWeek(null,null)); }
   }
+  const colJ=JSON.stringify(S);
   log.push('college done cy='+S.cy+' guard='+g);
 
   // force into the draft and then the pros
@@ -45,8 +48,8 @@ const H=require('/home/claude/real/h.js');
   log.push('pro sim: '+(yrN()-y0)+' seasons, guard='+g+', now '+yrN());
 
   try{save()}catch(e){}
-  return {log,warn:warn.slice(0,10),j:JSON.stringify(S),py:S.py,yr:yrN()};
+  return {log,warn:warn.slice(0,10),hsJ,colJ,j:JSON.stringify(S),py:S.py,yr:yrN()};
  });
  if(out.fatal){console.log('FATAL',out.fatal,out.log,out.warn);process.exit(1)}
- require('fs').writeFileSync('/home/claude/specs/fresh-long.json',out.j);
+ const fs=require('fs');fs.writeFileSync('/home/claude/specs/fresh-long.json',out.j);fs.writeFileSync('/home/claude/specs/fresh-hs.json',out.hsJ);fs.writeFileSync('/home/claude/specs/fresh-col.json',out.colJ);
  console.log(JSON.stringify({log:out.log,warn:out.warn,bytes:out.j.length,yr:out.yr,errs:errs.slice(0,5)}));await b.close()})();
