@@ -20,16 +20,17 @@ const H=require('/home/claude/real/h.js');
   log.push('stage after enroll: '+S.stage);
 
   // college: play out up to 4 seasons
-  let g=0;
+  let g=0;const lastC=[];
   while(S.stage=='col'&&g++<600){
    const e=T_('cevt',()=>cevt());
    if(!e)break;
+   lastC.push(e.t+(e.o!=null?'*':''));if(lastC.length>8)lastC.shift();
    if(e.t=='sum'){ if((S.cy||1)>=3)break; T_('colNext',()=>colNext()); }
    else if(e.o!=null){ T_('simUser',()=>simUser()); }
-   else { T_('cWeek',()=>cWeek(null,null)); }
+   else { T_('play',()=>play()); }
   }
   const colJ=JSON.stringify(S);
-  log.push('college done cy='+S.cy+' guard='+g);
+  log.push('last col events '+lastC.join(','));log.push('college done cy='+S.cy+' guard='+g);
 
   // force into the draft and then the pros
   T_('declare',()=>{S.cdone=1;if(S.stage=='col')declare()});
@@ -39,13 +40,13 @@ const H=require('/home/claude/real/h.js');
   if(S.stage!='pro')return{fatal:'never reached pro',log,warn};
 
   // 10 pro seasons
-  const y0=yrN(); g=0;
+  const y0=yrN(); g=0;const lastP=[];
   while(S.stage=='pro'&&g++<6000&&(yrN()-y0)<(+(window.SEASONS)||10)){
    const e=T_('pevt',()=>pevt());
    if(!e){T_('pNext',()=>pNext());continue}
-   if(e.o!=null)T_('simUser',()=>simUser()); else T_('pNext',()=>pNext());
+   if(e.o!=null)T_('simUser',()=>simUser()); else if(e.t=='pbw')T_('pbgSim',()=>pbgSim()); else T_('play',()=>play());lastP.push(e.t);if(lastP.length>8)lastP.shift();
   }
-  log.push('pro sim: '+(yrN()-y0)+' seasons, guard='+g+', now '+yrN());
+  log.push('last pro events '+lastP.join(','));log.push('pro sim: '+(yrN()-y0)+' seasons, guard='+g+', now '+yrN());
 
   try{save()}catch(e){}
   return {log,warn:warn.slice(0,10),hsJ,colJ,j:JSON.stringify(S),py:S.py,yr:yrN()};

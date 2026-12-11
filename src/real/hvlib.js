@@ -34,10 +34,10 @@ window.hvCheck=function(id,opts){opts=opts||{};const out={id,fails:[],stats:{}};
     const kk=key(ax,sg,v);if(!planes.has(kk))planes.set(kk,[]);planes.get(kk).push(f)}});
   // a face with solid box right in front of it (another box starts at that plane and covers the whole overlap) can never be seen
   const BX=Z.map(([k,w,h,d,x,y,z])=>[[x-w/2,x+w/2],[y-h/2,y+h/2],[z-d/2,z+d/2],k]).filter(q=>q[3]!=='glass'&&q[3]!=='water');
-  const covered=(kk,u0,u1,t0,t1,v)=>{const ax=+kk[0],sg=kk[1]==='+'?1:-1,u=(ax+1)%3,t=(ax+2)%3;return BX.some(q=>{const A=q[ax];const front=sg>0?(A[0]<=v+.003&&A[1]>v+.02):(A[1]>=v-.003&&A[0]<v-.02);return front&&q[u][0]<=u0&&q[u][1]>=u1&&q[t][0]<=t0&&q[t][1]>=t1})};
+  const covered=(kk,u0,u1,t0,t1,v)=>{const ax=+kk[0],sg=kk[1]==='+'?1:-1,u=(ax+1)%3,t=(ax+2)%3;const FR=BX.filter(q=>{const A=q[ax];return sg>0?(A[0]<=v+.003&&A[1]>v+.02):(A[1]>=v-.003&&A[0]<v-.02)});/* the overlap is hidden if solid boxes in front of it cover every part of it (two wall pieces that meet count together) */for(let i=0;i<=4;i++)for(let j=0;j<=4;j++){const pu=u0+(u1-u0)*i/4,pt=t0+(t1-t0)*j/4;if(!FR.some(q=>q[u][0]<=pu&&q[u][1]>=pu&&q[t][0]<=pt&&q[t][1]>=pt))return false}return true};
   let n=0;const ex=[];
   planes.forEach((A,kk)=>{if(A.length<2)return;A.sort((a,b)=>a.u0-b.u0);for(let i=0;i<A.length;i++){const a=A[i];for(let j=i+1;j<A.length;j++){const b=A[j];if(b.u0>=a.u1-1e-3)break;if(a.k===b.k)continue;
-     const ou=Math.min(a.u1,b.u1)-Math.max(a.u0,b.u0),ot=Math.min(a.t1,b.t1)-Math.max(a.t0,b.t0);if(ou>.02&&ot>.02&&Math.abs(a.v-b.v)<.004&&!covered(kk,Math.max(a.u0,b.u0)+.01,Math.min(a.u1,b.u1)-.01,Math.max(a.t0,b.t0)+.01,Math.min(a.t1,b.t1)-.01,a.v)){n++;if(ex.length<14)ex.push(kk+' '+a.k.toString(16)+'/'+b.k.toString(16)+' boxes '+JSON.stringify([Z[a.bi],Z[b.bi]].map(q=>q.slice(1).map(v=>+(+v).toFixed(2)))))}}}});
+     const ou=Math.min(a.u1,b.u1)-Math.max(a.u0,b.u0),ot=Math.min(a.t1,b.t1)-Math.max(a.t0,b.t0);if(ou>.02&&ot>.02&&Math.abs(a.v-b.v)<.004&&!covered(kk,Math.max(a.u0,b.u0)+.01,Math.min(a.u1,b.u1)-.01,Math.max(a.t0,b.t0)+.01,Math.min(a.t1,b.t1)-.01,a.v)){n++;if(ex.length<(window.CLIPN||14))ex.push(kk+' '+a.k.toString(16)+'/'+b.k.toString(16)+' boxes '+JSON.stringify([Z[a.bi],Z[b.bi]].map(q=>q.slice(1).map(v=>+(+v).toFixed(2)))))}}}});
   out.stats.zfight=n;if(n)F('z-fighting: '+n+' overlapping faces, e.g. '+ex.join(' ; '))}
  // ---- 2. reachable ----
  const G=.5,bd=L.bd,lvs=Object.keys(K.lv).map(Number).sort((a,b)=>a-b);const free={};const reach=new Set();const kc=(n,i,j)=>n+':'+i+':'+j;
@@ -65,7 +65,7 @@ window.hvCheck=function(id,opts){opts=opts||{};const out={id,fails:[],stats:{}};
   let nh=0;const ex=[];const onStair=(n,x,z)=>K.stairs.some(s=>(s.n===n||s.n+1===n)&&x>s.x0-.3&&x<s.x1+.3&&z>s.z0-.3&&z<s.z1+.3);
   R.forEach(([n,i,j])=>{const x=X(i),z=Zc(j);if(onStair(n,x,z))return;const base=n*ST;
    const hit=BXs.find(b=>b[2]>base+.7&&b[2]<base+PH&&x+rr>b[0]&&x-rr<b[1]&&z+rr>b[4]&&z-rr<b[5]);
-   if(hit){nh++;const d='box x'+hit[0].toFixed(1)+'..'+hit[1].toFixed(1)+' y'+hit[2].toFixed(2)+'..'+hit[3].toFixed(2)+' z'+hit[4].toFixed(1)+'..'+hit[5].toFixed(1)+' (from '+x.toFixed(1)+','+z.toFixed(1)+' f'+(n+1)+')';if(ex.length<16&&!ex.some(e=>e.split(' (')[0]===d.split(' (')[0]))ex.push(d)}});
+   if(hit){nh++;const d='box x'+hit[0].toFixed(1)+'..'+hit[1].toFixed(1)+' y'+hit[2].toFixed(2)+'..'+hit[3].toFixed(2)+' z'+hit[4].toFixed(1)+'..'+hit[5].toFixed(1)+' (from '+x.toFixed(1)+','+z.toFixed(1)+' f'+(n+1)+')';if(ex.length<(window.CLIPN||16)&&!ex.some(e=>e.split(' (')[0]===d.split(' (')[0]))ex.push(d)}});
   out.stats.headroom=nh;if(nh)F('your character does not fit: '+nh+' walkable spots with something in your body/over your head, e.g. '+ex.join(' ; '))}
  // ---- 3. camera ----
  const meshes=[];K.blds.forEach(b=>{for(const n in b.g){b.g[n].traverse(m=>{if(m.isMesh&&!(m.material&&m.material.transparent))meshes.push(m)});b.wg[n].traverse(m=>{if(m.isMesh&&!(m.material&&m.material.transparent))meshes.push(m)})}b.roof.traverse(m=>{if(m.isMesh)meshes.push(m)})});
