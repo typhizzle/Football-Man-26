@@ -8,7 +8,7 @@ const site=(w,d,c,x,z,y)=>HV.site(x||0,z||0,0).b(w,.04,d,c,0,y==null?G0:y,0);
 // shared outdoor helpers for every plan
 const HVX=window.HVX={site,G0,G_ROAD,G_PATH,G_WALK,
  street(z,o={}){site(220,8,ASPH,0,z+5,G_ROAD);site(220,3,SIDE,0,z,G_WALK);for(let x=-100;x<=100;x+=8)HV.site(x,z+5,0).b(3,.02,.2,0xffeb3b,0,.06,0);
-  (o.nb||[]).forEach(([x,zz,w,d,c,r])=>{const P=HV.site(x,zz,0);P.b(w,ST*1.6,d,c,0,ST*.8,0).b(w+.8,1.6,d+.8,r||0x5d4037,0,ST*1.6+.8,0).b(w*.6,1.2,d*.6+.8,r||0x5d4037,0,ST*1.6+2,0);for(let i=0;i<3;i++)P.b(1.6,1.6,.1,'e9fd3ff',-w/3+i*w/3,ST*.6,d/2+.06).b(1.6,1.6,.1,'e9fd3ff',-w/3+i*w/3,ST*1.2,d/2+.06)})},
+  (o.nb||[]).forEach(([x,zz,w,d,c,r])=>{const P=HV.site(x,zz,0);P.col(w,d,0,0).b(w,ST*1.6,d,c,0,ST*.8,0).b(w+.8,1.6,d+.8,r||0x5d4037,0,ST*1.6+.8,0).b(w*.6,1.2,d*.6+.8,r||0x5d4037,0,ST*1.6+2,0);for(let i=0;i<3;i++)P.b(1.6,1.6,.1,'e9fd3ff',-w/3+i*w/3,ST*.6,d/2+.06).b(1.6,1.6,.1,'e9fd3ff',-w/3+i*w/3,ST*1.2,d/2+.06)})},
  // a city skyline ring (seen from windows of the apartments, loft, condo, penthouse, tower)
  city(cx,cz,r0,o={}){const cols=[0x90a4ae,0x78909c,0xb0bec5,0x607d8b,0x8d9db0,0xa1887f];let s=7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
   for(let i=0;i<(o.k||46);i++){const a=i/(o.k||46)*Math.PI*2+rnd()*.1,r=r0+rnd()*40,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r,w=8+rnd()*10,h=(o.h||30)+rnd()*(o.hv||70);const P=HV.site(x,z,0);P.b(w,h,w,cols[i%cols.length],0,h/2,0);
@@ -33,12 +33,12 @@ function parents(C){const gar=C.id=='garage',EXT=0xe6d8bf,IN=0xf1e3c6,TR=0xfffff
  // porch with a roof
  {const P=HV.pen(0,1,1.6,0);P.b(8,.12,3.2,0xbfb6a6,0,.06,0);[-3.8,3.8].forEach(x=>P.b(.3,ST-.2,.3,TR,x,(ST-.2)/2,1.4).col(.4,.4,x,1.4));HV.roofBox(b,8.6,.3,3.6,0x5d4037,1,ST,1.6)}
  // ground floor
- HF.sofa(0,-6.4,-1.2,2,{len:4.4,c:0x6d4c41});HF.armchair(0,-10,-2,1,{c:0x8d6e63});HF.coffee(0,-6.4,-3.4,0);HF.rug(0,-6.4,-3.6,6,4,0x8e6e53);C.tv(0,-6.4,-6.5,0,{d:2.6});HF.floorLamp(0,-10.2,-.8);HF.plant(0,-2.4,-.8);HF.plant(0,-10.2,-6.3,{s:.8});
+ HF.sofa(0,-6.4,-1.2,2,{len:4.4,c:0x6d4c41});HF.armchair(0,-10,-2,1,{c:0x8d6e63});HF.coffee(0,-6.4,-3.6,0);HF.rug(0,-6.4,-3.6,6,4,0x8e6e53);C.tv(0,-6.4,-6.5,0,{d:2.6});HF.floorLamp(0,-10.2,-.8);HF.plant(0,-2.4,-.8);HF.plant(0,-10.2,-6.3,{s:.8});
  C.kitchen(0,-6.5,-13.4,0,{len:5,c:0xfff8e1,top:0x795548});HF.dining(0,-8.5,-9.8,1,{seats:4});
- HF.dining(0,7.2,-3.5,1,{seats:6,ends:1});HF.dresser(0,10.4,-3.5,3,{w:2.6,c:0x6d4c41});HF.chandelier(0,7.2,-3.5,{s:.7});
- HF.washer(0,9.5,-13.4,0);HF.shelf(0,6.2,-13.4,0,{w:2.4});HF.art(0,1,-13.8,0,{w:1.4,h:1,c:[0x1565c0,0xffffff,0xc62828]});
+ HF.dining(0,7.2,-3.5,1,{seats:4,ends:1});HF.dresser(0,10.4,-3.5,3,{w:2.6,c:0x6d4c41});HF.chandelier(0,7.2,-3.5,{s:.7});
+ HF.washer(0,9.5,-13.4,0);HF.shelf(0,6.2,-13.4,0,{w:2.4});HF.art(0,2.5,-13.8,0,{w:1.4,h:1,c:[0x1565c0,0xffffff,0xc62828]});
  // upstairs
- if(!gar){C.bed(1,-9.6,-5.2,0,{});C.trophies(1,-5.2,-6.7,3.6);C.gaming(1,-2.9,-.9,2);C.gym(1,-6,-1.9,2,{compact:1});HF.dresser(1,-10.4,-1.4,1,{w:1.6})}   // the gym used to stand in your doorway
+ if(!gar){C.bed(1,-9.6,-4.6,0,{});C.trophies(1,-5.2,-6.7,3.6);C.gaming(1,-2.9,-.9,2);C.gym(1,-6,-1.9,2,{compact:1});HF.dresser(1,-10.4,-1.4,1,{w:1.6})}   // the gym used to stand in your doorway
  else{HF.desk(1,-8,-6.3,0,{w:2.4});HF.shelf(1,-3.2,-6.3,0,{w:2.2});HF.boxes(1,-10,-1.6,{k:3});HF.rug(1,-6,-3.5,4,3,0xf8bbd0)}
  HF.bed(1,-8.4,-11,0,{king:1,c:0xa1887f});HF.dresser(1,-3.4,-13.4,0,{mirror:1});HF.wardrobe(1,-10.4,-8.4,1,{w:2});
  HF.bed(1,8.4,-4.2,0,{single:1,c:0x7cb342});HF.desk(1,5.4,-.8,2,{w:2});HF.bookshelf(1,10.5,-1.6,3,{w:2});
@@ -46,7 +46,7 @@ function parents(C){const gar=C.id=='garage',EXT=0xe6d8bf,IN=0xf1e3c6,TR=0xfffff
  // ---- the garage ----
  const g=HV.bld(gar?'Your garage':'Garage',11,-12,19,0,0);
  RM(0,11,-12,19,0,CONC,gar?'Your garage':'Garage');
- W(0,11,0,19,0,EXT,[[4,5.6,'open',0,3.8]],E);W(0,11,-12,19,-12,EXT,[[4,2.4,'win']],E);W(0,19,-12,19,0,EXT,[[2,2,'door']],{...E,door:0x546e7a});
+ W(0,11,0,19,0,EXT,[[4,5.6,'open',0,4.0]],E);W(0,11,-12,19,-12,EXT,[[4,2.4,'win']],E);W(0,19,-12,19,0,EXT,[[2,2,'door']],{...E,door:0x546e7a});
  HV.roof(g,11,-12,19,0,ST,'gableX',0x5d4037,{rise:2.2});
  HV.roofBox(g,5.5,.08,3.4,0xeeeeee,15,ST-.35,-1.9);HV.roofBox(g,.1,.1,3.6,0x9e9e9e,12.4,ST-.25,-1.9);HV.roofBox(g,.1,.1,3.6,0x9e9e9e,17.6,ST-.25,-1.9);// the door rolled up along its ceiling track
  if(gar){C.mattress(0,12.2,-9.6,0);C.trophies(0,14.4,-11.7,2.4);HF.heater(0,17.2,-11.2,0);HF.boxes(0,11.9,-1,{k:3});HF.workbench(0,18.4,-6.8,3);HF.shelf(0,18.4,-4.4,3,{w:2.4});

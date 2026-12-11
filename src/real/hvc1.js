@@ -1,8 +1,10 @@
 // HOUSES: every 3D property checked (Tyler: "No Z fighting allowed"; "Make sure the camera never fucks up in any of these houses";
 // "REAL HOUSES ... not decorative staircases that lead nowhere"). Uses hvlib.js. ONLY=id1,id2 to check some.
 const H=require('./h.js'),fs=require('fs');(async()=>{const {b,pg,errs}=await H.open({file:process.env.F,w:390,h:844});const w=ms=>new Promise(r=>setTimeout(r,ms));
-const SHOT=process.env.SHOT||'';const lib=fs.readFileSync(__dirname+'/hvlib.js','utf8');const j=fs.readFileSync('/home/claude/specs/simothy-2037.json','utf8');
-await pg.evaluate((j,lib)=>{eval(lib);window.confirm=()=>true;window.alert=()=>{};S=mig(JSON.parse(j));save=()=>{};HM='';hub();S.cash=5e9;S.hzi=['tv3','gm2','gy2','ch','pool','th','bb','tr','dog','heli'];try{crEns().pkg=[{k:'x'}]}catch(e){}},j,lib);
+const SHOT=process.env.SHOT||'';const lib=fs.readFileSync(__dirname+'/hvlib.js','utf8');const SP='/home/claude/specs/simothy-2037.json',j=fs.existsSync(SP)?fs.readFileSync(SP,'utf8'):'';
+await pg.evaluate(async(j,lib)=>{eval(lib);window.confirm=()=>true;window.alert=()=>{};
+ if(j){S=mig(JSON.parse(j))}else{S=null;SLOT=9;newC();const set=(id,v)=>{const e=document.getElementById(id);if(e){e.value=v;try{e.onchange&&e.onchange()}catch(x){}}};set('nm','House Check');try{posPick('QB')}catch(e){}set('nm','House Check');set('cslv','pro');csGo();await new Promise(r=>setTimeout(r,300));try{if(typeof LR!=='undefined'&&LR)lrExit()}catch(e){}try{ovHide()}catch(e){}}
+ save=()=>{};HM='';hub();S.cash=5e9;S.hzi=['tv3','gm2','gy2','ch','pool','th','bb','tr','dog','heli'];try{crEns().pkg=[{k:'x'}]}catch(e){}},j,lib);
 const ids=await pg.evaluate(()=>Object.keys(HVP));const only=(process.env.ONLY||'').split(',').filter(Boolean);const F=[];const res=[];
 for(const id of ids){if(only.length&&!only.includes(id))continue;const t0=Date.now();
  const r=await pg.evaluate((id)=>{try{return hvCheck(id)}catch(e){return {id,fails:['checker threw '+e.message+' '+(e.stack||'').split('\n')[1]],stats:{}}}},id);r.ms=Date.now()-t0;res.push(r);r.fails.forEach(f=>F.push(id+': '+f));

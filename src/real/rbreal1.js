@@ -8,7 +8,7 @@ await pg.evaluate(()=>{localStorage.clear();window.alert=()=>{};window.confirm=(
 // the test browser draws a few frames a second: step the game at phone speed with the real loop's own tick
 await pg.evaluate(()=>{window.__T=setInterval(()=>{try{if(!g||cv.style.display!=='block'||g.paused)return;const dt=.016;preTick(dt);inp=(kb.x||kb.y)?kb:joy||{x:0,y:0};if(g.ft>0)g.ft-=dt;if(g.ph=='live')upd(dt);else if(g.ph=='kick')kTick(dt);else if(g.ph=='dead'){g.dt-=dt;if(g.dt<=0)after()}}catch(e){}},16)});
 const vis=()=>pg.evaluate(()=>[...document.querySelectorAll('button,[onclick]')].filter(x=>{const r=x.getBoundingClientRect();if(!r.width||!r.height||x.offsetParent===null)return false;const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return e&&(e===x||x.contains(e))}).map(x=>{const r=x.getBoundingClientRect();return {id:x.id,t:x.textContent.trim().slice(0,40),x:r.left+r.width/2,y:r.top+r.height/2}}));
-const st=()=>pg.evaluate(()=>({ph:g.ph,stage:g.stage,CAMI,cam:$('#camb').textContent,watch:!!g.watch,over:!!g.over||!!g.fin}));
+const st=()=>pg.evaluate(()=>(typeof g==='undefined'||!g)?{ph:null,stage:null,CAMI:typeof CAMI!=='undefined'?CAMI:0,cam:($('#camb')||{}).textContent||'',watch:false,over:false}:({ph:g.ph,stage:g.stage,CAMI,cam:$('#camb').textContent,watch:!!g.watch,over:!!g.over||!!g.fin}));
 const T=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(p=>({x:p.x,y:p.y,id:p.id,radiusX:6,radiusY:6,force:1}))});
 const tap=async(x,y)=>{await T('touchStart',[{x,y,id:9}]);await w(60);await T('touchEnd',[])};
 const MOVES=['SPRINT','SPIN','DIVE','STIFF','TRUCK','HURDLE','◀ JUKE','JUKE ▶'],done={},tries={};let fp=false,snaps=0,camBad=[],watchTaps=0,carries=0,fpCarry=null,runCalls=0;

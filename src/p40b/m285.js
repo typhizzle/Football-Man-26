@@ -22,7 +22,7 @@ function mkCtx(id,H,own){const has=i=>own.includes(i),sz=H[5];
    const [ax,az]=P.at(0,1.8);if(!HV.K.O.some(q=>q.k=='hfr'))act(n,'hfr',chef?'Chef kitchen':'Kitchen',ax,az);return P},
   gaming(n,x,z,r,o={}){const g=has('gm1')||has('gm2');if(g){const P=HF.gaming(n,x,z,r,{pro:has('gm2')});const [ax,az]=P.at(0,2.4);act(n,'hgame','Gaming setup',ax,az);return P}
    if(o.room){const P=HF.desk(n,x,z,r,{w:2.6});const [ax,az]=P.at(0,2.2);C.info(n,ax,az,'Gaming corner',BUY('Gaming setup'),'🎮 Gaming corner');return P}return null},
-  gym(n,x,z,r,o={}){const g=has('gy1')||has('gy2');if(!g&&!o.room)return null;const P=HF.gym(n,x,z,r,{pro:has('gy2'),compact:o.compact});const [ax,az]=P.at(0,o.compact?2.3:.6);
+  gym(n,x,z,r,o={}){const g=has('gy1')||has('gy2');if(!g&&!o.room)return null;const P=HF.gym(n,x,z,r,{pro:has('gy2'),compact:o.compact});const [ax,az]=P.at(0,o.compact?2.3:2.7);
    if(g)act(n,'hgym','Home gym',ax,az);else C.info(n,ax,az,'Gym room','The equipment came with the place. '+BUY('Home gym (training points)'),'🏋️ Gym room');return P},
   pool(n,x,z,w,d,o={}){const mine=has('pool')&&sz>=4;if(!mine&&!o.built)return null;const P=HF.pool(x,z,w,d,{...o,n:n||undefined});const [ax,az]=P.at(0,d/2+1.3);
    if(mine)act(n,'hpool','Pool',ax,az);else C.info(n,ax,az,'Pool','The pool is here. '+BUY('Pool & hot tub'),'🏊 Pool');if(mine&&o.tub!==false){const [tx,tz]=P.at(w/2+2.6,-d/2+1.8);HF.hottub(tx,tz,{n:n||undefined})}return P},
