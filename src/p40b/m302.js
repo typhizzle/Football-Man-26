@@ -126,14 +126,14 @@ try{const _l=land;land=function(){const P=g&&g.pl;try{if(AUTH()&&P&&P.air&&P.air
 // ---------------- snapshots: what the RB device sees ----------------
 const R2=v=>Math.round((v||0)*100)/100;
 const ents=P=>[P.qb,...P.ol,...P.dl,...P.wr,...P.lb,...P.db];
-function snap(){const P=g.pl;const o={t:'d.s',gid:g.mpGid,ph:g.ph,s:g.s,clk:Math.round(g.clk),dn:g.dn,tg:g.tg,y:R2(g.y),los:R2(g.los),fd:R2(g.fd),to:g.to,msg:g.msg||'',fl:g.ft>0?g.flash:'',ft:R2(g.ft),tk:g.tk,stage:g.stage,sel:g.sel,sw:g.sw,ok:g.out&&g.out.k,title:g.title||'',pc:R2(g.pc)};
+function dSnap(){const P=g.pl;const o={t:'d.s',gid:g.mpGid,ph:g.ph,s:g.s,clk:Math.round(g.clk),dn:g.dn,tg:g.tg,y:R2(g.y),los:R2(g.los),fd:R2(g.fd),to:g.to,msg:g.msg||'',fl:g.ft>0?g.flash:'',ft:R2(g.ft),tk:g.tk,stage:g.stage,sel:g.sel,sw:g.sw,ok:g.out&&g.out.k,title:g.title||'',pc:R2(g.pc)};
  if(P&&P.qb&&P.ol){const E=ents(P);o.pid=P.pid||0;o.n=[1,P.ol.length,P.dl.length,P.wr.length,P.lb.length,P.db.length];o.rb=E.indexOf(P.rb);
   o.st=E.map(e=>[e.pos||'',e.num==null?'':e.num,e.nm||'',e.fn||'']);o.e=E.map(e=>[R2(e.x),R2(e.y),R2(e.vx),R2(e.vy),e.kd?1:0,R2(e.stun),R2(e.mv),e.mt||'',R2(e.kdr)]);
   o.car=E.indexOf(P.car);o.pa=P.passed?1:0;o.hd=P.handed?1:0;o.dn_=P.done?1:0;o.call=P.call;o.fy=P.fy;o.spk=P.spk?performance.now()-P.spk:null;o.wb=P.wb||null;o.uc=P.rb&&P.rb.uc?1:0;
   const a=P.air;if(a)o.a={x0:R2(a.x0),y0:R2(a.y0),lx:R2(a.lx),ly:R2(a.ly),t:R2(a.t),T:R2(a.T),hz:a.hz||1,tg:E.indexOf(a.tgt),t0:R2(a.t0)}}
  return o}
 let lastSnap=0;
-setInterval(()=>{try{if(AUTH()&&live()&&cv.style.display==='block'&&g&&g.st&&!g.mpEnd){const t=performance.now();if(t-lastSnap>=62){lastSnap=t;send(snap())}}}catch(e){}},20);
+setInterval(()=>{try{if(AUTH()&&live()&&cv.style.display==='block'&&g&&g.st&&!g.mpEnd){const t=performance.now();if(t-lastSnap>=62){lastSnap=t;send(dSnap())}}}catch(e){}},20);
 // end of game: his line goes to his device, then the world after the week
 try{const _f=fin;fin=function(){if(g&&g.mpF){LRNEXT=1;try{cv.style.display=hud.style.display='none';ovHide()}catch(e){}g.ph='ovr';try{save()}catch(e){}return hub()}if(!(AUTH()&&g)){return _f.apply(this,arguments)}g.mpEnd=1;const pkt={t:'d.ge',gid:g.mpGid,s:g.s,w:g.w,kind:g.kind,oi:g.oi,rb:g.mpRb||{rbm:1},q:{att:g.st.att||0,cmp:g.st.cmp||0,yds:g.st.yds||0,td:g.st.td||0,int:g.st.int||0,sk:g.st.sk||0}};
  const r=_f.apply(this,arguments);try{S.mp.wv=(S.mp.wv||1)+1;save()}catch(e){}const keep={...pkt};S.mp.outq=S.mp.outq||{};S.mp.outq[pkt.gid]=keep;try{save()}catch(e){}   // kept until his device says it has it
