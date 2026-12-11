@@ -5,6 +5,9 @@ const H=require('/home/claude/real/h.js');
  await pg.evaluate(n=>{window.SEASONS=n},+(process.env.SEASONS||12));
  const out=await pg.evaluate(async()=>{
   const log=[],warn=[],T_=(s,f)=>{try{return f()}catch(e){warn.push(s+': '+e.message);return null}};
+  const key=()=>JSON.stringify([S.stage,S.cy,S.py,S.wk,S.csum?1:0,S.psum?1:0,S.cb&&S.cb.r,S.cb&&S.cb.done,S.pb&&S.pb.r,S.pb&&S.pb.done,S.pb&&S.pb.pbw,typeof yrN=='function'?yrN():0,S.ccu?1:0]);
+  const adv=(acts)=>{const k0=key();for(const [n,f] of acts){if(typeof window[n]!=='function'&&!f)continue;T_(n,f||(()=>window[n]()));if(key()!==k0)return true}warn.push('stuck at '+k0);return false};
+  window.__adv=adv;
   T_('newC',()=>newC());
   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
   set('nm','Soak Tester');set('nu','7');set('ht','Dallas');
@@ -26,8 +29,8 @@ const H=require('/home/claude/real/h.js');
    if(!e)break;
    lastC.push(e.t+(e.o!=null?'*':''));if(lastC.length>8)lastC.shift();
    if(e.t=='sum'){ if((S.cy||1)>=3)break; T_('colNext',()=>colNext()); }
-   else if(e.o!=null){ T_('simUser',()=>simUser()); }
-   else { T_('play',()=>play()); }
+   else if(e.o!=null){ if(!adv([['simUser'],['play'],['cplay']]))break; }
+   else { if(!adv([['play'],['cplay'],['cfpAdv',()=>cfpAdv(0)],['cWeek',()=>cWeek(null)]]))break; }
   }
   const colJ=JSON.stringify(S);
   log.push('last col events '+lastC.join(','));log.push('college done cy='+S.cy+' guard='+g);
@@ -44,7 +47,7 @@ const H=require('/home/claude/real/h.js');
   while(S.stage=='pro'&&g++<6000&&(yrN()-y0)<(+(window.SEASONS)||10)){
    const e=T_('pevt',()=>pevt());
    if(!e){T_('pNext',()=>pNext());continue}
-   if(e.o!=null)T_('simUser',()=>simUser()); else if(e.t=='pbw')T_('pbgSim',()=>pbgSim()); else T_('play',()=>play());lastP.push(e.t);if(lastP.length>8)lastP.shift();
+   let ok=e.o!=null?adv([['simUser'],['play'],['pplay']]):e.t=='pbw'?adv([['pbgSim'],['pbwDo'],['play']]):e.t=='sum'?adv([['pNext'],['play'],['pplay']]):adv([['play'],['pplay'],['pNext']]);if(!ok)break;lastP.push(e.t);if(lastP.length>8)lastP.shift();
   }
   log.push('last pro events '+lastP.join(','));log.push('pro sim: '+(yrN()-y0)+' seasons, guard='+g+', now '+yrN());
 
