@@ -1285,6 +1285,8 @@ if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resi
 if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m288.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m289.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m308.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m309.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m310.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m290.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m291.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m292.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")

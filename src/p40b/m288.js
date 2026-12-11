@@ -54,23 +54,24 @@ A.storey=function(n,rooms,links,o){o=o||{};const K=HV.cur();
  const done=[];walls.sort((p,q)=>p.a0-q.a0).forEach(w=>{if(w.kind==='ext'){const prev=done.find(d=>d.kind==='ext'&&key(d)===key(w)&&Math.abs(d.a1-w.a0)<EPS&&!!d.tall===!!w.tall);if(prev){w.ops.forEach(op=>prev.ops.push([op[0]+w.a0-prev.a0,op[1],op[2],op[3],op[4]]));prev.a1=w.a1;return}}done.push(w)});
  done.forEach(w=>{K.cb=w.b;const x0=w.ax==='z'?w.a0:w.v,z0=w.ax==='z'?w.v:w.a0,x1=w.ax==='z'?w.a1:w.v,z1=w.ax==='z'?w.v:w.a1;
   if(w.kind==='in')HV.wall(n,x0,z0,x1,z1,o.inC||0xefe9df,w.ops,{door:o.door||0x8a5a33,trim:o.trim,frame:o.frame});
-  else if(w.kind==='ext')HV.wall(n,x0,z0,x1,z1,o.extC||0xd8cbb5,w.ops,E);
+  else if(w.kind==='ext'){/* where an inside wall carries on along the same line, the outside wall does not wrap round the end (no shared face to flicker) */const cont=e_=>done.some(d=>d!==w&&d.ax===w.ax&&Math.abs(d.v-w.v)<EPS&&d.kind==='in'&&Math.abs((e_?d.a0:d.a1)-(e_?w.a1:w.a0))<EPS);HV.wall(n,x0,z0,x1,z1,o.extC||0xd8cbb5,w.ops,{...E,osd:w.sd?-w.sd:0,noExt0:cont(0),noExt1:cont(1)})}
   else if(w.kind==='rail'){const len=w.a1-w.a0;let segs=[[0,len]];(w.ops||[]).forEach(([c,gw])=>{segs=segs.flatMap(([p,q])=>{const g0=c-gw/2,g1=c+gw/2;if(g1<=p||g0>=q)return[[p,q]];const o_=[];if(g0>p)o_.push([p,g0]);if(g1<q)o_.push([g1,q]);return o_})});
    segs.forEach(([p,q])=>{if(q-p<.05)return;A.rail(n,w.ax==='z'?x0+p:x0,w.ax==='z'?z0:z0+p,w.ax==='z'?x0+q:x0,w.ax==='z'?z0:z0+q,o.railC,o.railGlass)})}});
  return done};
 // a railing (glass panes between posts, a top rail) that you cannot walk through
-A.rail=function(n,x0,z0,x1,z1,rc,glass){rc=rc||0x2b2f36;const P=HV.pen(n,0,0,0),alongX=Math.abs(z1-z0)<EPS,len=alongX?Math.abs(x1-x0):Math.abs(z1-z0),cx=(x0+x1)/2,cz=(z0+z1)/2;
- P.b(alongX?len:.06,1.05,alongX?.06:len,glass===false?rc:'glass',cx,.58,cz).b(alongX?len+.04:.14,.08,alongX?.14:len+.04,rc,cx,1.14,cz);
- const k=Math.max(1,Math.round(len/1.6));for(let i=0;i<=k;i++){const t=len*i/k,px=alongX?Math.min(x0,x1)+t:cx,pz=alongX?cz:Math.min(z0,z1)+t;P.b(.1,1.1,.1,rc,px,.55,pz)}
+A.rail=function(n,x0,z0,x1,z1,rc,glass){rc=rc||0x2b2f36;const P=HV.pen(n,0,0,0),alongX=Math.abs(z1-z0)<EPS,len=alongX?Math.abs(x1-x0):Math.abs(z1-z0),cx=(x0+x1)/2,cz=(z0+z1)/2;if(len<1){P.col(alongX?len:.3,alongX?.3:len,cx,cz);return}
+ const L2=Math.max(.2,len-.8);P.b(alongX?L2:.06,1.05,alongX?.06:L2,glass===false?rc:'glass',cx,.58,cz).b(alongX?L2:.14,.08,alongX?.14:L2,rc,cx,1.14,cz);
+ const k=Math.max(1,Math.round(len/1.6));for(let i=0;i<=k;i++){const t=.4+(len-.8)*i/k,px=alongX?Math.min(x0,x1)+t:cx,pz=alongX?cz:Math.min(z0,z1)+t;P.b(.1,1.1,.1,rc,px,.55,pz)}
  P.col(alongX?len:.3,alongX?.3:len,cx,cz)};
 // ---- placing furniture against a wall of a room: side n (back on z0), s (z1), w (x0), e (x1); t runs along the wall, off = out from it ----
+A.GAP=.1;   // everything set against a wall stands a little off it, so nothing sinks into a thick outside wall
 A.side=function(r,side){const cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2;
- if(side==='n')return {r:0,L:r.x1-r.x0,at:(t,off)=>[cx+t,r.z0+off]};
- if(side==='s')return {r:2,L:r.x1-r.x0,at:(t,off)=>[cx-t,r.z1-off]};
- if(side==='w')return {r:1,L:r.z1-r.z0,at:(t,off)=>[r.x0+off,cz-t]};
- return {r:3,L:r.z1-r.z0,at:(t,off)=>[r.x1-off,cz+t]}};
+ if(side==='n')return {r:0,L:r.x1-r.x0,at:(t,off)=>[cx+t,r.z0+off+A.GAP]};
+ if(side==='s')return {r:2,L:r.x1-r.x0,at:(t,off)=>[cx-t,r.z1-off-A.GAP]};
+ if(side==='w')return {r:1,L:r.z1-r.z0,at:(t,off)=>[r.x0+off+A.GAP,cz-t]};
+ return {r:3,L:r.z1-r.z0,at:(t,off)=>[r.x1-off-A.GAP,cz+t]}};
 // a bathroom: fixtures along one wall (shower or tub at one end, toilet, sink; o.lux: a freestanding tub and a double vanity)
-A.bath=function(n,r,side,o){o=o||{};const s=A.side(r,side),L=s.L,e=o.flip?-1:1;let t=-L/2*e;
+A.bath=function(n,r,side,o){o=o||{};const s=A.side(r,side),L=s.L,e=o.flip?-1:1;let t=-L/2*e+e*.2;
  const put=(f,w,d,ex)=>{const [x,z]=s.at(t+e*w/2,d/2+.2);f(n,x,z,s.r,ex);t+=e*(w+.25)};
  if(o.tub&&L>=6){const [x,z]=s.at(t+e*1.7,1.0);HF.tub(n,x,z,(s.r+1)%4);t+=e*3.5}else put(HF.shower,1.6,1.6);
  put(HF.toilet,.7,.8);put(HF.vanity,o.lux?2.4:1.4,.6,{w:o.lux?2.4:1.4,c:o.vc});

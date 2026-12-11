@@ -32,18 +32,18 @@ function studio(C){const X=window.HVX,E={ext:1,trim:TR};
  HV.roofBox(b,4,.25,1.8,0x37474f,-9,ST-.2,1.1);    // the entrance canopy
  // ---- lobby ----
  {const P=HV.pen(0,-11.7,-9,1);for(let i=0;i<3;i++)for(let j=0;j<4;j++)P.b(.5,.36,.08,0xb0b7bf,-.84+j*.56,1.5+i*.42,.02);P.b(2.4,1.4,.12,0x8d6e63,0,1.92,-.04);P.col(2.4,.4,0,0)}   // mailboxes
- HF.sofa(0,-8.4,-15.2,0,{len:3,c:0x5d6d7e});HF.plant(0,-11.2,-15.2);HF.plant(0,-11.3,-1);HF.art(0,-9,-15.8,0,{w:1.6,h:1.1,c:[0x455a64,0xffb74d,0xeeeeee]});HF.rug(0,-9,-7,4,5,0x8d6e63);
+ HF.sofa(0,-8.4,-15.0,0,{len:3,c:0x5d6d7e});HF.plant(0,-11.2,-15.2);HF.plant(0,-11.3,-1);HF.art(0,-9,-15.8,0,{w:1.6,h:1.1,c:[0x455a64,0xffb74d,0xeeeeee]});HF.rug(0,-9,-7,4,5,0x8d6e63);
  // ---- hallway ----
  HF.art(0,4,-.4,2,{w:1.4,h:1,c:[0x1e88e5,0xffffff,0x43a047]});HF.plant(0,11.2,-.8,{s:.7});
- HV.pen(0,11.7,-3,3).b(.3,.55,.22,0xc62828,0,1.4,0).b(.5,.4,.06,0xffffff,0,2.1,.06);        // fire extinguisher
+ HV.pen(0,11.6,-3.4,3).b(.3,.55,.22,0xc62828,0,1.4,0).b(.5,.4,.06,0xffffff,0,2.1,.06);        // fire extinguisher
  HV.label(0,'Apt 1B',1,-3.6,3.0,.6);HV.label(0,'Gym · Laundry',-4,-3.6,3.0,.6);
  // ---- building gym & laundry ----
  C.gym(0,-4,-13.2,0,{compact:1,room:1});HF.washer(0,-5.3,-7.5,1);HV.pen(0,-2.6,-8.2,3).b(1,.08,.6,0xeeeeee,0,1.05,0).b(.08,1,.08,0x9e9e9e,-.4,.5,-.22).b(.08,1,.08,0x9e9e9e,.4,.5,-.22).col(1,.6,0,0);
  // ---- your studio ----
- C.bed(0,-.6,-8.4,0,{});HF.dresser(0,-1.4,-4.6,2,{w:1.2});HF.floorLamp(0,1.9,-10.8);
- C.kitchen(0,6,-15.4,0,{len:5,c:0xfafafa,top:0x8d6e63});HF.dining(0,10,-11.4,0,{seats:2});C.trophies(0,10.6,-15.7,1.8);
- C.tv(0,11.6,-7.6,3,{d:3});HF.sofa(0,6,-7.6,1,{len:3,c:0x546e7a});HF.rug(0,8.8,-7.6,3,3.6,0xb0bec5);
- C.gaming(0,9.8,-4.6,2);HF.art(0,-1.8,-8.4,1,{w:1.8,h:1.1,c:[0x6d4c41,0xffcc80,0x26a69a]});
+ C.bed(0,.3,-8.4,0,{});HF.dresser(0,-1.1,-4.75,2,{w:1.2});HF.floorLamp(0,1.9,-10.8);
+ C.kitchen(0,6,-15.2,0,{len:5,c:0xfafafa,top:0x8d6e63});HF.dining(0,10,-11.4,0,{seats:2});C.trophies(0,10.6,-15.7,1.8);
+ C.tv(0,11.4,-7.6,3,{d:3});HF.sofa(0,6,-7.6,1,{len:3,c:0x546e7a});HF.rug(0,8.8,-7.6,3,3.6,0xb0bec5);
+ C.gaming(0,9.8,-4.8,2);HF.art(0,-1.73,-8.4,1,{w:1.8,h:1.1,c:[0x6d4c41,0xffcc80,0x26a69a]});
  // bathroom
  HF.shower(0,-1.05,-14.95,0);HF.toilet(0,-1.45,-12.4,1);HF.vanity(0,.9,-15.4,0,{w:1.3});
  C.dogPark(15,-14,25,-3);

@@ -10,9 +10,23 @@
 window.hvCheck=function(id,opts){opts=opts||{};const out={id,fails:[],stats:{}};const F=m=>{if(out.fails.length<60)out.fails.push(m)};
  const ST=HV.ST;
  // ---- build ----
- S.hz=id;S.hzo=Array.from(new Set([...(S.hzo||[]),id]));HV.ZLOG=[];try{homeWalk()}catch(e){F('homeWalk threw '+e.message);return out}
- const L=LR,K=L&&L.hv2;if(!K){F('not the 3D house engine');HV.ZLOG=null;return out}
+ S.hz=id;S.hzo=Array.from(new Set([...(S.hzo||[]),id]));HV.ZLOG=[];HV.ZLOG2=[];try{homeWalk()}catch(e){F('homeWalk threw '+e.message);return out}
+ const L=LR,K=L&&L.hv2;if(!K){F('not the 3D house engine');HV.ZLOG=null;HV.ZLOG2=null;return out}
  const Z=HV.ZLOG;HV.ZLOG=null;out.stats.boxes=Z.length;
+ const Z2=HV.ZLOG2||[];HV.ZLOG2=null;
+ // ---- 0. CLIPPING (Tyler 2026-12-11: "no items are going through each other"; "the sink is going through the window"): every solid part of a
+ //      piece of furniture / yard item is tested against every wall (and its windows / glass / frames) and every OTHER piece. Two parts that
+ //      share more than 7 cm in all three directions = one is through the other. Parts of the same piece may touch (they are built as one).
+ //      Stairs are allowed to run into the wall they sit against; floors, roofs and paper-thin things (rugs, the water line) are not compared.
+ {const T=.07,cat=p=>p==='W'?'W':p[0]==='P'?'P':p[0]==='S'?(p[1]==='T'?'T':'S'):'X';
+  const B=Z.concat(Z2).map(([k,w,h,d,x,y,z,p])=>{const c=cat(p||'?');let y0=y-h/2;/* a leg standing on a floor sits in the top of the floor slab: measure from the floor's surface */if((c==='P'||c==='S')&&Math.abs(y0-Math.round(y0/ST)*ST)<.03)y0=Math.round(y0/ST)*ST+.07;return {k,p:p||'?',c,x0:x-w/2,x1:x+w/2,y0,y1:y+h/2,z0:z-d/2,z1:z+d/2}}).filter(b=>b.c!=='X'&&b.x1-b.x0>T&&b.y1-b.y0>T&&b.z1-b.z0>T&&b.k!=='water');
+  B.sort((a,b)=>a.x0-b.x0);let n=0;const ex=[];const seen=new Set();
+  for(let i=0;i<B.length;i++){const a=B[i];for(let j=i+1;j<B.length&&B[j].x0<a.x1-T;j++){const b=B[j];if(a.p===b.p)continue;if(a.k===b.k)continue;/* the same colour meeting the same colour is one seamless surface (a corner joint, a post drawn twice): nothing pokes through */if(a.k===b.k&&Math.abs(a.x0-b.x0)+Math.abs(a.x1-b.x1)+Math.abs(a.y0-b.y0)+Math.abs(a.y1-b.y1)+Math.abs(a.z0-b.z0)+Math.abs(a.z1-b.z1)<.02)continue;/* the same post drawn twice (two fences meeting): nothing to see */
+    if(a.c==='W'&&b.c==='W')continue;if((a.c==='T'&&b.c==='W')||(a.c==='W'&&b.c==='T'))continue;
+    const ox=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0),oy=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0),oz=Math.min(a.z1,b.z1)-Math.max(a.z0,b.z0);
+    if(ox>T&&oy>T&&oz>T){const kk=[a.p,b.p].sort().join('/');if(seen.has(kk))continue;seen.add(kk);n++;
+     if(ex.length<(window.CLIPN||10)){const d=q=>(q.c==='W'?'wall/window':q.c==='T'?'stairs':q.c==='S'?'yard item':'furniture')+' '+(typeof q.k==='number'?q.k.toString(16):q.k)+' ['+[q.x0,q.x1,q.y0,q.y1,q.z0,q.z1].map(v=>v.toFixed(2)).join(',')+']';ex.push(d(a)+' INSIDE '+d(b)+' by '+Math.min(ox,oy,oz).toFixed(2))}}}}
+  out.stats.clip=n;if(n)F('items through each other: '+n+', e.g. '+ex.join(' ; '))}
  // ---- 1. z-fighting ----
  {const planes=new Map();const key=(ax,sg,v)=>ax+(sg>0?'+':'-')+Math.round(v*200);
   Z.forEach(([k,w,h,d,x,y,z],bi)=>{if(w<=0||h<=0||d<=0)return;const H=[w/2,h/2,d/2],C=[x,y,z];

@@ -17,7 +17,7 @@ function condo(C){const x=X(),EX=0x9fb3c2,IN=0xf4f2ee,TR=0xffffff,MAR=0xe8e4dc,W
  x.site(6,15.5,0xd6d6d6,0,7.75,x.G_PATH);
  const b=HV.bld('Condo tower',-21,-24,21,0,FL);
  // street level
- const g=[R_('lob',b,-9,-12,9,0,MAR,'Lobby',{doors:[['s','double',0,3.2]],win:{s:'glass'}}),R_('elv',b,-9,-24,9,-12,MAR,'Elevator lobby'),R_('mail',b,-21,-12,-9,0,TILE,'Mail room'),
+ const g=[R_('lob',b,-9,-12,9,0,MAR,'Lobby',{doors:[['s','double',0,3.2]],win:{s:'glass'}}),R_('elv',b,-9,-24,9,-12,MAR,'Elevator lobby',{win:'none'}),R_('mail',b,-21,-12,-9,0,TILE,'Mail room'),
   R_('lng',b,-21,-24,-9,-12,0x8d6e63,'Residents\' lounge'),R_('gym',b,9,-24,21,0,0x37474f,'Residents\' gym',{win:{s:'glass',e:'glass'}})];
  A.storey(0,g,[['lob','elv','open',0,8],['lob','mail','door',-6],['elv','lng','open',-18,4],['lob','gym','double',-6]],{inC:IN,extC:EX,trim:TR,plinth:0x455a64,win:'win',frame:DK});
  HV.roof(b,-21,-24,21,0,ST,'flat',0x546e7a,{trim:0xeceff1});
@@ -40,7 +40,7 @@ HF.plant(0,-8,-22.8,{s:.9});HF.plant(0,8,-22.8,{s:.9});HF.art(0,-6,-23.73,0,{w:2
  // mail room: a wall of boxes
  {const P=HV.pen(0,-15,-.6,2);for(let i=0;i<3;i++)for(let j=0;j<8;j++)P.b(.6,.4,.08,0xb0b7bf,-2.4+j*.68,1.4+i*.46,.02);P.b(5.8,1.5,.14,0x8d6e63,0,1.86,-.05);P.col(5.8,.4,0,0)}HF.plant(0,-20,-11);
  // residents' lounge
- HF.sectional(0,-17,-20,0,{len:4.4,c:0x6d4c41});HF.coffee(0,-17,-17.4,0,{});HF.bookshelf(0,-20.4,-15,1,{w:2.6});HF.plant(0,-10,-23,{s:.9});
+ HF.sectional(0,-17,-20,0,{len:4.4,c:0x6d4c41});HF.coffee(0,-18.2,-17.4,0,{});HF.bookshelf(0,-20.4,-15,1,{w:2.6});HF.plant(0,-10,-23,{s:.9});
  // residents' gym (two full stations + mats)
  C.gym(0,15,-21.4,0,{room:1});HF.gym(0,15,-9,0,{pro:1});HF.rug(0,18,-3.4,3.4,2.4,0x263238);HF.plant(0,10,-1);
  // ---- your condo ----
@@ -95,10 +95,10 @@ function house1(C){const x=X(),EX=0xdcc9a6,IN=0xf3ede2,TR=0xffffff,WOOD=0xb08458
  HF.car(20,-5.2,0,{c:TC()});HF.workbench(0,20,-11.4,0);HF.shelf(0,23.4,-8,3,{w:3});HF.boxes(0,17.4,-1.6,{k:3});
  // back patio: the grill, a table, loungers; the lawn and a fence with a gate
  HV.site(-3.5,-24,0).b(13,.08,8,0xbcaaa4,0,.04,0);HF.grill(4.2,-23,0);HF.patio(-6.5,-25);HF.patio(-1.5,-25.6);HF.lounger(-9,-29.5,2);HF.lounger(-6,-29.5,2);
- HF.fence(-24,-44,32,-44,{h:1.6});HF.fence(-24,-44,-24,-20,{h:1.6});HF.fence(32,-44,32,-12,{h:1.6,gap:[18,3]});HF.fence(-24,-20,-16,-20,{h:1.6,gap:[4,2.4]});
- [[-18,-38],[10,-40],[24,-34]].forEach(([p,q])=>HF.tree(p,q,{s:1.1}));HF.bush(-12,-21);HF.bush(10,-21);
+ HF.fence(-24,-44,32,-44,{h:1.6});HF.fence(-24,-44,-24,-20,{h:1.6});HF.fence(32,-44,32,-12,{h:1.6,gap:[18,3]});HF.fence(-24,-20,-16.45,-20,{h:1.6,gap:[4,2.4]});
+ [[-18,-38],[10,-40],[24,-34]].forEach(([p,q])=>HF.tree(p,q,{s:1.1}));HF.bush(-12,-21.5);HF.bush(10,-21.5);
  // front yard
- [[-11,9],[9,12],[-20,16]].forEach(([p,q])=>HF.tree(p,q));[-14,-9,-5.5,4.5,8,12].forEach(q=>HF.bush(q,1.2));HF.mailbox(-3,19);HF.lampPost(-24,19.5);HF.lampPost(26,19.5);
+ [[-11,9],[9,12],[-20,16]].forEach(([p,q])=>HF.tree(p,q));[-14,-9.5,7.5,12].forEach(q=>HF.bush(q,1.5));HF.mailbox(-3,19);HF.lampPost(-24,19.5);HF.lampPost(26,19.5);
  HF.hedge(-16,20,-4,20,{h:.8});
  C.dogPark(-22,-42,-12,-34);
  return {spawn:{x:-1,z:14,ry:0},leave:[-1,19.6],front:[-1,0],liv:[-9,-3],fam:[-8,-7],guest:[-10,-8.6],dog:[-12,-8],cr:[17.6,-9.6],pkg:[-2.6,-1.6],bd:[-42,48,-50,24],lv0:0,plv:0}}
@@ -112,18 +112,18 @@ function town(C){const x=X(),EX=0x37474f,EX2=0xd7ccc8,IN=0xf4f1ec,TR=0xeceff1,WO
  x.site(170,150,0x6fbf5a,0,-15);x.street(16,{});x.city(0,-20,90,{k:30,h:22,hv:30});
  x.site(5.4,14.5,0xbdbdbd,-3.5,7.25,x.G_PATH);x.site(2.2,14.5,0xcfc8b8,2.3,7.25,x.G_PATH);
  // the row: neighbouring townhouses on both sides (their own homes, walled off)
- [[-14.3,0x8d6e63],[-28.6,0x546e7a],[14.3,0xa1887f],[28.6,0x455a64]].forEach(([cx,c],i)=>{const P=HV.site(cx,-17,0);P.col(14.2,34,0,0).b(14.2,2*ST+.6,34,c,0,ST+.3,0).b(14.6,.5,34.4,DK,0,2*ST+.85,0);
+ [[-14.45,0x8d6e63],[-28.6,0x546e7a],[14.45,0xa1887f],[28.6,0x455a64]].forEach(([cx,c],i)=>{const P=HV.site(cx,-17,0);P.col(13.9,34,0,0).b(13.9,2*ST+.6,34,c,0,ST+.3,0).b(13.9,.5,34.4,DK,0,2*ST+.85,0);
   [-3.5,3.5].forEach(q=>P.b(2.6,2,.1,'e9fd3ff',q,ST+2.4,17.06));P.b(1.8,HV.DH,.1,0x3e2723,3.5,HV.DH/2,17.06).b(5,3.6,.1,0x616161,-3.5,1.8,17.06)});
  const b=HV.bld('Your townhouse',-7,-34,7,0,2);const XW={e:'none',w:'none'},W2={e:'none',w:'none',n:'win',s:'win'};
  const g=[R_('gar',b,-7,-12,0,0,CON,'Garage',{doors:[['s','open',-3.5,5,0,4.0]],win:'none'}),R_('ent',b,0,-12,7,0,WOOD,'Entry',{doors:[['s','door',2.3,1.8]],win:XW}),
   R_('liv',b,-7,-22,7,-12,WOOD,'Living room',{win:XW}),R_('kit',b,-7,-34,1,-22,TILE,'Kitchen',{doors:[['n','door',-3]],win:W2}),R_('din',b,1,-28,7,-22,WOOD,'Dining area',{win:XW}),
   R_('pwd',b,1,-34,7,-28,BATH,'Bathroom',{win:'none'})];
  A.storey(0,g,[['gar','ent','door',-9],['ent','liv','open',3.5,7],['liv','kit','open',-3,6],['liv','din','open',4,4],['kit','din','open',-25,3],['din','pwd','door',4]],{inC:IN,extC:EX,trim:TR,plinth:DK,door:0x4e342e,edoor:0xbf360c,win:'win',frame:DK});
- HV.stairs(0,4.6,-11.6,7,-5.6,'-z',0x6d4c41,{rail:DK,float:1});
+ HV.stairs(0,4.4,-11.6,6.8,-5.6,'-z',0x6d4c41,{rail:DK,float:1});
  const u=[R_('b2',b,-7,-12,0,0,CPT,'Bedroom 2',{win:W2}),R_('hal',b,0,-22,7,0,WOOD,'Upstairs hallway',{win:W2}),R_('b3',b,-7,-22,0,-12,CPT,'Bedroom 3',{win:XW}),
   R_('b1',b,-7,-34,3,-22,CPT,'Main bedroom',{win:W2}),R_('mba',b,3,-34,7,-28,BATH,'Main bathroom',{win:'none'}),R_('ba',b,3,-28,7,-22,BATH,'Bathroom 2',{win:'none'})];
  A.storey(1,u,[['hal','b2','door',-9],['hal','b3','door',-17],['hal','b1','door',1.5],['b1','mba','door',-31],['hal','ba','door',4.4,1.6]],{inC:IN,extC:EX,trim:TR,door:0x4e342e,win:'win',frame:DK,railC:DK});
- HV.stairs(1,4.6,-20,7,-14.4,'-z',0x6d4c41,{rail:DK,float:1});
+ HV.stairs(1,4.4,-20,6.8,-14.4,'-z',0x6d4c41,{rail:DK,float:1});
  const r=[R_('bh',b,0,-22,7,-12,WOOD,'Stair house',{win:{n:'glass',s:'glass',w:'glass',e:'none'}}),R_('dk',b,-7,-34,7,-22,DECK,'Rooftop deck',{out:1})];
  A.storey(2,r,[['bh','dk','slide',5.6,2]],{inC:IN,extC:EX,trim:TR,win:'glass',frame:DK,railC:DK,railGlass:1});
  HV.roof(b,-7,-22,0,0,2*ST,'flat',DK,{trim:0x616161});HV.roof(b,0,-12,7,0,2*ST,'flat',DK,{trim:0x616161});HV.roof(b,0,-22,7,-12,3*ST,'flat',DK,{trim:0x616161});
@@ -135,16 +135,16 @@ function town(C){const x=X(),EX=0x37474f,EX2=0xd7ccc8,IN=0xf4f1ec,TR=0xeceff1,WO
  const L_=g[2];A.lounge(C,0,L_,'w',{mainTv:1,sectional:1,len:4.6,c:0x455a64,dist:7.4,rug:0x8d6e63});HF.plant(0,6.2,-21.2);
  C.kitchen(0,-6.4,-28,1,{len:7,c:DK,top:0xeeeeee});HF.island(0,-2.4,-28.6,1,{w:3.2,c:0x5d4037,top:0xeeeeee});
  HF.dining(0,4,-25,0,{seats:4,c:0x5d4037});HF.pendant(0,4,-25,{drop:1.2,c:DK});A.bath(0,g[5],'e',{});
- HF.car(-3.5,-5.6,0,{c:TC()});HF.shelf(0,-6.4,-9,1,{w:3});HF.boxes(0,-1.2,-11,{k:2});
+ HF.car(-3.5,-5.6,0,{c:TC()});HF.shelf(0,-6.4,-9,1,{w:3});HF.boxes(0,-1.7,-10.9,{k:2});
  A.lights(0,L_,'flat',{sp:7});A.lights(0,g[3],'flat',{sp:7});
  // upstairs
  A.bedroom(C,1,u[3],'w',{main:1,king:1,art:[0x26a69a,0xffffff,0x455a64]});HF.dresser(1,2.4,-26,3,{w:2.2,mirror:1});A.bath(1,u[4],'e',{});A.bath(1,u[5],'e',{flip:1});
  A.bedroom(C,1,u[0],'w',{c:0x5c6bc0,rug:0x9fa8da});C.gaming(1,-3.5,-21.4,0,{room:1});HF.bed(1,-3.5,-14.5,0,{single:1,noStands:1,c:0xef6c00});C.trophies(1,-6.6,-17.5,1.6);
  HF.art(1,.27,-3.8,1,{w:1.4,h:1});A.lights(1,u[1],'flat',{sp:6});
  // the rooftop deck
- HF.sectional(2,-4.2,-25,0,{len:4.4,c:0x455a64});HF.coffee(2,-4,-28.2,0,{});HF.grill(6.3,-28,3,{n:2});HF.dining(2,2.8,-31,0,{seats:4,c:0x6d4c41,ch:0x212121});HF.lounger(-5.4,-31.6,2,{n:2});HF.lounger(-2.6,-31.6,2,{n:2});
+ HF.sectional(2,-4.2,-25.6,0,{len:4.4,c:0x455a64});HF.coffee(2,-4,-28.8,0,{});HF.grill(6.3,-28,3,{n:2});HF.dining(2,2.8,-31,0,{seats:4,c:0x6d4c41,ch:0x212121});HF.lounger(-5.4,-31.6,2,{n:2});HF.lounger(-2.6,-31.6,2,{n:2});
  // back yard
- HV.site(0,-38,0).b(14,.06,8,0xbcaaa4,0,.04,0);HF.fence(-7,-42,7,-42,{h:1.8});HF.fence(-7,-42,-7,-34,{h:1.8});HF.fence(7,-42,7,-34,{h:1.8});HF.tree(-4.4,-39.6,{s:.8});HF.patio(3,-38);
+ HV.site(0,-38,0).b(14,.06,8,0xbcaaa4,0,.04,0);HF.fence(-6.8,-42,6.8,-42,{h:1.8});HF.fence(-6.8,-42,-6.8,-34.5,{h:1.8});HF.fence(6.8,-42,6.8,-34.5,{h:1.8});HF.tree(-4.4,-39.6,{s:.8});HF.patio(3,-38);
  // street
  [[-24,10],[0,11],[24,10]].forEach(([p,q])=>HF.tree(p,q));HF.lampPost(-10,13.5);HF.lampPost(12,13.5);HF.car(-16,10.4,1,{c:0x90a4ae});
  C.dogPark(40,-30,50,-20);

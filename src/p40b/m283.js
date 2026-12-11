@@ -20,15 +20,15 @@ const HKM={};const mat=k=>{if(HKM[k])return HKM[k];let m;
 const FACES=[[0,1,[[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1]]],[0,-1,[[-1,-1,-1],[-1,-1,1],[-1,1,1],[-1,1,-1]]],[1,1,[[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1]]],[1,-1,[[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]]],[2,1,[[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]]],[2,-1,[[1,-1,-1],[-1,-1,-1],[-1,1,-1],[1,1,-1]]]];
 function MB(){return {B:{},n:0}}
 function bkt(M,k){return M.B[k]||(M.B[k]={p:[],n:[],i:[],c:0})}
-function mbox(M,k,w,h,d,x,y,z){if(window.HV&&HV.ZLOG)HV.ZLOG.push([k,w,h,d,x,y+(HV._zy||0),z]);const b=bkt(M,k);M.n++;FACES.forEach(([ax,sg,V])=>{const nn=[0,0,0];nn[ax]=sg;const o=b.c;V.forEach(v=>{b.p.push(x+v[0]*w/2,y+v[1]*h/2,z+v[2]*d/2);b.n.push(nn[0],nn[1],nn[2])});b.i.push(o,o+1,o+2,o,o+2,o+3);b.c+=4})}
-const GEOC={};function mgeo(M,k,key,mk,x,y,z,ry){const g=GEOC[key]||(GEOC[key]=mk());const b=bkt(M,k);M.n++;const P=g.attributes.position.array,N=g.attributes.normal.array,I=g.index?g.index.array:null,o=b.c,c=Math.cos(ry||0),s=Math.sin(ry||0);
+function mbox(M,k,w,h,d,x,y,z){if(window.HV&&HV.ZLOG)HV.ZLOG.push([k,w,h,d,x,y+(HV._zy||0),z,HV._pid||'?']);const b=bkt(M,k);M.n++;FACES.forEach(([ax,sg,V])=>{const nn=[0,0,0];nn[ax]=sg;const o=b.c;V.forEach(v=>{b.p.push(x+v[0]*w/2,y+v[1]*h/2,z+v[2]*d/2);b.n.push(nn[0],nn[1],nn[2])});b.i.push(o,o+1,o+2,o,o+2,o+3);b.c+=4})}
+const GEOC={};function mgeo(M,k,key,mk,x,y,z,ry){const g=GEOC[key]||(GEOC[key]=mk());if(window.HV&&HV.ZLOG2){if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox;HV.ZLOG2.push([k,bb.max.x-bb.min.x,bb.max.y-bb.min.y,bb.max.z-bb.min.z,x+(bb.max.x+bb.min.x)/2,y+(HV._zy||0)+(bb.max.y+bb.min.y)/2,z+(bb.max.z+bb.min.z)/2,HV._pid||'?'])}const b=bkt(M,k);M.n++;const P=g.attributes.position.array,N=g.attributes.normal.array,I=g.index?g.index.array:null,o=b.c,c=Math.cos(ry||0),s=Math.sin(ry||0);
  for(let i=0;i<P.length;i+=3){const px=P[i],pz=P[i+2],nx=N[i],nz=N[i+2];b.p.push(x+px*c+pz*s,y+P[i+1],z-px*s+pz*c);b.n.push(nx*c+nz*s,N[i+1],-nx*s+nz*c)}
  const nv=P.length/3;if(I)for(let i=0;i<I.length;i++)b.i.push(o+I[i]);else for(let i=0;i<nv;i++)b.i.push(o+i);b.c+=nv}
 function mfin(M,grp){for(const k in M.B){const b=M.B[k];if(!b.c)continue;const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new T3.Float32BufferAttribute(b.n,3));g.setIndex(b.c>65000?new T3.Uint32BufferAttribute(b.i,1):new T3.Uint16BufferAttribute(b.i,1));
   const m=new T3.Mesh(g,mat(isNaN(+k)?k:+k));m.receiveShadow=true;m.castShadow=false;m.matrixAutoUpdate=false;m.updateMatrix();grp.add(m)}M.B={}}
 // ---- the plan being built ----
 let K=null;
-const HV={ST,WH,DW,DH};window.HV=HV;
+const HV={ST,WH,DW,DH,_pc:0};window.HV=HV;
 HV.begin=function(id,o){o=o||{};K={id,blds:[],lv:{},stairs:[],lifts:[],doors:[],O:[],labels:[],rooms:[],site:MB(),siteG:new T3.Group(),bd:o.bd||[-60,60,-90,40],spawn:o.spawn||{x:0,z:0,ry:0},cr:null,slot:{},foot:[]};PL.add(K.siteG);HV.K=K;return K};
 const LV=n=>K.lv[n]||(K.lv[n]={n,y:n*ST,cols:[],walls:[]});
 HV.y=n=>n*ST;
@@ -38,10 +38,10 @@ const BG=(b,n)=>{if(!b.g[n]){b.g[n]=new T3.Group();b.wg[n]=new T3.Group();b.M[n]
 // pen: draw boxes in a piece's local frame (facing +z, turned r quarter turns) at x,z on storey n of the current building (or the site)
 HV.pen=function(n,x,z,r,site){r=((r||0)%4+4)%4;const y0=(n||0)*ST,b=site?null:BG(K.cb,n),M=site?K.site:b.M[n];
  const tf=(lx,lz)=>r==0?[x+lx,z+lz]:r==1?[x+lz,z-lx]:r==2?[x-lx,z-lz]:[x-lz,z+lx];
- const P={n,x,z,r,
-  b(w,h,d,c,lx,ly,lz){const[wx,wz]=tf(lx||0,lz||0);const sw=r%2?d:w,sd=r%2?w:d;mbox(M,c,sw,h,sd,wx,y0+(ly||0),wz);return P},
-  cyl(rt,rb,h,c,lx,ly,lz,seg){const[wx,wz]=tf(lx||0,lz||0);mgeo(M,c,'c'+rt+'_'+rb+'_'+h+'_'+(seg||12),()=>new T3.CylinderGeometry(rt,rb,h,seg||12),wx,y0+(ly||0),wz,0);return P},
-  sph(rad,c,lx,ly,lz,sy){const[wx,wz]=tf(lx||0,lz||0);mgeo(M,c,'s'+rad+'_'+(sy||1),()=>{const g=new T3.SphereGeometry(rad,10,7);if(sy)g.scale(1,sy,1);return g},wx,y0+(ly||0),wz,0);return P},
+ const P={n,x,z,r,pid:(site?'S':'P')+(++HV._pc),
+  b(w,h,d,c,lx,ly,lz){HV._pid=P.pid;const[wx,wz]=tf(lx||0,lz||0);const sw=r%2?d:w,sd=r%2?w:d;mbox(M,c,sw,h,sd,wx,y0+(ly||0),wz);return P},
+  cyl(rt,rb,h,c,lx,ly,lz,seg){HV._pid=P.pid;const[wx,wz]=tf(lx||0,lz||0);mgeo(M,c,'c'+rt+'_'+rb+'_'+h+'_'+(seg||12),()=>new T3.CylinderGeometry(rt,rb,h,seg||12),wx,y0+(ly||0),wz,0);return P},
+  sph(rad,c,lx,ly,lz,sy){HV._pid=P.pid;const[wx,wz]=tf(lx||0,lz||0);mgeo(M,c,'s'+rad+'_'+(sy||1),()=>{const g=new T3.SphereGeometry(rad,10,7);if(sy)g.scale(1,sy,1);return g},wx,y0+(ly||0),wz,0);return P},
   col(w,d,lx,lz){const[wx,wz]=tf(lx||0,lz||0);const sw=r%2?d:w,sd=r%2?w:d;LV(n).cols.push([wx-sw/2,wx+sw/2,wz-sd/2,wz+sd/2]);return P},
   at(lx,lz){return tf(lx||0,lz||0)}};return P};
 HV.site=(x,z,r)=>HV.pen(0,x,z,r,1);
@@ -51,9 +51,13 @@ HV.floor=HV.room;
 // a wall along a straight axis line on storey n: ops = [[at, width, kind, sill, head]] (at = from the start point a)
 // kinds: 'door' (swinging leaf), 'double' (two leaves), 'open' (just an opening), 'win' (window), 'glass' (floor-to-ceiling glass,
 // solid), 'slide' (open glass slider: walkable). c = colour, o.h = height, o.t = thickness, o.ext = exterior (thicker, trims)
-HV.wall=function(n,ax0,az0,ax1,az1,c,ops,o){o=o||{};const b=BG(K.cb,n),h=o.h||ST,t=o.t||(o.ext?.45:.25),y0=n*ST,alongX=Math.abs(az1-az0)<1e-6,len=alongX?Math.abs(ax1-ax0):Math.abs(az1-az0),sgn=alongX?Math.sign(ax1-ax0)||1:Math.sign(az1-az0)||1;
+HV.wall=function(n,ax0,az0,ax1,az1,c,ops,o){o=o||{};HV._pid='W';const t=o.t||(o.ext?.45:.25),alongX=Math.abs(az1-az0)<1e-6;
+ /* an outside wall is thicker than an inside one: the extra goes OUTWARD, so its room side is where every inside wall's is (0.125 off the line)
+    and nothing set against it (a sink, a bed, a sofa) ends up in the wall or the window (Tyler 2026-12-11: "the sink is going through the window") */
+ let sh=0;if(o.ext&&t>.25){let sd=o.osd;if(!sd){const B=K.cb||{},cm=alongX?((B.z0||0)+(B.z1||0))/2:((B.x0||0)+(B.x1||0))/2,v=alongX?az0:ax0;sd=v>=cm?1:-1}sh=sd*(t-.25)/2;if(alongX){az0+=sh;az1+=sh}else{ax0+=sh;ax1+=sh}}
+ const b=BG(K.cb,n),h=o.h||ST,y0=n*ST,len=alongX?Math.abs(ax1-ax0):Math.abs(az1-az0),sgn=alongX?Math.sign(ax1-ax0)||1:Math.sign(az1-az0)||1;
  HV._zy=y0;const grp=new T3.Group(),M=MB(),W_={n,ax:alongX?'x':'z',v:alongX?az0:ax0,a0:Math.min(alongX?ax0:az0,alongX?ax1:az1),a1:Math.max(alongX?ax0:az0,alongX?ax1:az1),h,g:grp,cut:0,b};
- const put=(s0,s1,yb,yt,k,th)=>{if(s1-s0<.01||yt-yb<.01)return;const T_=th||t;if(o.ext&&alongX){if(s0<=1e-6)s0-=T_/2;if(s1>=len-1e-6)s1+=T_/2}const m=(s0+s1)/2,L_=s1-s0,cx=alongX?ax0+sgn*m:ax0,cz=alongX?az0:az0+sgn*m;mbox(M,k,alongX?L_:T_,yt-yb,alongX?T_:L_,cx,(yb+yt)/2,cz)};
+ const put=(s0,s1,yb,yt,k,th)=>{if(s1-s0<.01||yt-yb<.01)return;const T_=th||t;if(o.ext&&alongX){if(s0<=1e-6&&!o.noExt0)s0-=T_/2+Math.abs(sh);if(s1>=len-1e-6&&!o.noExt1)s1+=T_/2+Math.abs(sh)}const m=(s0+s1)/2,L_=s1-s0,cx=alongX?ax0+sgn*m:ax0,cz=alongX?az0:az0+sgn*m;mbox(M,k,alongX?L_:T_,yt-yb,alongX?T_:L_,cx,(yb+yt)/2,cz)};
  const colr=(s0,s1)=>{if(s1-s0<.01)return;const m=(s0+s1)/2,L_=s1-s0,cx=alongX?ax0+sgn*m:ax0,cz=alongX?az0:az0+sgn*m;LV(n).cols.push(alongX?[cx-L_/2,cx+L_/2,cz-t/2-.05,cz+t/2+.05]:[cx-t/2-.05,cx+t/2+.05,cz-L_/2,cz+L_/2])};
  const O=(ops||[]).map(q=>({a:q[0]-q[1]/2,b:q[0]+q[1]/2,k:q[2]||'door',sill:q[3]!=null?q[3]:(q[2]=='win'?1.2:0),head:q[4]!=null?q[4]:(q[2]=='win'?3.7:q[2]=='glass'||q[2]=='slide'?h-.25:DH)})).sort((p,q)=>p.a-q.a);
  let s=0,cs=0;const trim=o.trim||0xf4f1ea,fr=o.frame||0x2b2f36;
@@ -78,7 +82,7 @@ HV.wall=function(n,ax0,az0,ax1,az1,c,ops,o){o=o||{};const b=BG(K.cb,n),h=o.h||ST
 // a rectangle of walls (a room): sides = {n:[ops], s:[ops], e:[ops], w:[ops]} (null side = no wall). n = -z side, s = +z side
 HV.box=function(n,x0,z0,x1,z1,c,sides,o){sides=sides||{};const r={};if(sides.n!==null)r.n=HV.wall(n,x0,z0,x1,z0,c,sides.n||[],o);if(sides.s!==null)r.s=HV.wall(n,x0,z1,x1,z1,c,sides.s||[],o);if(sides.w!==null)r.w=HV.wall(n,x0,z0,x0,z1,c,sides.w||[],o);if(sides.e!==null)r.e=HV.wall(n,x1,z0,x1,z1,c,sides.e||[],o);return r};
 // stairs on storey n climbing in direction d ('+z','-z','+x','-x') inside the rect; the next storey gets a stairwell with a railing
-HV.stairs=function(n,x0,z0,x1,z1,d,c,o){o=o||{};const b=BG(K.cb,n);BG(b,n+1);const s={n,x0,z0,x1,z1,d,b};K.stairs.push(s);const P=HV.pen(n,0,0,0),steps=o.steps||14,alongZ=d[1]=='z',up=d[0]=='+'?1:-1,len=alongZ?z1-z0:x1-x0,wid=alongZ?x1-x0:z1-z0,tr=len/steps,rh=ST/steps,c2=o.rail||0x2b2f36,cs=c||0x8d6e4f;
+HV.stairs=function(n,x0,z0,x1,z1,d,c,o){o=o||{};const b=BG(K.cb,n);BG(b,n+1);const s={n,x0,z0,x1,z1,d,b};K.stairs.push(s);const P=HV.pen(n,0,0,0);P.pid='ST'+K.stairs.length;const steps=o.steps||14,alongZ=d[1]=='z',up=d[0]=='+'?1:-1,len=alongZ?z1-z0:x1-x0,wid=alongZ?x1-x0:z1-z0,tr=len/steps,rh=ST/steps,c2=o.rail||0x2b2f36,cs=c||0x8d6e4f;
  for(let i=0;i<steps;i++){const a=up>0?(alongZ?z0:x0)+tr*(i+.5):(alongZ?z1:x1)-tr*(i+.5),hh=rh*(i+1),th=o.float?.16:hh,cy=o.float?hh-.08:hh/2;
   if(alongZ)P.b(wid-.02,th,tr,cs,(x0+x1)/2,cy,a);else P.b(tr,th,wid-.02,cs,a,cy,(z0+z1)/2);
   // a post on each side of every other step and a handrail that climbs with the steps
@@ -93,22 +97,22 @@ HV.stairs=function(n,x0,z0,x1,z1,d,c,o){o=o||{};const b=BG(K.cb,n);BG(b,n+1);con
  else{[z0,z1].forEach(z=>P1.b(len,1.1,.1,o.glassRail?'glass':c2,(x0+x1)/2,.55,z));const lo=up>0?x0:x1;P1.b(.1,1.1,wid,o.glassRail?'glass':c2,lo,.55,(z0+z1)/2)}
  return s};
 // a lift: a call point on each storey listed; picking a floor takes you there (the tower, the condo building, the estate)
-HV.lift=function(name,stops){const L_={name,stops};K.lifts.push(L_);stops.forEach((s,i)=>{const P=HV.pen(s.n,s.x,s.z,s.r||0);P.b(2.8,DH+.4,.3,0xb0b7bf,0,(DH+.4)/2,-.9).b(2.4,DH,.12,0x8f979f,0,DH/2,-.78).b(.06,DH,.14,0x30353b,0,DH/2,-.76).b(.3,.5,.1,'e2ecc71',1.7,1.6,-.82);
+HV.lift=function(name,stops){const L_={name,stops};K.lifts.push(L_);stops.forEach((s,i)=>{const P=HV.pen(s.n,s.x,s.z,s.r||0);P.b(2.8,DH+.4,.1,0xb0b7bf,0,(DH+.4)/2,-.42).b(2.4,DH,.06,0x8f979f,0,DH/2,-.34).b(.06,DH,.03,0x30353b,0,DH/2,-.295).b(.3,.5,.06,'e2ecc71',1.7,1.6,-.34);
   K.O.push({k:'hvlift',n:name,lift:K.lifts.length-1,stop:i,x:s.x+(s.r==1?1.4:s.r==3?-1.4:0),z:s.z+(s.r==0||!s.r?1.4:s.r==2?-1.4:0),lv:s.n})});return L_};
 HV.act=(n,k,name,x,z,extra)=>{const o={k,n:name,x,z,lv:n,...(extra||{})};K.O.push(o);return o};
 HV.label=(n,text,x,z,y,sc)=>{K.labels.push({n,text,x,z,y,sc})};
 // finish: floors (with stairwell holes), merged groups, labels
 function subRect(r,h){if(h.x1<=r.x0||h.x0>=r.x1||h.z1<=r.z0||h.z0>=r.z1)return[r];const o=[];if(h.z0>r.z0)o.push({...r,z1:h.z0});if(h.z1<r.z1)o.push({...r,z0:h.z1});const zz0=Math.max(r.z0,h.z0),zz1=Math.min(r.z1,h.z1);if(h.x0>r.x0)o.push({...r,x1:h.x0,z0:zz0,z1:zz1});if(h.x1<r.x1)o.push({...r,x0:h.x1,z0:zz0,z1:zz1});return o}
-HV.finish=function(){K.blds.forEach(b=>{b.floors.forEach(f=>{let R_=[{...f}];K.stairs.filter(s=>s.b===b&&s.n+1===f.n).forEach(s=>{const h={x0:s.x0,x1:s.x1,z0:s.z0,z1:s.z1};R_=R_.flatMap(r=>subRect(r,h))});
+HV.finish=function(){HV._pid='FL';K.blds.forEach(b=>{b.floors.forEach(f=>{let R_=[{...f}];K.stairs.filter(s=>s.b===b&&s.n+1===f.n).forEach(s=>{const h={x0:s.x0,x1:s.x1,z0:s.z0,z1:s.z1};R_=R_.flatMap(r=>subRect(r,h))});
   R_.forEach(r=>{if(r.x1-r.x0<.02||r.z1-r.z0<.02)return;mbox(b.M[f.n],r.c,r.x1-r.x0,SL,r.z1-r.z0,(r.x0+r.x1)/2,f.n*ST-SL/2+.06,(r.z0+r.z1)/2);if(f.n>0)mbox(b.M[f.n],0xf3f1ec,r.x1-r.x0,.04,r.z1-r.z0,(r.x0+r.x1)/2,f.n*ST-SL-.0,(r.z0+r.z1)/2)})});
   for(const n in b.M)mfin(b.M[n],b.g[n]);mfin(b.roofM,b.roof)});mfin(K.site,K.siteG);
  K.labels.forEach(l=>{const s=lbl(l.text,'#ffffff');s.position.set(l.x,(l.n||0)*ST+(l.y||3.6),l.z);s.scale.set(4*(l.sc||1),1*(l.sc||1),1);PL.add(s);l.m=s});return K};
 // roofs (hidden while you are inside that building)
-HV.roof=function(b,x0,z0,x1,z1,y,kind,c,o){o=o||{};const M=b.roofM,w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2;if(!o.noCeil)mbox(M,o.ceil||0xf3f1ec,w-.1,.06,d-.1,cx,y-.06,cz);
+HV.roof=function(b,x0,z0,x1,z1,y,kind,c,o){o=o||{};HV._pid='RF';const M=b.roofM,w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2;if(!o.noCeil)mbox(M,o.ceil||0xf3f1ec,w-.1,.06,d-.1,cx,y-.06,cz);
  if(kind=='flat'){mbox(M,c,w+.6,.5,d+.6,cx,y+.25,cz);mbox(M,o.trim||0xeeeeee,w+.8,.18,d+.8,cx,y+.55,cz)}
  else{const rise=o.rise||Math.min(w,d)*.32,steps=10;for(let i=0;i<steps;i++){const f=i/steps,f2=(i+1)/steps;if(kind=='gableX'){const dd=d*(1-f)+.8;mbox(M,c,w+.8,rise/steps,dd,cx,y+rise*(f+f2)/2,cz)}else{const ww=w*(1-f)+.8;mbox(M,c,ww,rise/steps,d+.8,cx,y+rise*(f+f2)/2,cz)}}}};
 HV.cur=()=>K;
-HV.roofBox=(b,w,h,d,c,x,y,z)=>mbox(b.roofM,c,w,h,d,x,y,z);
+HV.roofBox=(b,w,h,d,c,x,y,z)=>(HV._pid='RF',mbox(b.roofM,c,w,h,d,x,y,z));
 // things built by the older helpers (people, trophies, posters) go into a storey group of the current building
 HV.grab=function(n,fn){const before=new Set(PL.children);let r;try{r=fn()}catch(e){console.warn('hv grab',e)}if(K&&K.cb&&n!=null){BG(K.cb,n);PL.children.filter(c=>!before.has(c)).forEach(c=>{PL.remove(c);K.cb.g[n].add(c)})}return r};
 // ---------- runtime: storey, stairs, colliders, visibility, doors, cutaway ----------
