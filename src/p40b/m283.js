@@ -155,7 +155,8 @@ HV.tick=function(L,dt){const H_=L.hv2;if(!H_)return;const p=L.p,lv=L.lv||0,top=L
    // standing in a doorway: look through it from a couple of steps back in one of the two rooms, under the header
    const L_=((H_.lv[lc]||{}).lins||[]).find(l=>p.x>l.r[0]-.05&&p.x<l.r[1]+.05&&p.z>l.r[2]-.05&&p.z<l.r[3]+.05);
    if(L_){const nx=(L_.r[1]-L_.r[0])<(L_.r[3]-L_.r[2]),hy=Math.max(base+1.6,L_.y-.22);let done=0;
-    for(const sd of [1,-1])for(const dist of [2.6,2.2,1.8]){if(done)break;const cx_=p.x+(nx?sd*dist:0),cz_=p.z+(nx?0:sd*dist);if(okAt(cx_,cz_,hy)&&segOk(cx_,cz_,hy)){tx=cx_;tz=cz_;ty=hy;dd=dist;done=1}}}}                       // boxed in on every side: straight above you, under the ceiling
+    for(const dist of [2.6,2.2,1.8,1.4,1.0])for(const sd of [1,-1]){if(done)break;const cx_=p.x+(nx?sd*dist:0),cz_=p.z+(nx?0:sd*dist);if(okAt(cx_,cz_,hy)&&segOk(cx_,cz_,hy)){tx=cx_;tz=cz_;ty=hy;dd=dist;done=1}}
+    if(!done)ty=Math.min(ty,L_.y-.22)}}   /* never up inside the door header (2026-12-12: the apartment's bedroom-bath doorway) */                       // boxed in on every side: straight above you, under the ceiling
 
   if(!L.hcamIn||!L.hcam)L.hcam={x:tx,y:ty,z:tz};const Hc=L.hcam,k=Math.min(1,dt*6);L.hcamIn=1;
   Hc.x+=(tx-Hc.x)*k;Hc.y+=(ty-Hc.y)*k;Hc.z+=(tz-Hc.z)*k;
