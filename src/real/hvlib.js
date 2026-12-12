@@ -82,7 +82,9 @@ window.hvCheck=function(id,opts){opts=opts||{};const out={id,fails:[],stats:{}};
   const hx=p.x,hy=base+1.9,hz=p.z,dd=Math.hypot(C.x-hx,C.y-hy,C.z-hz);if(dd<1.5)why.push('in your back ('+dd.toFixed(2)+')');
   // line of sight to your chest
   const tgt=new T3.Vector3(p.x,base+1.5,p.z),dir=tgt.clone().sub(C);const dist=dir.length();dir.normalize();rc.set(C.clone(),dir);rc.far=dist-.45;rc.near=0;
-  const hit=rc.intersectObjects(meshes,false).find(h=>h.distance>.05);if(hit)why.push('blocked by geometry at '+hit.distance.toFixed(2)+'/'+dist.toFixed(2));
+  // doors swing while you walk: use where they are NOW, and skip anything hidden right now (an open door steps aside from the camera line)
+  K.doors.forEach(d=>d.piv.updateMatrixWorld(true));const shown=o=>{for(let q=o;q;q=q.parent)if(!q.visible)return false;return true};
+  const hit=rc.intersectObjects(meshes,false).find(h=>h.distance>.05&&shown(h.object));if(hit)why.push('blocked by geometry at '+hit.distance.toFixed(2)+'/'+dist.toFixed(2));
   if(why.length){bad++;if(badEx.length<10)badEx.push(tag+' cam '+[C.x,C.y,C.z].map(v=>v.toFixed(1)).join(',')+': '+why.join(', '))}};
  const spots=R.filter(([n,i,j])=>i%2===0&&j%2===0&&inside(X(i),Zc(j)));
  const YAW=[0,Math.PI/4,Math.PI/2,3*Math.PI/4,Math.PI,-3*Math.PI/4,-Math.PI/2,-Math.PI/4];

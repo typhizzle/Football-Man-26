@@ -48,9 +48,9 @@ function beach(C){const x=X(),EX=0xfafafa,IN=0xfbfaf7,TR=0xffffff,OAK=0xd7b98e,T
  A.bath(1,u[2],'s',{tub:1,lux:1});HF.closetRack(1,-21.4,-4,1,{w:6});HF.closetRack(1,-12.6,-4,3,{w:6});HF.dresser(1,-17,-.6,2,{w:2.4,mirror:1});
  A.bedroom(C,1,u[7],'e',{c:0x4dd0e1});A.bedroom(C,1,u[8],'e',{c:0xffb74d});A.bedroom(C,1,u[4],'w',{single:1,c:0x81c784});A.bath(1,u[5],'s',{});
  HF.sectional(1,18,-4,3,{len:4.4,c:0x80cbc4});C.tv(1,21.6,-4,3,{d:3});HF.bookshelf(1,15.5,-.6,2,{w:2.4});
- [-16,-10,-2,4].forEach(q=>HF.lounger(q,-23.6,0,{n:1}));HF.patio(14,-23.4,{n:1});HF.plant(1,21,-25,{s:1});
+ [-16,-10,-2,4].forEach(q=>HF.lounger(q,-23.6,0,{n:1}));HF.armchair(1,12.6,-22.8,2,{c:0xeceff1});HF.armchair(1,16.4,-22.8,2,{c:0xeceff1});HF.coffee(1,14.5,-22.6,0,{});HF.plant(1,21,-25,{s:1});
  // ---- the roof ----
- HF.sectional(2,-8,-14,0,{len:5,c:0xfafafa});HF.coffee(2,-8,-11.4,0,{});HF.patio(4,-16,{n:2});[-18,-15,-12].forEach(q=>HF.lounger(q,-3,2,{n:2}));HF.plant(2,-20,-18,{s:1});
+ HF.sectional(2,-8,-14,0,{len:5,c:0xfafafa});HF.coffee(2,-8,-11.4,0,{});HF.armchair(2,2.4,-16,1,{c:0xfafafa});HF.armchair(2,5.6,-16,3,{c:0xfafafa});[-18,-15,-12].forEach(q=>HF.lounger(q,-3,2,{n:2}));HF.plant(2,-20,-18,{s:1});
  // ---- the back: deck, pool, loungers, outdoor dining, the boardwalk to the beach ----
  HV.site(0,-31,0).b(44,.1,10,DECK,0,.05,0);C.pool(0,0,-41,18,7,{built:1});[-8,-4,0,4,8].forEach(q=>HF.lounger(q,-47.5,0));
  HF.dining(0,-16,-31.5,0,{seats:6,c:0x8d6e63});HF.grill(19,-30,3);HF.patio(15,-33);HF.hottub(-15,-41,{});
