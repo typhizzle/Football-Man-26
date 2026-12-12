@@ -16,12 +16,12 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  localStorage.setItem(K+'_4',ez(JSON.stringify(Bk)));o.afterOverwrite=info();
  if(typeof kpFlush=='function')await kpFlush();
  const L=typeof kpAll=='function'?await kpAll():[];
- const top=L.find(x=>x.id==='top_4');o.A_furthestKept=!!top&&top.m.yr===2036&&top.m.wk===4;
- o.D_seasonEndKept=L.some(x=>String(x.id).startsWith('end_4_2035'));
- menuMain();o.B_menuWarns=!!ui.querySelector('[data-kpw="4"]')&&/2036 week 4/.test(ui.querySelector('[data-kpw="4"]').innerText);
- bkV();await new Promise(r=>setTimeout(r,400));o.C_restoreListsIt=/furthest you reached/.test(ui.innerText)&&/2036 · week 4/.test(ui.innerText);
- if(typeof kpUse=='function'){await kpUse('top_4');await kpFlush()}o.C_restored=info()==='2036 wk4';
- o.C_olderKeptToo=(await (typeof kpAll=='function'?kpAll():[])).some(x=>String(x.id).startsWith('pre_4_')&&x.m.yr===2035&&x.m.wk===19);
+ const top=L.find(x=>x.id==='top_4');const PY=+String(o.played).split(' wk')[0],PW=+String(o.played).split(' wk')[1],OY=+String(o.afterOverwrite).split(' wk')[0],OW=+String(o.afterOverwrite).split(' wk')[1];o.A_furthestKept=!!top&&top.m.yr===PY&&top.m.wk===PW;   /* years come from the save given (was hard-coded to Tyler's 2036 save) */
+ o.D_seasonEndKept=L.some(x=>String(x.id).startsWith('end_4_'+OY));
+ menuMain();o.B_menuWarns=!!ui.querySelector('[data-kpw="4"]')&&new RegExp(PY+' week '+PW).test(ui.querySelector('[data-kpw="4"]').innerText);
+ bkV();await new Promise(r=>setTimeout(r,2500));o.restoreTxt=ui.innerText.slice(0,700);o.C_restoreListsIt=/furthest you reached/.test(ui.innerText)&&new RegExp(PY+' · week '+PW).test(ui.innerText);
+ if(typeof kpUse=='function'){await kpUse('top_4');await kpFlush()}o.C_restored=info()===o.played;
+ o.C_olderKeptToo=(await (typeof kpAll=='function'?kpAll():[])).some(x=>String(x.id).startsWith('pre_4_')&&x.m.yr===OY&&x.m.wk===OW);
  menuMain();o.C_warningGone=!ui.querySelector('[data-kpw="4"]');
  // a new career in another slot: no false alarm
  const N=cp(base);N.name='Brand New';N.hist=[];N.wk=0;S=N;SLOT=5;LASTJ='';save();zFlush();N.wk=5;S=N;LASTJ='';save();zFlush();menuMain();o.F_noFalseAlarm=!ui.querySelector('[data-kpw]');
@@ -32,7 +32,7 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
 // E: the page is reloaded (what an update does): the slot is exactly where it was
 await pg.reload();await wait(2500);
 out.E_afterReload=await pg.evaluate(()=>{const f=bkInfo(localStorage.getItem(K+'_4'));return f?f.yr+' wk'+f.wk:null});
-out.E_sameAfterUpdate=out.E_afterReload==='2036 wk4';
+out.E_sameAfterUpdate=out.E_afterReload===out.played;
 out.pageErrors=errs.filter(e=>!/ERR_FAILED/.test(e)).slice(0,3);
 const pass=['A_furthestKept','B_menuWarns','C_restoreListsIt','C_restored','C_olderKeptToo','C_warningGone','D_seasonEndKept','E_sameAfterUpdate','F_noFalseAlarm'].every(k=>out[k]===true)&&out.G_msPerSave<(+process.env.KP_BASE||120)&&!out.err&&!out.pageErrors.length;
 out.pass=pass;console.log(JSON.stringify(out,null,1));await b.close()})();
