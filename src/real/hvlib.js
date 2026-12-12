@@ -71,12 +71,12 @@ window.hvCheck=function(id,opts){opts=opts||{};const out={id,fails:[],stats:{}};
  const meshes=[];K.blds.forEach(b=>{for(const n in b.g){b.g[n].traverse(m=>{if(m.isMesh&&!(m.material&&m.material.transparent))meshes.push(m)});b.wg[n].traverse(m=>{if(m.isMesh&&!(m.material&&m.material.transparent))meshes.push(m)})}b.roof.traverse(m=>{if(m.isMesh)meshes.push(m)})});
  K.blds.forEach(b=>{for(const n in b.g){b.g[n].visible=true;b.wg[n].visible=true}});PL.updateMatrixWorld(true);
  const rc=new T3.Raycaster();const inside=(x,z)=>K.blds.find(b=>x>b.x0&&x<b.x1&&z>b.z0&&z<b.z1);
- const colAt=(n,x,z,m)=>((K.lv[n]||{cols:[]}).cols).some(c=>x>c[0]-m&&x<c[1]+m&&z>c[2]-m&&z<c[3]+m);
+ const colAt=(n,x,z,m,y)=>((K.lv[n]||{cols:[]}).cols).some(c=>x>c[0]-m&&x<c[1]+m&&z>c[2]-m&&z<c[3]+m&&!(y!=null&&c.P&&y>n*ST+c.P.top+.4));   // above a low piece (a sofa) is not inside it
  const holeAt=(n,x,z)=>K.stairs.some(s=>s.n===n&&x>s.x0&&x<s.x1&&z>s.z0&&z<s.z1);
- let nCam=0,bad=0;const badEx=[];
+ let nCam=0,bad=0;const badEx=[];let nOv=0,ovBad=0;const ovEx=[];
  const checkCam=(tag,base,lc)=>{const C=cm.position,p=L.p,b=inside(p.x,p.z);nCam++;const why=[];
   if(!b||!(C.x>b.x0+.05&&C.x<b.x1-.05&&C.z>b.z0+.05&&C.z<b.z1-.05))why.push('outside the building');
-  if(colAt(lc,C.x,C.z,.12))why.push('inside a wall/furniture');
+  if(colAt(lc,C.x,C.z,.12,C.y))why.push('inside a wall/furniture');
   if(C.y<base+1.2)why.push('too low '+(C.y-base).toFixed(2));
   const ce=(lc+1)*ST-.3;if(C.y>ce&&!holeAt(lc,C.x,C.z))why.push('in the ceiling');
   const hx=p.x,hy=base+1.9,hz=p.z,dd=Math.hypot(C.x-hx,C.y-hy,C.z-hz);if(dd<1.5)why.push('in your back ('+dd.toFixed(2)+')');
@@ -94,10 +94,13 @@ window.hvCheck=function(id,opts){opts=opts||{};const out={id,fails:[],stats:{}};
  for(const [n,i,j] of spots){if(cnt++>lim)break;const x=X(i),z=Zc(j);if(K.stairs.some(s=>inSt(s,x,z)))continue;
   for(const yw of YAW){const base=place(n,x,z,yw);HV.tick(L,.016);checkCam('floor '+(n+1)+' ('+x.toFixed(1)+','+z.toFixed(1)+') yaw '+(yw*57.3|0),base,Math.max(0,Math.floor((base+.25)/ST)))}
   // auto-swing for 2 s from the worst facing
-  if(i%4===0&&j%4===0){const base=place(n,x,z,0);L.hyUser=-9;for(let f=0;f<40;f++){HV.tick(L,.05);checkCam('floor '+(n+1)+' swing ('+x.toFixed(1)+','+z.toFixed(1)+') f'+f,base,Math.max(0,Math.floor((base+.25)/ST)))}}}
+  if(i%4===0&&j%4===0){const base=place(n,x,z,0);L.hyUser=-9;for(let f=0;f<40;f++){HV.tick(L,.05);checkCam('floor '+(n+1)+' swing ('+x.toFixed(1)+','+z.toFixed(1)+') f'+f,base,Math.max(0,Math.floor((base+.25)/ST)))}
+   // 2026-12-12: once the camera has settled it must not hang over your head when the room has space to pull back (top-down shots in the ranch)
+   const got=L.hcd||0;let best=0;for(let k=0;k<16;k++){place(n,x,z,k*Math.PI/8);HV.tick(L,.016);best=Math.max(best,L.hcd||0)}
+   nOv++;if(best>=3.2&&got<1.6){ovBad++;if(ovEx.length<10)ovEx.push('floor '+(n+1)+' ('+x.toFixed(1)+','+z.toFixed(1)+') settled '+got.toFixed(1)+' could be '+best.toFixed(1))}}}
  // stairs: every step, every facing
  K.stairs.forEach((s,si)=>{const alongZ=s.d[1]=='z';for(let f=.08;f<.95;f+=.12){const a0=alongZ?s.z0:s.x0,a1=alongZ?s.z1:s.x1,up=s.d[0]=='+',a=up?a0+(a1-a0)*f:a1-(a1-a0)*f;const x=alongZ?(s.x0+s.x1)/2:a,z=alongZ?a:(s.z0+s.z1)/2;
   for(const yw of YAW){const base=place(s.n,x,z,yw,s);HV.tick(L,.016);checkCam('stairs '+si+' '+(f*100|0)+'% yaw '+(yw*57.3|0),base,Math.max(0,Math.floor((base+.25)/ST)))}}});
- out.stats.cams=nCam;out.stats.badCams=bad;if(bad)F('camera bad in '+bad+' of '+nCam+' checks: '+badEx.join(' | '));
+ out.stats.cams=nCam;out.stats.badCams=bad;out.stats.overhead=ovBad+'/'+nOv;if(ovBad)F('camera hangs overhead after settling in '+ovBad+' of '+nOv+' spots with room to pull back: '+ovEx.join(' | '));if(bad)F('camera bad in '+bad+' of '+nCam+' checks: '+badEx.join(' | '));
  L.p.x=save.p.x;L.p.z=save.p.z;L.lv=save.lv;L.onSt=save.onSt;L.hcamIn=0;
  return out};

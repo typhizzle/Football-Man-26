@@ -24,9 +24,9 @@ const BALES=(n,x,z,k,h)=>{const P=HV.pen(n,x,z,0);for(let i=0;i<k;i++)for(let j=
 // stalls with horses, a tack room, a hayloft up the stairs), a detached three-truck garage, fenced pastures with more horses, a windmill,
 // a stock tank, live oaks, and a long gravel drive under the ranch gate. ===============
 function ranch(C){const x=X(),LIME=0xe9dcc0,CEDAR=0x8d5a3b,IN=0xf3ead8,TR=0xf5efe4,TIN=0x78909c,WOOD=0xa0703f,DKW=0x6d4c33,STONE=0xb8a98f,
-  TILE=0xd9c7a8,CPT=0xc9b79a,BATH=0xe3e9e6,DRY=0xc8b56a,GRV=0xcdbfa6,RED=0xa8322a,BARNW=0xb88b5a;
+  TILE=0xd9c7a8,CPT=0xc9b79a,BATH=0xe3e9e6,DRY=0x9c9a55,GRV=0xcdbfa6,RED=0xa8322a,BARNW=0xb88b5a;
  // the land: dry grass to the horizon, greener near the house, the gravel drive from the county road, the ranch gate
- x.site(420,330,DRY,0,-45);x.site(120,70,0x9fb35a,0,-6,x.G0+.005);x.street(84,{});
+ x.site(420,330,DRY,0,-45);x.site(120,70,0x7f9a45,0,-6,x.G0+.005);x.street(84,{});
  HV.site(46,40,0).b(9,.05,74,GRV,0,.03,0);HV.site(22,8,0).b(40,.05,8,GRV,0,.035,0);HV.site(0,9,0).b(4,.05,10,0xd8cbb0,0,.04,0);
  {const P=HV.site(46,74,0);[-6,6].forEach(q=>P.b(.8,7,.8,DKW,q,3.5,0).col(1,1,q,0));P.b(13.6,.7,.7,DKW,0,6.6,0).b(7,1.4,.2,0x3e2723,0,5.4,.36).b(5.6,.5,.22,0xd7ccc8,0,5.4,.4)}
  // ---- the house ----
@@ -34,7 +34,7 @@ function ranch(C){const x=X(),LIME=0xe9dcc0,CEDAR=0x8d5a3b,IN=0xf3ead8,TR=0xf5ef
  const g=[R_('gst',b,-30,-8,-20,0,CPT,'Guest bedroom'),R_('gba',b,-20,-8,-15,0,BATH,'Guest bathroom',{win:'none'}),R_('off',b,-15,-8,-6,0,WOOD,'Office'),
   R_('foy',b,-6,-8,6,0,STONE,'Entrance',{doors:[['s','double',0,3.4]]}),R_('b2',b,6,-8,16,0,CPT,'Bedroom 2'),R_('ba2',b,16,-8,21,0,BATH,'Bathroom',{win:'none'}),R_('b3',b,21,-8,30,0,CPT,'Bedroom 3'),
   R_('hal',b,-30,-13,30,-8,WOOD,'Hall'),
-  R_('liv',b,-30,-24,-12,-13,WOOD,'Country living room',{win:{n:'none',w:'win'},doors:[['n','slide',-16,3.4]]}),R_('kit',b,-12,-24,4,-13,TILE,'Ranch kitchen',{win:'none',doors:[['n','door',1.5]]}),
+  R_('liv',b,-30,-24,-12,-13,WOOD,'Country living room',{win:{n:'none',w:'win'},doors:[['n','slide',-16,3.4],['n','win',-28.4,2.2],['n','win',-20.3,2]]}),R_('kit',b,-12,-24,4,-13,TILE,'Ranch kitchen',{win:'none',doors:[['n','door',1.5]]}),
   R_('din',b,4,-24,14,-13,WOOD,'Dining room'),R_('mst',b,14,-24,24,-13,CPT,'Main bedroom',{win:{n:'none'}}),
   R_('mba',b,24,-24,30,-18,BATH,'Main bathroom',{win:{e:'none',n:'win'}}),R_('mcl',b,24,-18,30,-13,0xcbb89a,'Walk-in closet',{win:'none'})];
  A.storey(0,g,[['foy','hal','open',0,6],['hal','gst','door',-25],['hal','gba','door',-17.5],['hal','off','door',-10.5],['hal','b2','door',14.8],['hal','ba2','door',18.5],['hal','b3','door',25.5],
@@ -48,8 +48,8 @@ function ranch(C){const x=X(),LIME=0xe9dcc0,CEDAR=0x8d5a3b,IN=0xf3ead8,TR=0xf5ef
  HV.roofBox(b,30.1,.06,7.9,0xf3ece0,3,ST-.06,-4);HV.roofBox(b,30.2,.45,8.1,TIN,3,ST+.27,-3.7);
  WING(b,-12,-24,18,-8,2*ST,3.2,TIN,'x',{x0:-12.6,x1:18.6});
  // the porch across the whole front: cedar posts, a tin roof, rocking chairs, a swing
- HV.site(0,2.6,0).b(61,.14,5.2,0xa1887f,0,.07,0);[-29.6,-21,-12.5,-4,4,12.5,21,29.6].forEach(q=>HV.site(q,4.8,0).b(.45,ST-.3,.45,CEDAR,0,(ST-.3)/2,0).col(.55,.55,0,0));
- HV.roofBox(b,61.4,.3,5.4,TIN,0,ST-.15,2.9);HV.site(0,5.85,0).b(10,.16,1.2,0xa1887f,0,.08,0);
+ HV.site(0,2.6,0).b(61,.14,5.2,0x8d6e4f,0,.07,0);[-29.6,-21,-12.5,-4,4,12.5,21,29.6].forEach(q=>HV.site(q,4.8,0).b(.45,ST-.3,.45,CEDAR,0,(ST-.3)/2,0).col(.55,.55,0,0));
+ HV.roofBox(b,61.4,.3,5.4,TIN,0,ST-.15,2.9);HV.site(0,5.85,0).b(10,.16,1.2,0x8d6e4f,0,.08,0);
  [-26,-23.5,23.5,26].forEach(q=>HF.armchair(0,q,2.2,0,{c:0x6d4c41}));{const P=HV.pen(0,-14,1.6,0);P.b(3,.14,1,DKW,0,.8,0).b(3,.9,.12,DKW,0,1.3,-.45).b(.05,2.6,.05,0x333333,-1.4,2.6,0).b(.05,2.6,.05,0x333333,1.4,2.6,0);P.col(3.1,1.2,0,0)}
  HF.plant(0,-7.6,1.4,{s:1});HF.plant(0,7.6,1.4,{s:1});
  // ---- ground floor ----
