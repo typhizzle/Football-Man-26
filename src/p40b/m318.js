@@ -43,21 +43,29 @@ CY.res=function(){const sd=(S.seed||1);if(CY._res&&CY._resS===sd)return CY._res;
  for(let k=0;L.length<RES_N&&k<5000;k++){const fem=g()<.5,n=(fem?FN_F:FN_M)[g()*40|0]+' '+LN[g()*LN.length|0];if(seen[n])continue;seen[n]=1;L.push({id:L.length,n,fem})}
  CY._resS=sd;return CY._res=L};
 CY.resBy=n=>CY.res().find(r=>r.n==n)||null;
-CY.pickRes=function(k){const R_=CY.res(),must=R_.filter(r=>r.cu&&r.cu.often&&Math.random()<r.cu.often),known=R_.filter(r=>(S.cyWB&&S.cyWB[r.n])||(S.cyFr&&S.cyFr[r.n]&&S.cyFr[r.n].lv>=2)),out=must.slice(0,k),used={};must.forEach(r=>used[r.id]=1);
- for(let i=out.length;i<k;i++){let r=null;if(known.length&&Math.random()<.3){const c=known.filter(x=>!used[x.id]);if(c.length)r=c[Math.random()*c.length|0]}
-  for(let t=0;!r&&t<50;t++){const c=R_[Math.random()*R_.length|0];if(!used[c.id])r=c}used[r.id]=1;out.push(r)}return out};
+CY.pickRes=function(k,skip){const R_=CY.res(),out=[],used={};(skip||[]).forEach(n=>used[n]=1);Object.keys((typeof S!='undefined'&&S&&S.cyDead)||{}).forEach(n=>used[n]=1);   // every resident has the same chance (Tyler); a resident you killed never comes back
+ for(let t=0;out.length<k&&t<k*60;t++){const c=R_[Math.random()*R_.length|0];if(!used[c.n]){used[c.n]=1;out.push(c)}}return out};
+// people come and go: each stays 7-25 minutes, then walks off at the nearer end and somebody else walks in
+CY.STAY=[420,1500];
+CY.swapPed=function(q){const L=LR,P=CY.peds;if(!L||!P)return;const i=P.indexOf(q);if(i<0)return;try{if(q.m&&q.m.parent)q.m.parent.remove(q.m)}catch(e){}
+ P.splice(i,1);['O','all'].forEach(k=>{const a=L[k];if(a){const j=a.indexOf(q);if(j>=0)a.splice(j,1)}});if(L.cur===q)L.cur=null;if(L.near===q)L.near=null;
+ const r=CY.pickRes(1,P.map(x=>x.n))[0];if(!r)return;CY._rids=[r];const n=mkPed(q.ri);CY._rids=null;const end=q.z>-87?19.5:-193.5;n.z=end;n.dir=end>0?-1:1;n.x=n.side*n.lane;n.m.position.set(n.x,0,n.z);
+ n.stay=rnd(CY.STAY[0],CY.STAY[1]);n.age=0;P.push(n);L.O.push(n);L.all.push(n);CY.swaps=(CY.swaps||0)+1;return n};
 const SKS=[0,1,2,3,4,5,6];
 function mkPed(i){const rs=(CY._rids&&CY._rids.length)?CY._rids.shift():null,R0=Math.random;if(rs)Math.random=rng(((S.seed||1)*7919+rs.id*104729+13)>>>0);try{return mkPed0(i,rs)}finally{Math.random=R0}}
 function mkPed0(i,rs){const fem=rs?rs.fem:i%2==0,side=i%4<2?-1:1;const ap={sk:pick(SKS),hr:fem?pick([4,4,2,5]):pick([0,1,1,2,3,5]),hcl:pick(['#1b1b1b','#3b2412','#5a3825','#c9a227','#7a4a2a']),fh:fem?0:pick([0,0,1,2]),ht:pick([0,1,1,2]),bd:pick([0,1,1,2]),fem:fem?1:0};
  const j={c1:pick(['#e53935','#1e88e5','#43a047','#fdd835','#8e24aa','#f4511e','#00acc1','#3949ab','#6d4c41','#eceff1','#212121']),c2:'#ffffff',d:0,pc:pick(['#263238','#3e2723','#1a237e','#455a64','#5d4037','#212121'])};
  if(rs&&rs.cu){if(rs.cu.c1)j.c1=rs.cu.c1;if(rs.cu.pc)j.pc=rs.cu.pc}
+ const HAT=rs&&rs.cu&&rs.cu.hat;
  let m;try{m=mk3(j,(window.HVS||.9)*(fem?.95:1),0,{nm:'',num:''},ap,1)}catch(e){m=mk3(j,.9,0,{nm:'',num:''},null,1)}PL.add(m);
+ if(HAT){try{const M=new T3.MeshLambertMaterial({color:HAT}),b=new T3.Mesh(new T3.CylinderGeometry(.42,.42,.04,14),M),c=new T3.Mesh(new T3.CylinderGeometry(.2,.24,.2,12),M);b.position.y=2.08;c.position.y=2.2;m.add(b);m.add(c)}catch(e){}}
  const n=rs?rs.n:(fem?pick(FN_F):pick(FN_M))+' '+pick(LN);if(rs)Math.random=CY._R0||Math.random;const z=rnd(-190,18);const lane=Math.random()<.5?9.6:11.3;
  return {k:'cyped',n,rid:rs?rs.id:null,lab:'💬 Talk to '+n.split(' ')[0],fem,ap,side,lane,x:side*lane,z,dir:Math.random()<.5?1:-1,v:rnd(2,2.9),m,act:'sit',lv:0,wait:0,dodge:0,ri:i}}
 function pedTick(L,dt,t){const P=CY.peds;if(!P)return;const p=L.p,car=L.drive;
  P.forEach(q=>{if(q.club){clubPedTick(q,dt,t,p);return}
   if(q.talking&&L.near===q){const dx=p.x-q.x,dz=p.z-q.z;q.m.rotation.y=Math.atan2(-dx,-dz);anim(q,0,t);return}
-  let mv=0;if(q.wait>0){q.wait-=dt;if(q.wait<=0&&q.win)q.win=0}
+  q.age=(q.age||0)+dt;if(!q.leave&&q.stay&&q.age>q.stay&&!q.talking){q.leave=1;q.wait=0;q.win=0;q.dir=q.z>-87?1:-1}
+  let mv=0;if(q.wait>0&&!q.leave){q.wait-=dt;if(q.wait<=0&&q.win)q.win=0}
   else{let blocked=false;const nz=q.z+q.dir*q.v*dt;
    // people in front: step to the other walking line; you in front: wait a beat
    P.forEach(o=>{if(o===q||o.club||o.side!==q.side)return;if(Math.abs(o.z-nz)<1.5&&Math.abs(o.x-q.x)<1.1&&(o.z-q.z)*q.dir>0)q.dodge=1.2});
@@ -66,8 +74,8 @@ function pedTick(L,dt,t){const P=CY.peds;if(!P)return;const p=L.p,car=L.drive;
    const cols=(LR.hv2.lv[0]||{cols:[]}).cols,solid=(x,z)=>cols.some(c=>x>c[0]-.45&&x<c[1]+.45&&z>c[2]-.45&&z<c[3]+.45);
    if(!blocked&&solid(q.x,nz)){const ox=q.side*(q.lane>10.4?9.6:11.3);if(!solid(ox,nz)&&!solid(ox,q.z)){q.lane=Math.abs(ox);}else q.dir*=-1;blocked=true}
    if(!blocked){q.z=nz;mv=1}
-   if(q.z<-194||q.z>20){q.dir*=-1;q.z=Math.max(-194,Math.min(20,q.z))}
-   if(Math.random()<dt*.04&&!q.win){q.wait=rnd(2.5,5);q.win=1}}
+   if(q.z<-194||q.z>20){if(q.leave){CY.swapPed(q);return}q.dir*=-1;q.z=Math.max(-194,Math.min(20,q.z))}
+   if(!q.leave&&Math.random()<dt*.04&&!q.win){q.wait=rnd(2.5,5);q.win=1}}
   if(q.dodge>0)q.dodge-=dt;const tx=q.side*(q.dodge>0?(q.lane>10.4?9.6:11.3):q.lane);q.x+=(tx-q.x)*Math.min(1,dt*3);
   q.m.position.set(q.x,0,q.z);let ry=q.win?(q.side<0?Math.PI/2:-Math.PI/2):(q.dir>0?Math.PI:0);if(q.win)ry=q.side<0?-Math.PI/2:Math.PI/2;
   let d=ry-q.m.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));q.m.rotation.y+=d*Math.min(1,dt*6);anim(q,mv,t)})}
@@ -200,7 +208,7 @@ CY.tick=function(L,dt){const t=performance.now()/1000;
 (()=>{const _t=lrTick;lrTick=function(dt){const L=LR;if(!L||!L.city||!L.drive)return _t.apply(this,arguments);const jy=L.joy,kx=kb.x,ky=kb.y,tg=L.tg;L.joy=null;kb.x=kb.y=0;L.tg=null;let r;try{driveTick(L,dt,jy,kx,ky);r=_t.apply(this,arguments)}finally{L.joy=jy;kb.x=kx;kb.y=ky}return r};window.lrTick=lrTick})();
 // ---------------- entering / leaving ----------------
 CY.onEnter=function(o){const L=LR;CY.traffic=mkTraffic();CY.peds=[];CY._R0=Math.random;CY._rids=CY.pickRes(CY.STREET_N+12);for(let i=0;i<CY.STREET_N;i++)CY.peds.push(mkPed(i));CY.peds=CY.peds.concat(clubPeds());CY._rids=null;
- CY.peds.forEach(q=>{L.O.push(q);L.all.push(q)});CY.goal=null;CY.sprint=0;CY.dancing=0;CY.front=0;CY.mine=null;CY.cp=null;CY.oog=0;
+ CY.peds.forEach(q=>{L.O.push(q);L.all.push(q);if(!q.club){q.stay=rnd(CY.STAY[0],CY.STAY[1]);q.age=rnd(0,q.stay*.9)}});CY.goal=null;CY.sprint=0;CY.dancing=0;CY.front=0;CY.mine=null;CY.cp=null;CY.oog=0;
  // the dealership lot: one of each car to look at
  CY.lotCars=[];CY.CARS.forEach((M,i)=>{if(i>=8)return;const col=i%4,row=i/4|0,x=19+col*5.6,z=-102-row*9;const g=CY.carModel({m:M[0],c:null,rim:i>5?'chr':'std',tint:i>5?1:0});g.position.set(x,.18,z);g.rotation.y=Math.PI;PL.add(g);const a={k:'cycar',id:M[0],x,z:z+4.4,lv:0,lab:'🚗 '+M[1]+' · $'+M[2].toLocaleString()};L.O.push(a);L.all.push(a);CY.lotCars.push({id:M[0],x,z});HV.cur&&0;});
  // keep you off the lot cars
