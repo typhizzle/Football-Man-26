@@ -34,7 +34,12 @@ const FN_M=['Marcus','Devin','Tyrese','Jake','Luis','Omar','Ryan','Chris','Andre
 // The town: a fixed population of named residents (same names, faces and habits every visit, from the save's seed). Each visit
 // puts some of them on the sidewalks and in the club. People you already know (friends, past buyers) show up more often.
 const RES_N=320;
+// Residents Tyler makes himself go here (they take the first spots of the 320). Fields: n name, fem 1/0, and optionally
+// weed (true/false), type ('strong','cheap','reg','desp','bulk'), snitch (true/false). Anything left out is rolled like everyone else.
+CY.CUSTOM=CY.CUSTOM||[];
+CY.STREET_N=35;   // people walking the street at a time (Tyler: 35)
 CY.res=function(){const sd=(S.seed||1);if(CY._res&&CY._resS===sd)return CY._res;const g=rng((sd*2654435761+97)>>>0),L=[],seen={};
+ CY.CUSTOM.forEach(c=>{if(c&&c.n&&!seen[c.n]&&L.length<RES_N){seen[c.n]=1;L.push({id:L.length,n:c.n,fem:!!c.fem,cu:c})}});
  for(let k=0;L.length<RES_N&&k<5000;k++){const fem=g()<.5,n=(fem?FN_F:FN_M)[g()*40|0]+' '+LN[g()*LN.length|0];if(seen[n])continue;seen[n]=1;L.push({id:L.length,n,fem})}
  CY._resS=sd;return CY._res=L};
 CY.resBy=n=>CY.res().find(r=>r.n==n)||null;
@@ -193,7 +198,7 @@ CY.tick=function(L,dt){const t=performance.now()/1000;
 // driving: feed the stick to the car instead of your legs
 (()=>{const _t=lrTick;lrTick=function(dt){const L=LR;if(!L||!L.city||!L.drive)return _t.apply(this,arguments);const jy=L.joy,kx=kb.x,ky=kb.y,tg=L.tg;L.joy=null;kb.x=kb.y=0;L.tg=null;let r;try{driveTick(L,dt,jy,kx,ky);r=_t.apply(this,arguments)}finally{L.joy=jy;kb.x=kx;kb.y=ky}return r};window.lrTick=lrTick})();
 // ---------------- entering / leaving ----------------
-CY.onEnter=function(o){const L=LR;CY.traffic=mkTraffic();CY.peds=[];CY._R0=Math.random;CY._rids=CY.pickRes(26);for(let i=0;i<14;i++)CY.peds.push(mkPed(i));CY.peds=CY.peds.concat(clubPeds());CY._rids=null;
+CY.onEnter=function(o){const L=LR;CY.traffic=mkTraffic();CY.peds=[];CY._R0=Math.random;CY._rids=CY.pickRes(CY.STREET_N+12);for(let i=0;i<CY.STREET_N;i++)CY.peds.push(mkPed(i));CY.peds=CY.peds.concat(clubPeds());CY._rids=null;
  CY.peds.forEach(q=>{L.O.push(q);L.all.push(q)});CY.goal=null;CY.sprint=0;CY.dancing=0;CY.front=0;CY.mine=null;CY.cp=null;CY.oog=0;
  // the dealership lot: one of each car to look at
  CY.lotCars=[];CY.CARS.forEach((M,i)=>{if(i>=8)return;const col=i%4,row=i/4|0,x=19+col*5.6,z=-102-row*9;const g=CY.carModel({m:M[0],c:null,rim:i>5?'chr':'std',tint:i>5?1:0});g.position.set(x,.18,z);g.rotation.y=Math.PI;PL.add(g);const a={k:'cycar',id:M[0],x,z:z+4.4,lv:0,lab:'🚗 '+M[1]+' · $'+M[2].toLocaleString()};L.O.push(a);L.all.push(a);CY.lotCars.push({id:M[0],x,z});HV.cur&&0;});

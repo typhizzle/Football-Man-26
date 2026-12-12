@@ -23,9 +23,22 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  const c=crEns();crAddG(3,30,0);crAddG(5,10,0);S.cash=1000;
  const tr=n=>CY.trait(n),pickN=f=>P1.find(n=>f(tr(n),n));const as=(n)=>{q.n=n;q.walked=0;q.tries=0;LR.cur=q};
  // E honest weed buyer at his price
- const hn=pickN(t=>t.weed&&!t.snitch&&t.q1!==undefined&&CY.weedTop(t,3)>=8&&t.gMax>=3.5);as(hn);CY.sellMenu();const menu=sh();o.weedFirst=/🌿 Weed/.test(menu)&&menu.indexOf('🌿 Weed')<Math.max(1,menu.search(/🫧|🎯|👕|💍|🚗/)>=0?menu.search(/🫧|🎯|👕|💍|🚗/):1e9);
+ const hn=pickN(t=>t.weed&&!t.snitch&&CY.weedTop(t,3)>=8&&t.gMax>=3.5&&!t.gMin&&t.askNum);as(hn);CY.sellMenu();const menu=sh();o.weedFirst=/🌿 Weed/.test(menu)&&menu.indexOf('🌿 Weed')<Math.max(1,menu.search(/🫧|🎯|👕|💍|🚗/)>=0?menu.search(/🫧|🎯|👕|💍|🚗/):1e9);
  const top=CY.weedTop(tr(hn),3),px=Math.floor(top);CY.sellPick('w3');CY.sg=3.5;CY.sellPick('w3');document.getElementById('cysp').value=px;const cash0=S.cash,g0=c.wd[3];CY.sellOffer();
- o.sold={cash:S.cash-cash0,want:Math.round(3.5*px),g:+(g0-c.wd[3]).toFixed(2),rec:S.cyWB&&S.cyWB[hn]&&S.cyWB[hn].n,inv2:!!c.inv2,txt:ov().slice(0,80)};ovHide();
+ o.sold={cash:S.cash-cash0,want:Math.round(3.5*px),g:+(g0-c.wd[3]).toFixed(2),rec:S.cyWB&&S.cyWB[hn]&&S.cyWB[hn].n,inv2:!!c.inv2,txt:ov().slice(0,80)};
+ o.askedNum=/your number/.test(ov())&&/Give my number/.test(ov());CY.giveNum(hn);ovHide();const ct=phEns().c.find(x=>x.id=='p:'+hn);o.inPhone=!!(ct&&ct.cyB&&S.cyWB[hn].ph);
+ // he texts for more (forced 100% for the test) and you sell from the phone
+ const tx0=CY.SELLZ.txt;CY.SELLZ.txt=1;S.cyTx=null;CY.txtWeek();CY.SELLZ.txt=tx0;o.texted=!!(ct&&ct.cyOrd&&ct.un);
+ if(ct&&ct.cyOrd){const i=S.ph.c.indexOf(ct);phThread(i);o.orderCard=/wants/.test(document.getElementById('ui').innerText);const og=ct.cyOrd.g;if(c.wd[3]<og)crAddG(3,og,0);const c5=S.cash,g5=c.wd[3];
+  window.prompt=()=>String(Math.floor(CY.weedTop(tr(hn),3)));CY.ordStrain(i,3);o.phoneSale=S.cash-c5==Math.round(og*Math.floor(CY.weedTop(tr(hn),3)))&&Math.abs(g5-c.wd[3]-og)<1e-6&&!ct.cyOrd;window.prompt=(a,d)=>d||'Buddy';ovHide();hub();cityWalk();await w(500)}
+ // buyer types + number-ask rate over the population
+ const ty={};let askN=0,buyN=0;P1.concat(Array.from({length:5000},(_,i)=>'Ty Test'+i)).forEach(n=>{const t=tr(n);ty[t.type]=(ty[t.type]||0)+1;if(t.weed){buyN++;if(t.askNum)askN++}});o.types=ty;o.askRate=askN/buyN;
+ const sx=P1.map(tr);const avg=a=>a.reduce((x,y)=>x+y,0)/Math.max(1,a.length);
+ o.strongNoQ3=sx.filter(t=>t.type=='strong'&&t.weed).every(t=>CY.weedTop(t,3)==0&&CY.weedTop(t,5)>0);
+ o.cheapMax=Math.max(...sx.filter(t=>t.type=='cheap'&&t.weed).map(t=>CY.weedTop(t,5)));
+ o.despAvg=avg(sx.filter(t=>t.type=='desp'&&t.weed).map(t=>CY.weedTop(t,3)));o.regAvg=avg(sx.filter(t=>t.type=='reg'&&t.weed&&CY.weedTop(t,3)).map(t=>CY.weedTop(t,3)));
+ o.bulkMin=sx.filter(t=>t.type=='bulk').every(t=>t.gMin==7&&t.gMax>=14);
+ const cu=CY.CUSTOM;CY.CUSTOM=[{n:'Tyler Made',fem:0,weed:false,snitch:false}];CY._res=null;o.custom=CY.res()[0].n=='Tyler Made'&&CY.trait('Tyler Made').weed===false&&CY.res().length==320;CY.CUSTOM=cu;CY._res=null;
  // F ask too much -> counter at his real price, take it
  as(hn);CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=3.5;CY.sellOffer(Math.ceil(top*1.3));o.counterTxt=ov();o.counterOk=new RegExp("I'd do \\$"+Math.floor(top)).test(o.counterTxt);
  const c1=S.cash;CY.sellOffer(Math.floor(top));o.counterSale=S.cash-c1==Math.round(3.5*Math.floor(top));ovHide();
@@ -58,11 +71,15 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  save();const s2=mig(JSON.parse(JSON.stringify(S)));o.saved=!!(s2.cyWB&&s2.cyWB[hn]&&s2.cyWB[hn].n>=2);
  }catch(e){o.err=e.stack.slice(0,400)}return o});
 F('A_residents_fixed_unique',r.resN==320&&r.resUnique&&r.resSame&&r.allResidents&&r.namesUnique,r);
-F('A_how_many',r.peds==14&&r.club==12,{street:r.peds,club:r.club});
+F('A_how_many',r.peds==35&&r.club==12,{street:r.peds,club:r.club});
 F('B_rates_55_and_2',Math.abs(r.weedRate-.55)<.03&&Math.abs(r.snitchRate-.02)<.007,{weed:r.weedRate,snitch:r.snitchRate});
 F('C_same_face_every_visit',(r.overlap||0)>=3&&!r.faceChanged,{overlap:r.overlap,changed:r.faceChanged});
 F('D_sell_button',r.sellBtn,null);
 F('E_weed_sale',r.weedFirst&&r.sold&&r.sold.cash==r.sold.want&&r.sold.g==3.5&&r.sold.rec==1&&!r.sold.inv2,{first:r.weedFirst,sold:r.sold});
+F('E2_asks_number_phone_texts',r.askedNum&&r.inPhone&&r.texted&&r.orderCard&&r.phoneSale,{asked:r.askedNum,phone:r.inPhone,texted:r.texted,card:r.orderCard,sale:r.phoneSale});
+F('E3_buyer_types',r.types&&['strong','cheap','reg','desp','bulk'].every(k=>r.types[k]>0)&&Math.abs(r.types.reg/Object.values(r.types).reduce((a,b)=>a+b,0)-.35)<.03&&r.strongNoQ3&&r.cheapMax<=26&&r.despAvg>r.regAvg*1.2&&r.bulkMin,{types:r.types,cheapMax:r.cheapMax,desp:r.despAvg,reg:r.regAvg,strong:r.strongNoQ3,bulk:r.bulkMin});
+F('E4_75pct_ask_number',Math.abs(r.askRate-.75)<.03,r.askRate);
+F('E5_custom_residents',r.custom,null);
 F('F_counteroffer',r.counterOk&&r.counterSale,r.counterTxt);
 F('G_non_smoker_refuses',r.noSmoke,null);
 F('H_snitch_reports_honest_never',r.snitchFound&&r.snitchReported&&r.honestRep===0,{rep:r.snitchReported,honest:r.honestRep});

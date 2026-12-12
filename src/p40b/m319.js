@@ -13,20 +13,30 @@ const CY=window.CY=window.CY||{};
 const ESC=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pick=a=>a[Math.random()*a.length|0];
 const money=n=>'$'+Math.round(n).toLocaleString();
-CY.SELLZ={weed:.55,snitch:.02,need:.12,conn:.25,q1ok:.5,tries:3};
-// a resident's fixed habits
-CY.trait=function(n){const g=rng(((S.seed||1)*48271+hsh('res|'+n))>>>0),Z=CY.SELLZ;
- const t={weed:g()<Z.weed,snitch:g()<Z.snitch,need:g()<Z.need,conn:g()<Z.conn,q1:g()<Z.q1ok};
- const u=g();t.px5=u<.075?10+g()*9.99:u<.333?20+g()*19.99:u<.45?40+g()*9.99:50+g()*20;   // what he'd pay a gram for 5-star
- if(t.need)t.px5*=1.35+g()*.35;
- t.gMax=[1,3.5,3.5,7,7,7,14,28][g()*8|0];                 // how much he'd take at once
+CY.SELLZ={weed:.55,snitch:.02,askNum:.75,tries:3,txt:.18,txtMax:3,
+ // weed buyer types (share of buyers): only strong strains, only cheap, regular, desperate (pays more), bulk (big orders, small discount)
+ types:[['strong',.20],['cheap',.25],['reg',.35],['desp',.12],['bulk',.08]]};
+const TYPEN={strong:'only wants strong stuff',cheap:'only wants it cheap',reg:'pays a regular price',desp:'desperate, pays more',bulk:'buys in bulk'};CY.TYPEN=TYPEN;
+const px5Tier=g=>{const u=g();return u<.075?10+g()*9.99:u<.333?20+g()*19.99:u<.45?40+g()*9.99:50+g()*20};   // same spread as phone buyers
+CY.trait=function(n){const g=rng(((S.seed||1)*48271+hsh('res|'+n))>>>0),Z=CY.SELLZ,r=CY.resBy?CY.resBy(n):null,cu=(r&&r.cu)||{};
+ const t={weed:g()<Z.weed,snitch:g()<Z.snitch,askNum:g()<Z.askNum};
+ let u=g(),acc=0;t.type='reg';for(const [k,w] of Z.types){acc+=w;if(u<acc){t.type=k;break}}
+ t.px5=px5Tier(g);const q1=g()<.5;
+ if(t.type=='strong'){t.px5*=1.15;t.minQ=4}
+ else if(t.type=='cheap'){t.px5=Math.min(t.px5,12+g()*13);t.minQ=1;t.flat=1}
+ else if(t.type=='desp'){t.px5*=1.4+g()*.4;t.minQ=1;t.flat=1}
+ else if(t.type=='bulk'){t.px5*=.85;t.minQ=2}
+ else t.minQ=q1?1:2;
+ t.gMax=t.type=='bulk'?[14,28,28][g()*3|0]:t.type=='desp'?[1,3.5,7][g()*3|0]:[1,3.5,3.5,7,7,14][g()*6|0];t.gMin=t.type=='bulk'?7:0;
  t.wealth=Math.round(Math.exp(4.6+g()*7.6));              // ~$100 .. ~$200,000 he could spend on one thing
+ if(cu.weed!=null)t.weed=!!cu.weed;if(cu.snitch!=null)t.snitch=!!cu.snitch;if(cu.type&&TYPEN[cu.type])t.type=cu.type;
  t.int={cl:.45,jw:.35,gear:t.weed?.6:.12,wp:.2,car:.08};
  const B=CY.buyerOf(n);if(B&&!B.sn)t.snitch=false;        // a past buyer never turns
  return t};
 CY.buyerOf=n=>(S.cyWB||{})[n]||null;
 // what he'd pay a gram for this strain (0 = won't buy it)
-CY.weedTop=function(t,q){if(!t.weed&&!t.snitch)return 0;if(q==1&&!t.q1)return 0;let m=CRZ.qPx[q]||1;if(t.conn)m*=q>=5?1.2:q==4?1.05:.85;return Math.round(t.px5*m*100)/100};
+CY.weedTop=function(t,q){if(!t.weed&&!t.snitch)return 0;if(q<(t.minQ||1))return 0;const m=t.flat?.8+.04*q:(CRZ.qPx[q]||1);return Math.round(t.px5*m*100)/100};
+CY.weedNo=function(t,q){if(!t.weed&&!t.snitch)return pick(["Nah, I don't smoke.","Not my thing.","Weed? Nah, I'm good."]);if(t.type=='strong')return pick(["That's weak. I only smoke the strong stuff.","Come back with something stronger."]);return pick(["That's mid. I'm not smoking that.","Nah, that quality's not for me."])};
 // what he'd pay for an item worth `mk` (deterministic per person + item)
 CY.itemVal=function(n,key,mk,cat){const t=CY.trait(n),g=rng(((S.seed||1)*16807+hsh(n+'|'+key))>>>0);if(g()>=(t.int[cat]||.2))return 0;
  const u=g();let f=u<.6?.35+g()*.5:u<.9?.85+g()*.2:1.05+g()*.35;if(cat=='cl'&&CY.knows&&CY.knows({n}))f*=1.2;return Math.min(Math.round(mk*f),t.wealth)};
@@ -62,17 +72,18 @@ CY.sellOffer=function(px){const q=CY.sq,x=CY.sx;if(!q||!x)return;const e=documen
  const t=CY.trait(q.n),first=q.n.split(' ')[0],bk=[['⬅ Sell something else','ovHide();CY.sellMenu()'],['👋 See you','ovHide();CY.untalk()']];
  const bad=()=>{q.tries=(q.tries||0)+1;if(q.tries>=CY.SELLZ.tries){q.walked=1;return 1}return 0};
  if(x.cat=='weed'){const top=CY.weedTop(t,x.q),g=CY.sg||1;
-  if(!top)return talk('mate',q.n,t.weed||t.snitch?"That's mid. I'm not smoking that.":pick(["Nah, I don't smoke.","Not my thing.","Weed? Nah, I'm good."]),'sad',bk);
+  if(!top)return talk('mate',q.n,CY.weedNo(t,x.q),'sad',bk);
+  if(t.gMin&&g<t.gMin-1e-9)return talk('mate',q.n,`I buy big. ${t.gMin}g minimum.`,'smug',x.have>=t.gMin?[[`Sell ${t.gMin}g`,`ovHide();CY.sg=${t.gMin};CY.sellOffer(${px})`]].concat(bk):bk);
   if(g>t.gMax+1e-9)return talk('mate',q.n,`That's a lot. I'd only take ${t.gMax}g.`,'smug',[[`Sell ${t.gMax}g`,`ovHide();CY.sg=${t.gMax};CY.sellOffer(${px})`]].concat(bk));
   if(px>top+1e-9){const cnt=Math.floor(top);if(bad())return talk('mate',q.n,"You're wasting my time.",'angry',[['OK','ovHide();CY.untalk()']]);
-   return cnt>=1&&px<=top*1.6?talk('mate',q.n,`${money(px)} a gram? Nah. I'd do ${money(cnt)} a gram.`,'smug',[[`Deal at ${money(cnt)}/g`,`ovHide();CY.sellOffer(${cnt})`]].concat(bk)):talk('mate',q.n,`${money(px)} a gram? You're crazy.`,'angry',bk)}
+   return cnt>=1&&px<=top*1.6?talk('mate',q.n,`${money(px)} a gram? ${t.type=='cheap'?'I just want something cheap.':'Nah.'} I'd do ${money(cnt)} a gram.`,'smug',[[`Deal at ${money(cnt)}/g`,`ovHide();CY.sellOffer(${cnt})`]].concat(bk)):talk('mate',q.n,`${money(px)} a gram? You're crazy.`,'angry',bk)}
   return CY.sellWeed(q,x.q,g,px)}
  const val=CY.itemVal(q.n,x.k,x.mk,x.cat);
  if(!val)return talk('mate',q.n,pick(["Nah, I don't need that.","Not interested, sorry.","I'm good, thanks."]),'sad',bk);
  if(px>val){if(bad())return talk('mate',q.n,"You're wasting my time.",'angry',[['OK','ovHide();CY.untalk()']]);
   return val>=px*.3?talk('mate',q.n,`${money(px)}? I'd give you ${money(val)} for it.`,'smug',[[`Deal at ${money(val)}`,`ovHide();CY.sellOffer(${val})`]].concat(bk)):talk('mate',q.n,`${money(px)}? Way out of my budget.`,'sad',bk)}
  return CY.sellItem(q,x,px)};
-CY.sellWeed=function(q,qq,g,px){const c=crEns();if((c.wd[qq]||0)+1e-9<g)return talk('mate',S.name,`You only have ${+(c.wd[qq]||0).toFixed(1)}g of that.`,'sad',[['OK','ovHide();CY.sellMenu()']]);
+CY.sellWeed=function(q,qq,g,px,back){const c=crEns(),nx=back?[['OK','ovHide();'+back]]:[['💰 Sell something else','ovHide();CY.sellMenu()'],['👋 See you','ovHide();CY.untalk()']];if((c.wd[qq]||0)+1e-9<g)return talk('mate',S.name,`You only have ${+(c.wd[qq]||0).toFixed(1)}g of that.`,'sad',back?nx:[['OK','ovHide();CY.sellMenu()']]);
  const t=CY.trait(q.n),rev=Math.round(g*px),d8=(typeof cyD8=='function'?(cyD8(),(c.d8g||[])[qq]||0):0),real=Math.max(0,c.wd[qq]-d8),realSold=Math.min(g,real),d8Sold=g-realSold;
  c.wd[qq]=+(c.wd[qq]-g).toFixed(2);if(d8Sold>0&&c.d8g)c.d8g[qq]=+Math.max(0,c.d8g[qq]-d8Sold).toFixed(2);
  if(c.wst&&c.wst.sold)c.wst.sold[qq]=(c.wst.sold[qq]||0)+g;S.cash=(S.cash||0)+rev;
@@ -80,7 +91,30 @@ CY.sellWeed=function(q,qq,g,px){const c=crEns();if((c.wd[qq]||0)+1e-9<g)return t
  const B=(S.cyWB=S.cyWB||{})[q.n]||(S.cyWB[q.n]={g:0,d:0,n:0});B.g=+(B.g+g).toFixed(1);B.d+=rev;B.n++;B.w=wkKey();if(t.snitch)B.sn=1;
  let rep=0;if(t.snitch&&realSold>0&&Math.random()<(CRZ.snitchRep==null?.6:CRZ.snitchRep)){c.inv2={w:(c.wn||0)+ri(1,2),o:'deal',t:q.n+', someone you sold to downtown, told the police you sold him cannabis. Detectives built a case for selling without a license.'};rep=1}
  c.ever=1;save();CY.lastSale={who:q.n,g,px,rev,rep,snitch:t.snitch};
- talk('mate',q.n,pick(['Bet. Pleasure.','Appreciate you. I know where to find you.','Say less.','Good looking out.']),'happy',[['💰 Sell something else','ovHide();CY.sellMenu()'],['👋 See you','ovHide();CY.untalk()']],`Sold ${g}g of ${crName(qq)} for ${money(rev)}.`)};
+ const ask=!back&&t.askNum&&!B.asked&&!B.ph;if(ask){B.asked=1;save()}
+ const nE=q.n.replace(/'/g,"\\'");
+ talk('mate',q.n,ask?pick(['Bet. Yo, can I get your number? So I can hit you up for more.','Appreciate you. Let me get your number, I\'ll want more.']):pick(['Bet. Pleasure.','Appreciate you. I know where to find you.','Say less.','Good looking out.']),'happy',
+  ask?[['📱 Give my number',`CY.giveNum('${nE}')`],['🙅 Nah, find me downtown',`ovHide();CY.untalk()`]]:nx,`Sold ${g}g of ${crName(qq)} for ${money(rev)}.`)};
+// give a buyer your number: he goes in your phone and can text you for more
+CY.giveNum=function(n){const B=(S.cyWB=S.cyWB||{})[n]||(S.cyWB[n]={g:0,d:0,n:0});B.ph=1;const P=phEns(),id='p:'+n;let c=P.c.find(x=>x.id==id);
+ if(!c){const pers=MATEP[Math.abs(hsh(n))%MATEP.length];c={id,n,role:'Buys weed from you',pers,team:'',th:[]};P.c.push(c)}else c.role='Buys weed from you';
+ c.cyB=1;save();talk('mate',n,"Bet. I'll text you.",'happy',[['👋 See you','ovHide();CY.untalk()']],'📱 '+n+' is in your phone. He can text you when he wants more.')};
+// buyers with your number text you for more (weekly, a few at most). Their order sits in the thread until you sell or it's 2 weeks old.
+CY.txtWeek=function(){const k=wkKey();if(S.cyTx===k)return;S.cyTx=k;const P=(S.ph&&S.ph.c)||[],Z=CY.SELLZ;let n=0;
+ P.filter(c=>c.cyB&&S.cyWB&&S.cyWB[c.n]&&S.cyWB[c.n].ph).forEach(c=>{if(n>=Z.txtMax||c.cyOrd&&c.cyOrd.n<2)return;const t=CY.trait(c.n);if(!t.weed&&!t.snitch)return;if(Math.random()>=Z.txt)return;
+  const g=Math.max(t.gMin||0,[1,3.5,3.5,7,14,28].filter(x=>x<=t.gMax).slice(-1)[0]||1);c.cyOrd={g,n:0};n++;
+  c.th.push({f:'them',t:pick([`You around? Need ${g}g.`,`Yo, you got ${g}g of something good?`,`Can I grab ${g}g this week?`])});if(c.th.length>80)c.th.splice(0,c.th.length-80);c.un=1});
+ P.forEach(c=>{if(c.cyOrd&&c.cyOrd.n!=null&&c.cyOrd.k!==k){c.cyOrd.n++;c.cyOrd.k=k;if(c.cyOrd.n>2)c.cyOrd=null}})};
+CY.ordSell=function(i){const c=S.ph.c[i];if(!c||!c.cyOrd)return;const cw=crEns(),L=[];for(let q=1;q<=5;q++)if((cw.wd[q]||0)+1e-9>=c.cyOrd.g)L.push(q);
+ if(!L.length)return talk('mate',c.n,`I need ${c.cyOrd.g}g. Hit me when you have it.`,'sad',[['OK','ovHide();phThread('+i+')']]);
+ talk('mate',c.n,`I need ${c.cyOrd.g}g. What you got?`,'smug',L.map(q=>[`${crName(q)} ${crStars(q)} (${+cw.wd[q].toFixed(1)}g)`,`CY.ordStrain(${i},${q})`]).concat([['Not now','ovHide();phThread('+i+')']]))};
+CY.ordStrain=function(i,q,px){const c=S.ph.c[i];if(!c||!c.cyOrd)return ovHide();const mk=Math.round(CRZ.psale[q]/CRZ.pG);if(px==null){const a=prompt('Your price per gram for '+crName(q)+' (going rate $'+mk+'):',String(mk));if(a==null)return ovHide();px=Math.max(1,Math.round(+a||0))}
+ const t=CY.trait(c.n),top=CY.weedTop(t,q),g=c.cyOrd.g,back='phThread('+i+')';
+ if(!top)return talk('mate',c.n,CY.weedNo(t,q),'sad',[['OK','ovHide();'+back]]);
+ if(px>top+1e-9){const cnt=Math.floor(top);return cnt>=1?talk('mate',c.n,`${money(px)} a gram? I'd do ${money(cnt)}.`,'smug',[[`Deal at ${money(cnt)}/g`,`ovHide();CY.ordStrain(${i},${q},${cnt})`],['No deal','ovHide();'+back]]):talk('mate',c.n,'Way too much.','angry',[['OK','ovHide();'+back]])}
+ c.cyOrd=null;c.th.push({f:'me',t:'On my way.'});CY.sellWeed({n:c.n},q,g,px,back)};
+(()=>{try{const _p=pNext;pNext=function(){const r=_p.apply(this,arguments);try{CY.txtWeek()}catch(e){}return r}}catch(e){}
+ try{const _t=phThread;phThread=function(i){const r=_t.apply(this,arguments);try{const c=S.ph.c[i];if(c&&c.cyOrd){const el=document.getElementById('pht');if(el)el.insertAdjacentHTML('afterend',`<div class=card><b>🌿 ${esc(c.n.split(' ')[0])} wants ${c.cyOrd.g}g</b><br><button onclick="CY.ordSell(${i})">Sell to him</button></div>`)}}catch(e){}return r};window.phThread=phThread}catch(e){}})();
 CY.sellItem=function(q,x,px){const c=crEns();let ok=1;
  if(x.cat=='gear'){if(!(c.gear.own||{})[x.id])ok=0;else{delete c.gear.own[x.id];if(c.gsel==x.id)c.gsel=Object.keys(c.gear.own).find(k=>c.gear.own[k])||null}}
  else if(x.cat=='wp'){const i=(c.wp||[]).indexOf(x.id);if(i<0)ok=0;else c.wp.splice(i,1)}
