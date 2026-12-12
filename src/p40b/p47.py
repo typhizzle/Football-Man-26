@@ -1290,6 +1290,7 @@ if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resi
 if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m311.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m312.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m313.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # Camo Phillips easter egg
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m314.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # RB careers: no teammate carry promises
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m290.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m291.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m292.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
