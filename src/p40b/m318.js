@@ -57,7 +57,7 @@ function mkPed0(i,rs){const fem=rs?rs.fem:i%2==0,side=i%4<2?-1:1;const ap={sk:pi
  const j={c1:pick(['#e53935','#1e88e5','#43a047','#fdd835','#8e24aa','#f4511e','#00acc1','#3949ab','#6d4c41','#eceff1','#212121']),c2:'#ffffff',d:0,pc:pick(['#263238','#3e2723','#1a237e','#455a64','#5d4037','#212121'])};
  if(rs&&rs.cu){if(rs.cu.c1)j.c1=rs.cu.c1;if(rs.cu.pc)j.pc=rs.cu.pc}
  const HAT=rs&&rs.cu&&rs.cu.hat;
- let m;try{m=mk3(j,(window.HVS||.9)*(fem?.95:1),0,{nm:'',num:''},ap,1)}catch(e){m=mk3(j,.9,0,{nm:'',num:''},null,1)}PL.add(m);
+ let m;try{m=mk3(j,(window.HVS||.9)*(fem?.95:1)*((rs&&rs.cu&&rs.cu.sc)||1),0,{nm:'',num:''},ap,1)}catch(e){m=mk3(j,.9,0,{nm:'',num:''},null,1)}PL.add(m);
  if(HAT){try{const M=new T3.MeshLambertMaterial({color:HAT}),b=new T3.Mesh(new T3.CylinderGeometry(.42,.42,.04,14),M),c=new T3.Mesh(new T3.CylinderGeometry(.2,.24,.2,12),M);b.position.y=2.08;c.position.y=2.2;m.add(b);m.add(c)}catch(e){}}
  const n=rs?rs.n:(fem?pick(FN_F):pick(FN_M))+' '+pick(LN);if(rs)Math.random=CY._R0||Math.random;const z=rnd(-190,18);const lane=Math.random()<.5?9.6:11.3;
  return {k:'cyped',n,rid:rs?rs.id:null,lab:'💬 Talk to '+n.split(' ')[0],fem,ap,side,lane,x:side*lane,z,dir:Math.random()<.5?1:-1,v:rnd(2,2.9),m,act:'sit',lv:0,wait:0,dodge:0,ri:i}}

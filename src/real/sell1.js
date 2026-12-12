@@ -113,6 +113,16 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
   const tq=CY.peds.find(o=>!o.club&&o!==q);const n0=tq.n;tq.n='Tommy Chew Toy';tq.said=null;CY.ped(tq);o.tc.hi=ov().slice(0,140);ovHide();CY.untalk&&CY.untalk();tq.n=n0;tq.said=null;
   // a hater can't make him a snitch
   const fn1=S.fanN;S.fanN=1e9;let sn=0;['Tommy Chew Toy','TyPhizzle','Wesscoastt'].forEach(n=>{if(CY.trait(n).snitch)sn++});S.fanN=fn1;o.tc.celebSnitch=sn}
+ // W5 Sharquille O'Beall + Snoop Hogg
+ {const R1=CY.res().map(x=>x.n),mk=q=>CRZ.psale[q]/CRZ.pG,sq=CY.trait("Sharquille O'Beall"),sn=CY.trait('Snoop Hogg');
+  o.big={inPool:R1.includes("Sharquille O'Beall")&&R1.includes('Snoop Hogg'),sqWeed:CY.weedTop(sq,5),sqSnitch:sq.snitch,sqNo:CY.weedNo(sq),
+   snQ4:CY.weedTop(sn,4),snQ5:CY.weedTop(sn,5),snCap:Math.round(mk(5)*2.5*100)/100,snSnitch:sn.snitch,snNo:CY.weedNo(sn)};
+  let a=0;const M=3000;for(let i=0;i<M;i++){if(sn.askNum&&(!sn.askP||Math.random()<sn.askP))a++}o.big.ask=a/M;
+  // phone: give him your number, then count orders over 60 weeks
+  crAddG(5,200,0);try{CY.giveNum('Snoop Hogg')}catch(e){o.big.gerr=String(e)}ovHide();
+  const ct=phEns().c.find(x=>x.id=='p:Snoop Hogg');let ords=0,gaps=[],last=null;const _k=window.wkKey;let wk=0;window.wkKey=()=>'tw'+wk;
+  for(wk=1;wk<=60;wk++){CY.txtWeek();if(ct&&ct.cyOrd){ords++;if(last!=null)gaps.push(wk-last);last=wk;ct.cyOrd=null}}window.wkKey=_k;
+  o.big.phone=!!ct;o.big.ords=ords;o.big.gaps=gaps}
  // V street crimes
  {const R0=Math.random,seq=a=>{let i=0;Math.random=()=>i<a.length?a[i++]:R0()};const far=()=>CY.peds.forEach(o=>{if(o!==q){o.z=pl().z-120;o.x=-11}});const at=(o,d)=>{o.x=pl().x+d;o.z=pl().z};
   const vic=pickN(t=>!t.cop&&!t.rich&&t.att!='fan');CY.copClear();c.inv2=null;delete c.want;
@@ -182,6 +192,7 @@ F('W_typhizzle_wesscoastt',r.tyW.inPool&&r.tyW.weed&&!r.tyW.snitch&&r.tyW.q3===0
 F('W2_wesscoastt',r.ws.inPool&&!r.ws.snitch&&Math.abs(r.ws.rate-.6)<.04&&r.ws.q1>0&&r.ws.q1<=r.ws.q1cap&&r.ws.q5<=r.ws.q5cap&&r.ws.steady,r.ws);
 F('W3_tommy_chew_toy',r.tc.inPool&&r.tc.weed===0&&!r.tc.snitch&&r.tc.wealth>=1e12&&/chew|boat|stock/i.test(r.tc.no)&&/Tommy|Goaty|rich|lawyer|service/i.test(r.tc.hi)&&r.tc.celebSnitch===0,r.tc);
 F('W4_celebs_show_up',r.tyW.seen>0,r.tyW.seen);
+F('W5_sharq_snoop',r.big.inPool&&r.big.sqWeed===0&&!r.big.sqSnitch&&/smoke|touched/.test(r.big.sqNo)&&r.big.snQ4===0&&Math.abs(r.big.snQ5-r.big.snCap)<.02&&!r.big.snSnitch&&Math.abs(r.big.ask-.17)<.03&&r.big.phone&&r.big.ords>=4&&r.big.ords<=7&&r.big.gaps.every(g=>g>=8&&g<=13),r.big);
 F('N_saved',r.saved,null);
 F('no_err',!r.err,r.err);
 const ers=errs.filter(x=>!/ERR_FAILED|favicon|Failed to load/.test(x));F('no_js_errors',!ers.length,ers.slice(0,5));

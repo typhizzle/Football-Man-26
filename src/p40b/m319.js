@@ -31,6 +31,15 @@ if(!CY.CUSTOM.some(c=>c.n=='Tommy Chew Toy'))CY.CUSTOM.push({n:'Tommy Chew Toy',
   "You need a new fit. Goaty's. Tell 'em Tommy sent you. They won't care, but tell 'em.","I'm so rich my dog has a lawyer. The lawyer has a dog. That dog is broke.",
   "Tommy Chew Toy, at your service. Mostly at my own service, but hey."],
  no:["Weed? Man, I get anxious enough watching my stock prices.","I don't smoke. I chew. It's right there in the name.","Nah. Last time I smoked I bought a boat. I already had a boat."]});
+// Sharquille O'Beall (Tyler): never buys weed, never snitches. A big man.
+if(!CY.CUSTOM.some(c=>c.n=="Sharquille O'Beall"))CY.CUSTOM.push({n:"Sharquille O'Beall",fem:0,weed:false,snitch:false,sc:1.22,c1:'#552583',pc:'#fdb927',
+ hi:["Sharquille O'Beall! Don't worry, I'll duck under the streetlight.","Big Sharq in the building. Well, on the sidewalk.","You play ball? Me too. Bigger ball. Bigger me."],
+ no:["Nah, I don't smoke. Sharq-fu stays clean.","I'm good, big fella. Never touched it."]});
+// Snoop Hogg (Tyler): only 5★, always buys it, pays up to 250% of market. Asks for your number 17% of the time; buys
+// from other people too, so phone orders only every 2-3 months (8-13 game weeks). On the street: any 5★, every time.
+if(!CY.CUSTOM.some(c=>c.n=='Snoop Hogg'))CY.CUSTOM.push({n:'Snoop Hogg',fem:0,weed:true,snitch:false,type:'strong',minQ:5,mkCap:2.5,askP:.17,ordGap:[8,13],c1:'#1b1b1b',pc:'#2e86de',
+ hi:["Fo shizzle, it's Snoop Hogg.","What's crackin', nephew? Snoop Hogg in the street.","Sniff, sniff… somebody smells like top shelf."],
+ no:["Nah nephew, I only smoke that top shelf. Five stars or nothin'.","That ain't five stars, cuz. Come back with the good stuff."]});
 CY.SHERIFF_D=7;   // "pretty close": about three sidewalk-widths. Farther than that and the deal goes through.
 CY._res=null;
 // ---- fans and haters: how famous you are decides how many people on the street know you ----
@@ -56,7 +65,7 @@ CY.trait=function(n){const g=rng(((S.seed||1)*48271+hsh('res|'+n))>>>0),Z=CY.SEL
  t.gMax=t.type=='bulk'?[14,28,28][g()*3|0]:t.type=='desp'?[1,3.5,7][g()*3|0]:[1,3.5,3.5,7,7,14][g()*6|0];t.gMin=t.type=='bulk'?7:0;
  t.wealth=Math.round(Math.exp(4.6+g()*7.6));              // ~$100 .. ~$200,000 he could spend on one thing
  t.att=CY.att(n);if(t.att=='hater')t.snitch=true;   // a hater turns you in if you sell him something illegal
- if(cu.weed!=null)t.weed=!!cu.weed;if(cu.snitch!=null)t.snitch=!!cu.snitch;if(cu.rich){t.rich=1;t.wealth=1e12}if(cu.cop){t.cop=1;t.weed=false;t.snitch=false;t.askNum=false}if(cu.type&&TYPEN[cu.type])t.type=cu.type;if(cu.minQ)t.minQ=cu.minQ;if(cu.buyP)t.buyP=cu.buyP;if(cu.wealthy){t.wealthy=1;t.wealth=1e12;t.askNum=false}if(cu.hi)t.hi=cu.hi;if(cu.no)t.no=cu.no;if(cu.mkCap){t.mkCap=cu.mkCap;t.flat=0;t.px5=Math.max(t.px5||0,999);t.gMin=1}
+ if(cu.weed!=null)t.weed=!!cu.weed;if(cu.snitch!=null)t.snitch=!!cu.snitch;if(cu.rich){t.rich=1;t.wealth=1e12}if(cu.cop){t.cop=1;t.weed=false;t.snitch=false;t.askNum=false}if(cu.type&&TYPEN[cu.type])t.type=cu.type;if(cu.minQ)t.minQ=cu.minQ;if(cu.askP){t.askNum=true;t.askP=cu.askP}if(cu.ordGap)t.ordGap=cu.ordGap;if(cu.buyP)t.buyP=cu.buyP;if(cu.wealthy){t.wealthy=1;t.wealth=1e12;t.askNum=false}if(cu.hi)t.hi=cu.hi;if(cu.no)t.no=cu.no;if(cu.mkCap){t.mkCap=cu.mkCap;t.flat=0;t.px5=Math.max(t.px5||0,999);t.gMin=1}
  t.int={cl:.45,jw:.35,gear:t.weed?.6:.12,wp:.2,car:.08};
  const B=CY.buyerOf(n);if(B&&!B.sn)t.snitch=false;        // a past buyer never turns
  return t};
@@ -126,7 +135,7 @@ CY.sellWeed=function(q,qq,g,px,back){if(!back&&LR&&LR.city){const tq=CY.trait(q.
  let rep=0;if(t.snitch&&realSold>0&&!back&&LR&&LR.city){rep=1}
  c.ever=1;save();CY.lastSale={who:q.n,g,px,rev,rep,snitch:t.snitch};
  if(rep){CY.call911(q.n,'deal',q.n+' called 911 after you sold him cannabis downtown.');return talk('mate',q.n,pick(['Pleasure doing business…','Yeah. Thanks.']),'smug',[['👋 See you','ovHide();CY.untalk();CY.copSay()']],`Sold ${g}g of ${crName(qq)} for ${money(rev)}.`)}
- const ask=!back&&t.askNum&&!t.snitch&&!B.asked&&!B.ph;if(ask){B.asked=1;save()}
+ const ask=!back&&t.askNum&&!t.snitch&&!B.asked&&!B.ph&&(!t.askP||Math.random()<t.askP);if(ask){B.asked=1;save()}
  const nE=q.n.replace(/'/g,"\\'");
  talk('mate',q.n,ask?pick(['Bet. Yo, can I get your number? So I can hit you up for more.','Appreciate you. Let me get your number, I\'ll want more.']):pick(['Bet. Pleasure.','Appreciate you. I know where to find you.','Say less.','Good looking out.']),'happy',
   ask?[['📱 Give my number',`CY.giveNum('${nE}')`],['🙅 Nah, find me downtown',`ovHide();CY.untalk()`]]:nx,`Sold ${g}g of ${crName(qq)} for ${money(rev)}.`)};
@@ -135,8 +144,8 @@ CY.giveNum=function(n){const B=(S.cyWB=S.cyWB||{})[n]||(S.cyWB[n]={g:0,d:0,n:0})
  if(!c){const pers=MATEP[Math.abs(hsh(n))%MATEP.length];c={id,n,role:'Buys weed from you',pers,team:'',th:[]};P.c.push(c)}else c.role='Buys weed from you';
  c.cyB=1;save();talk('mate',n,"Bet. I'll text you.",'happy',[['👋 See you','ovHide();CY.untalk()']],'📱 '+n+' is in your phone. He can text you when he wants more.')};
 // buyers with your number text you for more (weekly, a few at most). Their order sits in the thread until you sell or it's 2 weeks old.
-CY.txtWeek=function(){const k=wkKey();if(S.cyTx===k)return;S.cyTx=k;const P=(S.ph&&S.ph.c)||[],Z=CY.SELLZ;let n=0;
- P.filter(c=>c.cyB&&S.cyWB&&S.cyWB[c.n]&&S.cyWB[c.n].ph).forEach(c=>{if(n>=Z.txtMax||c.cyOrd&&c.cyOrd.n<2)return;const t=CY.trait(c.n);if(!t.weed&&!t.snitch)return;if(Math.random()>=Z.txt)return;
+CY.txtWeek=function(){const k=wkKey();if(S.cyTx===k)return;S.cyTx=k;const P=(S.ph&&S.ph.c)||[],Z=CY.SELLZ;let n=0;S.cyWkN=(S.cyWkN||0)+1;
+ P.filter(c=>c.cyB&&S.cyWB&&S.cyWB[c.n]&&S.cyWB[c.n].ph).forEach(c=>{if(n>=Z.txtMax||c.cyOrd&&c.cyOrd.n<2)return;const t=CY.trait(c.n);if(!t.weed&&!t.snitch)return;if(t.ordGap){const B=S.cyWB[c.n];if(B.nx==null)B.nx=S.cyWkN+ri(t.ordGap[0],t.ordGap[1]);if(S.cyWkN<B.nx)return;B.nx=S.cyWkN+ri(t.ordGap[0],t.ordGap[1])}else if(Math.random()>=Z.txt)return;
   const g=Math.max(t.gMin||0,[1,3.5,3.5,7,14,28].filter(x=>x<=t.gMax).slice(-1)[0]||1);c.cyOrd={g,n:0};n++;
   c.th.push({f:'them',t:pick([`You around? Need ${g}g.`,`Yo, you got ${g}g of something good?`,`Can I grab ${g}g this week?`])});if(c.th.length>80)c.th.splice(0,c.th.length-80);c.un=1});
  P.forEach(c=>{if(c.cyOrd&&c.cyOrd.n!=null&&c.cyOrd.k!==k){c.cyOrd.n++;c.cyOrd.k=k;if(c.cyOrd.n>2)c.cyOrd=null}})};
