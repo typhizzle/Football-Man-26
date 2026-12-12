@@ -40,7 +40,7 @@ if(!CY.CUSTOM.some(c=>c.n=="Sharquille O'Beall"))CY.CUSTOM.push({n:"Sharquille O
 if(!CY.CUSTOM.some(c=>c.n=='Snoop Hogg'))CY.CUSTOM.push({n:'Snoop Hogg',fem:0,weed:true,snitch:false,type:'strong',minQ:5,mkCap:2.5,askP:.17,ordGap:[8,13],c1:'#1b1b1b',pc:'#2e86de',
  hi:["Fo shizzle, it's Snoop Hogg.","What's crackin', nephew? Snoop Hogg in the street.","Sniff, sniff… somebody smells like top shelf."],
  no:["Nah nephew, I only smoke that top shelf. Five stars or nothin'.","That ain't five stars, cuz. Come back with the good stuff."]});
-CY.SHERIFF_D=7;   // "pretty close": about three sidewalk-widths. Farther than that and the deal goes through.
+CY.SHERIFF_D=10.3;   // "pretty close": about three sidewalk-widths. Farther than that and the deal goes through.
 CY._res=null;
 // ---- fans and haters: how famous you are decides how many people on the street know you ----
 // Big time (100M+ fans): 65% fans, 8% haters, the rest don't know you. Fewer fans -> fewer of both (a 0..1 fame scale on log fans).
@@ -238,7 +238,7 @@ CY.court=function(o,why){const base=String(o).replace(/F$/,''),fled=/F$/.test(o)
 // ---- 🚨 crimes on the street: the same crimes as with anyone else (steal cash, steal an item, assault, murder) ----
 // Murder only works unseen: anyone within CY.WITNESS_D (twice the sheriff's catch distance) sees it and calls 911; the sheriff
 // that close arrests you on the spot. Assault always ends up in court (the victim calls it in) and you beat it 35% of the time.
-CY.WITNESS_D=14;
+CY.WITNESS_D=20.6;
 CY.near=function(r,q){const L=LR;if(!L||!CY.peds)return [];const p=L.p,inClub=!!(q&&q.club);return CY.peds.filter(o=>o!==q&&!!o.club===inClub&&Math.hypot(o.x-p.x,o.z-p.z)<r)};
 CY.isSheriff=o=>{const r=o&&o.n&&CY.resBy(o.n);return !!(r&&r.cu&&r.cu.cop)};
 CY.loot=function(n){const t=CY.trait(n),g=rng(((S.seed||1)*7907+hsh(n+'|loot'))>>>0),w=Math.min(t.wealth,1e6),cash=Math.max(5,Math.round(Math.min(3000,w*.006*(.5+g()))));

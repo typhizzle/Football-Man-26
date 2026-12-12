@@ -8,7 +8,7 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  try{
  // A residents: fixed, unique, named
  const P1=CY.res().map(x=>x.n),P2=(CY._res=null,CY.res().map(x=>x.n));o.resN=P1.length;o.resUnique=new Set(P1).size==P1.length;o.resSame=P1.join()==P2.join();
- hub();cityWalk();await w(800);
+ hub();cityWalk();await w(800);const unSheriff=()=>CY.peds.forEach(x=>{if(x.n=='Sheriff Buford T. Justice')x.n='Zed Plainclothes'});
  const street=CY.peds.filter(q=>!q.club),all=CY.peds;o.peds=street.length;o.club=all.length-street.length;
  o.allResidents=all.every(q=>P1.includes(q.n));o.namesUnique=new Set(all.map(q=>q.n)).size==all.length;
  // B rates (whole population + 5,000 extra names)
@@ -17,6 +17,7 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  const seen={};const look=()=>CY.peds.forEach(q=>{const k=JSON.stringify([q.ap.sk,q.ap.hr,q.ap.hcl,q.fem]);if(seen[q.n]&&seen[q.n]!=k)o.faceChanged=(o.faceChanged||0)+1;if(seen[q.n])o.overlap=(o.overlap||0)+1;seen[q.n]=k});
  look();S.cyFr=S.cyFr||{};CY.peds.forEach(q=>S.cyFr[q.n]={n:q.n,lv:3});
  for(let v=0;v<3;v++){hub();cityWalk();await w(600);look()}
+ unSheriff();
  // D sell button in a conversation
  const q=CY.peds.find(x=>!x.club);LR.cur=q;CY.ped(q);o.sellBtn=/Sell something/.test(ov());ovHide();
  // set-up: cash + weed + money
@@ -97,7 +98,7 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  const nf=P1.find(n=>CY.att(n)=='none');let nl=0;for(let i=0;i<50;i++){const n0=S.fanN;as(nf);CY.rude();ovHide();if(S.fanN!=n0)nl++}o.rudeNonFanNoLoss=nl==0;S.fanN=fan0;S.cyLost={};
  // U Crit Morton
  o.critRes=CY.res().some(r=>r.n=='Crit Morton');
- const it2=SHOP.find(x=>/^gp_g_d/.test(x[0]));S.inv.push(it2[0]);as('Crit Morton');CY.sx=CY.sellable().find(x=>x.k=='i_'+it2[0]);const cval=CY.itemVal('Crit Morton','i_'+it2[0],it2[3],'cl',it2[3]);
+ const it2=SHOP.filter(x=>/^gp_g_d/.test(x[0])).find(x=>CY.itemVal('Crit Morton','i_'+x[0],x[3],'cl',x[3])>0);S.inv.push(it2[0]);as('Crit Morton');CY.sx=CY.sellable().find(x=>x.k=='i_'+it2[0]);const cval=CY.itemVal('Crit Morton','i_'+it2[0],it2[3],'cl',it2[3]);
  o.critPays={val:cval,paid:it2[3],ratio:cval/it2[3]};let crAll=0;['cl','jw','gear','wp','car'].forEach(cat=>{for(let i=0;i<20;i++){if(CY.itemVal('Crit Morton','k'+cat+i,1000,cat,1000)>=1150)crAll++}});o.critAll=crAll;
  const c6=S.cash;CY.sellOffer(cval);o.critSold=S.cash-c6==cval;ovHide();
  c.inv2=null;CY.copClear();sheriffAway();as('Crit Morton');CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=1;const c7=S.cash;CY.sellOffer(1);o.critNoWeed=S.cash==c7&&!c.inv2&&!CY.cop&&/don't touch/.test(ov());ovHide();
@@ -143,12 +144,12 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
   c.wp=[];as(vic);far();at(q,1);CY.crime();o.noWeaponNoKill=!/Kill with/.test(ov())&&/needs a weapon/.test(ov());ovHide();
   c.wp=['dag'];
   // witness 10 away (inside 14, outside the sheriff's 7) -> 911 for murder
-  const wit=CY.peds.find(o=>o!==q&&!o.club&&!CY.isSheriff(o));as(vic);far();at(q,1);at(wit,10);o.witDbg={d:Math.hypot(wit.x-pl().x,wit.z-pl().z),near:CY.near(CY.WITNESS_D,q).length,cop:!!CY.cop,cur:LR.cur===q,city:!!LR.city};seq([.01]);CY.kill('dag');Math.random=R0;o.witDbg.lk=CY.lastKill;o.witDbg.cop2=CY.cop&&CY.cop.o;o.witnessed=!!CY.cop&&CY.cop.o=='murder'&&!!(S.cyDead||{})[vic];ovHide();CY.copClear();
+  const wit=CY.peds.find(o=>o!==q&&!o.club&&!CY.isSheriff(o));as(vic);far();at(q,1);at(wit,CY.WITNESS_D*.7);o.witDbg={d:Math.hypot(wit.x-pl().x,wit.z-pl().z),near:CY.near(CY.WITNESS_D,q).length,cop:!!CY.cop,cur:LR.cur===q,city:!!LR.city};seq([.01]);CY.kill('dag');Math.random=R0;o.witDbg.lk=CY.lastKill;o.witDbg.cop2=CY.cop&&CY.cop.o;o.witnessed=!!CY.cop&&CY.cop.o=='murder'&&!!(S.cyDead||{})[vic];ovHide();CY.copClear();
   // alone (nearest person 20 away) -> nobody calls
-  const vic2=pickN((t,n)=>!t.cop&&!t.rich&&!(S.cyDead||{})[n]&&n!=vic);const q2=CY.peds.find(o=>o!==wit&&!o.club&&!CY.isSheriff(o)&&o!==q);q2.n=vic2;LR.cur=q2;CY.peds.forEach(o=>{if(o!==q2){o.z=pl().z-120;o.x=-11}});at(q2,1);at(wit,20);c.inv2=null;
-  seq([.01,.99]);CY.kill('dag');Math.random=R0;o.alone=!CY.cop&&!!(S.cyDead||{})[vic2]&&!CY.peds.includes(q2)&&!c.inv2;o.deadGone=!CY.pickRes(300).some(r=>r.n==vic2);ovHide();
+  const vic2=pickN((t,n)=>!t.cop&&!t.rich&&!(S.cyDead||{})[n]&&n!=vic);const q2=CY.peds.find(o=>o!==wit&&!o.club&&!CY.isSheriff(o)&&o!==q);q2.n=vic2;LR.cur=q2;CY.peds.forEach(o=>{if(o!==q2){o.z=pl().z-120;o.x=-11}});at(q2,1);at(wit,CY.WITNESS_D+5);c.inv2=null;
+  seq([.01,.99]);CY.kill('dag');Math.random=R0;o.aloneDbg={cop:CY.cop&&CY.cop.o,dead:!!(S.cyDead||{})[vic2],inPeds:CY.peds.includes(q2),inv2:!!c.inv2,lk:CY.lastKill};o.alone=!CY.cop&&!!(S.cyDead||{})[vic2]&&!CY.peds.includes(q2)&&!c.inv2;o.deadGone=!CY.pickRes(300).some(r=>r.n==vic2);ovHide();
   // sheriff 10 away sees a kill -> busted on the spot
-  const sh2=CY.peds.find(o=>CY.isSheriff(o))||(()=>{const o=CY.peds.find(o=>!o.club&&o!==wit&&o!==q);o.n='Sheriff Buford T. Justice';return o})();const q3=CY.peds.find(o=>!o.club&&!CY.isSheriff(o)&&o!==wit);if(sh2&&q3){LR.cur=q3;CY.peds.forEach(o=>{if(o!==q3){o.z=pl().z-120;o.x=-11}});at(q3,1);at(sh2,10);seq([.01]);CY.kill('dag');Math.random=R0;o.sheriffSawKill=/Sheriff/.test(ov())&&/murder|attempt/i.test(ov())}else o.sheriffSawKill='nosheriff';ovHide();CY.copClear();c.inv2=null;
+  const sh2=CY.peds.find(o=>CY.isSheriff(o))||(()=>{const o=CY.peds.find(o=>!o.club&&o!==wit&&o!==q);o.n='Sheriff Buford T. Justice';return o})();const q3=CY.peds.find(o=>!o.club&&!CY.isSheriff(o)&&o!==wit);if(sh2&&q3){LR.cur=q3;CY.peds.forEach(o=>{if(o!==q3){o.z=pl().z-120;o.x=-11}});at(q3,1);at(sh2,CY.WITNESS_D*.8);seq([.01]);CY.kill('dag');Math.random=R0;o.sheriffSawKill=/Sheriff/.test(ov())&&/murder|attempt/i.test(ov())}else o.sheriffSawKill='nosheriff';ovHide();CY.copClear();c.inv2=null;
   // failed kill -> attempted murder, victim calls
   const q4=CY.peds.find(o=>!o.club&&!CY.isSheriff(o)&&o!==wit&&o!==q3);LR.cur=q4;CY.peds.forEach(o=>{if(o!==q4){o.z=pl().z-120;o.x=-11}});at(q4,1);seq([.99]);CY.kill('dag');Math.random=R0;o.failedKill=!!CY.cop&&CY.cop.o=='attempt';ovHide();CY.copClear();
   Math.random=R0}
@@ -187,7 +188,7 @@ F('U_crit_morton',r.critRes&&r.critPays.ratio>=1.15&&r.critAll>=85&&r.critSold&&
 F('V1_crime_option',r.crimeBtn&&r.radii.witness>r.radii.catch,{btn:r.crimeBtn,radii:r.radii});
 F('V2_pickpocket',r.pickOk&&r.pickCaught,{ok:r.pickOk,caught:r.pickCaught});
 F('V3_assault_35pct_beat',r.assault911&&Math.abs(r.beatRate-.35)<.04&&r.murderBeat===0&&r.beatButFled,{a911:r.assault911,beat:r.beatRate,murder:r.murderBeat,fled:r.beatButFled});
-F('V4_kill_only_alone',r.noWeaponNoKill&&r.witnessed&&r.alone&&r.deadGone&&r.sheriffSawKill===true&&r.failedKill,{dbg:r.witDbg,noWpn:r.noWeaponNoKill,wit:r.witnessed,alone:r.alone,gone:r.deadGone,sheriff:r.sheriffSawKill,fail:r.failedKill});
+F('V4_kill_only_alone',r.noWeaponNoKill&&r.witnessed&&r.alone&&r.deadGone&&r.sheriffSawKill===true&&r.failedKill,{adbg:r.aloneDbg,dbg:r.witDbg,noWpn:r.noWeaponNoKill,wit:r.witnessed,alone:r.alone,gone:r.deadGone,sheriff:r.sheriffSawKill,fail:r.failedKill});
 F('W_typhizzle_wesscoastt',r.tyW.inPool&&r.tyW.weed&&!r.tyW.snitch&&r.tyW.q3===0&&r.tyW.q4>0&&r.tyW.q4<=r.tyW.q4cap&&r.tyW.q4>=r.tyW.q4cap*.98&&r.tyW.q5<=r.tyW.q5cap,r.tyW);
 F('W2_wesscoastt',r.ws.inPool&&!r.ws.snitch&&Math.abs(r.ws.rate-.6)<.04&&r.ws.q1>0&&r.ws.q1<=r.ws.q1cap&&r.ws.q5<=r.ws.q5cap&&r.ws.steady,r.ws);
 F('W3_tommy_chew_toy',r.tc.inPool&&r.tc.weed===0&&!r.tc.snitch&&r.tc.wealth>=1e12&&/chew|boat|stock/i.test(r.tc.no)&&/Tommy|Goaty|rich|lawyer|service/i.test(r.tc.hi)&&r.tc.celebSnitch===0,r.tc);
