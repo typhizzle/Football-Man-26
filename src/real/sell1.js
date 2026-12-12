@@ -43,7 +43,7 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  as(hn);CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=3.5;CY.sellOffer(Math.ceil(top*1.3));o.counterTxt=ov();o.counterOk=new RegExp("I'd do \\$"+Math.floor(top)).test(o.counterTxt);
  const c1=S.cash;CY.sellOffer(Math.floor(top));o.counterSale=S.cash-c1==Math.round(3.5*Math.floor(top));ovHide();
  // G someone who doesn't smoke
- const nn=pickN(t=>!t.weed&&!t.snitch&&!t.rich&&!t.cop);as(nn);CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=1;const c2=S.cash;CY.sellOffer(1);o.noSmoke=/don't smoke|Not my thing|I'm good/.test(ov())&&S.cash==c2;ovHide();
+ const nn=pickN(t=>!t.weed&&!t.snitch&&!t.rich&&!t.cop&&!t.no);as(nn);CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=1;const c2=S.cash;CY.sellOffer(1);o.noSmoke=/don't smoke|Not my thing|I'm good/.test(ov())&&S.cash==c2;ovHide();
  // H snitch calls 911: an officer runs at you; honest buyers never; sheriff
  const rep0=CRZ.snitchRep;const sheriffAway=()=>{CY.peds.forEach(o=>{if(o.n=='Sheriff Buford T. Justice'){o.z=-150;o.x=-11}})};const pl=()=>LR.p;
  const sn=pickN(t=>t.snitch&&!t.cop&&CY.weedTop(t,3)>=1&&t.gMax>=1);o.snitchFound=!!sn;
@@ -90,7 +90,7 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  const pool=P1.concat(Array.from({length:5000},(_,i)=>'Fan Test'+i));const rate=F0=>{const k=S.fanN;S.fanN=F0;let f=0,h=0;pool.forEach(n=>{const a=CY.att(n);if(a=='fan')f++;if(a=='hater')h++});S.fanN=k;return {fan:f/pool.length,hater:h/pool.length}};
  o.big=rate(1e9);o.small=rate(3000);o.mid=rate(1e6);
  const fan0=S.fanN;S.fanN=1e9;
- const fn=P1.find(n=>CY.att(n)=='fan'&&!CY.trait(n).rich),hn2=P1.find(n=>CY.att(n)=='hater');
+ const fn=P1.find(n=>CY.att(n)=='fan'&&!CY.trait(n).rich&&!CY.resBy(n).cu),hn2=P1.find(n=>CY.att(n)=='hater'&&!CY.resBy(n).cu);
  as(fn);q.said=null;q.fd=0;CY.ped(q);o.fanHi=/huge fan|jersey|Huge fan/i.test(ov())&&/· fan/.test(ov());const fr0=CY.fr(fn);CY.friendly();o.friendlyUp=CY.fr(fn)-fr0;o.friendlyOnce=!/Be friendly/.test(ov());ovHide();
  as(hn2);q.said=null;CY.ped(q);o.haterHi=/hater|Not a fan|fantasy/i.test(ov());ovHide();o.haterSnitch=CY.trait(hn2).snitch===true;
  let lost=0,tries=0,fanDrop=0;for(let i=0;i<400;i++){S.cyLost={};const n0=S.fanN;as(fn);CY.rude();ovHide();tries++;if(CY.lastRude.lost){lost++;fanDrop+=n0-S.fanN}}o.rudeRate=lost/tries;o.fanDropOk=fanDrop==lost;S.cyLost={};
@@ -115,14 +115,14 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
   const fn1=S.fanN;S.fanN=1e9;let sn=0;['Tommy Chew Toy','TyPhizzle','Wesscoastt'].forEach(n=>{if(CY.trait(n).snitch)sn++});S.fanN=fn1;o.tc.celebSnitch=sn}
  // W5 Sharquille O'Beall + Snoop Hogg
  {const R1=CY.res().map(x=>x.n),mk=q=>CRZ.psale[q]/CRZ.pG,sq=CY.trait("Sharquille O'Beall"),sn=CY.trait('Snoop Hogg');
-  o.big={inPool:R1.includes("Sharquille O'Beall")&&R1.includes('Snoop Hogg'),sqWeed:CY.weedTop(sq,5),sqSnitch:sq.snitch,sqNo:CY.weedNo(sq),
+  o.cel={inPool:R1.includes("Sharquille O'Beall")&&R1.includes('Snoop Hogg'),sqWeed:CY.weedTop(sq,5),sqSnitch:sq.snitch,sqNo:CY.weedNo(sq),
    snQ4:CY.weedTop(sn,4),snQ5:CY.weedTop(sn,5),snCap:Math.round(mk(5)*2.5*100)/100,snSnitch:sn.snitch,snNo:CY.weedNo(sn)};
-  let a=0;const M=3000;for(let i=0;i<M;i++){if(sn.askNum&&(!sn.askP||Math.random()<sn.askP))a++}o.big.ask=a/M;
+  let a=0;const M=3000;for(let i=0;i<M;i++){if(sn.askNum&&(!sn.askP||Math.random()<sn.askP))a++}o.cel.ask=a/M;
   // phone: give him your number, then count orders over 60 weeks
-  crAddG(5,200,0);try{CY.giveNum('Snoop Hogg')}catch(e){o.big.gerr=String(e)}ovHide();
+  crAddG(5,200,0);try{CY.giveNum('Snoop Hogg')}catch(e){o.cel.gerr=String(e)}ovHide();
   const ct=phEns().c.find(x=>x.id=='p:Snoop Hogg');let ords=0,gaps=[],last=null;const _k=window.wkKey;let wk=0;window.wkKey=()=>'tw'+wk;
   for(wk=1;wk<=60;wk++){CY.txtWeek();if(ct&&ct.cyOrd){ords++;if(last!=null)gaps.push(wk-last);last=wk;ct.cyOrd=null}}window.wkKey=_k;
-  o.big.phone=!!ct;o.big.ords=ords;o.big.gaps=gaps}
+  o.cel.phone=!!ct;o.cel.ords=ords;o.cel.gaps=gaps}
  // V street crimes
  {const R0=Math.random,seq=a=>{let i=0;Math.random=()=>i<a.length?a[i++]:R0()};const far=()=>CY.peds.forEach(o=>{if(o!==q){o.z=pl().z-120;o.x=-11}});const at=(o,d)=>{o.x=pl().x+d;o.z=pl().z};
   const vic=pickN(t=>!t.cop&&!t.rich&&t.att!='fan');CY.copClear();c.inv2=null;delete c.want;
@@ -192,7 +192,7 @@ F('W_typhizzle_wesscoastt',r.tyW.inPool&&r.tyW.weed&&!r.tyW.snitch&&r.tyW.q3===0
 F('W2_wesscoastt',r.ws.inPool&&!r.ws.snitch&&Math.abs(r.ws.rate-.6)<.04&&r.ws.q1>0&&r.ws.q1<=r.ws.q1cap&&r.ws.q5<=r.ws.q5cap&&r.ws.steady,r.ws);
 F('W3_tommy_chew_toy',r.tc.inPool&&r.tc.weed===0&&!r.tc.snitch&&r.tc.wealth>=1e12&&/chew|boat|stock/i.test(r.tc.no)&&/Tommy|Goaty|rich|lawyer|service/i.test(r.tc.hi)&&r.tc.celebSnitch===0,r.tc);
 F('W4_celebs_show_up',r.tyW.seen>0,r.tyW.seen);
-F('W5_sharq_snoop',r.big.inPool&&r.big.sqWeed===0&&!r.big.sqSnitch&&/smoke|touched/.test(r.big.sqNo)&&r.big.snQ4===0&&Math.abs(r.big.snQ5-r.big.snCap)<.02&&!r.big.snSnitch&&Math.abs(r.big.ask-.17)<.03&&r.big.phone&&r.big.ords>=4&&r.big.ords<=7&&r.big.gaps.every(g=>g>=8&&g<=13),r.big);
+F('W5_sharq_snoop',r.cel.inPool&&r.cel.sqWeed===0&&!r.cel.sqSnitch&&/smoke|touched/.test(r.cel.sqNo)&&r.cel.snQ4===0&&Math.abs(r.cel.snQ5-r.cel.snCap)<.02&&!r.cel.snSnitch&&Math.abs(r.cel.ask-.17)<.03&&r.cel.phone&&r.cel.ords>=4&&r.cel.ords<=7&&r.cel.gaps.every(g=>g>=8&&g<=13),r.cel);
 F('N_saved',r.saved,null);
 F('no_err',!r.err,r.err);
 const ers=errs.filter(x=>!/ERR_FAILED|favicon|Failed to load/.test(x));F('no_js_errors',!ers.length,ers.slice(0,5));
