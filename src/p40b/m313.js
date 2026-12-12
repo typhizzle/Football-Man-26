@@ -8,21 +8,21 @@
 (()=>{
 const camoName=()=>{try{return typeof S!=='undefined'&&S&&String(S.name||'').trim().replace(/\s+/g,' ').toLowerCase()==='camo phillips'}catch(e){return false}};
 window.camoOn=camoName;
-const GRY=0x8e9196,GR2=0xa9acb1,DRK=0x2a2a2e,HED=0x34343a,FLK=0x8a8d93,TAN=0xb5773a,TN2=0xc98d4e,NOS=0x141414,EYE=0x4a2a14;
+const GRY=0x3b3c42,GR2=0xa9acb1,DRK=0x9a9da3,HED=0x2f2f34,FLK=0x8a8d93,TAN=0x93613a,TN2=0xa26e45,NOS=0x141414,EYE=0x4a2a14;
 // little dapple spots that sit on a face of a box (never flush with it: no flicker)
 function spots(par,list){list.forEach(([w,h,d,c,x,y,z])=>bx(w,h,d,c,x,y,z,par))}
 function dogLeg(l,x,ar){const o=x<0?-1:1;l.rotation.order='YXZ';
- if(ar){bx(.26,.52,.3,GRY,0,-.25,0,l);spots(l,[[.12,.14,.02,DRK,.03*o,-.15,-.16],[.1,.12,.02,DRK,-.04*o,-.36,.16]]);
+ if(ar){bx(.26,.52,.3,GRY,0,-.25,0,l);spots(l,[[.12,.14,.02,DRK,.03*o,-.15,-.16],[.1,.12,.02,DRK,-.04*o,-.36,.16],[.02,.12,.1,GR2,.14*o,-.28,.02],[.08,.08,.02,0x6e7177,-.05*o,-.38,-.16],[.07,.1,.02,0x6e7177,.05*o,-.1,.16]]);
   const K=new T3.Group();K.position.set(0,-.48,0);l.add(K);l.S=K;bx(.24,.2,.29,GRY,0,0,0,K);bx(.22,.34,.27,TAN,0,-.22,0,K);bx(.28,.12,.4,TAN,0,-.42,-.07,K);bx(.3,.03,.42,TN2,0,-.48,-.07,K);return l}
- bx(.26,.62,.3,GRY,0,-.3,0,l);spots(l,[[.12,.14,.02,DRK,.03*o,-.18,-.16],[.1,.12,.02,DRK,-.04*o,-.4,.16]]);bx(.22,.3,.27,TAN,0,-.72,0,l);bx(.28,.12,.4,TAN,0,-.92,-.07,l);bx(.3,.03,.42,TN2,0,-.98,-.07,l);return l}
+ bx(.26,.62,.3,GRY,0,-.3,0,l);spots(l,[[.12,.14,.02,DRK,.03*o,-.18,-.16],[.1,.12,.02,DRK,-.04*o,-.4,.16],[.02,.14,.1,GR2,.14*o,-.3,.02],[.08,.08,.02,0x6e7177,-.05*o,-.44,-.16],[.07,.1,.02,0x6e7177,.05*o,-.1,.16]]);bx(.22,.3,.27,TAN,0,-.72,0,l);bx(.28,.12,.4,TAN,0,-.92,-.07,l);bx(.3,.03,.42,TN2,0,-.98,-.07,l);return l}
 function dogArm(a,ar){
- if(ar){bx(.2,.42,.24,GRY,0,-.2,0,a);spots(a,[[.1,.12,.02,DRK,0,-.12,-.13]]);const F=new T3.Group();F.position.set(0,-.4,0);a.add(F);a.F=F;bx(.21,.2,.25,GRY,0,0,0,F);bx(.19,.26,.23,TAN,0,-.18,0,F);bx(.23,.14,.28,TAN,0,-.36,-.02,F);return a}
- bx(.2,.5,.24,GRY,0,-.24,0,a);spots(a,[[.1,.12,.02,DRK,0,-.14,-.13]]);bx(.19,.22,.23,TAN,0,-.58,0,a);bx(.23,.14,.28,TAN,0,-.74,-.02,a);return a}
+ if(ar){bx(.2,.42,.24,GRY,0,-.2,0,a);spots(a,[[.1,.12,.02,DRK,0,-.12,-.13],[.02,.1,.1,0x6e7177,.11,-.2,.03],[.08,.08,.02,GR2,.02,-.28,.13]]);const F=new T3.Group();F.position.set(0,-.4,0);a.add(F);a.F=F;bx(.21,.2,.25,GRY,0,0,0,F);bx(.19,.26,.23,TAN,0,-.18,0,F);bx(.23,.14,.28,TAN,0,-.36,-.02,F);return a}
+ bx(.2,.5,.24,GRY,0,-.24,0,a);spots(a,[[.1,.12,.02,DRK,0,-.14,-.13],[.02,.1,.1,0x6e7177,.11,-.24,.03],[.08,.08,.02,GR2,.02,-.34,.13]]);bx(.19,.22,.23,TAN,0,-.58,0,a);bx(.23,.14,.28,TAN,0,-.74,-.02,a);return a}
 function camoM(j,s,lb,ar){const G=new T3.Group();G.camo=1;j=j||{};const c1=j.c1||'#2b2b2b',tc=j.c2||'#ffffff';
  // hind legs (short)
  G.L=[-.17,.17].map(x=>{const l=new T3.Group();l.position.set(x,1.0,0);dogLeg(l,x,ar);G.add(l);return l});
  // body: gray dapple, jersey / shirt over the chest
- bx(.6,.42,.42,GRY,0,1.05,0,G);spots(G,[[.2,.16,.02,DRK,-.12,1.02,.22],[.14,.12,.02,DRK,.15,1.12,.22],[.16,.12,.02,DRK,.12,.95,-.22]]);
+ bx(.6,.42,.42,GRY,0,1.05,0,G);spots(G,[[.2,.16,.02,DRK,-.12,1.02,.22],[.14,.12,.02,0x6e7177,.15,1.12,.22],[.16,.12,.02,DRK,.12,.95,-.22],[.12,.1,.02,0x6e7177,-.14,1.1,-.22],[.02,.12,.14,GR2,.31,1.04,0],[.02,.1,.12,0x6e7177,-.31,1.0,.06]]);
  bx(.66,.62,.48,c1,0,1.5,0,G);bx(.86,.22,.52,c1,0,1.76,0,G);bx(.88,.05,.54,0xffffff,0,1.89,0,G);
  if(j.d==1)bx(.18,.64,.5,tc,0,1.5,0,G);else if(j.d>1)bx(.68,.2,.5,tc,0,1.4,0,G);
  // tail: thin, up and back
@@ -31,13 +31,14 @@ function camoM(j,s,lb,ar){const G=new T3.Group();G.camo=1;j=j||{};const c1=j.c1|
  G.A=[-.5,.5].map(x=>{const a=new T3.Group();a.position.set(x,1.72,0);dogArm(a,ar);G.add(a);return a});
  // neck + Camo's head: dark dapple, silver flecks, tan brows / cheeks / chin, long dark ears, a long snout
  bx(.26,.3,.28,HED,0,1.98,0,G);
- const hy=.12,RST=0xa8642a,SLV=0xb3b6bb;   // the head sits up out of the collar so the long snout shows; Camo's tan is a rich rust
+ bx(.2,.18,.02,0x8a5630,0,1.95,-.15,G);   // rust chest / throat patch above the collar
+ const hy=.12,RST=0x8a5630,SLV=0xb3b6bb;   // the head sits up out of the collar so the long snout shows; Camo's tan is a rich rust
  bx(.5,.46,.5,HED,0,2.16+hy,.04,G);
  // silver merle marbling over the dark head (top, sides, back, forehead)
  spots(G,[[.12,.02,.09,SLV,-.08,2.4+hy,.12],[.08,.02,.12,FLK,.12,2.4+hy,-.02],[.06,.02,.06,SLV,.02,2.4+hy,-.14],[.1,.02,.07,FLK,-.16,2.4+hy,-.1],[.07,.02,.1,SLV,.16,2.4+hy,.2],
   [.02,.08,.12,SLV,.26,2.3+hy,.12],[.02,.06,.08,FLK,.26,2.18+hy,.22],[.02,.07,.1,SLV,-.26,2.26+hy,.2],[.02,.1,.07,FLK,-.26,2.34+hy,.02],
   [.1,.07,.02,FLK,.12,2.24+hy,.3],[.08,.1,.02,SLV,-.1,2.12+hy,.3],[.06,.05,.02,FLK,.04,2.34+hy,.3],
-  [.06,.05,.02,SLV,-.02,2.36+hy,-.22],[.05,.04,.02,FLK,.06,2.28+hy,-.22]]);
+  [.05,.07,.02,FLK,0,2.29+hy,-.22],[.06,.06,.02,SLV,.01,2.37+hy,-.22],[.05,.02,.1,FLK,0,2.4+hy,-.12]]);   // the silver blaze up his forehead
  // a long dachshund snout: wide at the face, narrower at the nose; dark with grey flecks on top, rust on the sides and underneath
  bx(.34,.26,.24,HED,0,2.06+hy,-.32,G);bx(.36,.12,.22,RST,0,1.98+hy,-.32,G);
  bx(.26,.2,.26,HED,0,2.04+hy,-.56,G);bx(.28,.1,.26,RST,0,1.97+hy,-.56,G);bx(.22,.05,.44,RST,0,1.92+hy,-.44,G);
