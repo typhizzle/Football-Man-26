@@ -28,13 +28,26 @@ function trafficTick(L,dt){const T=CY.traffic;if(!T)return;const p=L.p,me=L.driv
  })}
 CY.trafficTick=trafficTick;
 // ---------------- people on the sidewalks ----------------
-const FN_M=['Marcus','Devin','Tyrese','Jake','Luis','Omar','Ryan','Chris','Andre','Kevin','Malik','Ethan','Diego','Brandon'],FN_F=['Jasmine','Ashley','Maria','Kayla','Brianna','Sofia','Megan','Aaliyah','Chloe','Nina','Tasha','Emily','Gabby','Lauren'],LN=['Brooks','Carter','Diaz','Evans','Foster','Grant','Hughes','Jordan','King','Lopez','Moore','Nash','Owens','Price','Reed','Santos','Turner','Walker'];
+const FN_M=['Marcus','Devin','Tyrese','Jake','Luis','Omar','Ryan','Chris','Andre','Kevin','Malik','Ethan','Diego','Brandon','Jamal','Tony','Victor','Darius','Cole','Mason','Isaiah','Trevor','Hector','Calvin','Dante','Wes','Rico','Nate','Felix','Jordan','Quinn','Elijah','Raymond','Terrell','Gavin','Manny','Shawn','Kyle','Rashad','Ben'],
+ FN_F=['Jasmine','Ashley','Maria','Kayla','Brianna','Sofia','Megan','Aaliyah','Chloe','Nina','Tasha','Emily','Gabby','Lauren','Destiny','Monica','Rosa','Jada','Kim','Alexis','Bianca','Tiana','Hailey','Vanessa','Erica','Paige','Imani','Lena','Carmen','Brooke','Diana','Keisha','Olivia','Renee','Selena','Tara','Yvette','Crystal','Mya','Nadia'],
+ LN=['Brooks','Carter','Diaz','Evans','Foster','Grant','Hughes','Jordan','King','Lopez','Moore','Nash','Owens','Price','Reed','Santos','Turner','Walker','Bell','Coleman','Daniels','Ellis','Flores','Gibson','Harper','Ingram','Jenkins','Kemp','Lawson','Mitchell','Norris','Ortiz','Perry','Quarles','Rivera','Simmons','Tate','Underwood','Vaughn','Watts','Young','Banks','Chavez','Dawson','Fields','Garrett','Holloway','James','Knox','Lambert','Mendez','Newton','Patton','Ramos','Sparks','Thornton','Vega','Wade','Webb','Zamora'];
+// The town: a fixed population of named residents (same names, faces and habits every visit, from the save's seed). Each visit
+// puts some of them on the sidewalks and in the club. People you already know (friends, past buyers) show up more often.
+const RES_N=320;
+CY.res=function(){const sd=(S.seed||1);if(CY._res&&CY._resS===sd)return CY._res;const g=rng((sd*2654435761+97)>>>0),L=[],seen={};
+ for(let k=0;L.length<RES_N&&k<5000;k++){const fem=g()<.5,n=(fem?FN_F:FN_M)[g()*40|0]+' '+LN[g()*LN.length|0];if(seen[n])continue;seen[n]=1;L.push({id:L.length,n,fem})}
+ CY._resS=sd;return CY._res=L};
+CY.resBy=n=>CY.res().find(r=>r.n==n)||null;
+CY.pickRes=function(k){const R_=CY.res(),known=R_.filter(r=>(S.cyWB&&S.cyWB[r.n])||(S.cyFr&&S.cyFr[r.n]&&S.cyFr[r.n].lv>=2)),out=[],used={};
+ for(let i=0;i<k;i++){let r=null;if(known.length&&Math.random()<.3){const c=known.filter(x=>!used[x.id]);if(c.length)r=c[Math.random()*c.length|0]}
+  for(let t=0;!r&&t<50;t++){const c=R_[Math.random()*R_.length|0];if(!used[c.id])r=c}used[r.id]=1;out.push(r)}return out};
 const SKS=[0,1,2,3,4,5,6];
-function mkPed(i){const fem=i%2==0,side=i%4<2?-1:1;const ap={sk:pick(SKS),hr:fem?pick([4,4,2,5]):pick([0,1,1,2,3,5]),hcl:pick(['#1b1b1b','#3b2412','#5a3825','#c9a227','#7a4a2a']),fh:fem?0:pick([0,0,1,2]),ht:pick([0,1,1,2]),bd:pick([0,1,1,2]),fem:fem?1:0};
+function mkPed(i){const rs=(CY._rids&&CY._rids.length)?CY._rids.shift():null,R0=Math.random;if(rs)Math.random=rng(((S.seed||1)*7919+rs.id*104729+13)>>>0);try{return mkPed0(i,rs)}finally{Math.random=R0}}
+function mkPed0(i,rs){const fem=rs?rs.fem:i%2==0,side=i%4<2?-1:1;const ap={sk:pick(SKS),hr:fem?pick([4,4,2,5]):pick([0,1,1,2,3,5]),hcl:pick(['#1b1b1b','#3b2412','#5a3825','#c9a227','#7a4a2a']),fh:fem?0:pick([0,0,1,2]),ht:pick([0,1,1,2]),bd:pick([0,1,1,2]),fem:fem?1:0};
  const j={c1:pick(['#e53935','#1e88e5','#43a047','#fdd835','#8e24aa','#f4511e','#00acc1','#3949ab','#6d4c41','#eceff1','#212121']),c2:'#ffffff',d:0,pc:pick(['#263238','#3e2723','#1a237e','#455a64','#5d4037','#212121'])};
  let m;try{m=mk3(j,(window.HVS||.9)*(fem?.95:1),0,{nm:'',num:''},ap,1)}catch(e){m=mk3(j,.9,0,{nm:'',num:''},null,1)}PL.add(m);
- const n=(fem?pick(FN_F):pick(FN_M))+' '+pick(LN);const z=rnd(-190,18);const lane=Math.random()<.5?9.6:11.3;
- return {k:'cyped',n,lab:'💬 Talk to '+n.split(' ')[0],fem,ap,side,lane,x:side*lane,z,dir:Math.random()<.5?1:-1,v:rnd(2,2.9),m,act:'sit',lv:0,wait:0,dodge:0,ri:i}}
+ const n=rs?rs.n:(fem?pick(FN_F):pick(FN_M))+' '+pick(LN);if(rs)Math.random=CY._R0||Math.random;const z=rnd(-190,18);const lane=Math.random()<.5?9.6:11.3;
+ return {k:'cyped',n,rid:rs?rs.id:null,lab:'💬 Talk to '+n.split(' ')[0],fem,ap,side,lane,x:side*lane,z,dir:Math.random()<.5?1:-1,v:rnd(2,2.9),m,act:'sit',lv:0,wait:0,dodge:0,ri:i}}
 function pedTick(L,dt,t){const P=CY.peds;if(!P)return;const p=L.p,car=L.drive;
  P.forEach(q=>{if(q.club){clubPedTick(q,dt,t,p);return}
   if(q.talking&&L.near===q){const dx=p.x-q.x,dz=p.z-q.z;q.m.rotation.y=Math.atan2(-dx,-dz);anim(q,0,t);return}
@@ -66,6 +79,7 @@ CY.ped=function(q){const L=LR;q.talking=1;const known=CY.knows(q),first=q.n.spli
  btn.push(['📱 Get their number',`CY.num()`]);
  const ok18=(S.stage=='col'||S.stage=='pro')&&(S.age||19)>=18&&!S.gf;
  if(q.fem&&ok18&&!(S.ap&&S.ap.fem))btn.push(['❤️ Ask her out',`CY.askOut()`]);
+ btn.push(['💰 Sell something',`ovHide();CY.sellMenu()`]);
  btn.push(['👋 See you',`ovHide();CY.untalk()`]);
  talk('mate',q.n+(lv>=3?' · friend':''),hi,'happy',btn)};
 CY.untalk=()=>{(CY.peds||[]).forEach(q=>q.talking=0)};
@@ -179,7 +193,7 @@ CY.tick=function(L,dt){const t=performance.now()/1000;
 // driving: feed the stick to the car instead of your legs
 (()=>{const _t=lrTick;lrTick=function(dt){const L=LR;if(!L||!L.city||!L.drive)return _t.apply(this,arguments);const jy=L.joy,kx=kb.x,ky=kb.y,tg=L.tg;L.joy=null;kb.x=kb.y=0;L.tg=null;let r;try{driveTick(L,dt,jy,kx,ky);r=_t.apply(this,arguments)}finally{L.joy=jy;kb.x=kx;kb.y=ky}return r};window.lrTick=lrTick})();
 // ---------------- entering / leaving ----------------
-CY.onEnter=function(o){const L=LR;CY.traffic=mkTraffic();CY.peds=[];for(let i=0;i<14;i++)CY.peds.push(mkPed(i));CY.peds=CY.peds.concat(clubPeds());
+CY.onEnter=function(o){const L=LR;CY.traffic=mkTraffic();CY.peds=[];CY._R0=Math.random;CY._rids=CY.pickRes(26);for(let i=0;i<14;i++)CY.peds.push(mkPed(i));CY.peds=CY.peds.concat(clubPeds());CY._rids=null;
  CY.peds.forEach(q=>{L.O.push(q);L.all.push(q)});CY.goal=null;CY.sprint=0;CY.dancing=0;CY.front=0;CY.mine=null;CY.cp=null;CY.oog=0;
  // the dealership lot: one of each car to look at
  CY.lotCars=[];CY.CARS.forEach((M,i)=>{if(i>=8)return;const col=i%4,row=i/4|0,x=19+col*5.6,z=-102-row*9;const g=CY.carModel({m:M[0],c:null,rim:i>5?'chr':'std',tint:i>5?1:0});g.position.set(x,.18,z);g.rotation.y=Math.PI;PL.add(g);const a={k:'cycar',id:M[0],x,z:z+4.4,lv:0,lab:'🚗 '+M[1]+' · $'+M[2].toLocaleString()};L.O.push(a);L.all.push(a);CY.lotCars.push({id:M[0],x,z});HV.cur&&0;});

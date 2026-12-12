@@ -1,0 +1,79 @@
+// STREET SELLING gate test (Tyler 2026-12-12). Every check can FAIL.
+const H=require('/home/claude/real/h.js');
+(async()=>{const {b,pg,errs}=await H.open({file:process.env.F,w:844,h:390});
+await pg.evaluate(async()=>{window.confirm=()=>true;window.alert=()=>{};window.prompt=(a,d)=>d||'Buddy';S=null;SLOT=9;newC();const set=(i,v)=>{const e=document.getElementById(i);if(e)e.value=v};set('nm','Sell Tester');set('cslv','pro');csGo();await new Promise(r=>setTimeout(r,1500));HM='';hub()});
+const R={};const F=(k,ok,info)=>{R[k]={ok:!!ok,info}};
+const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTimeout(r,ms));const ov=()=>{const v=document.getElementById('ov');return v&&v.style.display!='none'?v.innerText.replace(/\s+/g,' '):''};
+ const sh=()=>{const a=document.getElementById('cysh');return a&&a.style.display!='none'?a.innerText:''};
+ try{
+ // A residents: fixed, unique, named
+ const P1=CY.res().map(x=>x.n),P2=(CY._res=null,CY.res().map(x=>x.n));o.resN=P1.length;o.resUnique=new Set(P1).size==P1.length;o.resSame=P1.join()==P2.join();
+ hub();cityWalk();await w(800);
+ const street=CY.peds.filter(q=>!q.club),all=CY.peds;o.peds=street.length;o.club=all.length-street.length;
+ o.allResidents=all.every(q=>P1.includes(q.n));o.namesUnique=new Set(all.map(q=>q.n)).size==all.length;
+ // B rates (whole population + 5,000 extra names)
+ let wN=0,sN=0,T=0;const names=P1.concat(Array.from({length:5000},(_,i)=>'Zed Test'+i));names.forEach(n=>{const t=CY.trait(n);T++;if(t.weed)wN++;if(t.snitch)sN++});o.weedRate=wN/T;o.snitchRate=sN/T;
+ // C same face every visit
+ const seen={};const look=()=>CY.peds.forEach(q=>{const k=JSON.stringify([q.ap.sk,q.ap.hr,q.ap.hcl,q.fem]);if(seen[q.n]&&seen[q.n]!=k)o.faceChanged=(o.faceChanged||0)+1;if(seen[q.n])o.overlap=(o.overlap||0)+1;seen[q.n]=k});
+ look();S.cyFr=S.cyFr||{};CY.peds.forEach(q=>S.cyFr[q.n]={n:q.n,lv:3});
+ for(let v=0;v<3;v++){hub();cityWalk();await w(600);look()}
+ // D sell button in a conversation
+ const q=CY.peds.find(x=>!x.club);LR.cur=q;CY.ped(q);o.sellBtn=/Sell something/.test(ov());ovHide();
+ // set-up: cash + weed + money
+ const c=crEns();crAddG(3,30,0);crAddG(5,10,0);S.cash=1000;
+ const tr=n=>CY.trait(n),pickN=f=>P1.find(n=>f(tr(n),n));const as=(n)=>{q.n=n;q.walked=0;q.tries=0;LR.cur=q};
+ // E honest weed buyer at his price
+ const hn=pickN(t=>t.weed&&!t.snitch&&t.q1!==undefined&&CY.weedTop(t,3)>=8&&t.gMax>=3.5);as(hn);CY.sellMenu();const menu=sh();o.weedFirst=/🌿 Weed/.test(menu)&&menu.indexOf('🌿 Weed')<Math.max(1,menu.search(/🫧|🎯|👕|💍|🚗/)>=0?menu.search(/🫧|🎯|👕|💍|🚗/):1e9);
+ const top=CY.weedTop(tr(hn),3),px=Math.floor(top);CY.sellPick('w3');CY.sg=3.5;CY.sellPick('w3');document.getElementById('cysp').value=px;const cash0=S.cash,g0=c.wd[3];CY.sellOffer();
+ o.sold={cash:S.cash-cash0,want:Math.round(3.5*px),g:+(g0-c.wd[3]).toFixed(2),rec:S.cyWB&&S.cyWB[hn]&&S.cyWB[hn].n,inv2:!!c.inv2,txt:ov().slice(0,80)};ovHide();
+ // F ask too much -> counter at his real price, take it
+ as(hn);CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=3.5;CY.sellOffer(Math.ceil(top*1.3));o.counterTxt=ov();o.counterOk=new RegExp("I'd do \\$"+Math.floor(top)).test(o.counterTxt);
+ const c1=S.cash;CY.sellOffer(Math.floor(top));o.counterSale=S.cash-c1==Math.round(3.5*Math.floor(top));ovHide();
+ // G someone who doesn't smoke
+ const nn=pickN(t=>!t.weed&&!t.snitch);as(nn);CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=1;const c2=S.cash;CY.sellOffer(1);o.noSmoke=/don't smoke|Not my thing|I'm good/.test(ov())&&S.cash==c2;ovHide();
+ // H snitch reports (forced 100% for the test), honest buyer never does
+ const rep0=CRZ.snitchRep;CRZ.snitchRep=1;S.st='Texas';
+ const sn=pickN(t=>t.snitch&&CY.weedTop(t,3)>=1&&t.gMax>=1);o.snitchFound=!!sn;
+ if(sn){c.inv2=null;if(c.d8g)c.d8g[3]=0;as(sn);CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=1;CY.sellOffer(1);o.snitchReported=!!c.inv2&&/police/.test(c.inv2.t||'');ovHide()}
+ c.inv2=null;let honestRep=0;for(let i=0;i<30;i++){as(hn);CY.sx=CY.sellable().find(x=>x.k=='w3');if(!CY.sx){crAddG(3,30,0);CY.sx=CY.sellable().find(x=>x.k=='w3')}CY.sg=1;CY.sellOffer(1);if(c.inv2)honestRep++;ovHide()}o.honestRep=honestRep;
+ // I past honest buyer never turns, even if his roll said snitch
+ if(sn){const x=sn;const keep=S.cyWB[x];S.cyWB[x]={g:1,d:10,n:1};o.pastBuyerNotSnitch=CY.trait(x).snitch===false;S.cyWB[x]=keep;o.snitchStays=CY.trait(x).snitch===true}
+ // J Delta 8 (all grams Delta 8 in a non-legal state) is never reported
+ if(sn){c.inv2=null;cyD8();c.d8g[5]=c.wd[5];as(sn);CY.sx=CY.sellable().find(x=>x.k=='w5');CY.sg=1;CY.sellOffer(1);o.d8NotReported=!c.inv2;o.d8Down=c.d8g[5]<c.wd[5]+1e-9;ovHide()}
+ CRZ.snitchRep=rep0;
+ // K items: a shirt you're wearing
+ const it=SHOP.find(x=>/^gp_g_t/.test(x[0]));S.inv=S.inv||[];S.inv.push(it[0]);S.top=it[0];
+ const k='i_'+it[0];const bn=pickN(n0=>false)||P1.find(n=>CY.itemVal(n,k,it[3],'cl')>=20);const val=CY.itemVal(bn,k,it[3],'cl');as(bn);
+ CY.sx=CY.sellable().find(x=>x.k==k);o.shirtListed=!!CY.sx;CY.sellOffer(val*2);o.itemCounter=new RegExp("I'd give you \\$"+val.toLocaleString()).test(ov())||/budget/.test(ov());const c3=S.cash;
+ CY.sellOffer(val);o.itemSold={cash:S.cash-c3,val,gone:!S.inv.includes(it[0]),unworn:S.top==null};ovHide();
+ // some people pay above store price for something
+ let above=0,below=0,tot=0;P1.forEach(n=>{const v=CY.itemVal(n,'i_test',1000,'cl');if(v){tot++;if(v>1000)above++;if(v<1000)below++}});o.itemSpread={tot,above,below};
+ // L three bad offers -> walks off
+ const wn=P1.find(n=>CY.itemVal(n,'g_b1',65,'gear')>=10&&!tr(n).snitch);c.gear=c.gear||{own:{}};c.gear.own=c.gear.own||{};c.gear.own.b1=1;as(wn);for(let i=0;i<3;i++){CY.sx=CY.sellable().find(x=>x.k=='g_b1');CY.sellOffer(99999);ovHide()}
+ o.walked=q.walked==1;LR.cur=q;CY.sellMenu();o.walkedTxt=/Find somebody else/.test(ov());ovHide();q.walked=0;q.tries=0;
+ // M car at home
+ carsEns().push({id:'ctest',m:CY.CARS[0][0],fuel:100,cond:100,odo:0});S.car='ctest';S.carAt='home';const cn=P1.find(n=>CY.itemVal(n,'c_ctest',3600,'car')>=500);o.carBuyer=!!cn;
+ if(cn){as(cn);CY.sx=CY.sellable().find(x=>x.k=='c_ctest');const v=CY.itemVal(cn,'c_ctest',CY.sx.mk,'car');const c4=S.cash;CY.sellOffer(v);o.carSold=S.cash-c4==v&&!carsEns().some(x=>x.id=='ctest')&&S.car!=='ctest';ovHide()}
+ // N saved
+ save();const s2=mig(JSON.parse(JSON.stringify(S)));o.saved=!!(s2.cyWB&&s2.cyWB[hn]&&s2.cyWB[hn].n>=2);
+ }catch(e){o.err=e.stack.slice(0,400)}return o});
+F('A_residents_fixed_unique',r.resN==320&&r.resUnique&&r.resSame&&r.allResidents&&r.namesUnique,r);
+F('A_how_many',r.peds==14&&r.club==12,{street:r.peds,club:r.club});
+F('B_rates_55_and_2',Math.abs(r.weedRate-.55)<.03&&Math.abs(r.snitchRate-.02)<.007,{weed:r.weedRate,snitch:r.snitchRate});
+F('C_same_face_every_visit',(r.overlap||0)>=3&&!r.faceChanged,{overlap:r.overlap,changed:r.faceChanged});
+F('D_sell_button',r.sellBtn,null);
+F('E_weed_sale',r.weedFirst&&r.sold&&r.sold.cash==r.sold.want&&r.sold.g==3.5&&r.sold.rec==1&&!r.sold.inv2,{first:r.weedFirst,sold:r.sold});
+F('F_counteroffer',r.counterOk&&r.counterSale,r.counterTxt);
+F('G_non_smoker_refuses',r.noSmoke,null);
+F('H_snitch_reports_honest_never',r.snitchFound&&r.snitchReported&&r.honestRep===0,{rep:r.snitchReported,honest:r.honestRep});
+F('I_past_buyer_never_turns',r.pastBuyerNotSnitch&&r.snitchStays,null);
+F('J_delta8_never_reported',r.d8NotReported&&r.d8Down,null);
+F('K_sell_item_you_set_price',r.shirtListed&&r.itemCounter&&r.itemSold&&r.itemSold.cash==r.itemSold.val&&r.itemSold.gone&&r.itemSold.unworn,r.itemSold);
+F('K_some_pay_more_most_less',r.itemSpread&&r.itemSpread.above>0&&r.itemSpread.below>r.itemSpread.above*2,r.itemSpread);
+F('L_three_bad_offers_walks',r.walked&&r.walkedTxt,null);
+F('M_car',r.carBuyer&&r.carSold,null);
+F('N_saved',r.saved,null);
+F('no_err',!r.err,r.err);
+const ers=errs.filter(x=>!/ERR_FAILED|favicon|Failed to load/.test(x));F('no_js_errors',!ers.length,ers.slice(0,5));
+let pass=0;for(const k in R){console.log((R[k].ok?'PASS ':'FAIL ')+k+'  '+JSON.stringify(R[k].info).slice(0,500));if(R[k].ok)pass++}
+console.log(pass==Object.keys(R).length?'SELL OK':'SELL FAIL',pass+'/'+Object.keys(R).length);await b.close()})();
