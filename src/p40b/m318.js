@@ -43,13 +43,14 @@ CY.res=function(){const sd=(S.seed||1);if(CY._res&&CY._resS===sd)return CY._res;
  for(let k=0;L.length<RES_N&&k<5000;k++){const fem=g()<.5,n=(fem?FN_F:FN_M)[g()*40|0]+' '+LN[g()*LN.length|0];if(seen[n])continue;seen[n]=1;L.push({id:L.length,n,fem})}
  CY._resS=sd;return CY._res=L};
 CY.resBy=n=>CY.res().find(r=>r.n==n)||null;
-CY.pickRes=function(k){const R_=CY.res(),known=R_.filter(r=>(S.cyWB&&S.cyWB[r.n])||(S.cyFr&&S.cyFr[r.n]&&S.cyFr[r.n].lv>=2)),out=[],used={};
- for(let i=0;i<k;i++){let r=null;if(known.length&&Math.random()<.3){const c=known.filter(x=>!used[x.id]);if(c.length)r=c[Math.random()*c.length|0]}
+CY.pickRes=function(k){const R_=CY.res(),must=R_.filter(r=>r.cu&&r.cu.often&&Math.random()<r.cu.often),known=R_.filter(r=>(S.cyWB&&S.cyWB[r.n])||(S.cyFr&&S.cyFr[r.n]&&S.cyFr[r.n].lv>=2)),out=must.slice(0,k),used={};must.forEach(r=>used[r.id]=1);
+ for(let i=out.length;i<k;i++){let r=null;if(known.length&&Math.random()<.3){const c=known.filter(x=>!used[x.id]);if(c.length)r=c[Math.random()*c.length|0]}
   for(let t=0;!r&&t<50;t++){const c=R_[Math.random()*R_.length|0];if(!used[c.id])r=c}used[r.id]=1;out.push(r)}return out};
 const SKS=[0,1,2,3,4,5,6];
 function mkPed(i){const rs=(CY._rids&&CY._rids.length)?CY._rids.shift():null,R0=Math.random;if(rs)Math.random=rng(((S.seed||1)*7919+rs.id*104729+13)>>>0);try{return mkPed0(i,rs)}finally{Math.random=R0}}
 function mkPed0(i,rs){const fem=rs?rs.fem:i%2==0,side=i%4<2?-1:1;const ap={sk:pick(SKS),hr:fem?pick([4,4,2,5]):pick([0,1,1,2,3,5]),hcl:pick(['#1b1b1b','#3b2412','#5a3825','#c9a227','#7a4a2a']),fh:fem?0:pick([0,0,1,2]),ht:pick([0,1,1,2]),bd:pick([0,1,1,2]),fem:fem?1:0};
  const j={c1:pick(['#e53935','#1e88e5','#43a047','#fdd835','#8e24aa','#f4511e','#00acc1','#3949ab','#6d4c41','#eceff1','#212121']),c2:'#ffffff',d:0,pc:pick(['#263238','#3e2723','#1a237e','#455a64','#5d4037','#212121'])};
+ if(rs&&rs.cu){if(rs.cu.c1)j.c1=rs.cu.c1;if(rs.cu.pc)j.pc=rs.cu.pc}
  let m;try{m=mk3(j,(window.HVS||.9)*(fem?.95:1),0,{nm:'',num:''},ap,1)}catch(e){m=mk3(j,.9,0,{nm:'',num:''},null,1)}PL.add(m);
  const n=rs?rs.n:(fem?pick(FN_F):pick(FN_M))+' '+pick(LN);if(rs)Math.random=CY._R0||Math.random;const z=rnd(-190,18);const lane=Math.random()<.5?9.6:11.3;
  return {k:'cyped',n,rid:rs?rs.id:null,lab:'💬 Talk to '+n.split(' ')[0],fem,ap,side,lane,x:side*lane,z,dir:Math.random()<.5?1:-1,v:rnd(2,2.9),m,act:'sit',lv:0,wait:0,dodge:0,ri:i}}

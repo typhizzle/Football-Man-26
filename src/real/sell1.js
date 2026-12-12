@@ -67,8 +67,25 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  // M car at home
  carsEns().push({id:'ctest',m:CY.CARS[0][0],fuel:100,cond:100,odo:0});S.car='ctest';S.carAt='home';const cn=P1.find(n=>CY.itemVal(n,'c_ctest',3600,'car')>=500);o.carBuyer=!!cn;
  if(cn){as(cn);CY.sx=CY.sellable().find(x=>x.k=='c_ctest');const v=CY.itemVal(cn,'c_ctest',CY.sx.mk,'car');const c4=S.cash;CY.sellOffer(v);o.carSold=S.cash-c4==v&&!carsEns().some(x=>x.id=='ctest')&&S.car!=='ctest';ovHide()}
+ // P fans / haters by fame
+ const pool=P1.concat(Array.from({length:5000},(_,i)=>'Fan Test'+i));const rate=F0=>{const k=S.fanN;S.fanN=F0;let f=0,h=0;pool.forEach(n=>{const a=CY.att(n);if(a=='fan')f++;if(a=='hater')h++});S.fanN=k;return {fan:f/pool.length,hater:h/pool.length}};
+ o.big=rate(1e9);o.small=rate(3000);o.mid=rate(1e6);
+ const fan0=S.fanN;S.fanN=1e9;
+ const fn=P1.find(n=>CY.att(n)=='fan'&&!CY.trait(n).rich),hn2=P1.find(n=>CY.att(n)=='hater');
+ as(fn);q.said=null;q.fd=0;CY.ped(q);o.fanHi=/huge fan|jersey|Huge fan/i.test(ov())&&/· fan/.test(ov());const fr0=CY.fr(fn);CY.friendly();o.friendlyUp=CY.fr(fn)-fr0;o.friendlyOnce=!/Be friendly/.test(ov());ovHide();
+ as(hn2);q.said=null;CY.ped(q);o.haterHi=/hater|Not a fan|fantasy/i.test(ov());ovHide();o.haterSnitch=CY.trait(hn2).snitch===true;
+ let lost=0,tries=0,fanDrop=0;for(let i=0;i<400;i++){S.cyLost={};const n0=S.fanN;as(fn);CY.rude();ovHide();tries++;if(CY.lastRude.lost){lost++;fanDrop+=n0-S.fanN}}o.rudeRate=lost/tries;o.fanDropOk=fanDrop==lost;S.cyLost={};
+ const nf=P1.find(n=>CY.att(n)=='none');let nl=0;for(let i=0;i<50;i++){const n0=S.fanN;as(nf);CY.rude();ovHide();if(S.fanN!=n0)nl++}o.rudeNonFanNoLoss=nl==0;S.fanN=fan0;S.cyLost={};
+ // U Crit Morton
+ o.critRes=CY.res()[0].n=='Crit Morton';let cv=0;for(let i=0;i<40;i++)if(CY.pickRes(47).some(r=>r.n=='Crit Morton'))cv++;o.critOften=cv;
+ const it2=SHOP.find(x=>/^gp_g_d/.test(x[0]));S.inv.push(it2[0]);as('Crit Morton');CY.sx=CY.sellable().find(x=>x.k=='i_'+it2[0]);const cval=CY.itemVal('Crit Morton','i_'+it2[0],it2[3],'cl',it2[3]);
+ o.critPays={val:cval,paid:it2[3],ratio:cval/it2[3]};let crAll=0;['cl','jw','gear','wp','car'].forEach(cat=>{for(let i=0;i<20;i++){if(CY.itemVal('Crit Morton','k'+cat+i,1000,cat,1000)>=1150)crAll++}});o.critAll=crAll;
+ const c6=S.cash;CY.sellOffer(cval);o.critSold=S.cash-c6==cval;ovHide();
+ CRZ.snitchRep=1;c.inv2=null;as('Crit Morton');CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=1;const c7=S.cash;CY.sellOffer(1);o.critNoWeed=S.cash==c7&&!c.inv2&&/don't touch/.test(ov());ovHide();CRZ.snitchRep=rep0;
+ S.cyFr['Crit Morton']={n:'Crit Morton',lv:9,fr:59};as('Crit Morton');CY.num();o.critNo59=/get to know/.test(ov())&&!phEns().c.some(x=>x.id=='p:Crit Morton');ovHide();
+ S.cyFr['Crit Morton'].fr=60;as('Crit Morton');CY.num();o.critYes60=phEns().c.some(x=>x.id=='p:Crit Morton');ovHide();
  // N saved
- save();const s2=mig(JSON.parse(JSON.stringify(S)));o.saved=!!(s2.cyWB&&s2.cyWB[hn]&&s2.cyWB[hn].n>=2);
+ save();const s2=mig(JSON.parse(JSON.stringify(S)));o.saved=!!(s2.cyWB&&s2.cyWB[hn]&&s2.cyWB[hn].n>=2)&&s2.cyFr&&s2.cyFr['Crit Morton']&&s2.cyFr['Crit Morton'].fr==60;
  }catch(e){o.err=e.stack.slice(0,400)}return o});
 F('A_residents_fixed_unique',r.resN==320&&r.resUnique&&r.resSame&&r.allResidents&&r.namesUnique,r);
 F('A_how_many',r.peds==35&&r.club==12,{street:r.peds,club:r.club});
@@ -89,6 +106,12 @@ F('K_sell_item_you_set_price',r.shirtListed&&r.itemCounter&&r.itemSold&&r.itemSo
 F('K_some_pay_more_most_less',r.itemSpread&&r.itemSpread.above>0&&r.itemSpread.below>r.itemSpread.above*2,r.itemSpread);
 F('L_three_bad_offers_walks',r.walked&&r.walkedTxt,null);
 F('M_car',r.carBuyer&&r.carSold,null);
+F('P_fans_haters_bigtime',Math.abs(r.big.fan-.65)<.03&&Math.abs(r.big.hater-.08)<.015&&r.small.fan<.1&&r.mid.fan<r.big.fan&&r.mid.fan>r.small.fan,{big:r.big,mid:r.mid,small:r.small});
+F('Q_opening_lines',r.fanHi&&r.haterHi,{fan:r.fanHi,hater:r.haterHi});
+F('R_be_friendly_1_to_5',r.friendlyUp>=1&&r.friendlyUp<=5&&r.friendlyOnce,{up:r.friendlyUp,once:r.friendlyOnce});
+F('S_rude_fan_75pct',Math.abs(r.rudeRate-.75)<.07&&r.fanDropOk&&r.rudeNonFanNoLoss,{rate:r.rudeRate,drop:r.fanDropOk,nonFan:r.rudeNonFanNoLoss});
+F('T_haters_snitch',r.haterSnitch,null);
+F('U_crit_morton',r.critRes&&r.critOften>=18&&r.critPays.ratio>=1.15&&r.critAll>=85&&r.critSold&&r.critNoWeed&&r.critNo59&&r.critYes60,{often:r.critOften,pays:r.critPays,all:r.critAll,sold:r.critSold,weed:r.critNoWeed,n59:r.critNo59,n60:r.critYes60});
 F('N_saved',r.saved,null);
 F('no_err',!r.err,r.err);
 const ers=errs.filter(x=>!/ERR_FAILED|favicon|Failed to load/.test(x));F('no_js_errors',!ers.length,ers.slice(0,5));
