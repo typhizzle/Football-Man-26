@@ -100,6 +100,9 @@ HV.stairs=function(n,x0,z0,x1,z1,d,c,o){o=o||{};const b=BG(K.cb,n);BG(b,n+1);con
 HV.lift=function(name,stops){const L_={name,stops};K.lifts.push(L_);stops.forEach((s,i)=>{const P=HV.pen(s.n,s.x,s.z,s.r||0);P.b(2.8,DH+.4,.1,0xb0b7bf,0,(DH+.4)/2,-.42).b(2.4,DH,.06,0x8f979f,0,DH/2,-.34).b(.06,DH,.03,0x30353b,0,DH/2,-.295).b(.3,.5,.06,'e2ecc71',1.7,1.6,-.34);
   K.O.push({k:'hvlift',n:name,lift:K.lifts.length-1,stop:i,x:s.x+(s.r==1?1.4:s.r==3?-1.4:0),z:s.z+(s.r==0||!s.r?1.4:s.r==2?-1.4:0),lv:s.n})});return L_};
 HV.act=(n,k,name,x,z,extra)=>{const o={k,n:name,x,z,lv:n,...(extra||{})};K.O.push(o);return o};
+// in a small room the camera sits close behind you: you turn see-through so the room is not hidden behind your back (2026-12-12)
+HV._fade=(L,d)=>{const pm=L&&L.pm;if(!pm)return;const al=d<1.8?.3:d<3.4?.3+.7*(d-1.8)/1.6:1;if(pm._al!=null&&Math.abs(pm._al-al)<.02)return;pm._al=al;
+ pm.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;if(!o._ownM){o.material=o.material.clone();o._ownM=1}const m=o.material,t=al<.99;if(m.transparent!==t){m.transparent=t;m.needsUpdate=true}m.opacity=al;m.depthWrite=!t})};
 HV.label=(n,text,x,z,y,sc)=>{K.labels.push({n,text,x,z,y,sc})};
 // finish: floors (with stairwell holes), merged groups, labels
 function subRect(r,h){if(h.x1<=r.x0||h.x0>=r.x1||h.z1<=r.z0||h.z0>=r.z1)return[r];const o=[];if(h.z0>r.z0)o.push({...r,z1:h.z0});if(h.z1<r.z1)o.push({...r,z0:h.z1});const zz0=Math.max(r.z0,h.z0),zz1=Math.min(r.z1,h.z1);if(h.x0>r.x0)o.push({...r,x1:h.x0,z0:zz0,z1:zz1});if(h.x1<r.x1)o.push({...r,x0:h.x1,z0:zz0,z1:zz1});return o}
@@ -164,21 +167,29 @@ HV.tick=function(L,dt){const H_=L.hv2;if(!H_)return;const p=L.p,lv=L.lv||0,top=L
   if(!(Math.hypot(Hc.x-p.x,Hc.z-p.z)<.35&&Hc.y>=base+1.3&&Hc.y<=ceil(Hc.x,Hc.z)+.01)&&!(okAt(Hc.x,Hc.z,Hc.y)&&segOk(Hc.x,Hc.z,Hc.y))){Hc.x=tx;Hc.y=ty;Hc.z=tz}
   const ah=dd<1.8?1.4:.5,ly=dd<1.8?base+.8:base+1.35;
   cm.position.set(Hc.x,Hc.y,Hc.z);cm.lookAt(p.x-dx*ah,ly,p.z-dz*ah);L.cpos={x:Hc.x,y:Hc.y,z:Hc.z};L.hcd=dd;
-  {const fv=W<H?88:62;if(cm.fov!==fv){cm.fov=fv;cm.updateProjectionMatrix()}}   // inside, a wider view on a phone held upright: the room around you, not a close-up of your back
- }else L.hcamIn=0;
+  {const fv=W<H?88:62;if(cm.fov!==fv){cm.fov=fv;cm.updateProjectionMatrix()}}
+  HV._fade(L,Math.hypot(Hc.x-p.x,Hc.z-p.z,Hc.y-(base+1.3)));   // inside, a wider view on a phone held upright: the room around you, not a close-up of your back
+ }else{L.hcamIn=0;HV._fade(L,9)}
  const C=cm.position;
  // which storeys show: inside, all of them (you see the ceiling, the stairwell, the roof); outside, everything unless the building
  // stands between you and the camera (then its upper storeys and roof step aside so you are never lost behind it)
  const segHit=(b)=>{const x0=C.x,z0=C.z,x1=p.x,z1=p.z;for(let i=1;i<12;i++){const f=i/12,x=x0+(x1-x0)*f,z=z0+(z1-z0)*f;if(x>b.x0&&x<b.x1&&z>b.z0&&z<b.z1)return true}return false};
  H_.blds.forEach(b=>{const blk=!inside&&segHit(b);for(const n in b.g){const vis=!blk||+n<=top;b.g[n].visible=vis;b.wg[n].visible=vis}b.roof.visible=!blk});
  // doors swing open as you come near (same storey)
- H_.doors.forEach(d=>{const near=d.n===lv&&Math.hypot(d.x-p.x,d.z-p.z)<3;const tg=near?1.35:0;d.a+=(tg-d.a)*Math.min(1,dt*6);d.piv.rotation.y=d.a*d.sw;d.piv.visible=!d.w.cut});
+ H_.doors.forEach(d=>{const near=d.n===lv&&Math.hypot(d.x-p.x,d.z-p.z)<3;const tg=near?1.35:0;d.a+=(tg-d.a)*Math.min(1,dt*6);d.piv.rotation.y=d.a*d.sw;let vis=!d.w.cut;
+  // an open door never stands between the camera and you (2026-12-12: the studio bathroom door filled the whole screen)
+  if(vis&&inside&&d.n===lv){d.piv.updateMatrixWorld(true);const bb=(HV._bb||(HV._bb=new T3.Box3())).setFromObject(d.piv);const e=.3;
+   for(let i=0;i<=12&&vis;i++){const f=i/12,x=C.x+(p.x-C.x)*f,z=C.z+(p.z-C.z)*f;if(x>bb.min.x-e&&x<bb.max.x+e&&z>bb.min.z-e&&z<bb.max.z+e&&f<.92)vis=false}}
+  d.piv.visible=vis});
  // cutaway only outside: walls between the camera and you drop to a low stub
  for(const n in H_.lv){const Lv=H_.lv[n];Lv.walls.forEach(w=>{let cut=false;if(!inside&&+n<=top+1){if(w.ax=='x'){const dz=p.z-C.z;if(Math.abs(dz)>1e-3&&(C.z-w.v)*(p.z-w.v)<0){const xc=C.x+(p.x-C.x)*(w.v-C.z)/dz;cut=xc>w.a0-.8&&xc<w.a1+.8}}
    else{const dx=p.x-C.x;if(Math.abs(dx)>1e-3&&(C.x-w.v)*(p.x-w.v)<0){const zc=C.z+(p.z-C.z)*(w.v-C.x)/dx;cut=zc>w.a0-.8&&zc<w.a1+.8}}}
   const k=cut?1:0;if(w.cut!==k){w.cut=k;w.g.scale.y=cut?.9/w.h:1}})}
  // labels: only your storey, close by
- H_.labels.forEach(l=>{if(l.m)l.m.visible=(l.n||0)===lv&&Math.hypot(l.x-p.x,l.z-p.z)<18});
+ // a sign shows only in the room you are standing in (never through a wall) and never right in the camera's face (2026-12-12: 'Apt 1B' floated inside the studio)
+ const rmAt=(n,x,z)=>H_.rooms.find(r=>(r.n||0)===n&&x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1),myR=rmAt(lv,p.x,p.z);
+ H_.labels.forEach(l=>{if(!l.m)return;let v=(l.n||0)===lv&&Math.hypot(l.x-p.x,l.z-p.z)<18;if(v){const lr=rmAt(l.n||0,l.x,l.z);v=lr?lr===myR:!inside}
+  if(v&&Math.hypot(l.x-C.x,l.z-C.z)<2.6)v=false;l.m.visible=v});
  // where am I
  const rm=H_.rooms.find(r=>r.n===(L.onSt?L.onSt.n:lv)&&inR(p,r));const el=document.getElementById('hvloc');const txt=(L.onSt?'🪜 Stairs':rm?'📍 '+rm.name:inside?'📍 '+inside.name:'🌳 Outside')+(H_.blds.some(b=>b.top>0)?' · '+(lv===0?'Ground floor':'Floor '+(lv+1)):'');if(el&&el.textContent!==txt)el.textContent=txt};
 // the lift: pick a floor
