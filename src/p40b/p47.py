@@ -1277,8 +1277,8 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m280.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m281.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m282.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
-if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m283.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
-if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m284.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+if not __import__('os').environ.get('CITYSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m283.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+if not __import__('os').environ.get('CITYSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m284.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m285.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m286.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m287.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
@@ -1292,9 +1292,9 @@ if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resi
 if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m315.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m313.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # Camo Phillips easter egg
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m314.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # RB careers: no teammate carry promises
-if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m316.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # the city street (scene)
-if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m317.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # city stores + systems
-if not __import__('os').environ.get('HVSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m318.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # city traffic, people, driving, club, HUD, home exits
+if not __import__('os').environ.get('CITYSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m316.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # the city street (scene)
+if not __import__('os').environ.get('CITYSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m317.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # city stores + systems
+if not __import__('os').environ.get('CITYSKIP'): r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m318.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # city traffic, people, driving, club, HUD, home exits
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m290.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m291.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m292.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
@@ -1332,3 +1332,6 @@ r("<h2>${S.stage=='col'?'College':'State'} stats</h2>","<h2>${S.stage=='pro'?'Le
 r("${[['h','High school'],['c','College'],['p','Pro']].map(([x,n])=>`<button class=\"${x==k?'':'g'}\" onclick=\"lg('${x}')\">${n}</button>`).join('')}","${[['h','High school'],['c','College'],['p','Pro']].filter(([x])=>!(x=='h'&&(S.stage=='col'||S.stage=='pro'||S.stage=='draft'))).map(([x,n])=>`<button class=\"${x==k?'':'g'}\" onclick=\"lg('${x}')\">${n}</button>`).join('')}")
 # Tyler 2026-12-05: loading circle, tap test in the gate, real fan numbers + songs win/lose fans, backups at every position -> V 0.0.3.0003
 h=h.replace("0.0.3.0002","0.0.3.0003")
+# City pet store (Tyler 2026-12-12): a dog you bought (d.own) lives at YOUR place, not only at your parents'
+_n=h.count("if(!atParents&&!S.dogMine)return;")+h.count("if(!o.atParents&&!S.dogMine)return;");assert _n>=1,_n
+h=h.replace("if(!atParents&&!S.dogMine)return;","if(!atParents&&!S.dogMine&&!d.own)return;").replace("if(!o.atParents&&!S.dogMine)return;","if(!o.atParents&&!S.dogMine&&!d.own)return;")

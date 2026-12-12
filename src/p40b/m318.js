@@ -138,8 +138,8 @@ function driveTick(L,dt,jy,kx,ky){const d=L.drive,c=d.c,M=CY.car(c.m);let thr=0,
  let dy=(d.h+Math.PI)-L.yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));L.yaw+=dy*Math.min(1,dt*3)}
 // ---------------- the HUD: clock, map, buttons ----------------
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-CY.hud=function(){const h=$$('cyhud');if(!h)return;if(!$$('cyclk')){h.innerHTML=`<div id=cyclk style="position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);background:rgba(10,20,40,.82);color:#fff;border:2px solid #000;border-radius:10px;padding:4px 10px;font:800 13px system-ui,sans-serif;z-index:7;pointer-events:none;text-align:center;white-space:nowrap"></div>
-<canvas id=cymap width=220 height=220 style="position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 86px);width:104px;height:104px;border:3px solid #000;border-radius:12px;background:#2b2f36;z-index:7;pointer-events:none"></canvas>
+CY.hud=function(){const h=$$('cyhud');if(!h)return;if(!$$('cyclk')){h.innerHTML=`<div id=cyclk style="position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 86px);background:rgba(10,20,40,.82);color:#fff;border:2px solid #000;border-radius:10px;padding:3px 8px;font:800 12px system-ui,sans-serif;z-index:7;pointer-events:none;white-space:nowrap"></div>
+<canvas id=cymap width=220 height=220 style="position:fixed;left:8px;top:calc(env(safe-area-inset-top,0px) + 116px);width:104px;height:104px;border:3px solid #000;border-radius:12px;background:#2b2f36;z-index:7;pointer-events:none"></canvas>
 <div id=cyb style="position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);display:flex;flex-direction:column;gap:8px;z-index:8;align-items:flex-end"></div>
 <div id=cydash style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 70px);background:rgba(10,20,40,.85);color:#fff;border:2px solid #000;border-radius:10px;padding:4px 10px;font:700 13px system-ui;z-index:7;display:none;white-space:nowrap"></div>`}
  const b=$$('cyb'),L=LR;if(!b||!L)return;const c=CY.myCar(),d=L.drive;let html='';

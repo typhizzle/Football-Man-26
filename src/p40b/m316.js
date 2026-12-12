@@ -265,9 +265,9 @@ function tunnel(za,zb,dir){const z0=Math.max(za,zb),z1=Math.min(za,zb),zc=(z0+z1
  COL(x0-hw-16,x0-hw,z1,z0);COL(x0+hw,x0+hw+16,z1,z0);
  // you stop at the mouth (cars don't use colliders)
  COL(x0-hw,x0+hw,dir<0?z0-.4:z1,dir<0?z0:z1+.4).tun=1}
-function dress(){
+function dress(){CY.trees=[];
  for(let z=30;z>-200;z-=16){[-1,1].forEach(s=>{const x=s*(RW+1.2);HF.lampPost(x,z);COL(x-.25,x+.25,z-.25,z+.25)})}
- for(let z=22;z>-200;z-=16){[-1,1].forEach(s=>{const x=s*(RW+1.5);if((s<0&&z<-110&&z>-152)||(s>0&&z<-76&&z>-180))return;B(1.8,.6,1.8,0x8d6e63,x,.55,z);HF.tree(x,z,{s:.72,noCol:1});COL(x-.9,x+.9,z-.9,z+.9)})}
+ for(let z=22;z>-200;z-=16){[-1,1].forEach(s=>{const x=s*(RW+1.5);if((s<0&&z<-110&&z>-152)||(s>0&&z<-76&&z>-180))return;B(1.8,.6,1.8,0x8d6e63,x,.55,z);HF.tree(x,z,{s:.72,noCol:1});(CY.trees=CY.trees||[]).push([x,z]);COL(x-.9,x+.9,z-.9,z+.9)})}
  for(let z=14;z>-200;z-=32){[-1,1].forEach(s=>{const x=s*(RW+1.1);if(s>0&&z<-76&&z>-180)return;HV.site(x,z-5,0).cyl(.45,.4,1.2,0x263238,0,.6,0).col(.9,.9,0,0)})}
  // the near end: hedges along the bend, the bus stop that takes you home
  [-1,1].forEach(s=>{HF.hedge(s*14,34,s*14,0,{h:1.6});COL(s*14-.6,s*14+.6,0,34)});
@@ -328,7 +328,15 @@ window.cyHome=function(){try{CY.onExit&&CY.onExit()}catch(e){}const w=$('#lrw');
  try{CY.tick&&CY.tick(L,dt)}catch(e){console.warn('city tick',e)}
  if(!L.hcamIn)CY.cam(L,dt);
  return r};window.lrTick=lrTick})();
-CY.cam=function(L,dt){const p=L.drive?L.drive.p:L.p,yw=L.yaw||0,por=W<H;let D=L.drive?(por?13:11.5):(por?10.5:8.8),Hc=L.drive?5.4:4.4;
+CY.cam=function(L,dt){const p0=L.drive?L.drive.p:L.p,por0=W<H;
+ // a store is open: the camera comes round to your front and frames you above the menu (you see what you try on)
+ if(CY.shOpen&&!L.drive){const r=p0.ry||0,D=por0?6.6:5.4,ty=por0?1.2:1.5,off=por0?0:3.33,ly=por0?-.25:1.1;const cols=(LR.hv2.lv[0]||{cols:[]}).cols,TR=CY.trees||[];
+  // look for a clear spot in front of you: nothing solid there, no tree between the camera and you
+  const clear=(x,z)=>!cols.some(c=>x>c[0]-.5&&x<c[1]+.5&&z>c[2]-.5&&z<c[3]+.5)&&![.25,.5,.75,1].some(k=>{const sx=p0.x+(x-p0.x)*k,sz=p0.z+(z-p0.z)*k;return TR.some(t=>Math.hypot(t[0]-sx,t[1]-sz)<1.9)||cols.some(c=>c.P&&c.P.top>.9&&sx>c[0]-.2&&sx<c[1]+.2&&sz>c[2]-.2&&sz<c[3]+.2)});
+  let tx=null,tz=null;if(CY.pvk&&CY.pvk.r===r&&Math.hypot(CY.pvk.px-p0.x,CY.pvk.pz-p0.z)<.01){tx=CY.pvk.x;tz=CY.pvk.z}else{for(const sh of [0,1.6,-1.6,3.2,-3.2,4.8,-4.8,6.4,-6.4])for(const dd of [D,D*.82]){const x=p0.x-Math.sin(r)*dd+Math.cos(r)*sh,z=p0.z-Math.cos(r)*dd-Math.sin(r)*sh;if(tx==null&&clear(x,z)){tx=x;tz=z}}CY.pvk={r,px:p0.x,pz:p0.z,x:tx,z:tz}}
+  if(tx!=null){const C=CY.cp||(CY.cp={x:tx,y:ty,z:tz});const k=Math.min(1,dt*5);C.x+=(tx-C.x)*k;C.y+=(ty-C.y)*k;C.z+=(tz-C.z)*k;cm.position.set(C.x,C.y,C.z);{const vx=p0.x-C.x,vz=p0.z-C.z,vl=Math.hypot(vx,vz)||1,rx=-vz/vl,rz=vx/vl;cm.lookAt(p0.x+rx*off,ly,p0.z+rz*off)}const fv=por0?74:60;if(cm.fov!==fv){cm.fov=fv;cm.updateProjectionMatrix()}CY.cpf=1;return}}
+ if(CY.cpf){CY.cpf=0;CY.cp=null}
+ const p=p0,yw=L.yaw||0,por=por0;let D=L.drive?(por?13:11.5):(por?10.5:8.8),Hc=L.drive?5.4:4.4;
  const cols=(LR.hv2.lv[0]||{cols:[]}).cols;
  const hit=(x,z,y,m)=>(m=m==null?.6:m,cols.some(c=>x>c[0]-m&&x<c[1]+m&&z>c[2]-m&&z<c[3]+m&&(!c.P||c.P.top==null||c.P.top+.2>y-.1||c.P.top>2.4)));
  let f=1;for(let s=1;s<=20;s++){const k=s/20,x=p.x+Math.sin(yw)*D*k,z=p.z+Math.cos(yw)*D*k,y=1.6+(Hc-1.6)*k;if(hit(x,z,y)){f=Math.max(.18,(s-1.6)/20);break}}
