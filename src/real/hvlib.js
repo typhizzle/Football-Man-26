@@ -94,7 +94,7 @@ window.hvCheck=function(id,opts){opts=opts||{};const out={id,fails:[],stats:{}};
  for(const [n,i,j] of spots){if(cnt++>lim)break;const x=X(i),z=Zc(j);if(K.stairs.some(s=>inSt(s,x,z)))continue;
   for(const yw of YAW){const base=place(n,x,z,yw);HV.tick(L,.016);checkCam('floor '+(n+1)+' ('+x.toFixed(1)+','+z.toFixed(1)+') yaw '+(yw*57.3|0),base,Math.max(0,Math.floor((base+.25)/ST)))}
   // auto-swing for 2 s from the worst facing
-  if(i%4===0&&j%4===0){const base=place(n,x,z,0);L.hyUser=-9;for(let f=0;f<40;f++){HV.tick(L,.05);checkCam('floor '+(n+1)+' swing ('+x.toFixed(1)+','+z.toFixed(1)+') f'+f,base,Math.max(0,Math.floor((base+.25)/ST)))}
+  if(i%4===0&&j%4===0){const base=place(n,x,z,0);L.hyUser=-9;L.hyLast=null;for(let f=0;f<40;f++){HV.tick(L,.05);checkCam('floor '+(n+1)+' swing ('+x.toFixed(1)+','+z.toFixed(1)+') f'+f,base,Math.max(0,Math.floor((base+.25)/ST)))}
    // 2026-12-12: once the camera has settled it must not hang over your head when the room has space to pull back (top-down shots in the ranch)
    const got=L.hcd||0;let best=0;for(let k=0;k<16;k++){place(n,x,z,k*Math.PI/8);HV.tick(L,.016);best=Math.max(best,L.hcd||0)}
    nOv++;if(best>=3.2&&got<1.6){ovBad++;if(ovEx.length<10)ovEx.push('floor '+(n+1)+' ('+x.toFixed(1)+','+z.toFixed(1)+') settled '+got.toFixed(1)+' could be '+best.toFixed(1))}}}

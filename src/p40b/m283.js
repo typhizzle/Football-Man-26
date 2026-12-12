@@ -152,15 +152,19 @@ HV.tick=function(L,dt){const H_=L.hv2;if(!H_)return;const p=L.p,lv=L.lv||0,top=L
   let yw=L.yaw||0,d=clear(yw);
   const segOk=(x,z,y)=>{for(let q=1;q<=16;q++){const f=q/16,sx=p.x+(x-p.x)*f,sz=p.z+(z-p.z)*f,sy=base+1.5+(y-base-1.5)*f;if(colAt(lc,sx,sz,.12,sy)||linAt(sx,sz,sy,.12))return false;if(sy>(lc+1)*ST-.4&&(!holeAt(sx,sz)||colAt(lc+1,sx,sz,.12)))return false}return true};
   // how far back the camera can REALLY sit facing yw (clear() checks the spot; this also checks it can see you from there)
-  const realD=yw_=>{const ex=Math.sin(yw_),ez=Math.cos(yw_);for(let q=Math.min(clear(yw_),6.4);q>=.3;q-=.2){const x_=p.x+ex*q,z_=p.z+ez*q,y_=hAt(q,x_,z_);if(okAt(x_,z_,y_)&&segOk(x_,z_,y_))return q;const y2=Math.max(base+1.6,Math.min(y_,base+2.1));if(y2<y_&&okAt(x_,z_,y2)&&segOk(x_,z_,y2))return q}return 0};
+  const realD=yw_=>{const ex=Math.sin(yw_),ez=Math.cos(yw_);for(let q=Math.min(clear(yw_),6.4);q>=.3;q-=.2){const x_=p.x+ex*q,z_=p.z+ez*q,y_=hAt(q,x_,z_);if(okAt(x_,z_,y_)&&segOk(x_,z_,y_))return q;const y2=Math.max(base+1.6,Math.min(y_,base+2.1));if(q>=1.5&&y2<y_&&okAt(x_,z_,y2)&&segOk(x_,z_,y2))return q}return 0};
   if(window.HDBG)HV._dbg={realD,clear,okAt,segOk,colAt,hAt,ceil,holeAt,linAt,lc,base,inside,hang};   // tests only
   const dNow=L.hcamIn&&L.hcd!=null?Math.min(d,L.hcd+.3):d;   // a spot that is clear but cannot see you counts as boxed in
+  if(L.hyUser===L.hyT)L.swT=null;   // you turned it yourself: forget where it was heading
   if(dNow<2.4&&L.hyT-(L.hyUser==null?-9:L.hyUser)>1.2){let best=null,bd=dNow;
-   for(const o of HV._SWO||(HV._SWO=[...Array(21)].flatMap((_,k)=>[(k+1)*.15,-(k+1)*.15]))){const c=realD(yw+o);if(c>=2.4){best=o;bd=c;break}if(c>bd+.4){best=o;bd=c}}
-   if(best!=null){yw+=Math.sign(best)*Math.min(Math.abs(best),dt*(L.hcamIn?(dNow<1.4?3.6:1.7):99));L.yaw=yw;d=clear(yw)}}
+   // keep heading for the open side it already picked (2026-12-12: between two gym machines it flicked back and forth and never got there)
+   if(L.swT!=null&&realD(L.swT)>=2.4)best=L.swT-yw;
+   else{for(const o of HV._SWO||(HV._SWO=[...Array(21)].flatMap((_,k)=>[(k+1)*.15,-(k+1)*.15]))){const c=realD(yw+o);if(c>=2.4){best=o;bd=c;break}if(c>bd+.4){best=o;bd=c}}L.swT=best!=null&&bd>=2.4?yw+best:null}
+   if(best!=null&&Math.abs(best)>1e-3){yw+=Math.sign(best)*Math.min(Math.abs(best),dt*(L.hcamIn?(dNow<1.4?3.6:1.7):99));L.yaw=yw;d=clear(yw)}}
+  else if(dNow>=2.4)L.swT=null;
   L.hyLast=L.yaw||0;
   const dx=Math.sin(yw),dz=Math.cos(yw);let tx,tz,ty,dd=Math.min(d,6.4);   /* big rooms: pull back so you see the room, not just your back (2026-12-12) */
-  for(;dd>=.3;dd-=.1){tx=p.x+dx*dd;tz=p.z+dz*dd;ty=hAt(dd,tx,tz);if(okAt(tx,tz,ty)&&segOk(tx,tz,ty))break;const ty2=Math.max(base+1.6,Math.min(ty,base+2.1));if(ty2<ty&&okAt(tx,tz,ty2)&&segOk(tx,tz,ty2)){ty=ty2;break}}
+  for(;dd>=.3;dd-=.1){tx=p.x+dx*dd;tz=p.z+dz*dd;ty=hAt(dd,tx,tz);if(okAt(tx,tz,ty)&&segOk(tx,tz,ty))break;const ty2=Math.max(base+1.6,Math.min(ty,base+2.1));if(dd>=1.5&&ty2<ty&&okAt(tx,tz,ty2)&&segOk(tx,tz,ty2)){ty=ty2;break}}
   if(dd<.3){dd=0;tx=p.x;tz=p.z;ty=Math.min(ceil(p.x,p.z),base+4.1);
    // standing in a doorway: look through it from a couple of steps back in one of the two rooms, under the header
    const L_=((H_.lv[lc]||{}).lins||[]).find(l=>p.x>l.r[0]-.05&&p.x<l.r[1]+.05&&p.z>l.r[2]-.05&&p.z<l.r[3]+.05);
