@@ -206,7 +206,7 @@ CY.copSay=function(){if(!CY.cop)return;try{crToastS('📞 '+CY.cop.who+' called 
 CY.copBanner=function(on){let e=document.getElementById('cycop');if(!on){if(e)e.remove();return}if(!e){e=document.createElement('div');e.id='cycop';(document.getElementById('lrw')||document.body).appendChild(e)}
  e.style.cssText='position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 54px);transform:translateX(-50%);background:#b71c1c;color:#fff;font-weight:900;padding:6px 12px;border-radius:12px;border:2px solid #000;z-index:30;pointer-events:none;font-size:14px;animation:cyb .6s infinite alternate';
  e.innerHTML='🚨 POLICE ON THE WAY';if(!document.getElementById('cycopst')){const st=document.createElement('style');st.id='cycopst';st.textContent='@keyframes cyb{from{background:#b71c1c}to{background:#0d47a1}}';document.head.appendChild(st)}};
-CY.copTick=function(dt){const C=CY.cop,L=LR;if(!C||C.done||!L||!L.city)return;C.t+=dt;if(C.hold)return;const p=L.drive&&L.drive.c?{x:L.drive.x,z:L.drive.z}:L.p;
+CY.copTick=function(dt){const C=CY.cop,L=LR;if(!C||C.done||!L||!L.city)return;C.t+=dt;if(C.hold)return;const p=L.drive&&L.drive.c&&L.drive.p?{x:L.drive.p.x,z:L.drive.p.z}:L.p;
  const dz=p.z-C.z;let tx,tz;if(Math.abs(dz)>5){tz=C.z+Math.sign(dz)*Math.min(Math.abs(dz),8);tx=CY.cx(tz)+(p.x>CY.cx(p.z)?2:-2)}else{tx=p.x;tz=p.z}
  const ax=tx-C.x,az=tz-C.z,d=Math.hypot(ax,az)||1,st=Math.min(d,CY.COPV*dt);C.x+=ax/d*st;C.z+=az/d*st;
  if(C.m){C.m.position.set(C.x,0,C.z);C.m.rotation.y=Math.atan2(ax,az)+Math.PI;const s=Math.sin(C.t*12);try{C.m.L[0].rotation.x=s*.8;C.m.L[1].rotation.x=-s*.8;C.m.A[0].rotation.x=-s*.6;C.m.A[1].rotation.x=s*.6}catch(e){}}
