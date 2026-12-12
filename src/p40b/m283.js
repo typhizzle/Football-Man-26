@@ -38,8 +38,8 @@ const BG=(b,n)=>{if(!b.g[n]){b.g[n]=new T3.Group();b.wg[n]=new T3.Group();b.M[n]
 // pen: draw boxes in a piece's local frame (facing +z, turned r quarter turns) at x,z on storey n of the current building (or the site)
 HV.pen=function(n,x,z,r,site){r=((r||0)%4+4)%4;const y0=(n||0)*ST,b=site?null:BG(K.cb,n),M=site?K.site:b.M[n];
  const tf=(lx,lz)=>r==0?[x+lx,z+lz]:r==1?[x+lz,z-lx]:r==2?[x-lx,z-lz]:[x-lz,z+lx];
- const P={n,x,z,r,pid:(site?'S':'P')+(++HV._pc),top:0,bb:[1e9,-1e9,1e9,-1e9,1e9,-1e9],hasCol:0,
-  grow(cx,cz,hw,hd,y0_,y1_){const B=P.bb;B[0]=Math.min(B[0],cx-hw);B[1]=Math.max(B[1],cx+hw);B[2]=Math.min(B[2],cz-hd);B[3]=Math.max(B[3],cz+hd);B[4]=Math.min(B[4],y0_);B[5]=Math.max(B[5],y1_)},
+ const P={n,x,z,r,pid:(site?'S':'P')+(++HV._pc),top:0,bb:[1e9,-1e9,1e9,-1e9,1e9,-1e9],parts:[],hasCol:0,
+  grow(cx,cz,hw,hd,y0_,y1_){const B=P.bb;B[0]=Math.min(B[0],cx-hw);B[1]=Math.max(B[1],cx+hw);B[2]=Math.min(B[2],cz-hd);B[3]=Math.max(B[3],cz+hd);B[4]=Math.min(B[4],y0_);B[5]=Math.max(B[5],y1_);P.parts.push([cx-hw,cx+hw,cz-hd,cz+hd,y0_,y1_])},   /* every piece's own box: the camera judges the real shape, not one box around a whole room set */
   b(w,h,d,c,lx,ly,lz){HV._pid=P.pid;P.top=Math.max(P.top,(ly||0)+h/2);const[wx,wz]=tf(lx||0,lz||0);const sw=r%2?d:w,sd=r%2?w:d;P.grow(wx,wz,sw/2,sd/2,y0+(ly||0)-h/2,y0+(ly||0)+h/2);mbox(M,c,sw,h,sd,wx,y0+(ly||0),wz);return P},
   cyl(rt,rb,h,c,lx,ly,lz,seg){HV._pid=P.pid;P.top=Math.max(P.top,(ly||0)+h/2);const[wx,wz]=tf(lx||0,lz||0);P.grow(wx,wz,Math.max(rt,rb),Math.max(rt,rb),y0+(ly||0)-h/2,y0+(ly||0)+h/2);mgeo(M,c,'c'+rt+'_'+rb+'_'+h+'_'+(seg||12),()=>new T3.CylinderGeometry(rt,rb,h,seg||12),wx,y0+(ly||0),wz,0);return P},
   sph(rad,c,lx,ly,lz,sy){HV._pid=P.pid;P.top=Math.max(P.top,(ly||0)+rad*(sy||1));const[wx,wz]=tf(lx||0,lz||0);P.grow(wx,wz,rad,rad,y0+(ly||0)-rad*(sy||1),y0+(ly||0)+rad*(sy||1));mgeo(M,c,'s'+rad+'_'+(sy||1),()=>{const g=new T3.SphereGeometry(rad,10,7);if(sy)g.scale(1,sy,1);return g},wx,y0+(ly||0),wz,0);return P},
@@ -118,7 +118,7 @@ HV.roof=function(b,x0,z0,x1,z1,y,kind,c,o){o=o||{};HV._pid='RF';const M=b.roofM,
 HV.cur=()=>K;
 HV.roofBox=(b,w,h,d,c,x,y,z)=>(HV._pid='RF',mbox(b.roofM,c,w,h,d,x,y,z));
 // things built by the older helpers (people, trophies, posters) go into a storey group of the current building
-HV.grab=function(n,fn){const before=new Set(PL.children);let r;try{r=fn()}catch(e){console.warn('hv grab',e)}if(K&&K.cb&&n!=null){BG(K.cb,n);PL.children.filter(c=>!before.has(c)).forEach(c=>{PL.remove(c);K.cb.g[n].add(c);try{c.updateMatrixWorld(true);const B=new T3.Box3().setFromObject(c);if(isFinite(B.min.x)){const L_=LV(n);(L_.pcs||(L_.pcs=[])).push({bb:[B.min.x,B.max.x,B.min.z,B.max.z,B.min.y,B.max.y],hasCol:0})}}catch(e){}})}return r};   /* the camera knows where grabbed things (people, trophy shelves, posters) really are */
+HV.grab=function(n,fn){const before=new Set(PL.children);let r;try{r=fn()}catch(e){console.warn('hv grab',e)}if(K&&K.cb&&n!=null){BG(K.cb,n);PL.children.filter(c=>!before.has(c)).forEach(c=>{PL.remove(c);K.cb.g[n].add(c);try{c.updateMatrixWorld(true);const B=new T3.Box3().setFromObject(c);if(isFinite(B.min.x)){const L_=LV(n),parts=[];c.traverse(m=>{if(!m.isMesh)return;const b_=new T3.Box3().setFromObject(m);if(isFinite(b_.min.x))parts.push([b_.min.x,b_.max.x,b_.min.z,b_.max.z,b_.min.y,b_.max.y])});(L_.pcs||(L_.pcs=[])).push({bb:[B.min.x,B.max.x,B.min.z,B.max.z,B.min.y,B.max.y],parts,hasCol:0})}}catch(e){}})}return r};   /* the camera knows where grabbed things (people, trophy shelves, posters) really are */
 // ---------- runtime: storey, stairs, colliders, visibility, doors, cutaway ----------
 function inR(p,r,m){m=m||0;return p.x>r.x0-m&&p.x<r.x1+m&&p.z>r.z0-m&&p.z<r.z1+m}
 function stT(s,p){const alongZ=s.d[1]=='z',up=s.d[0]=='+',a=alongZ?p.z:p.x,a0=alongZ?s.z0:s.x0,a1=alongZ?s.z1:s.x1;const t=(a-a0)/(a1-a0);return Math.max(0,Math.min(1,up?t:1-t))}
@@ -140,19 +140,20 @@ HV.tick=function(L,dt){const H_=L.hv2;if(!H_)return;const p=L.p,lv=L.lv||0,top=L
  if(inside){const lc=Math.max(0,Math.floor((base+.25)/ST)),M_=.34;
   const holeAt=(x,z)=>H_.stairs.some(s=>s.n===lc&&x>s.x0+.15&&x<s.x1-.15&&z>s.z0+.15&&z<s.z1-.15);
   // pieces with no footprint of their own (a pendant lamp, a chandelier, a hanging bulb, a TV on the wall) still stop the camera where they really are
-  const hang=n=>{const L_=H_.lv[n]||{};if(L_._hg)return L_._hg;return L_._hg=Object.values(H_.lv).flatMap(q=>q.pcs||[]).filter(P=>P.bb[0]<1e8&&P.bb[5]>n*ST+1.2&&P.bb[4]<(n+1)*ST+.5).map(P=>P.bb)};   // a pendant from a double-height ceiling hangs into the floor above it too
-  const colAt=(n,x,z,m,y)=>((H_.lv[n]||{cols:[]}).cols).some(c=>x>c[0]-m&&x<c[1]+m&&z>c[2]-m&&z<c[3]+m&&!(y!=null&&c.P&&y>n*ST+c.P.top+.4))||(y!=null&&hang(n).some(B=>x>B[0]-m-.2&&x<B[1]+m+.2&&z>B[2]-m-.2&&z<B[3]+m+.2&&y>B[4]-.35&&y<B[5]+.35))||(y!=null&&(H_.npc||[]).some(m=>Math.abs(m.position.y-n*ST)<1&&Math.hypot(x-m.position.x,z-m.position.z)<.75+m&&y<n*ST+3.7));   // the people in your house too
-  const ceil=(x,z)=>(holeAt(x,z)?lc+2:lc+1)*ST-.55;
-  const hAt=(d,x,z)=>{const c=ceil(x,z);return d<1.8?c:Math.min(c,base+1.75+d*.62)};
+  const hang=n=>{const L_=H_.lv[n]||{};if(L_._hg)return L_._hg;const G=new Map();Object.values(H_.lv).flatMap(q=>q.pcs||[]).flatMap(P=>P.parts||[P.bb]).filter(B=>B[0]<1e8&&B[5]>n*ST+.9&&B[4]<(n+1)*ST+.5).forEach(B=>{for(let i=Math.floor((B[0]-.7)/2);i<=Math.floor((B[1]+.7)/2);i++)for(let j=Math.floor((B[2]-.7)/2);j<=Math.floor((B[3]+.7)/2);j++){const k=i*4096+j;let a=G.get(k);if(!a)G.set(k,a=[]);a.push(B)}});return L_._hg=G};   // a pendant from a double-height ceiling hangs into the floor above it too; 2 m grid so it stays cheap   // a pendant from a double-height ceiling hangs into the floor above it too
+  const colAt=(n,x,z,m,y)=>((H_.lv[n]||{cols:[]}).cols).some(c=>x>c[0]-m&&x<c[1]+m&&z>c[2]-m&&z<c[3]+m&&!(y!=null&&c.P&&y>n*ST+c.P.top+.4))||(y!=null&&(hang(n).get(Math.floor(x/2)*4096+Math.floor(z/2))||[]).some(B=>x>B[0]-m&&x<B[1]+m&&z>B[2]-m&&z<B[3]+m&&y>B[4]-.35&&y<B[5]+.35))||(y!=null&&(H_.npc||[]).some(m=>Math.abs(m.position.y-n*ST)<1&&Math.hypot(x-m.position.x,z-m.position.z)<.75+m&&y<n*ST+3.7));   // the people in your house too
+  const ceil=(x,z)=>(holeAt(x,z)?lc+2:lc+1)*ST-.55;   // hAt never climbs more than 4.1 above your feet: in a stairwell the opening goes up a whole floor (beach house, 2026-12-12)
+  const hAt=(d,x,z)=>{const c=Math.min(ceil(x,z),base+4.1);return d<1.8?c:Math.min(c,base+1.75+d*.62)};
   const linAt=(x,z,y,m)=>((H_.lv[lc]||{}).lins||[]).some(l=>y>l.y-m&&x>l.r[0]-m&&x<l.r[1]+m&&z>l.r[2]-m&&z<l.r[3]+m);
   const okAt=(x,z,y)=>{if(!inR({x,z},inside,-.4)||y<base+1.3)return false;if(colAt(lc,x,z,M_,y)||linAt(x,z,y,M_))return false;
-   if(y>(lc+1)*ST-.55){if(!holeAt(x,z)||colAt(lc+1,x,z,M_))return false}return true};
-  const clear=yw=>{const dx=Math.sin(yw),dz=Math.cos(yw);for(let f=.15;f<=6.9;f+=.15){const x=p.x+dx*f,z=p.z+dz*f;if(!okAt(x,z,hAt(f,x,z)))return f-.45}return 6.9};
+   if(y>(lc+1)*ST-.55){if(!holeAt(x,z)||colAt(lc+1,x,z,.14))return false}return true};   /* up in a stairwell: the railing round the opening only needs to not be touched */
+  const clear=yw=>{const dx=Math.sin(yw),dz=Math.cos(yw);for(let f=.15;f<=6.9;f+=.15){const x=p.x+dx*f,z=p.z+dz*f,y=hAt(f,x,z);if(!okAt(x,z,y)&&!okAt(x,z,Math.max(base+1.6,Math.min(y,base+2.1))))return f-.45}return 6.9};   /* a low spot counts too (going up stairs under the landing) */
   L.hyT=(L.hyT||0)+dt;if(L.hyLast!=null&&Math.abs((L.yaw||0)-L.hyLast)>1e-4)L.hyUser=L.hyT;   // you turned the camera yourself: leave it
   let yw=L.yaw||0,d=clear(yw);
   const segOk=(x,z,y)=>{for(let q=1;q<=16;q++){const f=q/16,sx=p.x+(x-p.x)*f,sz=p.z+(z-p.z)*f,sy=base+1.5+(y-base-1.5)*f;if(colAt(lc,sx,sz,.12,sy)||linAt(sx,sz,sy,.12))return false;if(sy>(lc+1)*ST-.4&&(!holeAt(sx,sz)||colAt(lc+1,sx,sz,.12)))return false}return true};
   // how far back the camera can REALLY sit facing yw (clear() checks the spot; this also checks it can see you from there)
   const realD=yw_=>{const ex=Math.sin(yw_),ez=Math.cos(yw_);for(let q=Math.min(clear(yw_),6.4);q>=.3;q-=.2){const x_=p.x+ex*q,z_=p.z+ez*q,y_=hAt(q,x_,z_);if(okAt(x_,z_,y_)&&segOk(x_,z_,y_))return q;const y2=Math.max(base+1.6,Math.min(y_,base+2.1));if(y2<y_&&okAt(x_,z_,y2)&&segOk(x_,z_,y2))return q}return 0};
+  if(window.HDBG)HV._dbg={realD,clear,okAt,segOk,colAt,hAt,ceil,holeAt,linAt,lc,base,inside,hang};   // tests only
   const dNow=L.hcamIn&&L.hcd!=null?Math.min(d,L.hcd+.3):d;   // a spot that is clear but cannot see you counts as boxed in
   if(dNow<2.4&&L.hyT-(L.hyUser==null?-9:L.hyUser)>1.2){let best=null,bd=dNow;
    for(const o of HV._SWO||(HV._SWO=[...Array(21)].flatMap((_,k)=>[(k+1)*.15,-(k+1)*.15]))){const c=realD(yw+o);if(c>=2.4){best=o;bd=c;break}if(c>bd+.4){best=o;bd=c}}
@@ -160,7 +161,7 @@ HV.tick=function(L,dt){const H_=L.hv2;if(!H_)return;const p=L.p,lv=L.lv||0,top=L
   L.hyLast=L.yaw||0;
   const dx=Math.sin(yw),dz=Math.cos(yw);let tx,tz,ty,dd=Math.min(d,6.4);   /* big rooms: pull back so you see the room, not just your back (2026-12-12) */
   for(;dd>=.3;dd-=.1){tx=p.x+dx*dd;tz=p.z+dz*dd;ty=hAt(dd,tx,tz);if(okAt(tx,tz,ty)&&segOk(tx,tz,ty))break;const ty2=Math.max(base+1.6,Math.min(ty,base+2.1));if(ty2<ty&&okAt(tx,tz,ty2)&&segOk(tx,tz,ty2)){ty=ty2;break}}
-  if(dd<.3){dd=0;tx=p.x;tz=p.z;ty=ceil(p.x,p.z);
+  if(dd<.3){dd=0;tx=p.x;tz=p.z;ty=Math.min(ceil(p.x,p.z),base+4.1);
    // standing in a doorway: look through it from a couple of steps back in one of the two rooms, under the header
    const L_=((H_.lv[lc]||{}).lins||[]).find(l=>p.x>l.r[0]-.05&&p.x<l.r[1]+.05&&p.z>l.r[2]-.05&&p.z<l.r[3]+.05);
    if(L_){const nx=(L_.r[1]-L_.r[0])<(L_.r[3]-L_.r[2]),hy=Math.max(base+1.6,L_.y-.22);let done=0;
