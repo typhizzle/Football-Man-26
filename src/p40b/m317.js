@@ -148,15 +148,13 @@ CY.weapons=function(){if(typeof crOn=='function'&&!crOn())return CY.sheet('🎯 
 CY.wpBuy=function(k){const c=crEns(),w=CRZ.wp[k];if(!w||!pay(w.p,w.n))return CY.weapons();c.wp.push(k);save();crToastS('🎯 '+w.n+' bought.');CY.weapons()};
 // ---- Smoke Shop (Green Leaf strains; Delta 8 in states where weed isn't legal — Tyler: "Same brand, just a Delta eight strand") ----
 CY.smoke=function(){if(typeof crOn=='function'&&!crOn())return CY.sheet('🌿 SMOKE SHOP','<div class=note>Closed. Crime is turned off in ⚙️ Settings.</div>',{id:'smoke'});
- const c=crEns(),st=crSt(),lg=crLegal(st);c.d8=c.d8||[0,0,0,0,0,0];
- const rows=[1,2,3,4,5].map(q=>{const S_=CR_STR[q];return `<div class=it>${sw(parseInt(S_.c.slice(1),16))}<span>${S_.n}${lg?'':' · Delta 8'}<br><small>${money(CRZ.psale[q])} · 5g · ${'★'.repeat(q)} · on hand ${+(lg?c.inv.p[q]:c.d8[q]).toFixed(1)}g</small></span><button onclick="CY.smBuy(${q})">Buy</button></div>`}).join('');
- const d8=c.d8.reduce((a,b)=>a+b,0);
- CY.sheet('🌿 SMOKE SHOP',`<div class=note>${lg?'Weed is legal in '+st+'. Same Green Leaf strains you order on your phone.':'Weed is not legal in '+st+', so this shop sells the same Green Leaf strains as Delta 8.'}</div>${rows}${d8>=1?`<div class=it><span>Delta 8 on hand: ${+d8.toFixed(1)}g</span><button onclick="CY.d8Use()">Use 1g</button></div>`:''}<div class=note>Shows up on drug tests the same way.</div>`,{id:'smoke'})};
-CY.smBuy=function(q){const c=crEns(),lg=crLegal(crSt()),p=CRZ.psale[q];if(!pay(p,CR_STR[q].n))return CY.smoke();c.led.cost+=p;
- if(lg){const have=c.inv.p[q];c.cb.p[q]=(have*c.cb.p[q]+p)/(have+CRZ.pG);c.inv.p[q]+=CRZ.pG}else{c.d8=c.d8||[0,0,0,0,0,0];c.d8[q]+=CRZ.pG}save();crToastS('🌿 '+CR_STR[q].n+(lg?'':' (Delta 8)')+' · 5g');CY.smoke()};
-CY.d8Use=function(){const c=crEns();c.d8=c.d8||[0,0,0,0,0,0];const q=[5,4,3,2,1].find(q=>c.d8[q]>=1);if(!q)return CY.smoke();
- // same as using it from your stash: borrow the gram into the personal stash for one crUse (drug tests + effects are the game's own)
- c.d8[q]-=1;c.inv.p[q]+=1;try{crUse()}catch(e){}if(c.inv.p[q]>=1&&c.inv.p[q]%1!==0){}save();cyClose()};
+ const c=crEns(),st=crSt(),lg=crLegal(st);cyD8();
+ const rows=[1,2,3,4,5].map(q=>{const S_=CR_STR[q];return `<div class=it>${sw(parseInt(S_.c.slice(1),16))}<span>${S_.n}${lg?'':' · Delta 8'}<br><small>${money(CRZ.psale[q])} · 5g · ${'★'.repeat(q)} · on hand ${+(c.wd[q]||0).toFixed(1)}g</small></span><button onclick="CY.smBuy(${q})">Buy</button></div>`}).join('');
+ CY.sheet('🌿 SMOKE SHOP',`<div class=note>${lg?'Weed is legal in '+st+'. Same Green Leaf strains you order on your phone, 5g at the same price.':'Weed is not legal in '+st+', so this shop sells the same Green Leaf strains as Delta 8 (legal here, about the same strength).'}</div>${rows}<div class=note>It goes in your stash with everything else. Smoke it from 📱 Phone like always. It shows up on drug tests the same way.</div>`,{id:'smoke'})};
+// Delta 8 bought here is legal to carry: c.d8g[q] = grams of c.wd[q] that are Delta 8 (never more than what you still have)
+window.cyD8=function(){const c=crEns();c.d8g=c.d8g||[0,0,0,0,0,0];let t=0;for(let q=1;q<=5;q++){c.d8g[q]=Math.max(0,Math.min(c.d8g[q]||0,c.wd[q]||0));t+=c.d8g[q]}return t};
+CY.smBuy=function(q){const c=crEns(),lg=crLegal(crSt()),p=CRZ.psale[q];if(!pay(p,CR_STR[q].n))return CY.smoke();
+ crAddG(q,5,p);c.led.cost+=p;c.ever=1;if(!lg){cyD8();c.d8g[q]+=5}save();crToastS('🌿 '+CR_STR[q].n+(lg?'':' (Delta 8)')+' · 5g in your stash');CY.smoke()};
 // ---- Tattoo Shop ----
 let TSP='lfa';
 CY.tattoo=function(sp){if(sp)TSP=sp;const mine=S.tat||[];

@@ -1335,3 +1335,5 @@ h=h.replace("0.0.3.0002","0.0.3.0003")
 # City pet store (Tyler 2026-12-12): a dog you bought (d.own) lives at YOUR place, not only at your parents'
 _n=h.count("if(!atParents&&!S.dogMine)return;")+h.count("if(!o.atParents&&!S.dogMine)return;");assert _n>=1,_n
 h=h.replace("if(!atParents&&!S.dogMine)return;","if(!atParents&&!S.dogMine&&!d.own)return;").replace("if(!o.atParents&&!S.dogMine)return;","if(!o.atParents&&!S.dogMine&&!d.own)return;")
+# City smoke shop (Tyler 2026-12-12): Delta 8 bought in a state where weed isn't legal is legal to carry, so it never counts toward a possession stop
+r("const g_=typeof crGrams=='function'?crGrams():0;","const g_=(typeof crGrams=='function'?crGrams():0)-(window.cyD8?cyD8():0);")

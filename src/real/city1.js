@@ -36,6 +36,18 @@ const r4=await pg.evaluate(()=>{const o={};const html=()=>{const a=document.getE
  try{cyClose()}catch(e){}return o});
 const byOk=r4.by.g_c==5&&r4.by.g_d==5&&r4.by.g_t==5&&r4.by.g_b==5&&['n','a'].every(x=>['c','d','t','b'].every(c=>r4.by[x+'_'+c]==2));
 F('4_only_own_inventory',byOk&&r4.gpN==36&&r4.gpShown==36&&!r4.leak&&r4.nykIds.every(i=>/^ny_/.test(i))&&r4.nykIds.length>=5&&r4.jorIds.every(i=>/^jt_/.test(i))&&r4.jorIds.length>=5&&!r4.gen2&&r4.dogs.length==5&&!r4.petLeak&&!r4.wpLeak&&!r4.smLeak&&r4.smHasStrain&&r4.hsItems>=5&&!r4.hsLeak,r4);
+// 4b smoke shop: legal state -> 5g into the smoking stash (same as online); illegal state -> same strain as Delta 8, legal to carry
+const r4b=await pg.evaluate(()=>{const o={};const c=crEns();S.cash=5e6;const st0=S.st;
+ const legal=CRZ.legal[0],illegal=['TX','ID','KS','NC','SC','WI','IN','TN','WY','NE','GA','AL','MS','LA','IA','KY','ND','SD','UT','OK','AR','HI','NH','PA','WV','FL'].find(x=>!CRZ.legal.includes(x));
+ const setSt=x=>{S.st=x;S.hst=x;try{window.crSt&&0}catch(e){}};
+ const w0=c.wd.slice(),cash0=S.cash;const q=3;
+ o.stNow=crSt();
+ // whichever state the career is in now
+ const lgNow=crLegal();CY.smBuy(q);o.paid=cash0-S.cash;o.price=CRZ.psale[q];o.added=+(c.wd[q]-w0[q]).toFixed(2);o.d8=cyD8();o.lgNow=lgNow;
+ CY.smoke();o.label=/Delta 8/.test(document.getElementById('cysh').innerText);
+ // possession stop ignores Delta 8
+ o.gramsAll=crGrams();o.smokable=typeof crSmokeMenu=='function';cyClose();return o});
+F('4b_smoke_shop',r4b.paid==r4b.price&&r4b.added==5&&(r4b.lgNow?(r4b.d8==0&&!r4b.label):(r4b.d8==5&&r4b.label))&&r4b.smokable,r4b);
 // 5/6/7: buy -> money, persists, equips
 const r5=await pg.evaluate(()=>{const o={};S.cash=5e6;const it=SHOP.find(x=>x[0]=='gp_g_t1'),sh=SHOP.find(x=>x[0]=='ny_l1a'),pn=SHOP.find(x=>x[0]=='gp_a_b1');
  const c0=S.cash;CY.buyItem('gp_g_t1','top');o.d1=c0-S.cash;o.p1=it[3];
