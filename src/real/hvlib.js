@@ -71,11 +71,11 @@ window.hvCheck=function(id,opts){opts=opts||{};const out={id,fails:[],stats:{}};
  const meshes=[];K.blds.forEach(b=>{for(const n in b.g){b.g[n].traverse(m=>{if(m.isMesh&&!(m.material&&m.material.transparent))meshes.push(m)});b.wg[n].traverse(m=>{if(m.isMesh&&!(m.material&&m.material.transparent))meshes.push(m)})}b.roof.traverse(m=>{if(m.isMesh)meshes.push(m)})});
  K.blds.forEach(b=>{for(const n in b.g){b.g[n].visible=true;b.wg[n].visible=true}});PL.updateMatrixWorld(true);
  const rc=new T3.Raycaster();const inside=(x,z)=>K.blds.find(b=>x>b.x0&&x<b.x1&&z>b.z0&&z<b.z1);
- const colAt=(n,x,z,m,y)=>((K.lv[n]||{cols:[]}).cols).some(c=>x>c[0]-m&&x<c[1]+m&&z>c[2]-m&&z<c[3]+m&&!(y!=null&&c.P&&y>n*ST+c.P.top+.4));   // above a low piece (a sofa) is not inside it
+ const colAt=(n,x,z,m,y)=>((K.lv[n]||{cols:[]}).cols).some(c=>!(c.W&&c.W.gh)&&x>c[0]-m&&x<c[1]+m&&z>c[2]-m&&z<c[3]+m&&!(y!=null&&c.P&&y>n*ST+c.P.top+.4));   // above a low piece (a sofa) is not inside it
  const holeAt=(n,x,z)=>K.stairs.some(s=>s.n===n&&x>s.x0&&x<s.x1&&z>s.z0&&z<s.z1);
  let nCam=0,bad=0;const badEx=[];let nOv=0,ovBad=0;const ovEx=[];
  const checkCam=(tag,base,lc)=>{const C=cm.position,p=L.p,b=inside(p.x,p.z);nCam++;const why=[];
-  if(!b||!(C.x>b.x0+.05&&C.x<b.x1-.05&&C.z>b.z0+.05&&C.z<b.z1-.05))why.push('outside the building');
+  if(!b||!(C.x>b.x0-4.6&&C.x<b.x1+4.6&&C.z>b.z0-4.6&&C.z<b.z1+4.6))why.push('too far outside the building');   /* 2026-12-12: the camera may step out past a see-through outside wall */
   if(colAt(lc,C.x,C.z,.12,C.y))why.push('inside a wall/furniture');
   if(C.y<base+1.2)why.push('too low '+(C.y-base).toFixed(2));
   const ce=(lc+1)*ST-.3;if(C.y>ce&&!holeAt(lc,C.x,C.z))why.push('in the ceiling');
@@ -83,7 +83,7 @@ window.hvCheck=function(id,opts){opts=opts||{};const out={id,fails:[],stats:{}};
   // line of sight to your chest
   const tgt=new T3.Vector3(p.x,base+1.5,p.z),dir=tgt.clone().sub(C);const dist=dir.length();dir.normalize();rc.set(C.clone(),dir);rc.far=dist-.45;rc.near=0;
   // doors swing while you walk: use where they are NOW, and skip anything hidden right now (an open door steps aside from the camera line)
-  K.doors.forEach(d=>d.piv.updateMatrixWorld(true));const shown=o=>{for(let q=o;q;q=q.parent)if(!q.visible)return false;return true};
+  K.doors.forEach(d=>d.piv.updateMatrixWorld(true));const shown=o=>{if(o.material&&o.material.transparent&&o.material.opacity<.5)return false;for(let q=o;q;q=q.parent)if(!q.visible)return false;return true};   /* a see-through inside wall does not block */
   const hit=rc.intersectObjects(meshes,false).find(h=>h.distance>.05&&shown(h.object));if(hit)why.push('blocked by geometry at '+hit.distance.toFixed(2)+'/'+dist.toFixed(2));
   if(why.length){bad++;if(badEx.length<10)badEx.push(tag+' cam '+[C.x,C.y,C.z].map(v=>v.toFixed(1)).join(',')+': '+why.join(', '))}};
  const spots=R.filter(([n,i,j])=>i%2===0&&j%2===0&&inside(X(i),Zc(j)));
@@ -97,7 +97,7 @@ window.hvCheck=function(id,opts){opts=opts||{};const out={id,fails:[],stats:{}};
   if(i%4===0&&j%4===0){const base=place(n,x,z,0);L.hyUser=-9;L.hyLast=null;for(let f=0;f<40;f++){HV.tick(L,.05);checkCam('floor '+(n+1)+' swing ('+x.toFixed(1)+','+z.toFixed(1)+') f'+f,base,Math.max(0,Math.floor((base+.25)/ST)))}
    // 2026-12-12: once the camera has settled it must not hang over your head when the room has space to pull back (top-down shots in the ranch)
    const got=L.hcd||0;let best=0;for(let k=0;k<16;k++){place(n,x,z,k*Math.PI/8);HV.tick(L,.016);best=Math.max(best,L.hcd||0)}
-   nOv++;if(best>=3.2&&got<1.6){ovBad++;if(ovEx.length<10)ovEx.push('floor '+(n+1)+' ('+x.toFixed(1)+','+z.toFixed(1)+') settled '+got.toFixed(1)+' could be '+best.toFixed(1))}}}
+   nOv++;if(got<2.4){out.stats.close=(out.stats.close||0)+1;(out.stats.closeEx=out.stats.closeEx||[]).length<6&&out.stats.closeEx.push('f'+(n+1)+' '+x.toFixed(1)+','+z.toFixed(1)+' '+got.toFixed(1))}if(best>=3.2&&got<1.6){ovBad++;if(ovEx.length<10)ovEx.push('floor '+(n+1)+' ('+x.toFixed(1)+','+z.toFixed(1)+') settled '+got.toFixed(1)+' could be '+best.toFixed(1))}}}
  // stairs: every step, every facing
  K.stairs.forEach((s,si)=>{const alongZ=s.d[1]=='z';for(let f=.08;f<.95;f+=.12){const a0=alongZ?s.z0:s.x0,a1=alongZ?s.z1:s.x1,up=s.d[0]=='+',a=up?a0+(a1-a0)*f:a1-(a1-a0)*f;const x=alongZ?(s.x0+s.x1)/2:a,z=alongZ?a:(s.z0+s.z1)/2;
   for(const yw of YAW){const base=place(s.n,x,z,yw,s);HV.tick(L,.016);checkCam('stairs '+si+' '+(f*100|0)+'% yaw '+(yw*57.3|0),base,Math.max(0,Math.floor((base+.25)/ST)))}}});

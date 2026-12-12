@@ -57,12 +57,12 @@ HV.wall=function(n,ax0,az0,ax1,az1,c,ops,o){o=o||{};HV._pid='W';const t=o.t||(o.
     and nothing set against it (a sink, a bed, a sofa) ends up in the wall or the window (Tyler 2026-12-11: "the sink is going through the window") */
  let sh=0;if(o.ext&&t>.25){let sd=o.osd;if(!sd){const B=K.cb||{},cm=alongX?((B.z0||0)+(B.z1||0))/2:((B.x0||0)+(B.x1||0))/2,v=alongX?az0:ax0;sd=v>=cm?1:-1}sh=sd*(t-.25)/2;if(alongX){az0+=sh;az1+=sh}else{ax0+=sh;ax1+=sh}}
  const b=BG(K.cb,n),h=o.h||ST,y0=n*ST,len=alongX?Math.abs(ax1-ax0):Math.abs(az1-az0),sgn=alongX?Math.sign(ax1-ax0)||1:Math.sign(az1-az0)||1;
- HV._zy=y0;const grp=new T3.Group(),M=MB(),W_={n,ax:alongX?'x':'z',v:alongX?az0:ax0,a0:Math.min(alongX?ax0:az0,alongX?ax1:az1),a1:Math.max(alongX?ax0:az0,alongX?ax1:az1),h,g:grp,cut:0,b};
+ HV._zy=y0;const grp=new T3.Group(),M=MB(),W_={n,ax:alongX?'x':'z',v:alongX?az0:ax0,a0:Math.min(alongX?ax0:az0,alongX?ax1:az1),a1:Math.max(alongX?ax0:az0,alongX?ax1:az1),h,g:grp,cut:0,gh:0,ext:!!o.ext,t,b};
  const put=(s0,s1,yb,yt,k,th)=>{if(s1-s0<.01||yt-yb<.01)return;const T_=th||t;if(o.ext&&alongX){if(s0<=1e-6&&!o.noExt0)s0-=T_/2+Math.abs(sh);if(s1>=len-1e-6&&!o.noExt1)s1+=T_/2+Math.abs(sh)}const m=(s0+s1)/2,L_=s1-s0,cx=alongX?ax0+sgn*m:ax0,cz=alongX?az0:az0+sgn*m;mbox(M,k,alongX?L_:T_,yt-yb,alongX?T_:L_,cx,(yb+yt)/2,cz)};
- const colr=(s0,s1)=>{if(s1-s0<.01)return;const m=(s0+s1)/2,L_=s1-s0,cx=alongX?ax0+sgn*m:ax0,cz=alongX?az0:az0+sgn*m;LV(n).cols.push(alongX?[cx-L_/2,cx+L_/2,cz-t/2-.05,cz+t/2+.05]:[cx-t/2-.05,cx+t/2+.05,cz-L_/2,cz+L_/2])};
+ const colr=(s0,s1)=>{if(s1-s0<.01)return;const m=(s0+s1)/2,L_=s1-s0,cx=alongX?ax0+sgn*m:ax0,cz=alongX?az0:az0+sgn*m;const cc=alongX?[cx-L_/2,cx+L_/2,cz-t/2-.05,cz+t/2+.05]:[cx-t/2-.05,cx+t/2+.05,cz-L_/2,cz+L_/2];cc.W=W_;LV(n).cols.push(cc)};   /* cc.W: which wall (an inside wall can turn see-through for the camera) */
  const O=(ops||[]).map(q=>({a:q[0]-q[1]/2,b:q[0]+q[1]/2,k:q[2]||'door',sill:q[3]!=null?q[3]:(q[2]=='win'?1.2:0),head:q[4]!=null?q[4]:(q[2]=='win'?3.7:q[2]=='glass'||q[2]=='slide'?h-.25:DH)})).sort((p,q)=>p.a-q.a);
  let s=0,cs=0;const trim=o.trim||0xf4f1ea,fr=o.frame||0x2b2f36;
- O.forEach(q=>{put(s,q.a,0,h,c);const walk=q.k=='door'||q.k=='double'||q.k=='open'||q.k=='slide';if(walk){colr(cs,q.a);cs=q.b;{const m_=(q.a+q.b)/2,L_=q.b-q.a,cx_=alongX?ax0+sgn*m_:ax0,cz_=alongX?az0:az0+sgn*m_,lv_=LV(n);(lv_.lins=lv_.lins||[]).push({r:alongX?[cx_-L_/2,cx_+L_/2,cz_-t/2-.05,cz_+t/2+.05]:[cx_-t/2-.05,cx_+t/2+.05,cz_-L_/2,cz_+L_/2],y:y0+q.head-.12})}}   /* the wall above a doorway (its header): the camera never looks through it */
+ O.forEach(q=>{put(s,q.a,0,h,c);const walk=q.k=='door'||q.k=='double'||q.k=='open'||q.k=='slide';if(walk){colr(cs,q.a);cs=q.b;{const m_=(q.a+q.b)/2,L_=q.b-q.a,cx_=alongX?ax0+sgn*m_:ax0,cz_=alongX?az0:az0+sgn*m_,lv_=LV(n);(lv_.lins=lv_.lins||[]).push({r:alongX?[cx_-L_/2,cx_+L_/2,cz_-t/2-.05,cz_+t/2+.05]:[cx_-t/2-.05,cx_+t/2+.05,cz_-L_/2,cz_+L_/2],y:y0+q.head-.12,W:W_})}}   /* the wall above a doorway (its header): the camera never looks through it */
   put(q.a,q.b,q.head,h,c);if(q.sill>0)put(q.a,q.b,0,q.sill,c);
   const m=(q.a+q.b)/2,cx=alongX?ax0+sgn*m:ax0,cz=alongX?az0:az0+sgn*m,wd=q.b-q.a;
   if(q.k=='win'||q.k=='glass'||q.k=='slide'){ // frame + glass
@@ -102,6 +102,14 @@ HV.lift=function(name,stops){const L_={name,stops};K.lifts.push(L_);stops.forEac
   K.O.push({k:'hvlift',n:name,lift:K.lifts.length-1,stop:i,x:s.x+(s.r==1?1.4:s.r==3?-1.4:0),z:s.z+(s.r==0||!s.r?1.4:s.r==2?-1.4:0),lv:s.n})});return L_};
 HV.act=(n,k,name,x,z,extra)=>{const o={k,n:name,x,z,lv:n,...(extra||{})};K.O.push(o);return o};
 // in a small room the camera sits close behind you: you turn see-through so the room is not hidden behind your back (2026-12-12)
+HV._ghost=(H_,lc,C,p)=>{const gm=(w,on)=>{if(w.gh===(on?1:0))return;w.gh=on?1:0;w.g.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;if(!o._gm0)o._gm0=o.material;if(o._gm0.transparent)return;
+  if(on){if(!o._gmG){o._gmG=o._gm0.clone();o._gmG.transparent=true;o._gmG.opacity=.18;o._gmG.depthWrite=false}o.material=o._gmG}else o.material=o._gm0})};
+ for(const n in H_.lv){const Lv=H_.lv[n];(Lv.walls||[]).forEach(w=>{let on=false;
+  if(C&&+n===lc){const X_=w.ax=='x',a=(X_?C.z:C.x)-w.v,b=(X_?p.z:p.x)-w.v,ca=X_?C.x:C.z,pa=X_?p.x:p.z,inS=u=>u>w.a0-.3&&u<w.a1+.3;
+   if(a*b<0)on=inS(ca+(pa-ca)*a/(a-b));   // the line from the camera to you crosses this wall
+   // or runs along inside it (you in a doorway, the camera back along the same wall), or the camera is right up against it
+   for(let k=0;k<=12&&!on;k++){const f=k/12*.96,d=Math.abs(a+(b-a)*f);if(d<(w.t||.25)/2+(k?.15:.45)&&inS(ca+(pa-ca)*f))on=true}}
+  gm(w,on)})}};
 HV._fade=(L,d)=>{const pm=L&&L.pm;if(!pm)return;const al=d<1.8?.3:d<3.4?.3+.7*(d-1.8)/1.6:1;if(pm._al!=null&&Math.abs(pm._al-al)<.02)return;pm._al=al;
  pm.traverse(o=>{if(!o.isMesh||!o.material||Array.isArray(o.material))return;if(!o._ownM){o.material=o.material.clone();o._ownM=1}const m=o.material,t=al<.99;if(m.transparent!==t){m.transparent=t;m.needsUpdate=true}m.opacity=al;m.depthWrite=true})};   /* depth stays on: you fade as one clean shape, never the inside of your head through your face (Tyler 2026-12-12) */
 HV.label=(n,text,x,z,y,sc)=>{K.labels.push({n,text,x,z,y,sc})};
@@ -141,11 +149,12 @@ HV.tick=function(L,dt){const H_=L.hv2;if(!H_)return;const p=L.p,lv=L.lv||0,top=L
   const holeAt=(x,z)=>H_.stairs.some(s=>s.n===lc&&x>s.x0+.15&&x<s.x1-.15&&z>s.z0+.15&&z<s.z1-.15);
   // pieces with no footprint of their own (a pendant lamp, a chandelier, a hanging bulb, a TV on the wall) still stop the camera where they really are
   const hang=n=>{const L_=H_.lv[n]||{};if(L_._hg)return L_._hg;const G=new Map();Object.values(H_.lv).flatMap(q=>q.pcs||[]).flatMap(P=>P.parts||[P.bb]).filter(B=>B[0]<1e8&&B[5]>n*ST+.9&&B[4]<(n+1)*ST+.5).forEach(B=>{for(let i=Math.floor((B[0]-.7)/2);i<=Math.floor((B[1]+.7)/2);i++)for(let j=Math.floor((B[2]-.7)/2);j<=Math.floor((B[3]+.7)/2);j++){const k=i*4096+j;let a=G.get(k);if(!a)G.set(k,a=[]);a.push(B)}});return L_._hg=G};   // a pendant from a double-height ceiling hangs into the floor above it too; 2 m grid so it stays cheap   // a pendant from a double-height ceiling hangs into the floor above it too
-  const colAt=(n,x,z,m,y)=>((H_.lv[n]||{cols:[]}).cols).some(c=>x>c[0]-m&&x<c[1]+m&&z>c[2]-m&&z<c[3]+m&&!(y!=null&&c.P&&y>n*ST+c.P.top+.4))||(y!=null&&(hang(n).get(Math.floor(x/2)*4096+Math.floor(z/2))||[]).some(B=>x>B[0]-m&&x<B[1]+m&&z>B[2]-m&&z<B[3]+m&&y>B[4]-.35&&y<B[5]+.35))||(y!=null&&(H_.npc||[]).some(m=>Math.abs(m.position.y-n*ST)<1&&Math.hypot(x-m.position.x,z-m.position.z)<.75+m&&y<n*ST+3.7));   // the people in your house too
+  const colAt=(n,x,z,m,y)=>((H_.lv[n]||{cols:[]}).cols).some(c=>!(n===lc&&c.W)&&x>c[0]-m&&x<c[1]+m&&z>c[2]-m&&z<c[3]+m&&!(y!=null&&c.P&&y>n*ST+c.P.top+.4))||(y!=null&&(hang(n).get(Math.floor(x/2)*4096+Math.floor(z/2))||[]).some(B=>x>B[0]-m&&x<B[1]+m&&z>B[2]-m&&z<B[3]+m&&y>B[4]-.35&&y<B[5]+.35))||(y!=null&&(H_.npc||[]).some(m=>Math.abs(m.position.y-n*ST)<1&&Math.hypot(x-m.position.x,z-m.position.z)<.75+m&&y<n*ST+3.7));   // the people in your house too
   const ceil=(x,z)=>(holeAt(x,z)?lc+2:lc+1)*ST-.55;   // hAt never climbs more than 4.1 above your feet: in a stairwell the opening goes up a whole floor (beach house, 2026-12-12)
-  const hAt=(d,x,z)=>{const c=Math.min(ceil(x,z),base+4.1);return d<1.8?c:Math.min(c,base+1.75+d*.62)};
-  const linAt=(x,z,y,m)=>((H_.lv[lc]||{}).lins||[]).some(l=>y>l.y-m&&x>l.r[0]-m&&x<l.r[1]+m&&z>l.r[2]-m&&z<l.r[3]+m);
-  const okAt=(x,z,y)=>{if(!inR({x,z},inside,-.4)||y<base+1.3)return false;if(colAt(lc,x,z,M_,y)||linAt(x,z,y,M_))return false;
+  const hAt=(d,x,z)=>Math.min(ceil(x,z),base+4.1);   /* always up under the ceiling: your character is 3.68 tall, so anything lower looks at the back of your head (2026-12-12) */
+  const linAt=(x,z,y,m)=>((H_.lv[lc]||{}).lins||[]).some(l=>!l.W&&y>l.y-m&&x>l.r[0]-m&&x<l.r[1]+m&&z>l.r[2]-m&&z<l.r[3]+m);
+  const overRm=(x,z)=>H_.rooms.some(r=>(r.n||0)===lc&&x>r.x0-.3&&x<r.x1+.3&&z>r.z0-.3&&z<r.z1+.3);   // upstairs the camera stays over a floor of yours (never out over a lower roof); downstairs it may step outside
+  const okAt=(x,z,y)=>{if(!(lc===0?inR({x,z},inside,HV.CAMOUT!=null?HV.CAMOUT:4.5):overRm(x,z))||y<base+1.3)return false;if(colAt(lc,x,z,M_,y)||linAt(x,z,y,M_))return false;
    if(y>(lc+1)*ST-.55){if(!holeAt(x,z)||colAt(lc+1,x,z,.14))return false}return true};   /* up in a stairwell: the railing round the opening only needs to not be touched */
   const clear=yw=>{const dx=Math.sin(yw),dz=Math.cos(yw);for(let f=.15;f<=6.9;f+=.15){const x=p.x+dx*f,z=p.z+dz*f,y=hAt(f,x,z);if(!okAt(x,z,y)&&!okAt(x,z,Math.max(base+1.6,Math.min(y,base+2.1))))return f-.45}return 6.9};   /* a low spot counts too (going up stairs under the landing) */
   L.hyT=(L.hyT||0)+dt;if(L.hyLast!=null&&Math.abs((L.yaw||0)-L.hyLast)>1e-4)L.hyUser=L.hyT;   // you turned the camera yourself: leave it
@@ -163,7 +172,7 @@ HV.tick=function(L,dt){const H_=L.hv2;if(!H_)return;const p=L.p,lv=L.lv||0,top=L
    if(best!=null&&Math.abs(best)>1e-3){yw+=Math.sign(best)*Math.min(Math.abs(best),dt*(L.hcamIn?(dNow<1.4?3.6:1.7):99));L.yaw=yw;d=clear(yw)}}
   else if(dNow>=2.4)L.swT=null;
   L.hyLast=L.yaw||0;
-  const dx=Math.sin(yw),dz=Math.cos(yw);let tx,tz,ty,dd=Math.min(d,6.4);   /* big rooms: pull back so you see the room, not just your back (2026-12-12) */
+  const dx=Math.sin(yw),dz=Math.cos(yw);let tx,tz,ty,dd=Math.min(d,HV.CAMD||4.8);   /* big rooms: pull back so you see the room, not just your back (2026-12-12) */
   for(;dd>=.3;dd-=.1){tx=p.x+dx*dd;tz=p.z+dz*dd;ty=hAt(dd,tx,tz);if(okAt(tx,tz,ty)&&segOk(tx,tz,ty))break;const ty2=Math.max(base+1.6,Math.min(ty,base+2.1));if(dd>=1.5&&ty2<ty&&okAt(tx,tz,ty2)&&segOk(tx,tz,ty2)){ty=ty2;break}}
   if(dd<.3){dd=0;tx=p.x;tz=p.z;ty=Math.min(ceil(p.x,p.z),base+4.1);
    // standing in a doorway: look through it from a couple of steps back in one of the two rooms, under the header
@@ -179,15 +188,16 @@ HV.tick=function(L,dt){const H_=L.hv2;if(!H_)return;const p=L.p,lv=L.lv||0,top=L
   const ah=dd<1.8?1.4:.5,ly=dd<1.8?base+.8:base+1.35;
   cm.position.set(Hc.x,Hc.y,Hc.z);cm.lookAt(p.x-dx*ah,ly,p.z-dz*ah);L.cpos={x:Hc.x,y:Hc.y,z:Hc.z};L.hcd=dd;
   {const fv=W<H?88:62;if(cm.fov!==fv){cm.fov=fv;cm.updateProjectionMatrix()}}
+  HV._ghost(H_,lc,Hc,p);   // inside walls between the camera and you turn see-through (2026-12-12: no more close-ups over your head in small rooms)
   HV._fade(L,Math.hypot(Hc.x-p.x,Hc.z-p.z,Hc.y-(base+1.3)));   // inside, a wider view on a phone held upright: the room around you, not a close-up of your back
- }else{L.hcamIn=0;HV._fade(L,9)}
+ }else{L.hcamIn=0;HV._ghost(H_,-1);HV._fade(L,9)}
  const C=cm.position;
  // which storeys show: inside, all of them (you see the ceiling, the stairwell, the roof); outside, everything unless the building
  // stands between you and the camera (then its upper storeys and roof step aside so you are never lost behind it)
  const segHit=(b)=>{const x0=C.x,z0=C.z,x1=p.x,z1=p.z;for(let i=1;i<12;i++){const f=i/12,x=x0+(x1-x0)*f,z=z0+(z1-z0)*f;if(x>b.x0&&x<b.x1&&z>b.z0&&z<b.z1)return true}return false};
  H_.blds.forEach(b=>{const blk=!inside&&segHit(b);for(const n in b.g){const vis=!blk||+n<=top;b.g[n].visible=vis;b.wg[n].visible=vis}b.roof.visible=!blk});
  // doors swing open as you come near (same storey)
- H_.doors.forEach(d=>{const near=d.n===lv&&Math.hypot(d.x-p.x,d.z-p.z)<3;const tg=near?1.35:0;d.a+=(tg-d.a)*Math.min(1,dt*6);d.piv.rotation.y=d.a*d.sw;let vis=!d.w.cut;
+ H_.doors.forEach(d=>{const near=d.n===lv&&Math.hypot(d.x-p.x,d.z-p.z)<3;const tg=near?1.35:0;d.a+=(tg-d.a)*Math.min(1,dt*6);d.piv.rotation.y=d.a*d.sw;let vis=!d.w.cut&&!d.w.gh;
   // an open door never stands between the camera and you (2026-12-12: the studio bathroom door filled the whole screen)
   if(vis&&inside&&d.n===lv){d.piv.updateMatrixWorld(true);const bb=(HV._bb||(HV._bb=new T3.Box3())).setFromObject(d.piv);const e=.3;
    for(let i=0;i<=12&&vis;i++){const f=i/12,x=C.x+(p.x-C.x)*f,z=C.z+(p.z-C.z)*f;if(x>bb.min.x-e&&x<bb.max.x+e&&z>bb.min.z-e&&z<bb.max.z+e&&f<.92)vis=false}
