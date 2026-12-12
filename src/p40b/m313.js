@@ -31,19 +31,25 @@ function camoM(j,s,lb,ar){const G=new T3.Group();G.camo=1;j=j||{};const c1=j.c1|
  G.A=[-.5,.5].map(x=>{const a=new T3.Group();a.position.set(x,1.72,0);dogArm(a,ar);G.add(a);return a});
  // neck + Camo's head: dark dapple, silver flecks, tan brows / cheeks / chin, long dark ears, a long snout
  bx(.26,.3,.28,HED,0,1.98,0,G);
- const hy=.12;   // the head sits up out of the collar so the long snout shows
+ const hy=.12,RST=0xa8642a,SLV=0xb3b6bb;   // the head sits up out of the collar so the long snout shows; Camo's tan is a rich rust
  bx(.5,.46,.5,HED,0,2.16+hy,.04,G);
- spots(G,[[.08,.06,.02,FLK,-.12,2.34+hy,-.22],[.06,.05,.02,FLK,.15,2.3+hy,-.22],[.07,.06,.02,FLK,.2,2.12+hy,.3],[.09,.07,.02,FLK,-.18,2.24+hy,.3],[.11,.02,.08,FLK,.08,2.4+hy,.1],[.07,.02,.06,FLK,-.1,2.4+hy,-.05]]);
- // a long dachshund snout: wide at the face, narrower at the nose; dark on top, tan on the sides and underneath (Camo)
- bx(.34,.26,.24,HED,0,2.06+hy,-.32,G);bx(.36,.12,.22,TAN,0,1.98+hy,-.32,G);
- bx(.26,.2,.26,HED,0,2.04+hy,-.56,G);bx(.28,.1,.26,TAN,0,1.97+hy,-.56,G);bx(.2,.05,.4,TN2,0,1.92+hy,-.46,G);
+ // silver merle marbling over the dark head (top, sides, back, forehead)
+ spots(G,[[.12,.02,.09,SLV,-.08,2.4+hy,.12],[.08,.02,.12,FLK,.12,2.4+hy,-.02],[.06,.02,.06,SLV,.02,2.4+hy,-.14],[.1,.02,.07,FLK,-.16,2.4+hy,-.1],[.07,.02,.1,SLV,.16,2.4+hy,.2],
+  [.02,.08,.12,SLV,.26,2.3+hy,.12],[.02,.06,.08,FLK,.26,2.18+hy,.22],[.02,.07,.1,SLV,-.26,2.26+hy,.2],[.02,.1,.07,FLK,-.26,2.34+hy,.02],
+  [.1,.07,.02,FLK,.12,2.24+hy,.3],[.08,.1,.02,SLV,-.1,2.12+hy,.3],[.06,.05,.02,FLK,.04,2.34+hy,.3],
+  [.06,.05,.02,SLV,-.02,2.36+hy,-.22],[.05,.04,.02,FLK,.06,2.28+hy,-.22]]);
+ // a long dachshund snout: wide at the face, narrower at the nose; dark with grey flecks on top, rust on the sides and underneath
+ bx(.34,.26,.24,HED,0,2.06+hy,-.32,G);bx(.36,.12,.22,RST,0,1.98+hy,-.32,G);
+ bx(.26,.2,.26,HED,0,2.04+hy,-.56,G);bx(.28,.1,.26,RST,0,1.97+hy,-.56,G);bx(.22,.05,.44,RST,0,1.92+hy,-.44,G);
+ spots(G,[[.08,.02,.07,SLV,.05,2.15+hy,-.36],[.06,.02,.08,FLK,-.06,2.15+hy,-.28],[.05,.02,.06,SLV,-.03,2.13+hy,-.58]]);
  bx(.16,.11,.07,NOS,0,2.1+hy,-.71,G);bx(.14,.02,.04,0x5a1e1e,0,1.94+hy,-.69,G);
- // tan cheeks
- [-1,1].forEach(o=>bx(.03,.12,.16,TAN,o*.26,2.02+hy,-.12,G));
- // eyes: brown with a dark rim and a tiny shine, tan brow spots above them
- [-1,1].forEach(o=>{bx(.13,.11,.02,NOS,o*.13,2.22+hy,-.22,G);bx(.09,.08,.02,EYE,o*.13,2.22+hy,-.235,G);bx(.03,.03,.01,0xffffff,o*.13+.02,2.24+hy,-.25,G);bx(.09,.05,.02,TAN,o*.13,2.33+hy,-.225,G)});
- // ears: long, wide, floppy, hanging down past the jaw
- [-1,1].forEach(o=>{const e=new T3.Group();e.position.set(o*.28,2.34+hy,0);e.rotation.z=o*.1;bx(.07,.62,.32,HED,0,-.3,0,e);bx(.075,.1,.12,FLK,0,-.42,.05,e);bx(.075,.08,.1,FLK,0,-.2,-.08,e);G.add(e)});
+ // big rust cheeks: from under each eye down to the jaw, front and side
+ [-1,1].forEach(o=>{bx(.08,.14,.02,RST,o*.205,2.07+hy,-.22,G);bx(.03,.17,.24,RST,o*.26,2.05+hy,-.08,G)});
+ // eyes (Tyler: "his right eye was blue, left eye brown"): dark rim, iris, pupil, a tiny shine; rust brow spot above each
+ [-1,1].forEach(o=>{const ir=o>0?0x8ab9e2:EYE;bx(.14,.12,.02,NOS,o*.13,2.22+hy,-.22,G);bx(.1,.09,.02,ir,o*.13,2.22+hy,-.235,G);bx(.045,.05,.01,0x0d0d12,o*.13,2.215+hy,-.25,G);bx(.025,.025,.01,0xffffff,o*.13+.025,2.245+hy,-.255,G);bx(.11,.07,.02,RST,o*.13,2.335+hy,-.225,G)});
+ // ears: long, wide, floppy, dark with silver marbling, hanging down past the jaw
+ [-1,1].forEach(o=>{const e=new T3.Group();e.position.set(o*.28,2.34+hy,0);e.rotation.z=o*.1;bx(.07,.62,.32,HED,0,-.3,0,e);
+  [[.12,.14,.05,SLV],[.1,.1,-.08,FLK],[.08,.12,.09,FLK],[.14,.08,-.06,SLV],[.06,.16,.1,SLV]].forEach(([h_,d_,zz,c],k)=>bx(.075,h_,d_,c,0,-.12-k*.1,zz,e));G.add(e)});
  // jersey number + name (field) like the human model, sized to the smaller chest
  if(lb&&lb.num!==''&&lb.num!=null){const nc=j.nc||'#fff',mk=(t,y,w,hh,z,ry)=>{const m=new T3.Mesh(new T3.PlaneGeometry(w,hh),new T3.MeshBasicMaterial({map:t,transparent:true}));m.position.set(0,y,z);m.rotation.y=ry;G.add(m)};
   mk(tex(String(lb.num),80,nc),1.45,.5,.5,.25,0);mk(texN(String(lb.nm||''),nc),1.78,.82,.22,.27,0);mk(tex(String(lb.num),80,nc),1.5,.38,.38,-.25,Math.PI)}
