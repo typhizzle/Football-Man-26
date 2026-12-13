@@ -46,11 +46,12 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  // G someone who doesn't smoke
  const nn=pickN(t=>!t.weed&&!t.snitch&&!t.rich&&!t.cop&&!t.no);as(nn);CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=1;const c2=S.cash;CY.sellOffer(1);o.noSmoke=/don't smoke|Not my thing|I'm good/.test(ov())&&S.cash==c2;ovHide();
  // H snitch calls 911: an officer runs at you; honest buyers never; sheriff
- const rep0=CRZ.snitchRep;const sheriffAway=()=>{CY.peds.forEach(o=>{if(o.n=='Sheriff Buford T. Justice'){o.z=-150;o.x=-11}})};const pl=()=>LR.p;
+ const rep0=CRZ.snitchRep;const sheriffAway=()=>{CY.peds.forEach(o=>{if(CY.isSheriff(o)&&!o.club){const pz=LR.p.z,z=pz>-86?pz-90:pz+90;o.z=Math.max(-190,Math.min(20,z));o.x=CY.cx?CY.cx(o.z)-11:-11}})};const pl=()=>LR.p;
  const sn=pickN(t=>t.snitch&&!t.cop&&CY.weedTop(t,3)>=1&&t.gMax>=1);o.snitchFound=!!sn;
  if(sn){c.inv2=null;if(c.d8g)c.d8g[3]=0;CY.copClear&&CY.copClear();sheriffAway();as(sn);CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=1;CY.sellOffer(1);o.copCalled=!!(CY.cop&&CY.cop.m)&&!c.inv2;
   const d0=CY.cop?Math.hypot(CY.cop.x-pl().x,CY.cop.z-pl().z):0;o.copFarStart=d0>40;ovHide();CY.untalk();
   await w(1500);const d1=CY.cop?Math.hypot(CY.cop.x-pl().x,CY.cop.z-pl().z):0;o.copRunsAtYou=d1<d0-3;
+  if(!CY.cop){o.copLost={sale:CY.lastSale,inv2:c.inv2,sh:(CY.peds.filter(CY.isSheriff).map(x=>Math.round(Math.hypot(x.x-pl().x,x.z-pl().z)))),ov:ov().slice(0,160),city:!!(LR&&LR.city),d0,d1};throw new Error('cop vanished '+JSON.stringify(o.copLost))}
   CY.cop.x=pl().x+3;CY.cop.z=pl().z;await w(900);o.copStops=/Let them arrest you/.test(ov())&&/Run for it/.test(ov());
   CY.copRun();await w(300);o.wanted=!!(crEns().want)&&!(LR&&LR.city);ovHide();
   const g0=typeof g!='undefined'?g:null;try{startGame(1,'reg')}catch(e){}o.cantPlay=/WANTED/.test(ov())&&(typeof g=='undefined'?null:g)===g0;ovHide();
