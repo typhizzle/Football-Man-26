@@ -160,8 +160,10 @@ HV.tick=function(L,dt){const H_=L.hv2;if(!H_)return;const p=L.p,lv=L.lv||0,top=L
   L.hyT=(L.hyT||0)+dt;if(L.hyLast!=null&&Math.abs((L.yaw||0)-L.hyLast)>1e-4)L.hyUser=L.hyT;   // you turned the camera yourself: leave it
   let yw=L.yaw||0,d=clear(yw);
   const segOk=(x,z,y)=>{for(let q=1;q<=16;q++){const f=q/16,sx=p.x+(x-p.x)*f,sz=p.z+(z-p.z)*f,sy=base+1.5+(y-base-1.5)*f;if(colAt(lc,sx,sz,.12,sy)||linAt(sx,sz,sy,.12))return false;if(sy>(lc+1)*ST-.4&&(!holeAt(sx,sz)||colAt(lc+1,sx,sz,.12)))return false}return true};
-  // how far back the camera can REALLY sit facing yw (clear() checks the spot; this also checks it can see you from there)
-  const realD=yw_=>{const ex=Math.sin(yw_),ez=Math.cos(yw_);for(let q=Math.min(clear(yw_),6.4);q>=.3;q-=.2){const x_=p.x+ex*q,z_=p.z+ez*q,y_=hAt(q,x_,z_);if(okAt(x_,z_,y_)&&segOk(x_,z_,y_))return q;const y2=Math.max(base+1.6,Math.min(y_,base+2.1));if(q>=1.5&&y2<y_&&okAt(x_,z_,y2)&&segOk(x_,z_,y2))return q}return 0};
+  // how far back the camera can REALLY sit facing yw (clear() checks the spot; this also checks it can see you from there).
+  // Capped at the same distance the camera is allowed to use (2026-12-13: it used to look up to 6.4 back, so it swung toward a
+  // side that was only clear BEYOND 4.8, e.g. past a tall shelf, and then settled right over your head)
+  const realD=yw_=>{const ex=Math.sin(yw_),ez=Math.cos(yw_);for(let q=Math.min(clear(yw_),HV.CAMD||4.8);q>=.3;q-=.2){const x_=p.x+ex*q,z_=p.z+ez*q,y_=hAt(q,x_,z_);if(okAt(x_,z_,y_)&&segOk(x_,z_,y_))return q;const y2=Math.max(base+1.6,Math.min(y_,base+2.1));if(q>=1.5&&y2<y_&&okAt(x_,z_,y2)&&segOk(x_,z_,y2))return q}return 0};
   if(window.HDBG)HV._dbg={realD,clear,okAt,segOk,colAt,hAt,ceil,holeAt,linAt,lc,base,inside,hang};   // tests only
   const dNow=L.hcamIn&&L.hcd!=null?Math.min(d,L.hcd+.3):d;   // a spot that is clear but cannot see you counts as boxed in
   if(L.hyUser===L.hyT)L.swT=null;   // you turned it yourself: forget where it was heading
