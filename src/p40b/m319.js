@@ -32,12 +32,23 @@ if(!CY.CUSTOM.some(c=>c.n=='Tommy Chew Toy'))CY.CUSTOM.push({n:'Tommy Chew Toy',
   "Tommy Chew Toy, at your service. Mostly at my own service, but hey."],
  no:["Weed? Man, I get anxious enough watching my stock prices.","I don't smoke. I chew. It's right there in the name.","Nah. Last time I smoked I bought a boat. I already had a boat."]});
 // Sharquille O'Beall (Tyler): never buys weed, never snitches. A big man.
-if(!CY.CUSTOM.some(c=>c.n=="Sharquille O'Beall"))CY.CUSTOM.push({n:"Sharquille O'Beall",fem:0,weed:false,snitch:false,sc:1.22,c1:'#552583',pc:'#fdb927',
+if(!CY.CUSTOM.some(c=>c.n=="Sharquille O'Beall"))CY.CUSTOM.push({n:"Sharquille O'Beall",fem:0,weed:false,snitch:false,
+ // Tyler: "Make a model for him" / "Make him look more like Shaq" / "sharquille would be taller than me". Big man: about a head taller than you,
+ // wide build, deep skin, bald, short full beard, purple-and-gold #34, diamond studs, gold chain.
+ sc:1.12,c1:'#552583',c2:'#fdb927',d:2,pc:'#552583',lb:{nm:'',num:'34'},
+ ap:{sk:5,hr:0,hcl:'#111111',fh:2,ht:2,bd:2},extra:m=>{const B=0x111111,G=0xd4af37;
+  // (person-model coordinates: head 2.05-2.65, face front z -.31, eyes y 2.4, neck 1.98)
+  bx(.3,.17,.04,B,0,2.12,-.33,m);                        // goatee under the mustache
+  bx(.66,.04,.66,0x4a2e1a,0,2.66,0,m);                   // a shaved head, a touch darker on top
+  [-1,1].forEach(o=>bx(.05,.06,.05,0xeaf6ff,o*.33,2.33,-.02,m));   // diamond studs
+  bx(.05,.05,.05,G,-.13,2.01,-.25,m);bx(.05,.05,.05,G,.13,2.01,-.25,m);bx(.05,.12,.05,G,-.1,1.93,-.315,m);bx(.05,.12,.05,G,.1,1.93,-.315,m);bx(.22,.05,.05,G,0,1.85,-.315,m);   // gold chain over the collar
+  bx(.14,.16,.04,G,0,1.75,-.32,m)},                       // and its pendant
  hi:["Sharquille O'Beall! Don't worry, I'll duck under the streetlight.","Big Sharq in the building. Well, on the sidewalk.","You play ball? Me too. Bigger ball. Bigger me."],
  no:["Nah, I don't smoke. Sharq-fu stays clean.","I'm good, big fella. Never touched it."]});
 // Snoop Hogg (Tyler): only 5★, always buys it, pays up to 250% of market. Asks for your number 17% of the time; buys
 // from other people too, so phone orders only every 2-3 months (8-13 game weeks). On the street: any 5★, every time.
-if(!CY.CUSTOM.some(c=>c.n=='Snoop Hogg'))CY.CUSTOM.push({n:'Snoop Hogg',fem:0,weed:true,snitch:false,type:'strong',minQ:5,mkCap:2.5,askP:.17,ordGap:[8,13],c1:'#1b1b1b',pc:'#2e86de',
+if(!CY.CUSTOM.some(c=>c.n=='Snoop Hogg'))CY.CUSTOM.push({n:'Snoop Hogg',fem:0,weed:true,snitch:false,type:'strong',minQ:5,mkCap:2.5,askP:.17,ordGap:[8,13],c1:'#1b1b1b',pc:'#2e86de',sc:.98,
+ ap:{sk:4,hr:4,hcl:'#111111',fh:2,ht:2,bd:0},extra:m=>{bx(.46,.12,.04,0x111111,0,2.41,-.345,m);bx(.04,.04,.36,0x111111,-.32,2.43,-.16,m);bx(.04,.04,.36,0x111111,.32,2.43,-.16,m);bx(.16,.14,.04,0x111111,0,2.12,-.33,m)},   // shades + goatee
  hi:["Fo shizzle, it's Snoop Hogg.","What's crackin', nephew? Snoop Hogg in the street.","Sniff, sniff… somebody smells like top shelf."],
  no:["Nah nephew, I only smoke that top shelf. Five stars or nothin'.","That ain't five stars, cuz. Come back with the good stuff."]});
 CY.SHERIFF_D=10.3;   // "pretty close": about three sidewalk-widths. Farther than that and the deal goes through.
@@ -199,7 +210,7 @@ CY.rude=function(){const q=LR&&LR.cur;if(!q)return ovHide();S.cyFr=S.cyFr||{};co
 CRZ.off.dealF={n:'Unlicensed cannabis dealing + fleeing a police officer',lo:(CRZ.off.deal.lo||12)+3,hi:(CRZ.off.deal.hi||36)+12};
 CY.COPV=6.2;
 CY.call911=function(who,o,why){o=o||'deal';const L=LR;if(!L||!L.city||CY.cop)return;const p=L.p,z=p.z>-90?-196:24,x=CY.cx(z);
- let m;try{m=mk3({c1:'#0d1b3e',c2:'#ffd54f',d:0,pc:'#0d1b3e'},(window.HVS||.9),0,{nm:'',num:''},{sk:2,hr:0,hcl:'#1b1b1b',fh:0,ht:1,bd:1},1);PL.add(m)}catch(e){m=null}
+ let m;try{m=mk3({c1:'#0d1b3e',c2:'#ffd54f',d:0,pc:'#0d1b3e'},(CY.PSC||1.2),0,{nm:'',num:''},{sk:2,hr:0,hcl:'#1b1b1b',fh:0,ht:1,bd:1},1);PL.add(m)}catch(e){m=null}
  if(m){m.position.set(x,0,z);try{const hat=new T3.Mesh(new T3.CylinderGeometry(.24,.26,.12,10),new T3.MeshLambertMaterial({color:0x0d1b3e}));hat.position.y=2.12;m.add(hat)}catch(e){}}
  CY.cop={x,z,m,who,o,why,t:0,done:0,hold:0};CY.copBanner(1);save()};
 CY.copSay=function(){if(!CY.cop)return;try{crToastS('📞 '+CY.cop.who+' called 911. An officer is on the way. Stay, or get out of town.')}catch(e){}};
