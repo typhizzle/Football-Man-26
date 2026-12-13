@@ -34,21 +34,30 @@ if(!CY.CUSTOM.some(c=>c.n=='Tommy Chew Toy'))CY.CUSTOM.push({n:'Tommy Chew Toy',
 // Sharquille O'Beall (Tyler): never buys weed, never snitches. A big man.
 if(!CY.CUSTOM.some(c=>c.n=="Sharquille O'Beall"))CY.CUSTOM.push({n:"Sharquille O'Beall",fem:0,weed:false,snitch:false,
  // Tyler: "Make a model for him" / "Make him look more like Shaq" / "sharquille would be taller than me". Big man: about a head taller than you,
- // wide build, deep skin, bald, short full beard, purple-and-gold #34, diamond studs, gold chain.
+ // wide build, deep skin, bald, full beard, purple-and-gold #34.
  sc:1.12,c1:'#552583',c2:'#fdb927',d:2,pc:'#552583',lb:{nm:'',num:'34'},
- ap:{sk:5,hr:0,hcl:'#111111',fh:2,ht:2,bd:2},extra:m=>{const B=0x111111,G=0xd4af37;
-  // (person-model coordinates: head 2.05-2.65, face front z -.31, eyes y 2.4, neck 1.98)
-  bx(.3,.17,.04,B,0,2.12,-.33,m);                        // goatee under the mustache
-  bx(.66,.04,.66,0x4a2e1a,0,2.66,0,m);                   // a shaved head, a touch darker on top
-  [-1,1].forEach(o=>bx(.05,.06,.05,0xeaf6ff,o*.33,2.33,-.02,m));   // diamond studs
-  bx(.05,.05,.05,G,-.13,2.01,-.25,m);bx(.05,.05,.05,G,.13,2.01,-.25,m);bx(.05,.12,.05,G,-.1,1.93,-.315,m);bx(.05,.12,.05,G,.1,1.93,-.315,m);bx(.22,.05,.05,G,0,1.85,-.315,m);   // gold chain over the collar
-  bx(.14,.16,.04,G,0,1.75,-.32,m)},                       // and its pendant
+ // Tyler picked this look ("This looks more like Shaq, Shaq is bald"): bald (nothing on top of the head), full beard, no add-ons.
+ ap:{sk:5,hr:0,hcl:'#111111',fh:3,ht:2,bd:2},
  hi:["Sharquille O'Beall! Don't worry, I'll duck under the streetlight.","Big Sharq in the building. Well, on the sidewalk.","You play ball? Me too. Bigger ball. Bigger me."],
  no:["Nah, I don't smoke. Sharq-fu stays clean.","I'm good, big fella. Never touched it."]});
 // Snoop Hogg (Tyler): only 5★, always buys it, pays up to 250% of market. Asks for your number 17% of the time; buys
 // from other people too, so phone orders only every 2-3 months (8-13 game weeks). On the street: any 5★, every time.
-if(!CY.CUSTOM.some(c=>c.n=='Snoop Hogg'))CY.CUSTOM.push({n:'Snoop Hogg',fem:0,weed:true,snitch:false,type:'strong',minQ:5,mkCap:2.5,askP:.17,ordGap:[8,13],c1:'#1b1b1b',pc:'#2e86de',sc:.98,
- ap:{sk:4,hr:4,hcl:'#111111',fh:2,ht:2,bd:0},extra:m=>{bx(.46,.12,.04,0x111111,0,2.41,-.345,m);bx(.04,.04,.36,0x111111,-.32,2.43,-.16,m);bx(.04,.04,.36,0x111111,.32,2.43,-.16,m);bx(.16,.14,.04,0x111111,0,2.12,-.33,m)},   // shades + goatee
+if(!CY.CUSTOM.some(c=>c.n=='Snoop Hogg'))CY.CUSTOM.push({n:'Snoop Hogg',fem:0,weed:true,snitch:false,type:'strong',minQ:5,mkCap:2.5,askP:.17,ordGap:[8,13],
+ // Tyler 2026-12-13 sent 5 photos: "Change Snoop Dogg's model to look more like this". Cornrows into long braids down the back and over the
+ // shoulders, gold aviator shades with brown lenses, a thin mustache and a chin goatee, slim and tall, purple top with white sleeves, gold chain.
+ c1:'#3f2f86',c2:'#ffffff',d:0,pc:'#e9e9ee',sc:.98,
+ ap:{sk:5,hr:0,hcl:'#111111',fh:0,ht:2,bd:0},extra:m=>{const K=0x161616,K2=0x2a2a2a,GD=0xd4af37,LN=0x6b3a1f;
+  // (person-model coordinates: head 2.05-2.65 x/z -.31..+.31, face front z -.31, eyes y 2.4, neck 1.98, shoulders 1.8-1.96)
+  bx(.64,.04,.64,K,0,2.67,0,m);[-.21,-.07,.07,.21].forEach(x=>bx(.04,.025,.5,0x000000,x,2.7,.06,m));   // cornrows: flat to the head, combed straight back
+  [-1,1].forEach(o=>bx(.04,.22,.52,K,o*.325,2.53,.06,m));bx(.64,.5,.04,K,0,2.42,.325,m);   // hair at the temples and over the back of the head
+  [-.24,-.12,0,.12,.24].forEach((x,k)=>bx(.07,.75+(k%2)*.1,.07,K,x,2.25-(k%2)*.05,.37,m));   // braids down the back
+  [-1,1].forEach(o=>{[[-.2,.36],[-.08,.4]].forEach(([z,x])=>bx(.07,.62,.07,K,o*x,2.26,z,m));   // braids from the temples past the ears...
+   [.3,.38].forEach(x=>bx(.07,.46,.06,K,o*x,1.74,-.35,m))});   // ...and hanging down the front of his shirt
+  bx(.44,.07,.22,0x5c3a21,0,2.03,-.205,m);                 // a longer chin
+  [-1,1].forEach(o=>{bx(.2,.13,.03,LN,o*.13,2.4,-.345,m);bx(.22,.025,.035,GD,o*.13,2.48,-.345,m);bx(.03,.03,.36,GD,o*.325,2.44,-.17,m)});bx(.08,.025,.035,GD,0,2.44,-.35,m);   // gold aviators
+  bx(.3,.025,.04,K,0,2.265,-.335,m);bx(.03,.12,.04,K,-.145,2.2,-.335,m);bx(.03,.12,.04,K,.145,2.2,-.335,m);bx(.09,.18,.04,K,0,2.08,-.335,m);   // thin mustache + chin goatee
+  (m.A||[]).forEach(A=>bx(.28,.5,.32,0xffffff,0,-.27,0,A));bx(1.14,.14,.62,0xffffff,0,1.88,0,m);       // white sleeves (they swing with the arms) and shoulders
+  bx(.05,.05,.05,GD,-.13,2.01,-.25,m);bx(.05,.05,.05,GD,.13,2.01,-.25,m);bx(.04,.2,.04,GD,-.1,1.88,-.315,m);bx(.04,.2,.04,GD,.1,1.88,-.315,m);bx(.2,.04,.04,GD,0,1.77,-.315,m);bx(.1,.16,.04,GD,0,1.67,-.32,m)},   // gold chain + pendant
  hi:["Fo shizzle, it's Snoop Hogg.","What's crackin', nephew? Snoop Hogg in the street.","Sniff, sniff… somebody smells like top shelf."],
  no:["Nah nephew, I only smoke that top shelf. Five stars or nothin'.","That ain't five stars, cuz. Come back with the good stuff."]});
 CY.SHERIFF_D=10.3;   // "pretty close": about three sidewalk-widths. Farther than that and the deal goes through.
