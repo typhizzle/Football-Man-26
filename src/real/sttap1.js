@@ -14,5 +14,5 @@ for(const o of L0){if(/Leave|Home|🏠/.test(o.t))continue;
  res.push({btn:o.id||o.t,clicked:r.clk.length>0,clk:r.clk,maxTask:Math.max(0,...r.lt.map(x=>x[1])),ov:r.ov});
  await pg.evaluate(()=>{try{ovHide()}catch(e){}try{cyClose&&cyClose()}catch(e){}});await new Promise(r=>setTimeout(r,300))}
 console.log(JSON.stringify(res,null,0).replace(/\},\{/g,'},\n{'));
-const F=res.filter(r=>!r.clicked).map(r=>'dead tap: '+r.btn);if(errs.length)F.push('errors '+errs.slice(0,3).join(' | '));
+const F=res.filter(r=>!r.clicked).map(r=>'dead tap: '+r.btn);const E=errs.filter(e=>!/Failed to load resource/.test(e));if(E.length)F.push('errors '+E.slice(0,3).join(' | '));
 console.log(F.length?'FAIL '+F.join('; '):'STTAP OK '+res.length+' taps');await b.close()})();

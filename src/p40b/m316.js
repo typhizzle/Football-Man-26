@@ -218,7 +218,7 @@ function club(s){const x0=SWO,x1=36,z0=s.z1,z1=s.z0;HV.bld('Nightclub',x0,z0,x1,
 function dealer(s){const x0=SWO,z0=-96,z1=s.z0;
  B(.2,.6,z1-z0,0x9e9e9e,x0+.11,.3,(z0+z1)/2);B(17.96,.15,z1-z0-.04,0xeceff1,x0+9,.08,(z0+z1)/2);
  {const dz=CY.door(s).z;B(.15,6,dz-1.3-(z0+.3),'glass',x0+.1,3.3,(z0+.3+dz-1.3)/2);B(.15,6,(z1-.3)-(dz+1.3),'glass',x0+.1,3.3,(z1-.3+dz+1.3)/2);
-  B(.15,1.9,2.6,0x0d2b6b,x0+.1,5.2,dz);B(.3,4.2,.2,0x90a4ae,x0+.12,2.1,dz-1.4);B(.3,4.2,.2,0x90a4ae,x0+.12,2.1,dz+1.4)}   /* open doorway (Tyler 2026-12-13: "dealership should look like a real dealership on the inside") */
+  B(.15,1.9,2.6,0x0d2b6b,x0+.1,5.2,dz);B(.3,4.2,.2,0x90a4ae,x0+.12,2.1,dz-1.35);B(.3,4.2,.2,0x90a4ae,x0+.12,2.1,dz+1.35)}   /* open doorway (Tyler 2026-12-13: "dealership should look like a real dealership on the inside") */
  B(18,.5,z1-z0+.4,0xfafafa,x0+9,6.4,(z0+z1)/2);B(.42,6,.42,0x90a4ae,x0+.2,3,z1-.2);B(.42,6,.42,0x90a4ae,x0+.2,3,z0+.2);
  B(1,6.6,z1-z0,0xcfd8dc,x0+18,3.3,(z0+z1)/2);
  CY.sign('CAR DEALERSHIP','car',14,2.8,'#0d2b6b','#ffffff',x0-.1,8.2,(z0+z1)/2,-Math.PI/2,{hi:1});B(.4,2.6,15,0x0d2b6b,x0+.1,8.2,(z0+z1)/2);

@@ -9,7 +9,7 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  // A residents: fixed, unique, named
  const P1=CY.res().map(x=>x.n),P2=(CY._res=null,CY.res().map(x=>x.n));o.resN=P1.length;o.resUnique=new Set(P1).size==P1.length;o.resSame=P1.join()==P2.join();
  hub();cityWalk();await w(800);const unSheriff=()=>CY.peds.forEach(x=>{if(x.n=='Sheriff Buford T. Justice')x.n='Zed Plainclothes'});
- const street=CY.peds.filter(q=>!q.club),all=CY.peds;o.peds=street.length;o.club=all.length-street.length;
+ const street=CY.peds.filter(q=>!q.club),all=CY.peds;o.peds=street.length;o.club=all.filter(o=>o.club&&!o.shopIn).length;o.shop=all.filter(o=>o.shopIn).length;
  o.allResidents=all.every(q=>P1.includes(q.n));o.namesUnique=new Set(all.map(q=>q.n)).size==all.length;
  // B rates (whole population + 5,000 extra names)
  const fn0=S.fanN;S.fanN=0;let wN=0,sN=0,T=0;const names=P1.concat(Array.from({length:5000},(_,i)=>'Zed Test'+i));names.forEach(n=>{const t=CY.trait(n);T++;if(t.weed)wN++;if(t.snitch)sN++});o.weedRate=wN/T;o.snitchRate=sN/T;S.fanN=fn0;
@@ -159,7 +159,7 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  }catch(e){o.err=e.stack.slice(0,400)}return o});
 if(r.err)console.log('ERR',r.err);
 F('A_residents_fixed_unique',r.resN==320&&r.resUnique&&r.resSame&&r.allResidents&&r.namesUnique,r);
-F('A_how_many',r.peds==35&&r.club==12,{street:r.peds,club:r.club});
+F("A_how_many",r.peds==35&&r.club==12&&r.shop==8,{street:r.peds,club:r.club,inStores:r.shop});
 F('B_rates_55_and_2',Math.abs(r.weedRate-.55)<.03&&Math.abs(r.snitchRate-.02)<.007,{weed:r.weedRate,snitch:r.snitchRate});
 F('C_same_face_every_visit',(r.overlap||0)>=3&&!r.faceChanged,{overlap:r.overlap,changed:r.faceChanged});
 F('D_sell_button',r.sellBtn,null);

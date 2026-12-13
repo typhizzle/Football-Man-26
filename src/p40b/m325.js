@@ -24,7 +24,7 @@ CY.shopFront=function(s){if(!WALK[s.id])return CY.shopFront0(s);
  for(let z=z0-3;z>z1+2;z-=5){B(.06,1.4,.06,0x424242,X(3),h-.8,z);B(1.4,.14,.5,'efff8e1',X(3),h-1.55,z);B(.06,1.4,.06,0x424242,X(6.6),h-.8,z);B(1.4,.14,.5,'efff8e1',X(6.6),h-1.55,z)}
  // facade: plinth and glass split around the open doorway, pillars, transom, upper wall
  const seg=(a,b,f)=>{if(a-b>.05)f((a+b)/2,a-b)};
- seg(z0-.02,dz+W2,(c,l)=>B(.56,.5,l,0x6b6b6b,X(.1),.25,c));seg(dz-W2,z1+.02,(c,l)=>B(.56,.5,l,0x6b6b6b,X(.1),.25,c));
+ seg(z0-.02,dz+1.5,(c,l)=>B(.56,.5,l,0x6b6b6b,X(.1),.25,c));seg(dz-1.5,z1+.02,(c,l)=>B(.56,.5,l,0x6b6b6b,X(.1),.25,c));
  B(.7,h-4.6,len,wc,X(.15),4.6+(h-4.6)/2,zc);B(.3,.4,len-.04,0x3b3b3b,X(.15),4.38,zc);
  [z0-.3,z1+.3,dz+1.6,dz-1.6].forEach(z=>B(.7,4.6,.64,0x3b3b3b,X(.15),2.3,z));
  seg(z0-.4,dz+1.3,(c,l)=>B(.12,3.66,l,'glass',X(.05),2.35,c));seg(dz-1.3,z1+.4,(c,l)=>B(.12,3.66,l,'glass',X(.05),2.35,c));
@@ -50,7 +50,7 @@ CY.dressWindow=function(s){if(!WALK[s.id])return CY.dressWindow0(s);
  // back wall shelves (left and right of the counter)
  const cw=Math.min(5,(z0-z1)-9);
  if(s.id!='pet')for(let z=z0-1.9;z>z1+1.8;z-=3.3){if(Math.abs(z-zc)<cw/2+1.7)continue;
-  B(.6,3.4,3,0xfafafa,X(D-.62),1.82,z);for(let r=0;r<3;r++)for(let c=0;c<3;c++)B(.44,.5,.7,pal[(r+c+(z|0))%pal.length],X(D-.7),.9+r*1.1,z-.95+c*.95);
+  B(.6,3.4,3,0xfafafa,X(D-.62),1.82,z);for(let r=0;r<3;r++)for(let c=0;c<3;c++)B(.44,.5,.7,pal[(r+c+Math.abs(z|0))%pal.length],X(D-.8),.9+r*1.1,z-.95+c*.95);
   {const [a,b]=xs(D-1,D-.3);COL(a,b,z-1.55,z+1.55)}}
  // the counter + register + the cashier behind it
  B(.9,1.25,cw,0x4e342e,X(D-2.25),.68,zc);B(1.06,.08,cw+.16,0xd7ccc8,X(D-2.25),1.34,zc);B(.5,.4,.6,0x263238,X(D-2.35),1.58,zc+cw/2-1);B(.08,.3,.5,0x90caf9,X(D-2.6),1.66,zc+cw/2-1);
@@ -59,8 +59,8 @@ CY.dressWindow=function(s){if(!WALK[s.id])return CY.dressWindow0(s);
 // 🐶 the pet store: every dog for sale in a kennel (Tyler 2026-12-13: "you should see the pet options ... in a cage or kennel ... until you buy them")
 function kennels(s,X,dz,xs){const z0=s.z0,z1=s.z1,zc=(z0+z1)/2,sd=s.side,BR=Object.keys(CY.DOGP||{});let k=0;
  const one=(d,z,y,w,dp,face)=>{const br=BR[k++];if(!br)return;
-  B(dp,.12,w,0x9e9e9e,X(d),y+.06,z);[-1,1].forEach(o=>B(dp,.06,.06,0x78909c,X(d),y+1.9,z+o*(w/2-.03)));for(let i=0;i<4;i++)B(.05,.05,w-.08,0xb0bec5,X(d-dp/2+.15+i*(dp-.3)/3),y+1.91,z);   /* wire top: you can see the dog from above */B(.06,1.9,w,0x78909c,X(d+face*dp/2*-1),y+.95,z);
-  [-1,1].forEach(o=>B(dp,1.9,.05,0x90a4ae,X(d),y+.95,z+o*w/2));
+  B(dp,.12,w,0x9e9e9e,X(d),y+.06,z);[-1,1].forEach(o=>B(dp-.1,.06,.06,0x78909c,X(d),y+1.9,z+o*(w/2-.07)));for(let i=0;i<4;i++)B(.05,.05,w-.11,0xb0bec5,X(d-dp/2+.15+i*(dp-.3)/3),y+1.91,z);   /* wire top: you can see the dog from above */B(.06,1.84,w-.08,0x78909c,X(d+face*dp/2*-1),y+1.0,z);
+  [-1,1].forEach(o=>B(dp-.05,1.84,.05,0x90a4ae,X(d),y+1.0,z+o*w/2));
   for(let i=0;i<=6;i++)B(.04,1.84,.04,0xb0bec5,X(d+face*dp/2),y+.98,z-w/2+.1+i*(w-.2)/6);
   B(dp*.6,.05,w*.5,0x8d6e63,X(d),y+.15,z);
   try{const g=dogM(br,X(d),z);g.position.y=y+.12;g.rotation.y=face*sd*Math.PI/2;const DC=typeof DOGC!='undefined'?DOGC:{},sc=Math.min(1.2,1.5/Math.max(.5,DC[br]?DC[br][1]:.8));g.scale.setScalar(sc);g.userData.cyDog=br;(CY.dogs=CY.dogs||[]).push(g)}catch(e){}};
