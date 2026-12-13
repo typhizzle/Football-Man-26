@@ -48,10 +48,10 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  // H snitch calls 911: an officer runs at you; honest buyers never; sheriff
  const rep0=CRZ.snitchRep;const sheriffAway=()=>{CY.peds.forEach(o=>{if(CY.isSheriff(o)&&!o.club){const pz=LR.p.z,z=pz>-86?pz-90:pz+90;o.z=Math.max(-190,Math.min(20,z));o.x=CY.cx?CY.cx(o.z)-11:-11}})};const pl=()=>LR.p;
  const sn=pickN(t=>t.snitch&&!t.cop&&CY.weedTop(t,3)>=1&&t.gMax>=1);o.snitchFound=!!sn;
- if(sn){c.inv2=null;if(c.d8g)c.d8g[3]=0;CY.copClear&&CY.copClear();sheriffAway();as(sn);CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=1;CY.sellOffer(1);o.copCalled=!!(CY.cop&&CY.cop.m)&&!c.inv2;
+ if(sn){c.inv2=null;if(c.d8g)c.d8g[3]=0;CY.copClear&&CY.copClear();sheriffAway();as(sn);CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=1;const snSx=CY.sx&&CY.sx.k,snTr=CY.trait(sn),snB=JSON.stringify(CY.buyerOf(sn)||null),snG=JSON.stringify(c.wd);CY.sellOffer(1);o.snDbg={sn,snSx,snitch:snTr.snitch,att:snTr.att,weed:snTr.weed,top:CY.weedTop(snTr,3),B:snB,wd:snG,ov:ov().slice(0,200)};o.copCalled=!!(CY.cop&&CY.cop.m)&&!c.inv2;
   const d0=CY.cop?Math.hypot(CY.cop.x-pl().x,CY.cop.z-pl().z):0;o.copFarStart=d0>40;ovHide();CY.untalk();
   await w(1500);const d1=CY.cop?Math.hypot(CY.cop.x-pl().x,CY.cop.z-pl().z):0;o.copRunsAtYou=d1<d0-3;
-  if(!CY.cop){o.copLost={sale:CY.lastSale,inv2:c.inv2,sh:(CY.peds.filter(CY.isSheriff).map(x=>Math.round(Math.hypot(x.x-pl().x,x.z-pl().z)))),ov:ov().slice(0,160),city:!!(LR&&LR.city),d0,d1};throw new Error('cop vanished '+JSON.stringify(o.copLost))}
+  if(!CY.cop){o.copLost={sale:CY.lastSale,inv2:c.inv2,sh:(CY.peds.filter(CY.isSheriff).map(x=>Math.round(Math.hypot(x.x-pl().x,x.z-pl().z)))),ov:ov().slice(0,160),city:!!(LR&&LR.city),d0,d1,dbg:o.snDbg};throw new Error('cop vanished '+JSON.stringify(o.copLost))}
   CY.cop.x=pl().x+3;CY.cop.z=pl().z;await w(900);o.copStops=/Let them arrest you/.test(ov())&&/Run for it/.test(ov());
   CY.copRun();await w(300);o.wanted=!!(crEns().want)&&!(LR&&LR.city);ovHide();
   const g0=typeof g!='undefined'?g:null;try{startGame(1,'reg')}catch(e){}o.cantPlay=/WANTED/.test(ov())&&(typeof g=='undefined'?null:g)===g0;ovHide();
@@ -103,8 +103,8 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  o.critPays={val:cval,paid:it2[3],ratio:cval/it2[3]};let crAll=0;['cl','jw','gear','wp','car'].forEach(cat=>{for(let i=0;i<20;i++){if(CY.itemVal('Crit Morton','k'+cat+i,1000,cat,1000)>=1150)crAll++}});o.critAll=crAll;
  const c6=S.cash;CY.sellOffer(cval);o.critSold=S.cash-c6==cval;ovHide();
  c.inv2=null;CY.copClear();sheriffAway();as('Crit Morton');CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=1;const c7=S.cash;CY.sellOffer(1);o.critNoWeed=S.cash==c7&&!c.inv2&&!CY.cop&&/don't touch/.test(ov());ovHide();
- S.cyFr['Crit Morton']={n:'Crit Morton',lv:9,fr:59};as('Crit Morton');CY.num();o.critNo59=/get to know/.test(ov())&&!phEns().c.some(x=>x.id=='p:Crit Morton');ovHide();
- S.cyFr['Crit Morton'].fr=60;as('Crit Morton');CY.num();o.critYes60=phEns().c.some(x=>x.id=='p:Crit Morton');ovHide();
+ const fnC=S.fanN;S.fanN=0;S.cyFr['Crit Morton']={n:'Crit Morton',lv:9,fr:59};as('Crit Morton');CY.num();o.critNo59=/get to know/.test(ov())&&!phEns().c.some(x=>x.id=='p:Crit Morton');ovHide();
+ S.cyFr['Crit Morton'].fr=60;as('Crit Morton');CY.num();o.critYes60=phEns().c.some(x=>x.id=='p:Crit Morton');ovHide();S.fanN=fnC;
  // W TyPhizzle & Wesscoastt
  {const R1=CY.res().map(x=>x.n);const ty=CY.trait('TyPhizzle');const mk=q=>CRZ.psale[q]/CRZ.pG;
   o.tyW={inPool:R1.includes('TyPhizzle')&&R1.includes('Wesscoastt'),weed:ty.weed,snitch:ty.snitch,q3:CY.weedTop(ty,3),q4:CY.weedTop(ty,4),q4cap:Math.round(mk(4)*1.1*100)/100,q5:CY.weedTop(ty,5),q5cap:Math.round(mk(5)*1.1*100)/100};
