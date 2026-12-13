@@ -47,7 +47,7 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  const nn=pickN(t=>!t.weed&&!t.snitch&&!t.rich&&!t.cop&&!t.no);as(nn);CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=1;const c2=S.cash;CY.sellOffer(1);o.noSmoke=/don't smoke|Not my thing|I'm good/.test(ov())&&S.cash==c2;ovHide();
  // H snitch calls 911: an officer runs at you; honest buyers never; sheriff
  const rep0=CRZ.snitchRep;const sheriffAway=()=>{CY.peds.forEach(o=>{if(CY.isSheriff(o)&&!o.club){const pz=LR.p.z,z=pz>-86?pz-90:pz+90;o.z=Math.max(-190,Math.min(20,z));o.x=CY.cx?CY.cx(o.z)-11:-11}})};const pl=()=>LR.p;
- const sn=pickN(t=>t.snitch&&!t.cop&&CY.weedTop(t,3)>=1&&t.gMax>=1);o.snitchFound=!!sn;
+ const sn=pickN(t=>t.snitch&&!t.cop&&CY.weedTop(t,3)>=1&&t.gMax>=1&&!t.gMin);o.snitchFound=!!sn;
  if(sn){c.inv2=null;if(c.d8g)c.d8g[3]=0;CY.copClear&&CY.copClear();sheriffAway();as(sn);CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=1;const snSx=CY.sx&&CY.sx.k,snTr=CY.trait(sn),snB=JSON.stringify(CY.buyerOf(sn)||null),snG=JSON.stringify(c.wd);CY.sellOffer(1);o.snDbg={sn,snSx,snitch:snTr.snitch,att:snTr.att,weed:snTr.weed,top:CY.weedTop(snTr,3),B:snB,wd:snG,ov:ov().slice(0,200)};o.copCalled=!!(CY.cop&&CY.cop.m)&&!c.inv2;
   const d0=CY.cop?Math.hypot(CY.cop.x-pl().x,CY.cop.z-pl().z):0;o.copFarStart=d0>40;ovHide();CY.untalk();
   await w(1500);const d1=CY.cop?Math.hypot(CY.cop.x-pl().x,CY.cop.z-pl().z):0;o.copRunsAtYou=d1<d0-3;
