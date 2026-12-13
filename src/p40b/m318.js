@@ -221,8 +221,8 @@ CY.onExit=function(){CY.musicStop();if(LR&&LR.drive&&LR.drive.c){S.carAt='home'}
 // ---------------- from home: the front door asks where you're headed; 🏠 Home has a Go downtown button ----------------
 CY.goTown=function(from){ovHide();const c=CY.myCar&&CY.myCar();const atHome=c&&(S.carAt=='home'||!S.carAt);
  const go=drive=>{try{if(LR&&(LR.home||LR.hv2))hmExit(1)}catch(e){}cityWalk({from,drive})};
- if(atHome)return talk('mate','Heading downtown','Walk or take the '+CY.car(c.m)[1]+'?','happy',[['🚶 Walk',`ovHide();CY._go(0)`],['🚗 Drive',`ovHide();CY._go(1)`],['Stay','ovHide()']]),CY._go=go;
+ if(atHome)return talk('mate','Heading to the street','Walk or take the '+CY.car(c.m)[1]+'?','happy',[['🚶 Walk',`ovHide();CY._go(0)`],['🚗 Drive',`ovHide();CY._go(1)`],['Stay','ovHide()']]),CY._go=go;
  go(0)};
-(()=>{const _a=hmAct;hmAct=function(o){if(o&&o.k=='hdoor'&&!(window.VISIT&&VISIT.real))return talk('mate','Front door','Where to?','happy',[['🏙️ Go downtown','ovHide();CY.goTown(\'home\')'],['🚪 Leave (menu)','ovHide();hmExit()'],['Stay home','ovHide()']]);return _a.apply(this,arguments)};window.hmAct=hmAct})();
-(()=>{const _h=homeV;homeV=function(){const r=_h.apply(this,arguments);try{const b=ui.querySelector('button[onclick="homeWalk()"]');if(b&&!ui.querySelector('[data-cy]'))b.insertAdjacentHTML('afterend','<button data-cy=1 onclick="CY.goTown(\'menu\')">🏙️ Go downtown</button>')}catch(e){}return r};window.homeV=homeV})();
+(()=>{const _a=hmAct;hmAct=function(o){if(o&&o.k=='hdoor'&&!(window.VISIT&&VISIT.real))return talk('mate','Front door','Where to?','happy',[['🏙️ Enter the street','ovHide();CY.goTown(\'home\')'],['🚪 Leave (menu)','ovHide();hmExit()'],['Stay home','ovHide()']]);return _a.apply(this,arguments)};window.hmAct=hmAct})();
+(()=>{const _h=homeV;homeV=function(){const r=_h.apply(this,arguments);try{const b=ui.querySelector('button[onclick="homeWalk()"]');if(b&&!ui.querySelector('[data-cy]'))b.insertAdjacentHTML('afterend','<button data-cy=1 onclick="CY.goTown(\'menu\')">🏙️ Enter the street</button>')}catch(e){}return r};window.homeV=homeV})();
 })();

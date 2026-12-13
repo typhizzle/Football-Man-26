@@ -5,7 +5,7 @@ const warns=[];pg.on('console',m=>{const t=m.text();if(/city|cy|CY/.test(t)&&(m.
 await pg.evaluate(async()=>{window.confirm=()=>true;window.alert=()=>{};window.prompt=(a,d)=>d||'Buddy';S=null;SLOT=9;newC();const set=(i,v)=>{const e=document.getElementById(i);if(e)e.value=v};set('nm','Test Guy');set('cslv','pro');csGo();await new Promise(r=>setTimeout(r,1500));HM='';hub()});
 const R={};const F=(k,ok,info)=>{R[k]={ok:!!ok,info}};
 // enter from the house: home walk, front door, go downtown
-const r0=await pg.evaluate(async()=>{const o={};try{homeWalk();await new Promise(r=>setTimeout(r,800));const d=LR.O.find(x=>x.k=='hdoor');o.door=!!d;lrAct(d);o.ask=/Go downtown/.test(document.getElementById('ov').innerText);CY.goTown('home');await new Promise(r=>setTimeout(r,900));o.city=!!(LR&&LR.city);o.tr=(CY.traffic||[]).length;o.peds=(CY.peds||[]).length}catch(e){o.err=e.stack.slice(0,300)}return o});
+const r0=await pg.evaluate(async()=>{const o={};try{homeWalk();await new Promise(r=>setTimeout(r,800));const d=LR.O.find(x=>x.k=='hdoor');o.door=!!d;lrAct(d);o.ask=/Enter the street/.test(document.getElementById('ov').innerText);CY.goTown('home');await new Promise(r=>setTimeout(r,900));o.city=!!(LR&&LR.city);o.tr=(CY.traffic||[]).length;o.peds=(CY.peds||[]).length}catch(e){o.err=e.stack.slice(0,300)}return o});
 F('17a_home_to_city',r0.door&&r0.ask&&r0.city&&r0.tr>=6&&r0.peds>=10,r0);
 await w(400);
 const r1=await pg.evaluate(()=>{const o={};const L=CY.SHOPS.filter(s=>s.side<0).sort((a,b)=>b.z0-a.z0).map(s=>s.n),Rr=CY.SHOPS.filter(s=>s.side>0).sort((a,b)=>b.z0-a.z0).map(s=>s.n);o.L=L;o.R=Rr;

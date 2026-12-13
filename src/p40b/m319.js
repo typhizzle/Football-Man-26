@@ -266,3 +266,10 @@ CY.kill=function(k){const q=LR&&LR.cur,c=crEns(),w=CRZ.wp[k];if(!q||!w||!(c.wp||
   return talk('mate',S.name,`It's done. ${name.split(' ')[0]} is gone, and nobody saw a thing.`,'sad',[['Walk away','ovHide()']])}
  CY.call911(name,'attempt',name+' survived your attack and called 911.');save();talk('mate',name,"You tried to kill me?! Somebody help! I'm calling 911!",'angry',[['👋 Run','ovHide();CY.untalk();CY.copSay()']],'The '+w.n.toLowerCase()+' failed. He got away.')};
 })();
+// ---- 🏙️ Enter the street on the main screen (Tyler 2026-12-13: "put it at the bottom of all that" = under Play / Sim /
+// locker room / walk around home, same blue as those). Built with setAttribute (TRAP 1), added once per render.
+(()=>{const _m=window.lrMoveUp;if(typeof _m!='function')return;window.lrMoveUp=function(){const r=_m.apply(this,arguments);try{
+ const root=ui&&ui.firstElementChild;if(!root||root.querySelector('[data-cyhub]')||!S||S.stage=='draft')return r;
+ const B=[...root.querySelectorAll('button')];const blue=B.filter(b=>b.getAttribute('data-blue'));
+ const at=blue.length?blue[blue.length-1]:(B.find(b=>/simUser\(\)/.test(b.getAttribute('onclick')||''))||B.find(b=>/^play\(\)/.test(b.getAttribute('onclick')||'')));if(!at)return r;
+ const b=document.createElement('button');b.setAttribute('data-cyhub','1');b.setAttribute('data-blue','1');b.setAttribute('onclick',"CY.goTown('menu')");b.style.background='#2f6fd6';b.style.color='#fff';b.textContent='🏙️ Enter the street';at.insertAdjacentElement('afterend',b)}catch(e){}return r}})();
