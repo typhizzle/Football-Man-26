@@ -1337,6 +1337,7 @@ r("<h2>${S.stage=='col'?'College':'State'} stats</h2>","<h2>${S.stage=='pro'?'Le
 r("${[['h','High school'],['c','College'],['p','Pro']].map(([x,n])=>`<button class=\"${x==k?'':'g'}\" onclick=\"lg('${x}')\">${n}</button>`).join('')}","${[['h','High school'],['c','College'],['p','Pro']].filter(([x])=>!(x=='h'&&(S.stage=='col'||S.stage=='pro'||S.stage=='draft'))).map(([x,n])=>`<button class=\"${x==k?'':'g'}\" onclick=\"lg('${x}')\">${n}</button>`).join('')}")
 # Tyler 2026-12-05: loading circle, tap test in the gate, real fan numbers + songs win/lose fans, backups at every position -> V 0.0.3.0003
 h=h.replace("0.0.3.0002","0.0.3.0003")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m324.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # college-start money by stars
 # Tyler 2026-12-13: "this update can be 0.0.4.0000 since its a big update" (city street)
 h=h.replace("0.0.3.0003","0.0.4.0000")
 # City pet store (Tyler 2026-12-12): a dog you bought (d.own) lives at YOUR place, not only at your parents'

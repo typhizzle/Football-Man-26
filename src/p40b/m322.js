@@ -14,7 +14,7 @@
 const ST=HV.ST,A=HVA,X=()=>window.HVX,NPC=(...a)=>window.HVNPC(...a),SIGN=(...a)=>window.HVSIGN(...a);
 const R_=(k,b,x0,z0,x1,z1,c,name,ex)=>({k,b,x0,z0,x1,z1,c,name,...(ex||{})});
 const TC=()=>{try{return HF.tc()[0]}catch(e){return 0x1565c0}};
-const UMB=(x,z,c)=>HV.site(x,z,0).cyl(.06,.06,2.6,0xeeeeee,0,1.3,0,6).cyl(1.6,.1,.5,c,0,2.7,0,10).col(.2,.2,0,0);
+const UMB=(x,z,c)=>HV.site(x,z,0).cyl(.06,.06,2.6,0xeeeeee,0,1.4,0,6).cyl(1.6,.1,.5,c,0,2.7,0,10).col(.2,.2,0,0);
 
 function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0xfaf7f0,IN=0xfbfaf6,TR=0xffffff,TEAK=0xa47148,TILE=0xe8e2d6,CPT=0xd6cfc0,
   BATH=0xe3eef0,DK=0x4e6b7a,THATCH=0xc8a165,ROAD=0x9e9e9e,DECK=0x9c7a56,ROCK=0x7d6e63;
@@ -28,8 +28,12 @@ function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0x
  x.site(4,30,0xd7ccc8,-95,-15,x.G_PATH);x.site(24,4,0xd7ccc8,100,-66,x.G_PATH);x.site(4,30,0xd7ccc8,95,-15,x.G_PATH);
  x.site(4,20,0xd7ccc8,-40,-81,x.G_PATH);x.site(40,4,0xd7ccc8,-58,-92,x.G_PATH);         // the hill path to the waterfall
  // ---------- the marina ----------
- HV.site(0,122,0).b(7,.35,58,DECK,0,.18,0).col(7,58,0,0);HV.site(0,134,0).b(30,.35,4,DECK,0,.18,0).col(30,4,0,0);HV.site(0,147,0).b(30,.35,4,DECK,0,.18,0).col(30,4,0,0);
- for(let q=96;q<=150;q+=6){HV.site(-3.8,q,0).cyl(.25,.25,1.6,0x5d4037,0,.3,0,6);HV.site(3.8,q,0).cyl(.25,.25,1.6,0x5d4037,0,.3,0,6)}
+ HV.site(0,122,0).b(7,.08,58,DECK,0,.1,0);HV.site(0,134,0).b(30,.08,4,DECK,0,.1,0);HV.site(0,147,0).b(30,.08,4,DECK,0,.1,0);   // the dock and two piers: walk out on them
+ for(let q=96;q<=150;q+=6){if(Math.abs(q-134)<3.5||Math.abs(q-147)<3.5)continue;HV.site(-3.8,q,0).cyl(.25,.25,1.6,0x5d4037,0,.3,0,6);HV.site(3.8,q,0).cyl(.25,.25,1.6,0x5d4037,0,.3,0,6)}
+ // the shoreline: you can walk to the water's edge and out on the dock, not over the ocean
+ HV.site(-84.25,125,0).col(161.5,1,0,0);HV.site(84.25,125,0).col(161.5,1,0,0);HV.site(0,-137,0).col(332,1,0,0);HV.site(-166,-6,0).col(1,262,0,0);HV.site(166,-6,0).col(1,262,0,0);
+ [[128.75,6.5],[140.5,9],[150.5,3]].forEach(([q,l])=>{HV.site(-4.1,q,0).col(.6,l,0,0);HV.site(4.1,q,0).col(.6,l,0,0)});
+ [131.6,136.4,144.6,149.4].forEach(q=>{HV.site(-9.75,q,0).col(11.5,.6,0,0);HV.site(9.75,q,0).col(11.5,.6,0,0)});[134,147].forEach(q=>{HV.site(-15.4,q,0).col(.6,4.4,0,0);HV.site(15.4,q,0).col(.6,4.4,0,0)});HV.site(0,151.4,0).col(7.6,.6,0,0);
  HF.boat(10,140.5,1,{len:11,c:0xfafafa});HF.boat(-10,140.5,1,{len:9,c:TC()});HF.boat(-11,153.5,1,{len:14,c:0x263238});
  HV.site(18,112,0).b(10,3.2,8,0xe0d4bd,0,1.6,0).b(11,.3,9,THATCH,0,3.35,0).b(11.4,.8,9.4,THATCH,0,3.9,0).col(10,8,0,0);   // the boathouse
  SIGN('WELCOME TO '+(((window.S&&S.name)||'').split(/\s+/).pop()||'YOUR').toUpperCase()+' ISLAND',8,1.1,0,3.2,97,0,'#5d4037','#fff8e1');
@@ -75,11 +79,11 @@ function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0x
  HF.desk(0,24,-50.6,0,{w:3});HF.armchair(0,24,-48.6,2,{c:0x5d4037});HF.bookshelf(0,29.6,-46,3,{w:3,c:0x5d4037});C.trophies(0,18.4,-46,1,2.4);
  A.lights(0,g[6],'flat',{sp:8});HF.art(0,-24,-55.73,2,{w:2,h:1.2});
  A.lounge(C,0,g[7],'w',{mainTv:1,sectional:1,len:6,c:0xf5f0e6,dist:8,rug:0xd7ccc8,rw:6});HF.plant(0,-1,-57,{s:1.1});HF.armchair(0,-6,-66,3,{c:0xd7ccc8});
- C.kitchen(0,8,-69.4,0,{len:14,c:0xfafafa,top:0x8d6e63});HF.island(0,8,-62,0,{w:6,c:TEAK,top:0xfafafa});HF.pendant(0,6,-62,{drop:.3});HF.pendant(0,10,-62,{drop:.3});
+ C.kitchen(0,8,-69.4,0,{len:12,c:0xfafafa,top:0x8d6e63});HF.island(0,8,-62,0,{w:6,c:TEAK,top:0xfafafa});HF.pendant(0,6,-62,{drop:.3});HF.pendant(0,10,-62,{drop:.3});
  HF.dining(0,23,-63,0,{seats:8,c:TEAK});HF.chandelier(0,23,-63,{s:.9});HF.plant(0,29,-57,{s:1});
  NPC(0,4,-64,Math.PI,{c1:'#fafafa',c2:'#fafafa',sk:3,hr:1,pc:'#212121'},'Island chef','"Fresh catch this morning. Grilled with mango salsa, on the terrace?"',2.4);
  // upstairs rooms
- A.bedroom(C,1,u[0],'w',{king:1,c:0x29b6f6});A.bath(1,u[1],'s',{});A.bedroom(C,1,u[2],'w',{king:1,c:0xffb74d});A.bath(1,u[3],'s',{});
+ A.bedroom(C,1,u[0],'w',{king:1,c:0x29b6f6});A.bath(1,u[1],'e',{});A.bedroom(C,1,u[2],'w',{king:1,c:0xffb74d});A.bath(1,u[3],'e',{});
  HF.sofa(1,12,-50.6,0,{len:3.4,c:0xd7ccc8});HF.coffee(1,12,-47.6,0,{});HF.plant(1,17,-41,{s:.9});A.bedroom(C,1,u[5],'e',{c:0x81c784});
  A.lights(1,u[6],'flat',{sp:8});A.bedroom(C,1,u[7],'w',{main:1,king:1,art:[0x00838f,0xffffff,0xffb300]});HF.sofa(1,-13,-57.4,0,{len:3,c:0xeeeeee});
  HF.closetRack(1,-2,-69.4,0,{w:6});HF.closetRack(1,-2,-62,1,{w:4});A.bath(1,u[9],'n',{tub:1,lux:1});A.bath(1,u[10],'n',{});
@@ -105,7 +109,7 @@ function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0x
   R_('cthr',cb,-112,34,-94,46,0x4a1420,'Screening room',{win:'none'})];
  A.storey(0,cr,[['cgym','cent','door',52],['cent','cthr','door',-103]],{inC:IN,extC:EX,trim:TR,plinth:0x8d8378,door:TEAK,edoor:0x37474f,win:'glass',frame:DK,ww:2.6,gap:1.4});
  HV.roofBox(cb,38,.5,26,0xfafafa,-112,ST+.25,46);HV.roofBox(cb,38.4,.35,26.4,TEAK,-112,ST+.65,46);
- C.gym(0,-121,34.6,0,{room:1});HF.gym(0,-126,44,1,{pro:1});HF.gym(0,-118,44,3,{pro:1});HF.gym(0,-126,52,1,{pro:1});HF.gym(0,-118,53,3,{});HF.rug(0,-122,48,6,8,0x212121);
+ C.gym(0,-112.6,40,3,{room:1});HF.gym(0,-126,44,1,{pro:1});HF.gym(0,-118,44,3,{pro:1});HF.gym(0,-126,52,1,{pro:1});HF.gym(0,-118,53,3,{});
  C.gaming(0,-103,57.4,2,{room:1});HF.poolTable(0,-106,50.5,1);HF.bar(0,-94.6,48.5,3,{w:3});HF.sectional(0,-99,53,1,{len:3.4,c:0x37474f});
  HF.theater(0,-103,40,1,{w:10,d:16,rows:3});A.lights(0,cr[1],'flat',{sp:7});
  x.site(10,4,0xd7ccc8,-89,52,x.G_PATH);x.site(4,48,0xd7ccc8,-86,28,x.G_PATH);
@@ -117,14 +121,14 @@ function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0x
  A.storey(0,rr,[['bdin','bk','door',44],['bdin','bbar','open',34,4]],{inC:IN,extC:EX,trim:TR,plinth:0x8d8378,door:TEAK,edoor:0x5d4037,win:'glass',frame:DK,ww:2.6,gap:1.2});
  HV.roof(rb,90,30,126,50,ST,'gableX',THATCH,{rise:3.2});
  [[95,34],[101,34],[107,34],[95,41],[101,41],[107,41],[98,47],[106,47]].forEach(([p,q])=>HF.dining(0,p,q,0,{seats:4,c:TEAK}));
- C.kitchen(0,120,49.4,2,{len:10,c:0xeceff1,top:0x37474f});HF.island(0,120,44,0,{w:5,c:0x546e7a,top:0xfafafa});HF.bar(0,120,30.6,0,{w:8});HF.plant(0,91,49,{s:1});
+ C.kitchen(0,120,49.4,2,{len:8,c:0xeceff1,top:0x37474f});HF.island(0,120,44,0,{w:5,c:0x546e7a,top:0xfafafa});HF.bar(0,120,30.6,0,{w:8});HF.plant(0,91,49,{s:1});
  NPC(0,118,33,0,{c1:'#ffffff',c2:'#263238',sk:1,hr:0,pc:'#263238'},'Beach club host','"Table on the deck tonight? Sunset\'s at seven."',2.4);
  SIGN('BEACH CLUB',5,1,108,3.3,50.4,0,'#5d4037','#fff8e1');
- HV.site(134,40,0).b(12,.3,22,DECK,0,.15,0);[[131,34],[137,34],[131,42],[137,42],[134,48]].forEach(([p,q])=>{HF.dining(0,p,q,0,{seats:2,c:0xfafafa});UMB(p,q-2.2,0xffffff)});
+ HV.site(134,40,0).b(12,.06,22,DECK,0,.07,0);[[131,34],[137,34],[131,42],[137,42],[134,48]].forEach(([p,q])=>{HF.dining(0,p,q,0,{seats:2,c:0xfafafa});UMB(p,q-2.2,0xffffff)});
 
  // ---------- the helipad ----------
  x.site(22,22,0xd7ccc8,120,-108,x.G_PATH);C.heli(120,-108,0);
 
- return {spawn:{x:0,z:112,ry:0},leave:[0,118],leaveLab:'⛵ Take the boat',front:[0,-40],liv:[-15,-63],fam:[-10,-60],guest:[-95,-37],dog:[12,-30],cr:[-4,-36.6],pkg:[3,-38.4],bd:[-168,168,-138,158],lv0:0,plv:0}}
+ return {spawn:{x:0,z:112,ry:0},leave:[0,118],leaveLab:'⛵ Take the boat',front:[0,-40],liv:[-15,-63],fam:[-10,-60],guest:[-95,-37],dog:[12,-30],cr:[-4,-36.6],pkg:[3,-38.4],bd:[-165,165,-136,152],lv0:0,plv:0}}
 HVP.island=island;
 })();

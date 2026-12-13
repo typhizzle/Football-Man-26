@@ -114,7 +114,7 @@ function estate(C){const x=X(),STONE=0xefe6d6,IN=0xf7f3ea,TR=0xffffff,SL=0x37474
  // family living room
  C.tv(0,16.4,-7,1,{d:4});HF.sectional(0,24,-7,3,{len:6,c:0x8d6e63});HF.coffee(0,20.6,-7,1,{});HF.rug(0,21,-7,6,7,0x795548);HF.armchair(0,30,-2,2,{c:0x6d4c41});HF.bookshelf(0,30,-13.6,0,{w:3});HF.plant(0,37,-1,{s:1.1});
  // family dining room
- HF.dining(0,49,-7,0,{seats:8,c:OAK});HF.pendant(0,47,-7,{drop:.3});HF.pendant(0,51,-7,{drop:.3});HF.dresser(0,59.4,-7,3,{w:2.4});HF.plant(0,39,-13,{s:1});A.lights(0,g[4],'flat',{sp:7});
+ HF.dining(0,49,-7,0,{seats:8,c:OAK});HF.pendant(0,49,-5.5,{drop:.3});HF.pendant(0,49,-8.5,{drop:.3});HF.dresser(0,59.4,-7,3,{w:2.4});HF.plant(0,39,-13,{s:1});A.lights(0,g[4],'flat',{sp:7});
  // halls
  A.lights(0,g[5],'flat',{sp:8});A.lights(0,g[6],'flat',{sp:8});A.lights(0,g[7],'flat',{sp:8});
  [-54,-42,-30].forEach(q=>HF.art(0,q,-18.73,2,{w:2.2,h:1.4}));[36,46].forEach(q=>HF.art(0,q,-18.73,2,{w:2.2,h:1.4}));HF.plant(0,-59,-18,{s:.9});HF.plant(0,59,-18,{s:.9});
@@ -138,13 +138,13 @@ A.lights(0,g[8],'flat',{sp:7});
  NPC(0,6,-10,-Math.PI/2,{c1:'#1b1b1b',c2:'#ffffff',sk:1,hr:0,pc:'#1b1b1b'},'Butler','"Welcome home. The pool is heated, the court is swept and the helicopter is fuelled."',2.4);
 
  // ---------- second floor rooms ----------
- HF.theater(1,-47,-7,1,{w:10,d:22,rows:4});
+ HF.theater(1,-47,-7,1,{w:10,d:22,rows:3});
  HF.desk(1,-25,-11.6,0,{w:3.2});HF.bookshelf(1,-33.6,-7,1,{w:3,c:0x3e2723});HF.sofa(1,-25,-1.4,2,{len:3.4,c:0x3e2723});C.trophies(1,-16.6,-7,3,2.4);HF.rug(1,-25,-6,6,5,NAVY);
  C.gaming(1,24,-.6,2,{room:1});HF.poolTable(1,29,-8,1);HF.plant(1,35,-1,{s:.9});
  HF.bar(1,59.4,-7,3,{w:6});HF.sectional(1,46,-4,2,{len:6,c:0x3e2723});HF.coffee(1,46,-7,0,{});C.tv(1,46,-13.6,0,{d:4});HF.poolTable(1,41,-10,1);HF.plant(1,37,-1,{s:.9});
  A.lights(1,u[5],'flat',{sp:8});A.lights(1,u[6],'flat',{sp:8});A.lights(1,u[7],'flat',{sp:8});HF.art(1,-38,-18.73,2,{w:2.2,h:1.4});HF.art(1,30,-14.27,0,{w:2.2,h:1.4});
  // the massive private gym
- C.gym(1,-46,-34.4,0,{room:1});HF.gym(1,-56,-26,1,{pro:1});HF.gym(1,-48,-24,0,{pro:1});HF.gym(1,-38,-30,0,{});HF.gym(1,-38,-23,3,{pro:1});
+ C.gym(1,-32.6,-27.5,3,{room:1});HF.gym(1,-56,-26,1,{pro:1});HF.gym(1,-48,-24,0,{pro:1});HF.gym(1,-44,-31,0,{});HF.gym(1,-40,-23,0,{pro:1});
  // executive study
  HF.desk(1,-24,-33.6,0,{w:3});HF.bookshelf(1,-31.6,-30,1,{w:3,c:0x3e2723});HF.bookshelf(1,-31.6,-25,1,{w:3,c:0x3e2723});HF.fireplace(1,-17,-27.5,3,{w:2.6});HF.rug(1,-24,-27,6,5,0x6d4c41);
  // library
