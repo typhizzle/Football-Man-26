@@ -42,7 +42,7 @@ function pent(C){const x=X(),STONE=0xd8cbb3,ST2=0xb8a78a,IN=0xf6f3ec,TR=0xfffdf7
  // great room: two-storey glass, a big sectional, a grand piano, a fireplace wall
  A.lounge(C,P1,p[0],'w',{mainTv:1,sectional:1,len:6,c:0xf5f0e6,dist:8,rug:0xbcaaa4,rw:6});HF.piano(P1,1,-15,0);HF.chandelier(P2,-8,-12,{s:1.4});HF.plant(P1,5,-7,{s:1.1});HF.plant(P1,-21,-7,{s:1.1});
  HF.dining(P1,14,-15,0,{seats:8,c:0x212121});HF.chandelier(P1,14,-15,{s:.9});
- C.kitchen(P1,21.4,-9,3,{len:5,c:0x212121,top:0xfafafa});HF.island(P1,13,-9,0,{w:4,c:0x212121,top:0xfafafa});HF.pendant(P1,11.5,-9,{});HF.pendant(P1,14.5,-9,{});
+ C.kitchen(P1,21.4,-9,3,{len:5,c:0x212121,top:0xfafafa});HF.island(P1,13,-9,0,{w:4,c:0x212121,top:0xfafafa});HF.pendant(P1,11.5,-9,{drop:.3});HF.pendant(P1,14.5,-9,{drop:.3});
  HF.sectional(P1,-14,-1.6,0,{len:5,c:0xeeeeee});HF.coffee(P1,-14,-3.8,0,{});HF.lounger(10,-3,2,{n:P1});HF.lounger(16,-3,2,{n:P1});HF.plant(P1,-21,-1,{s:1});HF.plant(P1,21,-1,{s:1});
  HF.plant(P1,-5,-23,{s:.9});HF.art(P1,0,-29.73,0,{w:3,h:1.6});A.lights(P1,p[4],'flat',{sp:6});A.lights(P1,p[5],'flat',{sp:8});
  HF.bookshelf(P1,-21.6,-26,1,{w:3,c:0x3e2723});HF.bookshelf(P1,-18,-29.6,0,{w:3,c:0x3e2723});HF.armchair(P1,-17,-25,2,{c:0x5d4037});

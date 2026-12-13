@@ -27,8 +27,8 @@ function estate(C){const x=X(),STONE=0xefe6d6,IN=0xf7f3ea,TR=0xffffff,SL=0x37474
   GOLD=0xd4af37,TER=0xd8cfc0,NAVY=0x1a237e,BURG=0x6d1b2b,ASPH=0x616161,WALLC=0xd7ccc8,TILE=0x80deea;
  x.site(420,300,0x5fb563,0,10);x.street(150,{});
  // ---------- the private road, the gate, the walls ----------
- x.site(10,108,ASPH,0,96,x.G_PATH);                                   // private road from the gate to the forecourt
- x.site(70,20,0xd7ccc8,0,18,x.G_PATH);x.site(5,8,0xece5d8,0,4.2,x.G_PATH);   // the forecourt and the front steps
+ x.site(10,108,ASPH,0,96,x.G_ROAD);                                   // private road from the gate to the forecourt
+ x.site(70,20,0xd7ccc8,0,18,x.G_PATH);x.site(5,8,0xece5d8,0,4.2,x.G_WALK);   // the forecourt and the front steps
  window.HVGATE(0,142,12,WALLC);
  const ini=((window.S&&S.name)||'').split(/\s+/).filter(Boolean).map(w=>w[0]).join('').toUpperCase().slice(0,3)||'FM';
  SIGN(ini,3.6,1.6,0,5,142,0,'#1b1b1b','#d4af37');
@@ -36,12 +36,10 @@ function estate(C){const x=X(),STONE=0xefe6d6,IN=0xf7f3ea,TR=0xffffff,SL=0x37474
  HF.fence(-200,-138,200,-138,{h:3.4,c:WALLC});HF.fence(-200,-138,-200,142.6,{h:3.4,c:WALLC});HF.fence(200,-138,200,142.6,{h:3.4,c:WALLC});
  // the guard booth inside the gate
  HV.site(10.5,134,0).b(3.4,2.7,3.4,0xf5f5f5,0,1.35,0).b(3.8,.3,3.8,SL,0,2.85,0).b(3.42,1,.05,0x90caf9,0,1.6,1.72).col(3.4,3.4,0,0);
- NPC(0,10.5,131.6,0,{c1:'#263238',c2:'#263238',sk:2,hr:0,pc:'#263238'},'Estate security','"Gate\'s yours, boss. Nobody gets past this booth without your say-so."',2.4);
  // sculptures and lamps along the drive, trees beside it
- [128,108,88,68].forEach(q=>{HF.statue(0,-9,q,{});HF.statue(0,9,q,{});HF.lampPost(-6.5,q-10);HF.lampPost(6.5,q-10)});
  for(let q=56;q<=134;q+=13){HF.tree(-15,q,{s:1.3});HF.tree(15,q,{s:1.3})}
  // the grand fountain in the forecourt, the circle round it
- x.site(26,26,0xd7ccc8,0,40,x.G_PATH);HF.fountain(0,40,{s:1.7});
+ x.site(26,26,0xd7ccc8,0,40,x.G_WALK);HF.fountain(0,40,{s:1.7});
  // formal gardens either side of the drive: hedged parterres, fountains, flower beds
  [[-58,64],[58,64]].forEach(([p,q])=>{HF.hedge(p-24,q-18,p+24,q-18,{h:1.2});HF.hedge(p-24,q+18,p+24,q+18,{h:1.2});HF.hedge(p-24,q-18,p-24,q+18,{h:1.2});HF.hedge(p+24,q-18,p+24,q+18,{h:1.2});
   HF.fountain(p,q,{s:1});[[-12,-9],[12,-9],[-12,9],[12,9]].forEach(([a,c])=>{x.site(9,5,0xe57373,p+a,q+c,x.G_PATH);HF.bush(p+a-2.6,q+c);HF.bush(p+a+2.6,q+c)})});
@@ -62,7 +60,10 @@ function estate(C){const x=X(),STONE=0xefe6d6,IN=0xf7f3ea,TR=0xffffff,SL=0x37474
  A.storey(0,g,[['foy','ch','open',0,10],['fdin','foy','double',-7],['foy','fam','double',-7],['fliv','fdin','double',-7],['fam','bdin','open',-7,5],
   ['wh','ch','open',-16.5,4.6],['ch','eh','open',-16.5,4.6],['wh','fliv','door',-49],['wh','fdin','open',-27,4],['eh','fam','open',27,4],['eh','bdin','door',49],
   ['wh','kit','double',-49],['wh','pow','door',-35],['wh','spa','double',-24],['kit','pty','door',-32],['spa','sau','door',-28],['spa','shw','door',-20],
-  ['ch','ipl','open',0,6],['spa','ipl','door',-23.5],['eh','bb','double',30],['eh','sec','door',52],['sec','lnd','door',52]],EXT);
+  ['ch','ipl','open',0,6],['spa','ipl','door',-23.5],['eh','bb','double',30],['eh','sec','door',52],['sec','lnd','door',47]],EXT);
+ // (placed after the ground floor exists: furniture pens hang off a floor)
+ NPC(0,10.5,129.5,Math.PI,{c1:'#263238',c2:'#263238',sk:2,hr:0,pc:'#263238'},'Estate security','"Gate\'s yours, boss. Nobody gets past this booth without your say-so."',2.4);
+ [128,108,88,68].forEach(q=>{HF.statue(0,-9,q,{});HF.statue(0,9,q,{});HF.lampPost(-6.5,q-10);HF.lampPost(6.5,q-10)});
  // twin grand staircases in the foyer up to the gallery
  HV.stairs(0,-14,-13.8,-11.6,-7.8,'-z',MARB,{rail:GOLD});HV.stairs(0,11.6,-13.8,14,-7.8,'-z',MARB,{rail:GOLD});
  // ---------- second floor ----------
@@ -85,7 +86,7 @@ function estate(C){const x=X(),STONE=0xefe6d6,IN=0xf7f3ea,TR=0xffffff,SL=0x37474
   R_('gs3',b,20,-36,36,-19,CPT,'Guest suite 3'),R_('gb3',b,36,-36,40,-19,BATH,'Guest bathroom 3',{win:'none'}),R_('gs4',b,40,-36,56,-19,CPT,'Guest suite 4'),R_('gb4',b,56,-36,60,-19,BATH,'Guest bathroom 4',{win:'none'})];
  A.storey(2,t,[['h3c','h3w','open',-16.5,4.6],['h3c','h3e','open',-16.5,4.6],['h3w','ms1','double',-49],['ms1','mc1','open',-7,3],['mc1','mb1','door',-7],['h3c','lng','open',0,8],
   ['h3e','ms2','double',49],['ms2','mc2','open',-7,3],['mc2','mb2','door',-7],
-  ['h3w','gs1','door',-52],['gs1','gb1','door',-27.5],['h3w','gs2','door',-32],['gs2','gb2','door',-27.5],['h3c','b5','door',-12],['b5','ba5','door',-27.5],['h3c','b6','door',8],['b6','ba6','door',-27.5],
+  ['h3w','gs1','door',-52],['gs1','gb1','door',-27.5],['h3w','gs2','door',-32],['gs2','gb2','door',-27.5],['h3c','b5','door',-12],['b5','ba5','door',-27.5],['h3c','b6','door',12],['b6','ba6','door',-27.5],
   ['h3e','gs3','door',28],['gs3','gb3','door',-27.5],['h3e','gs4','door',48],['gs4','gb4','door',-27.5]],EXT);
  HV.stairs(2,2,-18.6,8,-16.2,'+x',OAK,{rail:GOLD});
  // ---------- fourth floor (the centre block) ----------
@@ -109,20 +110,20 @@ function estate(C){const x=X(),STONE=0xefe6d6,IN=0xf7f3ea,TR=0xffffff,SL=0x37474
  HF.sofa(0,-49,-1.4,2,{len:5,c:0xf5f0e6});HF.armchair(0,-54,-7,1,{c:0xd7ccc8});HF.armchair(0,-44,-7,3,{c:0xd7ccc8});HF.coffee(0,-49,-6.4,0,{});HF.rug(0,-49,-6,9,7,0xbcaaa4);
  HF.piano(0,-57,-11,1);HF.fireplace(0,-49,-13.3,0,{w:3.4});HF.art(0,-59.73,-7,1,{w:3,h:2});HF.plant(0,-39,-1,{s:1.1});A.lights(0,g[0],'flat',{sp:7});
  // formal dining room
- HF.dining(0,-27,-7,1,{seats:14,c:0x3e2723});HF.chandelier(0,-27,-7,{s:1.2});HF.art(0,-27,-13.73,0,{w:4,h:2.2});HF.dresser(0,-36.6,-12.4,1,{w:2.4,c:DKW});HF.plant(0,-17,-1,{s:1});
+ HF.dining(0,-27,-7,1,{seats:14,c:0x3e2723});HF.chandelier(0,-27,-7,{s:1.2});HF.art(0,-34,-13.73,0,{w:3,h:2});HF.dresser(0,-36.6,-12.4,1,{w:2.4,c:DKW});HF.plant(0,-17,-1,{s:1});
  // family living room
  C.tv(0,16.4,-7,1,{d:4});HF.sectional(0,24,-7,3,{len:6,c:0x8d6e63});HF.coffee(0,20.6,-7,1,{});HF.rug(0,21,-7,6,7,0x795548);HF.armchair(0,30,-2,2,{c:0x6d4c41});HF.bookshelf(0,30,-13.6,0,{w:3});HF.plant(0,37,-1,{s:1.1});
  // family dining room
- HF.dining(0,49,-7,0,{seats:8,c:OAK});HF.pendant(0,47,-7,{});HF.pendant(0,51,-7,{});HF.dresser(0,59.4,-7,3,{w:2.4});HF.plant(0,39,-13,{s:1});A.lights(0,g[4],'flat',{sp:7});
+ HF.dining(0,49,-7,0,{seats:8,c:OAK});HF.pendant(0,47,-7,{drop:.3});HF.pendant(0,51,-7,{drop:.3});HF.dresser(0,59.4,-7,3,{w:2.4});HF.plant(0,39,-13,{s:1});A.lights(0,g[4],'flat',{sp:7});
  // halls
  A.lights(0,g[5],'flat',{sp:8});A.lights(0,g[6],'flat',{sp:8});A.lights(0,g[7],'flat',{sp:8});
- [-54,-42,-30].forEach(q=>HF.art(0,q,-18.73,2,{w:2.2,h:1.4}));[30,42].forEach(q=>HF.art(0,q,-18.73,2,{w:2.2,h:1.4}));HF.plant(0,-59,-18,{s:.9});HF.plant(0,59,-18,{s:.9});
+ [-54,-42,-30].forEach(q=>HF.art(0,q,-18.73,2,{w:2.2,h:1.4}));[36,46].forEach(q=>HF.art(0,q,-18.73,2,{w:2.2,h:1.4}));HF.plant(0,-59,-18,{s:.9});HF.plant(0,59,-18,{s:.9});
  // professional kitchen: two long runs, two islands, a chef's table
  C.kitchen(0,-49,-35.4,0,{len:16,c:0xeceff1,top:0x37474f});C.kitchen(0,-59.4,-27,1,{len:10,c:0xeceff1,top:0x37474f});
- HF.island(0,-50,-29.6,0,{w:7,c:0x37474f,top:0xfafafa});HF.island(0,-45,-23.4,0,{w:5,c:0x37474f,top:0xfafafa});HF.pendant(0,-52,-29.6,{});HF.pendant(0,-48,-29.6,{});
- HF.dining(0,-41.6,-30,1,{seats:4,c:OAK});A.lights(0,g[8],'flat',{sp:7});
+ HF.island(0,-50,-29.6,0,{w:7,c:0x37474f,top:0xfafafa});HF.island(0,-45,-23.4,0,{w:5,c:0x37474f,top:0xfafafa});HF.pendant(0,-52,-29.6,{drop:.3});HF.pendant(0,-48,-29.6,{drop:.3});
+A.lights(0,g[8],'flat',{sp:7});
  NPC(0,-55,-31.5,0,{c1:'#fafafa',c2:'#fafafa',sk:3,hr:1,pc:'#212121'},'Private chef','"Tasting menu tonight. You pick the protein, I do the rest."',2.4);
- HF.shelf(0,-37.6,-32,3,{w:3});HF.shelf(0,-35,-35.6,0,{w:2.4});A.bath(0,g[10],'e',{});
+ HF.shelf(0,-32.6,-32,3,{w:3});HF.shelf(0,-35,-35.6,0,{w:2.4});A.bath(0,g[10],'e',{});
  // the spa: a sauna with cedar benches and a stove, a steam shower, a hot tub and loungers
  HV.pen(0,-28,-32,0).b(7.6,.5,1.6,0xa1764b,0,.85,-3).b(7.6,.5,1.6,0xa1764b,0,.4,-1.6).b(.9,.9,.9,0x424242,-3,.45,2.6).b(.7,.25,.7,0x9e9e9e,-3,1,2.6).col(7.6,3.2,0,-2.3).col(1,1,-3,2.6);
  A.bath(0,g[12],'w',{});HF.hottub(-24,-23.6,{n:0});HF.lounger(-30,-21.4,1,{});HF.plant(0,-17,-20,{s:.9});HF.plant(0,-31,-27,{s:.8});
@@ -132,23 +133,23 @@ function estate(C){const x=X(),STONE=0xefe6d6,IN=0xf7f3ea,TR=0xffffff,SL=0x37474
  HF.court(0,30,-27.5,1,{w:14,d:24});
  // laundry, security office
  HF.washer(0,46,-35.4,0);HF.washer(0,48.4,-35.4,0);HF.shelf(0,59.4,-32,3,{w:3});HF.boxes(0,57,-35,{});
- HF.desk(0,52,-26.6,0,{w:3});C.tv(0,59.6,-23.5,3,{d:3});HF.armchair(0,52,-24.4,0,{c:0x263238});
+ HF.desk(0,54,-26.6,0,{w:3});C.tv(0,59.6,-23.5,3,{d:3});
  NPC(0,49,-23,Math.PI,{c1:'#263238',c2:'#263238',sk:0,hr:2,pc:'#263238'},'Head of security','"Cameras on every gate and every hallway. You\'re safe here."',2.4);
  NPC(0,6,-10,-Math.PI/2,{c1:'#1b1b1b',c2:'#ffffff',sk:1,hr:0,pc:'#1b1b1b'},'Butler','"Welcome home. The pool is heated, the court is swept and the helicopter is fuelled."',2.4);
 
  // ---------- second floor rooms ----------
- HF.theater(1,-47,-7,1,{w:12,d:24,rows:4});
- HF.desk(1,-25,-11.6,0,{w:3.2});HF.armchair(1,-25,-9.6,2,{c:0x3e2723});HF.bookshelf(1,-33.6,-7,1,{w:3,c:0x3e2723});HF.sofa(1,-25,-1.4,2,{len:3.4,c:0x3e2723});C.trophies(1,-16.6,-7,3,2.4);HF.rug(1,-25,-6,6,5,NAVY);
- C.gaming(1,26,-13.4,0,{room:1});HF.poolTable(1,22,-5,0);HF.sectional(1,32,-3,3,{len:4,c:0x37474f});HF.plant(1,35,-1,{s:.9});
+ HF.theater(1,-47,-7,1,{w:10,d:22,rows:4});
+ HF.desk(1,-25,-11.6,0,{w:3.2});HF.bookshelf(1,-33.6,-7,1,{w:3,c:0x3e2723});HF.sofa(1,-25,-1.4,2,{len:3.4,c:0x3e2723});C.trophies(1,-16.6,-7,3,2.4);HF.rug(1,-25,-6,6,5,NAVY);
+ C.gaming(1,24,-.6,2,{room:1});HF.poolTable(1,29,-8,1);HF.plant(1,35,-1,{s:.9});
  HF.bar(1,59.4,-7,3,{w:6});HF.sectional(1,46,-4,2,{len:6,c:0x3e2723});HF.coffee(1,46,-7,0,{});C.tv(1,46,-13.6,0,{d:4});HF.poolTable(1,41,-10,1);HF.plant(1,37,-1,{s:.9});
  A.lights(1,u[5],'flat',{sp:8});A.lights(1,u[6],'flat',{sp:8});A.lights(1,u[7],'flat',{sp:8});HF.art(1,-38,-18.73,2,{w:2.2,h:1.4});HF.art(1,30,-14.27,0,{w:2.2,h:1.4});
  // the massive private gym
- C.gym(1,-54,-35,0,{room:1});HF.gym(1,-56,-26,1,{pro:1});HF.gym(1,-48,-26,0,{pro:1});HF.gym(1,-40,-30,0,{});HF.gym(1,-38,-23,3,{pro:1});HF.rug(1,-46,-31,8,5,0x212121);
+ C.gym(1,-46,-34.4,0,{room:1});HF.gym(1,-56,-26,1,{pro:1});HF.gym(1,-48,-24,0,{pro:1});HF.gym(1,-38,-30,0,{});HF.gym(1,-38,-23,3,{pro:1});
  // executive study
- HF.desk(1,-24,-33.6,0,{w:3});HF.armchair(1,-24,-31.4,2,{c:0x5d4037});HF.bookshelf(1,-31.6,-30,1,{w:3,c:0x3e2723});HF.bookshelf(1,-31.6,-25,1,{w:3,c:0x3e2723});HF.fireplace(1,-17,-27.5,3,{w:2.6});HF.rug(1,-24,-27,6,5,0x6d4c41);
+ HF.desk(1,-24,-33.6,0,{w:3});HF.bookshelf(1,-31.6,-30,1,{w:3,c:0x3e2723});HF.bookshelf(1,-31.6,-25,1,{w:3,c:0x3e2723});HF.fireplace(1,-17,-27.5,3,{w:2.6});HF.rug(1,-24,-27,6,5,0x6d4c41);
  // library
  [-34,-30,-26,-22].forEach(q=>HF.bookshelf(1,59.6,q,3,{w:3.2,c:0x3e2723}));[47,51,55].forEach(q=>HF.bookshelf(1,q,-35.6,0,{w:3.2,c:0x3e2723}));
- HF.armchair(1,48,-26,1,{c:0x5d4037});HF.armchair(1,53,-26,3,{c:0x5d4037});HF.coffee(1,50.5,-26,0,{});HF.rug(1,50.5,-26.5,7,5,0x6d4c41);HF.floorLamp(1,46,-21);
+ HF.armchair(1,48,-26,1,{c:0x5d4037});HF.armchair(1,53,-26,3,{c:0x5d4037});HF.coffee(1,50.5,-26,0,{});HF.rug(1,50.5,-26.5,7,5,0x6d4c41);
 
  // ---------- third floor rooms ----------
  A.bedroom(C,2,t[0],'w',{main:1,king:1,art:[0x8d6e63,0xffffff,0x263238]});HF.sofa(2,-44,-1.4,2,{len:3.4,c:0xbcaaa4});C.trophies(2,-38.4,-10,3,2.4);
@@ -168,7 +169,7 @@ function estate(C){const x=X(),STONE=0xefe6d6,IN=0xf7f3ea,TR=0xffffff,SL=0x37474
  // ---------- out back: the terrace, the outdoor pool, the outdoor dining ----------
  HV.site(0,-42,0).b(100,.1,12,TER,0,.05,0);HF.pool(0,-64,32,13,{built:1});[-12,-8,-4,0,4,8,12].forEach(q=>HF.lounger(q,-74,0));HF.hottub(24,-62,{});HF.hottub(-24,-62,{});
  HF.sectional(0,-30,-42,0,{len:6,c:0xeeeeee});HF.coffee(0,-30,-39.6,0,{});HF.dining(0,26,-41.6,1,{seats:10,c:0x3e2723});HF.grill(40,-40,2);HF.patio(-44,-42);
- HV.site(-40,-64,0).b(6,.1,6,0xd7ccc8,0,.05,0).b(.2,3,.2,0xffffff,-2.8,1.5,-2.8).b(.2,3,.2,0xffffff,2.8,1.5,-2.8).b(.2,3,.2,0xffffff,-2.8,1.5,2.8).b(.2,3,.2,0xffffff,2.8,1.5,2.8).b(6.4,.25,6.4,0xf5f5f5,0,3.1,0);   // a cabana
+ HV.site(-40,-64,0).b(6,.1,6,0xd7ccc8,0,.05,0).b(.2,4.2,.2,0xffffff,-2.8,2.1,-2.8).b(.2,4.2,.2,0xffffff,2.8,2.1,-2.8).b(.2,4.2,.2,0xffffff,-2.8,2.1,2.8).b(.2,4.2,.2,0xffffff,2.8,2.1,2.8).b(6.4,.25,6.4,0xf5f5f5,0,4.3,0);   // a cabana
  HF.hedge(-90,-90,90,-90,{h:2.2});[[-56,-60],[56,-60],[-70,-44],[70,-44]].forEach(([p,q])=>HF.tree(p,q,{s:1.4}));HF.statue(0,-50,-84,{});HF.statue(0,50,-84,{});HF.fountain(0,-110,{s:1.3});
  C.dogPark(-150,-118,-128,-96);
  // the tennis court (west, behind the car gallery)
@@ -181,7 +182,7 @@ function estate(C){const x=X(),STONE=0xefe6d6,IN=0xf7f3ea,TR=0xffffff,SL=0x37474
  x.site(6,60,0xd7ccc8,92,-60,x.G_PATH);C.heli(120,-90,0);
 
  // ---------- the car gallery (a separate garage for eight cars) ----------
- x.site(60,6,ASPH,-50,9,x.G_PATH);x.site(8,16,ASPH,-100,1,x.G_PATH);
+ x.site(45,6,ASPH,-57.5,9,x.G_ROAD);x.site(8,16,ASPH,-100,1,x.G_ROAD);
  const gb=HV.bld('Car gallery',-120,-34,-80,-8,0);
  const gr=[R_('cg',gb,-120,-34,-80,-8,0x9e9e9e,'Car gallery',{doors:[['s','double',-100,8]],win:'glass'})];
  A.storey(0,gr,[],{inC:IN,extC:STONE,trim:TR,plinth:0x8d8378,door:DKW,edoor:0x37474f,win:'glass',frame:TR,ww:2.4,gap:2});

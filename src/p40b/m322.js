@@ -34,7 +34,6 @@ function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0x
  HV.site(18,112,0).b(10,3.2,8,0xe0d4bd,0,1.6,0).b(11,.3,9,THATCH,0,3.35,0).b(11.4,.8,9.4,THATCH,0,3.9,0).col(10,8,0,0);   // the boathouse
  SIGN('WELCOME TO '+(((window.S&&S.name)||'').split(/\s+/).pop()||'YOUR').toUpperCase()+' ISLAND',8,1.1,0,3.2,97,0,'#5d4037','#fff8e1');
  HV.site(-4.2,97,0).cyl(.15,.15,3.6,0x5d4037,0,1.8,0,6).col(.3,.3,0,0);HV.site(4.2,97,0).cyl(.15,.15,3.6,0x5d4037,0,1.8,0,6).col(.3,.3,0,0);
- NPC(0,7,108,-Math.PI/2,{c1:'#ffffff',c2:'#0d47a1',sk:3,hr:0,pc:'#0d47a1'},'Harbor master','"Boats are fuelled. Say the word and I\'ll take you out to the reef."',2.4);
  // ---------- palms, beaches, the beach bar ----------
  const P_=[[-150,-120],[-130,-128],[-110,-124],[-150,-60],[-155,-20],[-150,30],[-148,70],[-140,105],[-110,112],[-70,114],[-40,108],[40,108],[70,114],[110,112],[140,105],
   [150,70],[155,20],[152,-20],[150,-60],[145,-110],[120,-126],[80,-128],[40,-126],[-30,-126],[-70,-128],[-20,70],[20,70],[-60,40],[60,60],[30,-14],[-30,-14],
@@ -42,7 +41,6 @@ function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0x
  P_.forEach(([p,q])=>HF.palm(p,q,{}));
  [[-148,-40],[-148,-30],[-148,0],[-148,10],[148,-40],[148,-30],[-100,112],[-90,112],[90,112],[100,112],[-60,-126],[-50,-126]].forEach(([p,q],i)=>{HF.lounger(p,q,p<-140?1:p>140?3:q>0?2:0,{});if(i%2==0)UMB(p+(p<-140?0:p>140?0:2.4),q+(Math.abs(p)>140?2.4:0),[0xe53935,0x1e88e5,0xfdd835,0x43a047][i%4])});
  HV.site(-150,-15,0).b(6,1.1,3,TEAK,0,.55,0).b(7,.25,4,THATCH,0,3,0).cyl(.15,.15,3,0x5d4037,-3,1.5,1.6,6).cyl(.15,.15,3,0x5d4037,3,1.5,1.6,6).col(6,3,0,0);   // the beach bar
- NPC(0,-150,-18,0,{c1:'#ff7043',c2:'#ffffff',sk:2,hr:1,pc:'#37474f'},'Beach bartender','"Coconut, something blue, or both?"',2.4);
  // ---------- the waterfall in the hills ----------
  HV.site(-60,-116,0).b(46,16,10,ROCK,0,8,0).b(30,10,8,0x6d4c41,-8,21,-2).b(18,6,6,ROCK,6,29,-3).col(46,10,0,0);
  HV.site(-60,-110.6,0).b(7,15.6,.4,0x81d4fa,0,8,0).b(9,.6,1.2,0xe1f5fe,0,.35,.8);
@@ -57,6 +55,9 @@ function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0x
   R_('grt',b,-30,-70,0,-56,TEAK,'Great room',{win:'glass',doors:[['n','slide',-15,5]]}),R_('kit',b,0,-70,16,-56,TILE,'Kitchen',{win:'glass'}),R_('din',b,16,-70,30,-56,TEAK,'Dining room',{win:'glass',doors:[['n','slide',23,4]]})];
  A.storey(0,g,[['foy','hal','open',0,6],['hal','gst','door',-24],['gst','gba','door',-46],['hal','pow','door',-9],['hal','med','door',12],['hal','off','door',24],
   ['hal','grt','open',-15,8],['grt','kit','open',-63,8],['kit','din','open',-63,8],['hal','kit','door',8]],VX);
+ // (placed after the ground floor exists: furniture pens hang off a floor)
+ NPC(0,7,108,-Math.PI/2,{c1:'#ffffff',c2:'#0d47a1',sk:3,hr:0,pc:'#0d47a1'},'Harbor master','"Boats are fuelled. Say the word and I\'ll take you out to the reef."',2.4);
+ NPC(0,-150,-18,0,{c1:'#ff7043',c2:'#ffffff',sk:2,hr:1,pc:'#37474f'},'Beach bartender','"Coconut, something blue, or both?"',2.4);
  HV.stairs(0,20,-55.8,26,-53.4,'+x',TEAK,{rail:DK,glassRail:1});
  const u=[R_('b2',b,-30,-52,-16,-40,CPT,'Bedroom 2'),R_('ba2',b,-16,-52,-12,-40,BATH,'Bathroom 2',{win:'none'}),R_('b3',b,-12,-52,2,-40,CPT,'Bedroom 3'),R_('ba3',b,2,-52,6,-40,BATH,'Bathroom 3',{win:'none'}),
   R_('lng',b,6,-52,18,-40,TEAK,'Upstairs lounge'),R_('b4',b,18,-52,30,-40,CPT,'Bedroom 4'),R_('uh',b,-30,-56,30,-52,TEAK,'Upstairs hall',{win:{w:'win',e:'win'}}),
@@ -74,7 +75,7 @@ function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0x
  HF.desk(0,24,-50.6,0,{w:3});HF.armchair(0,24,-48.6,2,{c:0x5d4037});HF.bookshelf(0,29.6,-46,3,{w:3,c:0x5d4037});C.trophies(0,18.4,-46,1,2.4);
  A.lights(0,g[6],'flat',{sp:8});HF.art(0,-24,-55.73,2,{w:2,h:1.2});
  A.lounge(C,0,g[7],'w',{mainTv:1,sectional:1,len:6,c:0xf5f0e6,dist:8,rug:0xd7ccc8,rw:6});HF.plant(0,-1,-57,{s:1.1});HF.armchair(0,-6,-66,3,{c:0xd7ccc8});
- C.kitchen(0,8,-69.4,0,{len:14,c:0xfafafa,top:0x8d6e63});HF.island(0,8,-62,0,{w:6,c:TEAK,top:0xfafafa});HF.pendant(0,6,-62,{});HF.pendant(0,10,-62,{});
+ C.kitchen(0,8,-69.4,0,{len:14,c:0xfafafa,top:0x8d6e63});HF.island(0,8,-62,0,{w:6,c:TEAK,top:0xfafafa});HF.pendant(0,6,-62,{drop:.3});HF.pendant(0,10,-62,{drop:.3});
  HF.dining(0,23,-63,0,{seats:8,c:TEAK});HF.chandelier(0,23,-63,{s:.9});HF.plant(0,29,-57,{s:1});
  NPC(0,4,-64,Math.PI,{c1:'#fafafa',c2:'#fafafa',sk:3,hr:1,pc:'#212121'},'Island chef','"Fresh catch this morning. Grilled with mango salsa, on the terrace?"',2.4);
  // upstairs rooms

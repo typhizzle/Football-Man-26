@@ -29,7 +29,6 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
  [-28,-8,8,28].forEach(q=>{HF.tree(q,27,{s:1.1});HF.bush(q,6)});[-12,-8,8,12].forEach(q=>HF.lampPost(q,24));
  [-4,0,4].forEach(q=>HV.site(q,28,0).cyl(.08,.08,9,0xbdbdbd,0,4.5,0,8).b(1.8,1.1,.04,q?0x1565c0:TC(),.9,8.3,0).col(.3,.3,0,0));
  HF.car(-24,32,1,{c:TC()});HF.car(24,32,3,{c:BLK});HF.car(-6,8.5,1,{c:BLK});
- NPC(0,6,3,0,{c1:'#1b1b1b',c2:'#ffffff',sk:1,hr:0,pc:'#1b1b1b'},'Doorman','"Evening, boss. It\'s your building — every floor."',2.4);
 
  const b=HV.bld('Your tower',-24,-40,24,0,F_ROOF);
  const EXT={inC:IN,extC:GL,trim:TR,plinth:0x455a64,door:DK,edoor:DK,win:'glass',frame:DK,ww:2.4,gap:1.2,railC:DK};
@@ -41,6 +40,8 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
   R_('rest',b,-24,-24,-12,0,0x5d4037,'Restaurant'),R_('rk',b,-24,-40,-12,-24,0xeceff1,'Restaurant kitchen',{win:'none'}),
   R_('lng',b,12,-18,24,0,0x455a64,'Lobby lounge'),R_('sec',b,12,-32,24,-18,0x37474f,'Security'),R_('wc',b,12,-40,24,-32,BATH,'Restrooms',{win:'none'}),lift(0)];
  A.storey(0,g,[['lby','rest','double',-10],['rest','rk','door',-18],['lby','lng','open',-9,6],['lby','sec','door',-25],['lby','elv','open',0,8],['elv','wc','door',-36],['rk','elv','door',-36]],EXT);
+ // (placed after the ground floor exists: furniture pens hang off a floor)
+ NPC(0,6,3,0,{c1:'#1b1b1b',c2:'#ffffff',sk:1,hr:0,pc:'#1b1b1b'},'Doorman','"Evening, boss. It\'s your building — every floor."',2.4);
  // reception: a long desk with your name behind it, a big logo wall, sofas, art
  HV.pen(0,0,-22,0).b(10,1.1,1.4,BLK,0,.55,0).b(10.2,.08,1.6,0xfafafa,0,1.14,0).col(10,1.4,0,0);HV.pen(0,0,-31.7,0).b(14,3.4,.12,0x3e2723,0,2.2,0).col(14,.2,0,0);
  SIGN(((window.S&&S.name)||'Your name').toUpperCase(),9,1.1,0,2.6,-31.55,0,'#3e2723','#d4af37');
@@ -48,7 +49,7 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
  HF.sofa(0,-8,-6,1,{len:3.4,c:0xeeeeee});HF.sofa(0,8,-6,3,{len:3.4,c:0xeeeeee});HF.coffee(0,0,-8,0,{});HF.rug(0,0,-8,8,6,0x37474f);HF.chandelier(0,0,-12,{s:1.4});
  HF.plant(0,-11,-1,{s:1.2});HF.plant(0,11,-1,{s:1.2});HF.statue(0,-10,-28,{});HF.statue(0,10,-28,{});A.lights(0,g[0],'flat',{sp:7});
  // restaurant: tables, a bar, a chef
- [[-20,-4],[-15,-4],[-20,-11],[-15,-11],[-20,-18]].forEach(([p,q])=>HF.dining(0,p,q,0,{seats:4,c:0x3e2723}));HF.bar(0,-12.6,-18,3,{w:5});HF.pendant(0,-17,-7,{});HF.plant(0,-23,-23,{s:.9});
+ [[-20,-4],[-15,-4],[-20,-11],[-15,-11],[-20,-18]].forEach(([p,q])=>HF.dining(0,p,q,0,{seats:4,c:0x3e2723}));HF.bar(0,-12.6,-18,3,{w:5});HF.pendant(0,-17,-7,{drop:.3});HF.plant(0,-23,-23,{s:.9});
  SIGN('THE '+(((window.S&&S.name)||'').split(/\s+/).pop()||'GOAT').toUpperCase()+' GRILL',5,.8,-18,3.4,-23.7,0,'#1b1b1b','#ffca28');
  C.kitchen(0,-18,-39.4,0,{len:10,c:0xeceff1,top:0x37474f});HF.island(0,-18,-31,0,{w:6,c:0x546e7a,top:0xfafafa});HF.shelf(0,-23.4,-30,1,{w:3});
  NPC(0,-15,-35,Math.PI,{c1:'#fafafa',c2:'#fafafa',sk:4,hr:1,pc:'#212121'},'Head chef','"Kitchen\'s open whenever you are. Steak\'s on the house — it\'s your house."',2.4);
@@ -125,7 +126,7 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
  HV.stairs(F_PH,14,-39.6,20,-37.2,'+x',WOOD,{rail:GOLD});
  A.lounge(C,F_PH,ph[0],'w',{mainTv:1,sectional:1,len:6,c:0xeeeeee,dist:8,rug:0x9e9e9e,rw:6});HF.piano(F_PH,-2,-22,0);HF.fireplace(F_PH,-10,-25.6,0,{w:3});HF.plant(F_PH,3,-1,{s:1.1});HF.plant(F_PH,-23,-1,{s:1.1});
  HF.dining(F_PH,14,-19.5,0,{seats:10,c:0x212121});HF.chandelier(F_PH,14,-19.5,{s:1});
- C.kitchen(F_PH,23.4,-6.5,3,{len:11,c:0x263238,top:0xfafafa});HF.island(F_PH,15,-6.5,1,{w:6,c:0x263238,top:0xfafafa});HF.pendant(F_PH,15,-4.5,{});HF.pendant(F_PH,15,-8.5,{});
+ C.kitchen(F_PH,23.4,-6.5,3,{len:11,c:0x263238,top:0xfafafa});HF.island(F_PH,15,-6.5,1,{w:6,c:0x263238,top:0xfafafa});HF.pendant(F_PH,15,-4.5,{drop:.3});HF.pendant(F_PH,15,-8.5,{drop:.3});
  [-22,-18,-14,-10].forEach(q=>HF.shelf(F_PH,q,-39.6,0,{w:3,c:0x3e2723}));HF.bar(F_PH,-6.6,-36,3,{w:5});HF.armchair(F_PH,-17,-34,2,{c:0x4e342e});HF.armchair(F_PH,-13,-34,2,{c:0x4e342e});
  A.bath(F_PH,ph[6],'e',{});A.lights(F_PH,ph[0],'flat',{sp:8});A.lights(F_PH,ph[3],'flat',{sp:8});
 

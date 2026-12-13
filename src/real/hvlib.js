@@ -40,12 +40,14 @@ window.hvCheck=function(id,opts){opts=opts||{};const out={id,fails:[],stats:{}};
      const ou=Math.min(a.u1,b.u1)-Math.max(a.u0,b.u0),ot=Math.min(a.t1,b.t1)-Math.max(a.t0,b.t0);if(ou>.02&&ot>.02&&Math.abs(a.v-b.v)<.004&&!covered(kk,Math.max(a.u0,b.u0)+.01,Math.min(a.u1,b.u1)-.01,Math.max(a.t0,b.t0)+.01,Math.min(a.t1,b.t1)-.01,a.v)){n++;if(ex.length<(window.CLIPN||14))ex.push(kk+' '+a.k.toString(16)+'/'+b.k.toString(16)+' boxes '+JSON.stringify([Z[a.bi],Z[b.bi]].map(q=>q.slice(1).map(v=>+(+v).toFixed(2)))))}}}});
   out.stats.zfight=n;if(n)F('z-fighting: '+n+' overlapping faces, e.g. '+ex.join(' ; '))}
  // ---- 2. reachable ----
- const G=.5,bd=L.bd,lvs=Object.keys(K.lv).map(Number).sort((a,b)=>a-b);const free={};const reach=new Set();const kc=(n,i,j)=>n+':'+i+':'+j;
+ const G=.5,bd=L.bd,lvs=Object.keys(K.lv).map(Number).sort((a,b)=>a-b);const free=new Map();const reach=new Set();const kc=(n,i,j)=>n*1e9+i*1e5+j;const dk=k=>[Math.floor(k/1e9),Math.floor((k%1e9)/1e5),k%1e5];   /* 2026-12-13: numbers, not strings: the estate and the island are 6x the mansion's ground */
  const save={p:{...L.p},lv:L.lv,onSt:L.onSt};
- const isFree=(n,x,z)=>{L.lv=n;L.onSt=null;const p={x,z};lrWall(p,.5);return Math.hypot(p.x-x,p.z-z)<.02};
+ const BK=4,bix={};const bucket=n=>{if(bix[n])return bix[n];const cs=((K.lv[n]||{cols:[]}).cols).concat(L.props||[]),m=new Map();cs.forEach(([x1,x2,z1,z2])=>{for(let a=Math.floor((x1-.6)/BK);a<=Math.floor((x2+.6)/BK);a++)for(let c=Math.floor((z1-.6)/BK);c<=Math.floor((z2+.6)/BK);c++){const k=a*100003+c;let v=m.get(k);if(!v)m.set(k,v=[]);v.push([x1,x2,z1,z2])}});return bix[n]=m};
+ const isFree=(n,x,z)=>{const v=bucket(n).get(Math.floor(x/BK)*100003+Math.floor(z/BK));if(!v||!v.some(([x1,x2,z1,z2])=>x>x1-.5&&x<x2+.5&&z>z1-.5&&z<z2+.5))return true;   /* nothing near: lrWall would not move you */
+  L.lv=n;L.onSt=null;const p={x,z};lrWall(p,.5);return Math.hypot(p.x-x,p.z-z)<.02};
  const I=x=>Math.round((x-bd[0])/G),J=z=>Math.round((z-bd[2])/G),X=i=>bd[0]+i*G,Zc=j=>bd[2]+j*G;
  const ni=I(bd[1]),nj=J(bd[3]);
- const ok=(n,i,j)=>{const k=kc(n,i,j);if(free[k]===undefined)free[k]=i>=0&&j>=0&&i<=ni&&j<=nj&&isFree(n,X(i),Zc(j));return free[k]};
+ const ok=(n,i,j)=>{const k=kc(n,i,j);let f=free.get(k);if(f===undefined){f=i>=0&&j>=0&&i<=ni&&j<=nj&&isFree(n,X(i),Zc(j));free.set(k,f)}return f};
  const inSt=(s,x,z)=>x>s.x0+.2&&x<s.x1-.2&&z>s.z0+.2&&z<s.z1-.2;
  {const sp=L.p,n0=L.lv||0;let q=[[n0,I(sp.x),J(sp.z)]];if(!ok(...q[0])){const near=[];for(let d=1;d<6&&!near.length;d++)for(let a=-d;a<=d;a++)for(let b=-d;b<=d;b++)if(ok(n0,q[0][1]+a,q[0][2]+b))near.push([n0,q[0][1]+a,q[0][2]+b]);if(!near.length)F('spawn is inside a wall');q=near.slice(0,1)}
   q.forEach(c=>reach.add(kc(...c)));
@@ -55,16 +57,18 @@ window.hvCheck=function(id,opts){opts=opts||{};const out={id,fails:[],stats:{}};
    K.lifts.forEach(Lf=>{const st=Lf.stops.find(s=>s.n===n&&Math.hypot(s.x-x,s.z-z)<2.2);if(st)Lf.stops.forEach(s2=>{const tx=s2.x+(s2.r==1?1.6:s2.r==3?-1.6:0),tz=s2.z+(s2.r==0||!s2.r?1.8:s2.r==2?-1.8:0);nb.push([s2.n,I(tx),J(tz)])})});
    nb.forEach(c=>{const k=kc(...c);if(reach.has(k))return;const stairCell=K.stairs.some(s=>inSt(s,X(c[1]),Zc(c[2]))&&(s.n===c[0]||s.n+1===c[0]));if(!stairCell&&!ok(...c))return;reach.add(k);q.push(c)})}}
  out.stats.reach=reach.size;
- const R=[...reach].map(k=>k.split(':').map(Number));
- K.rooms.forEach(r=>{if(!R.some(([n,i,j])=>n===r.n&&X(i)>r.x0&&X(i)<r.x1&&Zc(j)>r.z0&&Zc(j)<r.z1))F('room not reachable: '+r.name+' (floor '+(r.n+1)+')')});
- L.all.forEach(o=>{if(o.lv==null||o.x==null)return;const n=o.lv;if(!R.some(([m,i,j])=>m===n&&Math.hypot(X(i)-o.x,Zc(j)-o.z)<1.9))F('cannot reach '+(o.n||o.k)+' ('+o.k+') at '+o.x.toFixed(1)+','+o.z.toFixed(1)+' floor '+(n+1))});
+ const R=[...reach].map(dk);free.clear();
+ const RH=(n,i,j)=>reach.has(kc(n,i,j));
+ K.rooms.forEach(r=>{let hit=false;for(let i=Math.ceil((r.x0-bd[0])/G);!hit&&X(i)<r.x1;i++)for(let j=Math.ceil((r.z0-bd[2])/G);Zc(j)<r.z1;j++)if(X(i)>r.x0&&Zc(j)>r.z0&&RH(r.n,i,j)){hit=true;break}if(!hit)F('room not reachable: '+r.name+' (floor '+(r.n+1)+')')});
+ L.all.forEach(o=>{if(o.lv==null||o.x==null)return;const n=o.lv;let hit=false;for(let i=I(o.x-2);!hit&&i<=I(o.x+2);i++)for(let j=J(o.z-2);j<=J(o.z+2);j++)if(Math.hypot(X(i)-o.x,Zc(j)-o.z)<1.9&&RH(n,i,j)){hit=true;break}if(!hit)F('cannot reach '+(o.n||o.k)+' ('+o.k+') at '+o.x.toFixed(1)+','+o.z.toFixed(1)+' floor '+(n+1))});
  // ---- 2b. FITS YOUR CHARACTER (Tyler 2026-12-05: "Everything has to fit your character") ----
  // Your character is 3.68 tall (measured). Anywhere you can walk, nothing solid may sit in your body or over your head: no door header,
  // cabinet, shelf or lamp between your knees and the top of your head. (Floor-level things are blocked by collision already.)
  {const PH=3.72,rr=.3;const BXs=Z.filter(q=>q[0]!=='glass'&&q[0]!=='water'&&q[1]>0&&q[2]>0&&q[3]>0).map(([k,w,h,d,x,y,z])=>[x-w/2,x+w/2,y-h/2,y+h/2,z-d/2,z+d/2,k]);
+  const HB=new Map();BXs.forEach((b,ix)=>{for(let a=Math.floor((b[0]-.4)/BK);a<=Math.floor((b[1]+.4)/BK);a++)for(let c=Math.floor((b[4]-.4)/BK);c<=Math.floor((b[5]+.4)/BK);c++){const k=a*100003+c;let v=HB.get(k);if(!v)HB.set(k,v=[]);v.push(ix)}});
   let nh=0;const ex=[];const onStair=(n,x,z)=>K.stairs.some(s=>(s.n===n||s.n+1===n)&&x>s.x0-.3&&x<s.x1+.3&&z>s.z0-.3&&z<s.z1+.3);
   R.forEach(([n,i,j])=>{const x=X(i),z=Zc(j);if(onStair(n,x,z))return;const base=n*ST;
-   const hit=BXs.find(b=>b[2]>base+.7&&b[2]<base+PH&&x+rr>b[0]&&x-rr<b[1]&&z+rr>b[4]&&z-rr<b[5]);
+   const cand=HB.get(Math.floor(x/BK)*100003+Math.floor(z/BK))||[];let hix=-1;for(const ix of cand){const b=BXs[ix];if(b[2]>base+.7&&b[2]<base+PH&&x+rr>b[0]&&x-rr<b[1]&&z+rr>b[4]&&z-rr<b[5]&&(hix<0||ix<hix))hix=ix}const hit=hix<0?null:BXs[hix];
    if(hit){nh++;const d='box x'+hit[0].toFixed(1)+'..'+hit[1].toFixed(1)+' y'+hit[2].toFixed(2)+'..'+hit[3].toFixed(2)+' z'+hit[4].toFixed(1)+'..'+hit[5].toFixed(1)+' (from '+x.toFixed(1)+','+z.toFixed(1)+' f'+(n+1)+')';if(ex.length<(window.CLIPN||16)&&!ex.some(e=>e.split(' (')[0]===d.split(' (')[0]))ex.push(d)}});
   out.stats.headroom=nh;if(nh)F('your character does not fit: '+nh+' walkable spots with something in your body/over your head, e.g. '+ex.join(' ; '))}
  // ---- 3. camera ----
