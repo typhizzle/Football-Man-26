@@ -94,8 +94,8 @@ function shopFront(s){const sd=s.side,z0=s.z0,z1=s.z1,len=z0-z1,zc=(z0+z1)/2,F=s
  return door}
 CY.shopFront=shopFront;
 // ---- what's behind each window (so every shop looks like what it is) ----
-function dressWindow(s){const sd=s.side,X=d=>sd*(SWO+d),z0=s.z0,z1=s.z1,P=(x,z)=>HV.site(x,z,0);
- const span=(fn,step,pad)=>{for(let z=z0-(pad||2);z>z1+(pad||2)-.01;z-=step)fn(z)};
+function dressWindow(s,o){const sd=s.side,X=d=>sd*(SWO+d),z0=s.z0,z1=s.z1,P=(x,z)=>HV.site(x,z,0);
+ const span=(fn,step,pad)=>{for(let z=z0-(pad||2);z>z1+(pad||2)-.01;z-=step)if(!(o&&o.skip&&o.skip(z)))fn(z)};
  if(s.id=='smoke')span(z=>{P(X(3.6),z,0).b(.6,3,2.6,0x4e342e,0,1.5,0);for(let k=0;k<4;k++)P(X(3.3),z,0).b(.3,.35,.35,[0x80deea,0xff8a65,0xaed581,0xce93d8][k],0,.9+k*.6,(k%2?-.6:.6));P(X(1.6),z,0).b(1,1.2,2.2,0x5d4037,0,.6,0).b(1,.08,2.2,'glass',0,1.24,0)},4);
  if(s.id=='goaty')span(z=>{P(X(2.6),z,0).b(.1,2.4,.1,0x9e9e9e,0,1.6,-.9).b(.1,2.4,.1,0x9e9e9e,0,1.6,.9).b(.1,.1,1.9,0x9e9e9e,0,2.8,0);[0xff3d00,0x00e5ff,0xffd600,0x76ff03,0xd500f9].forEach((c,i)=>P(X(2.6),z-.75+i*.38,0).b(.5,1.1,.12,c,0,2.15,0));P(X(1.2),z,0).b(.7,.8,1.6,0xeeeeee,0,.4,0)},4.2);
  if(s.id=='nyk'||s.id=='jorton'){const cs=s.id=='nyk'?[0x1b1b1b,0x8cff3a,0xffffff,0x2962ff,0xff1744]:[0xe8e8e8,0xd0001e,0x111111,0x00b0ff,0xffab00];span(z=>{P(X(4.2),z,0).b(.3,3.4,3.2,0xfafafa,0,1.9,0);for(let r=0;r<4;r++)for(let c=0;c<3;c++)P(X(4),z-1+c,0).b(.4,.22,.6,cs[(r+c)%5],0,1+r*.8,0);P(X(1.4),z,0).b(.9,.9,.9,0x9e9e9e,0,.45,0).b(.4,.22,.6,cs[1],0,1.02,0)},3.6)}
@@ -217,10 +217,14 @@ function club(s){const x0=SWO,x1=36,z0=s.z1,z1=s.z0;HV.bld('Nightclub',x0,z0,x1,
 // ---- car dealership: glass showroom + the lot ----
 function dealer(s){const x0=SWO,z0=-96,z1=s.z0;
  B(.2,.6,z1-z0,0x9e9e9e,x0+.11,.3,(z0+z1)/2);B(17.96,.15,z1-z0-.04,0xeceff1,x0+9,.08,(z0+z1)/2);
- B(.15,6,z1-z0-.6,'glass',x0+.1,3.3,(z0+z1)/2);B(18,.5,z1-z0+.4,0xfafafa,x0+9,6.4,(z0+z1)/2);B(.42,6,.42,0x90a4ae,x0+.2,3,z1-.2);B(.42,6,.42,0x90a4ae,x0+.2,3,z0+.2);
+ {const dz=CY.door(s).z;B(.15,6,dz-1.3-(z0+.3),'glass',x0+.1,3.3,(z0+.3+dz-1.3)/2);B(.15,6,(z1-.3)-(dz+1.3),'glass',x0+.1,3.3,(z1-.3+dz+1.3)/2);
+  B(.15,1.9,2.6,0x0d2b6b,x0+.1,5.2,dz);B(.3,4.2,.2,0x90a4ae,x0+.12,2.1,dz-1.4);B(.3,4.2,.2,0x90a4ae,x0+.12,2.1,dz+1.4)}   /* open doorway (Tyler 2026-12-13: "dealership should look like a real dealership on the inside") */
+ B(18,.5,z1-z0+.4,0xfafafa,x0+9,6.4,(z0+z1)/2);B(.42,6,.42,0x90a4ae,x0+.2,3,z1-.2);B(.42,6,.42,0x90a4ae,x0+.2,3,z0+.2);
  B(1,6.6,z1-z0,0xcfd8dc,x0+18,3.3,(z0+z1)/2);
  CY.sign('CAR DEALERSHIP','car',14,2.8,'#0d2b6b','#ffffff',x0-.1,8.2,(z0+z1)/2,-Math.PI/2,{hi:1});B(.4,2.6,15,0x0d2b6b,x0+.1,8.2,(z0+z1)/2);
- COL(x0,x0+18.5,z0,z1);
+ {const dz=CY.door(s).z;B(17.4,6.1,.3,0xeceff1,x0+8.9,3.05,z0+.45);B(17.4,6.1,.3,0xeceff1,x0+8.9,3.05,z1-.45);
+  COL(x0-.2,x0+.5,z0,dz-1.3);COL(x0-.2,x0+.5,dz+1.3,z1);COL(x0,x0+18.5,z0,z0+.62);COL(x0,x0+18.5,z1-.62,z1);COL(x0+17.4,x0+18.5,z0,z1);
+  CY.showroom&&CY.showroom(s,x0,z0,z1,dz)}
  // lot fence on the far sides
  HF.fence(40,-98,40,-118,{h:1.4});COL(39.8,40.2,-118,-98);HF.fence(x0+18.5,-97.6,40,-97.6,{h:1.4});COL(x0+18.5,40,-98,-97.2);HF.fence(SWO+.2,-118.4,40,-118.4,{h:1.4});
  COL(SWO,40,-118.8,-118);
@@ -293,7 +297,7 @@ window.cityWalk=function(o){o=o||{};try{ovHide()}catch(e){}
  const pl={};CY.SHOPS.forEach(s=>{if(s.id=='club')pl.club=club(s);else if(s.id=='cars')pl.cars=dealer(s);else if(s.id=='repair')pl.repair=repair(s);else if(s.id=='gas')pl.gas=gas(s);else{CY.shopFront(s);CY.dressWindow(s)}});
  dress();HV.finish();
  const O=K.O;const A=(k,x,z,lab,ex)=>{const a={k,x,z,n:lab,lab,lv:0,...(ex||{})};O.push(a);return a};
- CY.SHOPS.forEach(s=>{if(s.id=='club'||s.id=='gas')return;const d=CY.door(s);A('cyshop',d.x,d.z,'🚪 Enter '+s.n,{id:s.id})});
+ CY.SHOPS.forEach(s=>{if(s.id=='club'||s.id=='gas')return;const sp=CY.shopSpots&&CY.shopSpots[s.id],d=sp?sp.talk:CY.door(s);A('cyshop',d.x,d.z,sp?sp.lab:'🚪 Enter '+s.n,{id:s.id})});   // walk-in stores: the prompt is the cashier at the counter
  A('cyshop',pl.club.door.x,pl.club.door.z,'🎶 Nightclub door',{id:'club'});
  A('cyclub',pl.club.floor.x,pl.club.floor.z,'💃 Dance',{w:'dance'});A('cyclub',pl.club.bar.x,pl.club.bar.z,'🍹 Bar',{w:'bar'});A('cyclub',pl.club.dj.x,pl.club.dj.z,'🎧 Talk to the DJ',{w:'dj'});A('cyclub',pl.club.booth.x,pl.club.booth.z,'🛋️ VIP booth',{w:'booth'});
  pl.gas.pumps.forEach((p,i)=>A('cypump',p.x,p.z,'⛽ Pump '+(i+1),{i}));A('cyshop',pl.gas.counter.x,pl.gas.counter.z,'🏪 Gas station counter',{id:'gas'});

@@ -10,8 +10,10 @@ const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
 const ZN=46,ZF=-214,LANE=3;   // cars appear and disappear inside the two tunnels
 CY.laneX=(dir,z)=>CY.cx(z)+(dir<0?LANE:-LANE);   // dir -1 = heading downtown (−z, right lane), +1 = heading home (+z)
 // ---------------- traffic ----------------
-function mkTraffic(){const T=[];const N=10;for(let i=0;i<N;i++){const dir=i%2?1:-1,M=pick(CY.CARS.slice(0,7)),c={m:M[0],c:pick([0xc62828,0x1565c0,0xf5f5f5,0x212121,0x2e7d32,0xffb300,0x8e24aa,0x90a4ae,null]),rim:'std',tint:0};
-  const g=CY.carModel(c);PL.add(g);const z=ZF+((i+.5)/N)*(ZN-ZF);T.push({g,dir,z,v:rnd(8,11),vmax:rnd(8.5,11.5),len:g.len,stop:0})}return T}
+function mkTraffic(){const T=[];const N=8;   /* Tyler 2026-12-13: 8 cars, some spaced out, some following */
+ const FR=[0,.075,.42,.7],off=Math.random();
+ for(let i=0;i<N;i++){const dir=i%2?1:-1,M=pick(CY.CARS.slice(0,7)),c={m:M[0],c:pick([0xc62828,0x1565c0,0xf5f5f5,0x212121,0x2e7d32,0xffb300,0x8e24aa,0x90a4ae,null]),rim:'std',tint:0};
+  const g=CY.carModel(c);PL.add(g);const k=i>>1,f=(FR[k]+off+(dir>0?.5:0)+rnd(-.02,.02))%1,z=ZF+f*(ZN-ZF),fi=dir>0?0:1,vm=k==fi?11.6:k==1-fi?rnd(8.6,9.4):rnd(8.5,11);   /* the car behind in a pair is faster, so it catches up and follows */T.push({g,dir,z,v:rnd(8,10),vmax:vm,len:g.len,stop:0})}return T}
 function trafficTick(L,dt){const T=CY.traffic;if(!T)return;const p=L.p,me=L.drive;
  T.forEach(a=>{
   // what is ahead in my lane
@@ -210,7 +212,7 @@ CY.tick=function(L,dt){const t=performance.now()/1000;
 // driving: feed the stick to the car instead of your legs
 (()=>{const _t=lrTick;lrTick=function(dt){const L=LR;if(!L||!L.city||!L.drive)return _t.apply(this,arguments);const jy=L.joy,kx=kb.x,ky=kb.y,tg=L.tg;L.joy=null;kb.x=kb.y=0;L.tg=null;let r;try{driveTick(L,dt,jy,kx,ky);r=_t.apply(this,arguments)}finally{L.joy=jy;kb.x=kx;kb.y=ky}return r};window.lrTick=lrTick})();
 // ---------------- entering / leaving ----------------
-CY.onEnter=function(o){const L=LR;CY.traffic=mkTraffic();CY.peds=[];CY._R0=Math.random;CY._rids=CY.pickRes(CY.STREET_N+12);for(let i=0;i<CY.STREET_N;i++)CY.peds.push(mkPed(i));CY.peds=CY.peds.concat(clubPeds());CY._rids=null;
+CY.onEnter=function(o){const L=LR;CY.traffic=mkTraffic();CY.peds=[];CY._R0=Math.random;CY._rids=CY.pickRes(CY.STREET_N+21);for(let i=0;i<CY.STREET_N;i++)CY.peds.push(mkPed(i));CY.peds=CY.peds.concat(clubPeds());try{if(CY.shopPeds)CY.peds=CY.peds.concat(CY.shopPeds(mkPed));if(CY.cashiers)CY.cash=CY.cashiers()}catch(e){console.warn('shop people',e)}CY._rids=null;
  CY.peds.forEach(q=>{L.O.push(q);L.all.push(q);if(!q.club){q.stay=rnd(CY.STAY[0],CY.STAY[1]);q.age=rnd(0,q.stay*.9)}});CY.goal=null;CY.sprint=0;CY.dancing=0;CY.front=0;CY.mine=null;CY.cp=null;CY.oog=0;
  // the dealership lot: one of each car to look at
  CY.lotCars=[];CY.CARS.forEach((M,i)=>{if(i>=8)return;const col=i%4,row=i/4|0,x=19+col*5.6,z=-102-row*9;const g=CY.carModel({m:M[0],c:null,rim:i>5?'chr':'std',tint:i>5?1:0});g.position.set(x,.18,z);g.rotation.y=Math.PI;PL.add(g);const a={k:'cycar',id:M[0],x,z:z+4.4,lv:0,lab:'🚗 '+M[1]+' · $'+M[2].toLocaleString()};L.O.push(a);L.all.push(a);CY.lotCars.push({id:M[0],x,z});HV.cur&&0;});
