@@ -605,7 +605,13 @@ const TESTS=[
 
 (async()=>{
  const only=process.argv.slice(2);
- const list=only.length?TESTS.filter(t=>only.some(o=>t.f.indexOf(o)>=0)):TESTS;
+ // MOST IMPORTANT FIRST (Tyler 2026-12-13: "do the important stuff first ... player lives matter would probably be the most important"):
+ // 1 player lives + saves, 2 every button works, 3 what this update changed, 4 multiplayer/RB, then everything else in its old order.
+ const PRI=['carry1','uniq1','dup1','dup2','int1','seal1','seal2','sv1','kp1','cl1','cl2','bk1','slot1','plm1','plm2','pristine1','aw1','aw2',
+  'tap1','walkin1','spin1','sttap1','city1','sell1','cyhub1','colcash1','camo1','duo1','duo2','mpsame1','mplobby1','rbm1','rbmv2','rbreal1'];
+ const pr=t=>{const i=PRI.indexOf(t.f.replace('.js',''));return i<0?999:i};
+ const base=only.length?TESTS.filter(t=>only.some(o=>t.f.indexOf(o)>=0)):TESTS;
+ const list=base.map((t,i)=>[t,i]).sort((a,b)=>(pr(a[0])-pr(b[0]))||(a[1]-b[1])).map(x=>x[0]);
  const rows=[];let failed=0;
  for(const t of list){
   let out='',err=null;
