@@ -1338,6 +1338,8 @@ r("${[['h','High school'],['c','College'],['p','Pro']].map(([x,n])=>`<button cla
 # Tyler 2026-12-05: loading circle, tap test in the gate, real fan numbers + songs win/lose fans, backups at every position -> V 0.0.3.0003
 h=h.replace("0.0.3.0002","0.0.3.0003")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m324.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # college-start money by stars
+# Tyler 2026-12-13: "Fix all the Z fighting". A full beard was exactly as wide as the head, so its sides flickered against the cheeks.
+r("if(A.fh==3)bx(.62,.3,.12,hc,0,2.13,-.26,G)","if(A.fh==3)bx(.64,.3,.12,hc,0,2.13,-.26,G)")
 # Tyler 2026-12-13: "this update can be 0.0.4.0000 since its a big update" (city street)
 h=h.replace("0.0.3.0003","0.0.4.0000")
 # City pet store (Tyler 2026-12-12): a dog you bought (d.own) lives at YOUR place, not only at your parents'

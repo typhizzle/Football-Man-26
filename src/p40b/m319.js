@@ -51,13 +51,14 @@ if(!CY.CUSTOM.some(c=>c.n=='Snoop Hogg'))CY.CUSTOM.push({n:'Snoop Hogg',fem:0,we
   bx(.64,.04,.64,K,0,2.67,0,m);[-.21,-.07,.07,.21].forEach(x=>bx(.04,.025,.5,0x000000,x,2.7,.06,m));   // cornrows: flat to the head, combed straight back
   [-1,1].forEach(o=>bx(.04,.22,.52,K,o*.325,2.53,.06,m));bx(.64,.5,.04,K,0,2.42,.325,m);   // hair at the temples and over the back of the head
   [-.24,-.12,0,.12,.24].forEach((x,k)=>bx(.07,.75+(k%2)*.1,.07,K,x,2.25-(k%2)*.05,.37,m));   // braids down the back
-  [-1,1].forEach(o=>{[[-.2,.36],[-.08,.4]].forEach(([z,x])=>bx(.07,.62,.07,K,o*x,2.26,z,m));   // braids from the temples past the ears...
-   [.3,.38].forEach(x=>bx(.07,.46,.06,K,o*x,1.74,-.35,m))});   // ...and hanging down the front of his shirt
+  [-1,1].forEach(o=>{[[-.2,.36],[-.08,.4]].forEach(([z,x])=>{bx(.07,.56,.07,K,o*x,2.29,z,m);   // braids from the temples past the ears (they stop above the collar)...
+    bx(.07,.05,z+.415,K,o*x,2.015,(z+.035-.38)/2,m);   // ...lie over the top of the shoulder (resting on the collar, not through it)...
+    bx(.07,.53,.06,K,o*x,1.775,-.35,m)})});   // ...and hang down the front of his shirt
   bx(.44,.07,.22,0x5c3a21,0,2.03,-.205,m);                 // a longer chin
-  [-1,1].forEach(o=>{bx(.2,.13,.03,LN,o*.13,2.4,-.345,m);bx(.22,.025,.035,GD,o*.13,2.48,-.345,m);bx(.03,.03,.36,GD,o*.325,2.44,-.17,m)});bx(.08,.025,.035,GD,0,2.44,-.35,m);   // gold aviators
+  [-1,1].forEach(o=>{bx(.2,.13,.03,LN,o*.13,2.4,-.372,m);bx(.22,.025,.035,GD,o*.13,2.48,-.372,m);bx(.03,.03,.38,GD,o*.325,2.44,-.18,m)});bx(.08,.025,.035,GD,0,2.44,-.372,m);   // gold aviators
   bx(.3,.025,.04,K,0,2.265,-.335,m);bx(.03,.12,.04,K,-.145,2.2,-.335,m);bx(.03,.12,.04,K,.145,2.2,-.335,m);bx(.09,.18,.04,K,0,2.08,-.335,m);   // thin mustache + chin goatee
-  (m.A||[]).forEach(A=>bx(.28,.5,.32,0xffffff,0,-.27,0,A));bx(1.14,.14,.62,0xffffff,0,1.88,0,m);       // white sleeves (they swing with the arms) and shoulders
-  bx(.05,.05,.05,GD,-.13,2.01,-.25,m);bx(.05,.05,.05,GD,.13,2.01,-.25,m);bx(.04,.2,.04,GD,-.1,1.88,-.315,m);bx(.04,.2,.04,GD,.1,1.88,-.315,m);bx(.2,.04,.04,GD,0,1.77,-.315,m);bx(.1,.16,.04,GD,0,1.67,-.32,m)},   // gold chain + pendant
+  (m.A||[]).forEach(A=>bx(.28,.34,.32,0xffffff,0,-.38,0,A));       // white sleeves (they swing with the arms) and shoulders
+  bx(.05,.05,.05,GD,-.13,2.01,-.25,m);bx(.05,.05,.05,GD,.13,2.01,-.25,m);bx(.04,.2,.04,GD,-.1,1.88,-.335,m);bx(.04,.2,.04,GD,.1,1.88,-.335,m);bx(.2,.04,.04,GD,0,1.77,-.335,m);bx(.1,.16,.04,GD,0,1.67,-.34,m)},   // gold chain + pendant
  hi:["Fo shizzle, it's Snoop Hogg.","What's crackin', nephew? Snoop Hogg in the street.","Sniff, sniff… somebody smells like top shelf."],
  no:["Nah nephew, I only smoke that top shelf. Five stars or nothin'.","That ain't five stars, cuz. Come back with the good stuff."]});
 CY.SHERIFF_D=10.3;   // "pretty close": about three sidewalk-widths. Farther than that and the deal goes through.

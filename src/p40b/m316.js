@@ -75,11 +75,11 @@ function shopFront(s){const sd=s.side,z0=s.z0,z1=s.z1,len=z0-z1,zc=(z0+z1)/2,F=s
  // display room: floor, back wall (warm lit), ceiling with lights, side walls
  B(4.5,.12,len-.6,'ebcaaa4',X(2.25),.06,zc);B(.3,4.4,len-.6,'efff3e0',X(4.5),2.2,zc);B(4.5,.2,len-.6,0xf5f5f5,X(2.25),4.5,zc);
  for(let z=z0-2.5;z>z1+1.5;z-=4)B(1.6,.08,.5,'efff8e1',X(2.2),4.36,z);
- B(4.5,4.4,.3,wc,X(2.25),2.2,z0-.15);B(4.5,4.4,.3,wc,X(2.25),2.2,z1+.15);
+ B(4.5,4.4,.28,wc,X(2.25),2.2,z0-.16);B(4.5,4.4,.28,wc,X(2.25),2.2,z1+.16);   /* (no shared faces with the pillars: no flicker) */
  // facade: plinth, pillars, header band, upper wall with windows, glass
- B(.6,.5,len,0x6b6b6b,X(.1),.25,zc);B(.7,h-4.6,len,wc,X(.15),4.6+(h-4.6)/2,zc);
+ B(.56,.5,len-.04,0x6b6b6b,X(.1),.25,zc);B(.7,h-4.6,len,wc,X(.15),4.6+(h-4.6)/2,zc);
  const door=CY.door(s);const pills=[z0-.3,z1+.3];const dz=door.z;pills.push(dz+1.6,dz-1.6);
- pills.forEach(z=>B(.7,4.6,.6,0x3b3b3b,X(.15),2.3,z));
+ pills.forEach(z=>B(.7,4.6,.64,0x3b3b3b,X(.15),2.3,z));
  B(.12,3.7,len-.8,'glass',X(.05),2.35,zc);   // the shop window
  B(.16,3.6,2.9,0x263238,X(.02),1.85,dz);B(.18,.1,2.9,0xb0bec5,X(-.02),3.7,dz);B(.2,.22,.06,0xcfd8dc,X(-.06),1.8,dz+.7);   // the door
  // awning + sign
@@ -120,11 +120,11 @@ function ground(){
  CY.strip(CY.Z_N+70,CY.Z_F-70,2,-RW+.25,-RW+.5,.04,WL);CY.strip(CY.Z_N+70,CY.Z_F-70,2,RW-.5,RW-.25,.04,WL);
  // sidewalks + curbs along the straight (the bends run off into the trees)
  const zA=34,zB=-200,len=zA-zB,zc=(zA+zB)/2;
- [-1,1].forEach(s=>{B(7,.26,len,0xd9d5cc,s*(RW+3.5),.13,zc);B(.4,.3,len,0xb7b3aa,s*(RW+.2),.15,zc);for(let z=zA-3;z>zB;z-=6)B(6.9,.02,.06,0xc4c0b6,s*(RW+3.5),.27,z)});
+ [-1,1].forEach(s=>{B(6.6,.26,len,0xd9d5cc,s*(RW+3.7),.13,zc);B(.4,.3,len+.04,0xb7b3aa,s*(RW+.2),.15,zc);for(let z=zA-3;z>zB;z-=6)B(6.5,.02,.06,0xc4c0b6,s*(RW+3.7),.27,z)});
  // crosswalks
  [6,-114,-148].forEach(z=>{for(let x=-RW+.8;x<RW;x+=1.6)B(.9,.03,3.4,0xf5f5f5,x,.05,z)});
  // plaza in front of the stadium + the practice-field apron
- B(33,.2,36,0xcfc6b8,-29.6,.1,-132);for(let x=-44;x<-14;x+=4)B(.08,.02,36,0xbdb3a3,x,.21,-132);
+ B(33,.2,35.96,0xcfc6b8,-29.6,.1,-131.98);for(let x=-44;x<-14;x+=4)B(.08,.02,36,0xbdb3a3,x,.21,-132);
  // dealership lot, repair forecourt, gas apron: driveways off the street
  B(27,.18,20,0x55575c,26.5,.09,-108);B(23,.18,6,0x5b5d62,24.5,.09,-139);B(42,.18,32,0x55575c,34,.09,-162);
  for(let x=16;x<40;x+=4.4)B(.15,.02,7,0xf2f2f2,x,.19,-113);
@@ -140,7 +140,7 @@ function stadium(){const x0=-150,x1=-46,z0=-150,z1=4,cx=(x0+x1)/2,cz=(z0+z1)/2,T
  for(let z=z1-6;z>z0;z-=8)B(.2,1.4,5.8,'ebbdefb',x1+.1,19.8,z);
  B(1.4,1.2,z1-z0+1,0xeeeeee,x1+.1,22.6,cz);
  // light towers
- [[x0+4,z0+4],[x0+4,z1-4],[x1-4,z0+4],[x1-4,z1-4]].forEach(([x,z])=>{B(1,34,1,0x9e9e9e,x,17,z);B(6,3.6,1,0x37474f,x,35,z);for(let a=-2;a<=2;a+=1.3)for(let b=0;b<2;b++)B(1,.8,.2,'efffde7',x+a,34.4+b*1.2,z+(z<cz?.6:-.6))});
+ [[x0+4,z0+4],[x0+4,z1-4],[x1-4,z0+4],[x1-4,z1-4]].forEach(([x,z])=>{B(1,34,1,0x9e9e9e,x,17,z);B(6,3.6,1.04,0x37474f,x,35,z);for(let a=-2;a<=2;a+=1.3)for(let b=0;b<2;b++)B(1,.8,.2,'efffde7',x+a,34.4+b*1.2,z+(z<cz?.6:-.6))});
  // goalposts peeking over the stands
  [z1-T-3,z0+T+3].forEach(z=>{B(.3,9,.3,0xffd600,cx,4.5,z);B(7,.3,.3,0xffd600,cx,9,z);B(.3,7,.3,0xffd600,cx-3.4,12.3,z);B(.3,7,.3,0xffd600,cx+3.4,12.3,z)});
  CY.sign('STADIUM','ball',30,6,'#1e3f8f','#ffffff',x1+.9,21,-50,Math.PI/2,{hi:1});
@@ -216,8 +216,8 @@ function club(s){const x0=SWO,x1=36,z0=s.z1,z1=s.z0;HV.bld('Nightclub',x0,z0,x1,
  return {door:{x:x0-1.3,z:(z0+z1)/2},floor:{x:fx0+4.6,z:fz},bar:{x:26,z:z1-3.4},dj:{x:x1-4,z:fz},booth:{x:26.6,z:z0+3},tiles,ball,ent:{x:16,z:fz}}}
 // ---- car dealership: glass showroom + the lot ----
 function dealer(s){const x0=SWO,z0=-96,z1=s.z0;
- B(.2,.6,z1-z0,0x9e9e9e,x0+.1,.3,(z0+z1)/2);B(18,.15,z1-z0,0xeceff1,x0+9,.08,(z0+z1)/2);
- B(.15,6,z1-z0-.6,'glass',x0+.1,3.3,(z0+z1)/2);B(18,.5,z1-z0+.4,0xfafafa,x0+9,6.4,(z0+z1)/2);B(.4,6,.4,0x90a4ae,x0+.2,3,z1-.2);B(.4,6,.4,0x90a4ae,x0+.2,3,z0+.2);
+ B(.2,.6,z1-z0,0x9e9e9e,x0+.11,.3,(z0+z1)/2);B(17.96,.15,z1-z0-.04,0xeceff1,x0+9,.08,(z0+z1)/2);
+ B(.15,6,z1-z0-.6,'glass',x0+.1,3.3,(z0+z1)/2);B(18,.5,z1-z0+.4,0xfafafa,x0+9,6.4,(z0+z1)/2);B(.42,6,.42,0x90a4ae,x0+.2,3,z1-.2);B(.42,6,.42,0x90a4ae,x0+.2,3,z0+.2);
  B(1,6.6,z1-z0,0xcfd8dc,x0+18,3.3,(z0+z1)/2);
  CY.sign('CAR DEALERSHIP','car',14,2.8,'#0d2b6b','#ffffff',x0-.1,8.2,(z0+z1)/2,-Math.PI/2,{hi:1});B(.4,2.6,15,0x0d2b6b,x0+.1,8.2,(z0+z1)/2);
  COL(x0,x0+18.5,z0,z1);
@@ -246,7 +246,7 @@ function gas(s){const z0=s.z1,z1=s.z0,cz=(z0+z1)/2;
  const mx0=38,mx1=56,mz0=z0+1,mz1=z1-3;HV.bld('Gas station mart',mx0,mz0,mx1,mz1,0);HV.room(0,mx0,mz0,mx1,mz1,0xe0e0e0,'Gas station mart');
  HV.wall(0,mx0,mz1,mx0,mz0,0xfafafa,[[5,2.4,'door'],[12,8,'glass',.9,3.6]],{ext:true});HV.wall(0,mx0,mz1,mx1,mz1,0xfafafa,[],{ext:true});HV.wall(0,mx0,mz0,mx1,mz0,0xfafafa,[],{ext:true});HV.wall(0,mx1,mz1,mx1,mz0,0xfafafa,[],{ext:true});
  HV.roof(HV.cur().cb,mx0,mz0,mx1,mz1,HV.ST,'flat',0x0d3b8c);
- for(let i=0;i<3;i++)HV.pen(0,45+i*3.6,(mz0+mz1)/2+1,1).b(8,2.2,1,0xb0bec5,0,1.1,0).b(8,.2,1.1,0xeceff1,0,2.25,0).col(8,1.1,0,0);
+ for(let i=0;i<3;i++)HV.pen(0,45+i*3.6,(mz0+mz1)/2+1,1).b(8,2.2,1,0xb0bec5,0,1.1,0).b(8.04,.2,1.1,0xeceff1,0,2.25,0).col(8,1.1,0,0);
  for(let i=0;i<3;i++)for(let k=0;k<4;k++)HV.pen(0,45+i*3.6,(mz0+mz1)/2-2+k*2,1).b(.5,.4,.9,[0xe53935,0xffb300,0x43a047,0x1e88e5][(i+k)%4],-.4,1.6,0).b(.5,.4,.9,[0x8e24aa,0xfdd835,0xf4511e,0x00acc1][(i+k)%4],.4,.9,0);
  HV.pen(0,mx1-1,mz1-4,3).b(8,1.2,.8,0x90caf9,0,1.6,0).b(8.2,3.4,.2,0xeceff1,0,1.7,-.5).col(8,1,0,0);   // fridges along the back
  HV.pen(0,41.5,mz0+3,0).b(5,1.3,1.4,0x5d4037,0,.65,0).b(5.2,.1,1.6,0x212121,0,1.35,0).b(.7,.5,.4,0x212121,-1.5,1.65,0).col(5,1.5,0,0);   // the counter
