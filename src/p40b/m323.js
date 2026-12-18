@@ -28,7 +28,7 @@ function pent(C){const x=X(),STONE=0xd8cbb3,ST2=0xb8a78a,IN=0xf6f3ec,TR=0xfffdf7
  A.storey(0,g,[['lby','rl','open',-11,6],['lby','mail','open',-6,5],['mail','pkg','door',15],['lby','elv','open',0,8],['elv','svc','door',-26],['elv','wc','door',-26]],EXT);
  HV.pen(0,0,-15,0).b(6,1.1,1.2,WAL,0,.55,0).b(6.2,.08,1.4,0x212121,0,1.14,0).col(6,1.2,0,0);HF.pendant(0,0,-8,{drop:.3});HF.rug(0,0,-6,6,6,0x7b1f2e);
  NPC(0,0,-17,0,{c1:'#1b1b1b',c2:'#ffffff',sk:2,hr:0,pc:'#1b1b1b'},'Concierge','"Good evening. Your car is downstairs whenever you want it, and the elevator goes straight to your door."',2.4);
- HF.plant(0,-7,-1,{s:1.1});HF.plant(0,7,-1,{s:1.1});HF.art(0,-7.73,-12,1,{w:2,h:1.6});
+ HF.plant(0,-7,-1,{s:1.1});HF.plant(0,7,-1,{s:1.1});HF.art(0,-7.73,-16,1,{w:2,h:1.6});
  HF.sofa(0,-15,-3,2,{len:3.4,c:0x8d6e63});HF.armchair(0,-19,-8,1,{c:0x6d4c41});HF.fireplace(0,-15,-21.3,0,{w:3});HF.bookshelf(0,-21.6,-14,1,{w:3,c:0x3e2723});A.lights(0,g[1],'flat',{sp:6});
  [-3,-6,-9].forEach(q=>HV.pen(0,21.6,q,0).b(.4,2.4,2.6,BRASS,0,1.6,0).col(.4,2.6,0,0));HF.shelf(0,21.6,-17,3,{w:3});HF.boxes(0,12,-20.5,{});A.bath(0,g[6],'e',{});
 
@@ -40,7 +40,7 @@ function pent(C){const x=X(),STONE=0xd8cbb3,ST2=0xb8a78a,IN=0xf6f3ec,TR=0xfffdf7
   ['gal1','lib','door',-18],['gal1','med','door',-10],['gal1','gst','door',11],['gst','gba','door',-26]],{...EXT,win:'glass',railGlass:1});
  HV.stairs(P1,-3.4,-17.8,-1,-11.8,'-z',WAL,{rail:BRASS});   // up from the great room to the gallery
  // great room: two-storey glass, a big sectional, a grand piano, a fireplace wall
- A.lounge(C,P1,p[0],'w',{mainTv:1,sectional:1,len:6,c:0xf5f0e6,dist:8,rug:0xbcaaa4,rw:6});HF.piano(P1,3.6,-15,0);HF.pendant(P2,-8,-12,{drop:.3});HF.plant(P1,5,-7,{s:1.1});HF.plant(P1,-21,-7,{s:1.1});
+ A.lounge(C,P1,p[0],'w',{mainTv:1,sectional:1,len:6,c:0xf5f0e6,dist:8,rug:0xbcaaa4,rw:6});HF.piano(P1,3.6,-15,0);HF.plant(P1,5,-7,{s:1.1});HF.plant(P1,-21,-7,{s:1.1});
  HF.dining(P1,14,-15,0,{seats:8,c:0x212121});HF.chandelier(P1,14,-15,{s:.9});
  C.kitchen(P1,21.05,-9,3,{len:4,c:0x212121,top:0xfafafa});HF.island(P1,13,-9,0,{w:4,c:0x212121,top:0xfafafa});HF.pendant(P1,11.5,-9,{drop:.3});HF.pendant(P1,14.5,-9,{drop:.3});
  HF.sectional(P1,-14,-3.4,0,{len:5,c:0xeeeeee});HF.lounger(10,-3,2,{n:P1});HF.lounger(16,-3,2,{n:P1});HF.plant(P1,-21,-1,{s:1});HF.plant(P1,21,-1,{s:1});

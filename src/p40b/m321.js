@@ -47,7 +47,7 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
  HV.pen(0,0,-22,0).b(10,1.1,1.4,BLK,0,.55,0).b(10.2,.08,1.6,0xfafafa,0,1.14,0).col(10,1.4,0,0);HV.pen(0,0,-31.7,0).b(14,3.4,.12,0x3e2723,0,2.2,0).col(14,.2,0,0);
  SIGN(((window.S&&S.name)||'Your name').toUpperCase(),9,1.1,0,2.6,-31.55,0,'#3e2723','#d4af37');
  NPC(0,0,-24,0,{c1:'#263238',c2:'#ffffff',sk:2,hr:4,pc:'#263238',fem:1},'Receptionist','"Welcome to your tower. The private elevator goes to every floor you use."',2.4);
- HF.sofa(0,-8,-6,1,{len:3.4,c:0xeeeeee});HF.sofa(0,8,-6,3,{len:3.4,c:0xeeeeee});HF.coffee(0,0,-8,0,{});HF.rug(0,0,-8,8,6,0x37474f);HF.chandelier(0,0,-12,{s:1.4});
+ HF.sofa(0,-8,-6,1,{len:3.4,c:0xeeeeee});HF.sofa(0,8,-6,3,{len:3.4,c:0xeeeeee});HF.coffee(0,0,-8,0,{});HF.rug(0,0,-8,8,6,0x37474f);HF.pendant(0,0,-12,{drop:.3});
  HF.plant(0,-11,-1,{s:1.2});HF.plant(0,11,-1,{s:1.2});HF.statue(0,-10,-28,{});HF.statue(0,10,-28,{});A.lights(0,g[0],'flat',{sp:7});
  // restaurant: tables, a bar, a chef
  [[-20,-4],[-15,-4],[-20,-11],[-15,-11],[-20,-18]].forEach(([p,q])=>HF.dining(0,p,q,0,{seats:4,c:0x3e2723}));HF.bar(0,-12.6,-18,3,{w:5});HF.pendant(0,-17,-7,{drop:.3});HF.plant(0,-23,-23,{s:.9});
@@ -157,7 +157,7 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
  const used=[0,F_SPORT,F_POOL,F_ENT,F_GST,F_EXE,F_PH];
  used.forEach((n,i)=>{const nx=i<used.length-1?used[i+1]:null;if(nx==null)return;const top=(n+1)*ST;HV.roof(b,-24,-40,24,0,top,'flat',0x546e7a,{trim:TR});SHELL(b,-24,-40,24,0,top+.5,nx*ST-.4,GL,0xdfe9f2)});
   // corner fins up the whole height, a crown above the roof, a spire
- const H=(F_ROOF+1)*ST;[[-24.3,.3],[24.3,.3],[-24.3,-40.3],[24.3,-40.3]].forEach(([p,q])=>HV.roofBox(b,.6,H-.2,.6,DK,p,H/2,q));
+ const H=(F_ROOF+1)*ST;[[-24.3,.3],[24.3,.3],[-24.3,-40.3],[24.3,-40.3]].forEach(([p,q])=>HV.roofBox(b,.6,H-.2-ST,.6,DK,p,(H+ST)/2,q));
  const GB=F_ROOF*ST-.6;HV.roofBox(b,48,1.2,.4,GOLD,0,GB,.5);HV.roofBox(b,48,1.2,.4,GOLD,0,GB,-40.5);HV.roofBox(b,.4,1.2,40,GOLD,24.5,GB,-20);HV.roofBox(b,.4,1.2,40,GOLD,-24.5,GB,-20);   // a gold band round the top, just under the roof deck
  HV.roofBox(b,6,8,6,DK,18,H+4,-34);HV.roofBox(b,1,22,1,0xbdbdbd,18,H+19,-34);HV.roofBox(b,.5,.5,.5,0xff1744,18,H+30.3,-34);
  // your name in gold on all four sides, just under the roof
