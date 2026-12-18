@@ -73,10 +73,10 @@ function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0x
  HV.roofBox(b,64,.5,36,0xfafafa,0,2*ST+.25,-55);HV.roofBox(b,64.4,.35,36.4,TEAK,0,2*ST+.65,-55);HV.roofBox(b,64,.3,4,0xfafafa,0,ST+.15,-38);
  [-26,-18,18,26].forEach(q=>HV.site(q,-36.4,0).cyl(.25,.25,2*ST,TEAK,0,ST,0,8).col(.5,.5,0,0));
  // ground floor rooms
- HF.plant(0,-5,-41,{s:1});HF.plant(0,5,-41,{s:1});HF.art(0,0,-51.73,0,{w:3,h:1.8});HF.rug(0,0,-46,6,6,0xd7ccc8);A.lights(0,g[0],'flat',{sp:6});
+ HF.plant(0,-5,-41,{s:1});HF.plant(0,5,-41,{s:1});HF.art(0,6,-51.73,0,{w:3,h:1.8});HF.rug(0,0,-46,6,6,0xd7ccc8);A.lights(0,g[0],'flat',{sp:6});
  A.bedroom(C,0,g[1],'w',{c:0x4db6ac});A.bath(0,g[2],'s',{});A.bath(0,g[3],'s',{});
  C.tv(0,6.6,-46,1,{d:3.4});HF.sectional(0,13,-46,3,{len:5,c:0x455a64});HF.plant(0,17,-41,{s:.8});
- HF.desk(0,24,-50.6,0,{w:3});HF.armchair(0,24,-48.6,2,{c:0x5d4037});HF.bookshelf(0,29.6,-46,3,{w:3,c:0x5d4037});C.trophies(0,18.4,-46,1,2.4);
+ HF.desk(0,24,-41.2,2,{w:3});HF.armchair(0,20.6,-46,1,{c:0x5d4037});HF.bookshelf(0,29.6,-46,3,{w:3,c:0x5d4037});C.trophies(0,18.4,-46,1,2.4);
  A.lights(0,g[6],'flat',{sp:8});HF.art(0,-24,-55.73,2,{w:2,h:1.2});
  A.lounge(C,0,g[7],'w',{mainTv:1,sectional:1,len:6,c:0xf5f0e6,dist:8,rug:0xd7ccc8,rw:6});HF.plant(0,-1,-57,{s:1.1});HF.armchair(0,-6,-66,3,{c:0xd7ccc8});
  C.kitchen(0,8,-69.4,0,{len:12,c:0xfafafa,top:0x8d6e63});HF.island(0,8,-62,0,{w:6,c:TEAK,top:0xfafafa});HF.pendant(0,6,-62,{drop:.3});HF.pendant(0,10,-62,{drop:.3});
@@ -111,7 +111,7 @@ function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0x
  HV.roofBox(cb,38,.5,26,0xfafafa,-112,ST+.25,46);HV.roofBox(cb,38.4,.35,26.4,TEAK,-112,ST+.65,46);
  C.gym(0,-114.2,50,3,{room:1});HF.gym(0,-126,44,1,{pro:1});HF.gym(0,-118,44,3,{pro:1});HF.gym(0,-126,52,1,{pro:1});HF.gym(0,-118,53,3,{});
  C.gaming(0,-103,57.4,2,{room:1});HF.poolTable(0,-106,50.5,1);HF.bar(0,-94.6,48.5,3,{w:3});HF.sectional(0,-99,53,1,{len:3.4,c:0x37474f});
- HF.theater(0,-103,40,1,{w:10,d:16,rows:3});A.lights(0,cr[1],'flat',{sp:7});
+ HF.theater(0,-103,40,1,{w:8,d:16,rows:3});A.lights(0,cr[1],'flat',{sp:7});
  x.site(10,4,0xd7ccc8,-89,52,x.G_PATH);x.site(4,48,0xd7ccc8,-86,28,x.G_PATH);
 
  // ---------- the beach club: an oceanfront restaurant ----------

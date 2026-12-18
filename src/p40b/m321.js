@@ -86,7 +86,7 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
  const en=[R_('thr',b,-24,-26,0,0,0x4a1420,'Home theater',{win:'none'}),R_('gam',b,0,-26,24,-12,0x263238,'Gaming room'),R_('sbar',b,0,-12,24,0,0x4e342e,'Sports bar'),hall(F_ENT),
   R_('bowl',b,-24,-40,-6,-32,0x3e2723,'Bowling alley',{win:'none'}),lift(F_ENT),R_('kar',b,6,-40,24,-32,0x4a148c,'Karaoke room',{win:'none'})];
  A.storey(F_ENT,en,[['cor','thr','double',-12],['cor','gam','double',12],['gam','sbar','open',12,8],['cor','bowl','door',-9],['cor','elv','open',0,8],['cor','kar','door',9]],EXT);
- HF.theater(F_ENT,-12,-13,1,{w:12,d:24,rows:4});
+ HF.theater(F_ENT,-12,-13,1,{w:12,d:24,rows:3});
  C.gaming(F_ENT,23.4,-19,3,{room:1});HF.sectional(F_ENT,17,-19,1,{len:5,c:0x37474f});HF.poolTable(F_ENT,4,-17,1);HF.plant(F_ENT,23,-13,{s:.9});
  HF.bar(F_ENT,23.4,-6,3,{w:6});[5,10,15].forEach(q=>HF.dining(F_ENT,q,-5,0,{seats:2,c:0x3e2723}));C.tv(F_ENT,12,-11.6,0,{d:4});
  // a bowling lane: the polished lane, gutters, pins, a ball return
@@ -113,12 +113,12 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
  A.storey(F_EXE,ex,[['cor','off','double',-12],['cor','brd','double',12],['brd','tro','open',12,6],['off','tro','door',-6],['cor','rcp','open',-15,6],['cor','elv','open',0,8],['cor','asst','door',15]],EXT);
  HF.desk(F_EXE,-12,-20,0,{w:4});HF.armchair(F_EXE,-12,-22,0,{c:BLK});HF.armchair(F_EXE,-14,-17.4,2,{c:0x5d4037});HF.armchair(F_EXE,-10,-17.4,2,{c:0x5d4037});
  HF.sectional(F_EXE,-19,-5,2,{len:5,c:BLK});HF.coffee(F_EXE,-19,-8,0,{});HF.bookshelf(F_EXE,-23.6,-18,1,{w:3.4,c:0x3e2723});HF.bookshelf(F_EXE,-23.6,-13,1,{w:3.4,c:0x3e2723});
- HF.bar(F_EXE,-.6,-20,3,{w:4});HF.rug(F_EXE,-12,-12,10,8,0x4e342e);HF.plant(F_EXE,-1,-1,{s:1.1});HF.art(F_EXE,-12,-25.73,0,{w:3,h:2});
+ HF.bar(F_EXE,-.6,-20,3,{w:4});HF.rug(F_EXE,-12,-12,10,8,0x4e342e);HF.plant(F_EXE,-1,-1,{s:1.1});HF.art(F_EXE,-19,-25.73,0,{w:3,h:2});
  HF.dining(F_EXE,12,-19,0,{seats:12,c:0x212121});C.tv(F_EXE,12,-25.6,0,{d:4.4});HF.plant(F_EXE,23,-13,{s:.9});
  C.trophies(F_EXE,23.4,-6,3,4);C.trophies(F_EXE,12,-.6,2,4);HF.statue(F_EXE,4,-6,{});HF.statue(F_EXE,18,-6,{});
  HV.pen(F_EXE,-15,-36,0).b(5,1.1,1.2,0xfafafa,0,.55,0).col(5,1.2,0,0);HF.sofa(F_EXE,-21,-36,1,{len:3,c:0xeeeeee});HF.plant(F_EXE,-7,-33,{s:.8});
  NPC(F_EXE,-15,-38,0,{c1:'#37474f',c2:'#ffffff',sk:3,hr:4,pc:'#263238',fem:1},'Executive assistant','"Your 3 o\'clock is the brand meeting. I moved your 4 o\'clock to never."',2.4);
- HF.desk(F_EXE,15,-38.6,0,{w:3});HF.armchair(F_EXE,15,-36.8,2,{c:0x3e2723});HF.bookshelf(F_EXE,23.6,-36,3,{w:3,c:0x3e2723});A.lights(F_EXE,ex[3],'flat',{sp:8});
+ HF.desk(F_EXE,15,-38.6,0,{w:3});HF.armchair(F_EXE,15,-35.4,2,{c:0x3e2723});HF.bookshelf(F_EXE,23.6,-36,3,{w:3,c:0x3e2723});A.lights(F_EXE,ex[3],'flat',{sp:8});
 
  // ---------- the penthouse, downstairs ----------
  const ph=[R_('pliv',b,-24,-26,4,0,WOOD,'Penthouse living room',{win:'glass'}),R_('pdin',b,4,-26,24,-13,WOOD,'Dining room'),R_('pkit',b,4,-13,24,0,MAR,'Kitchen',{win:'glass'}),
@@ -141,7 +141,7 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
  HF.closetRack(F_PH2,-3,-24,0,{w:4});HF.closetRack(F_PH2,-3,-17,1,{w:4});HF.closetRack(F_PH2,-3,-7,1,{w:4});HF.dresser(F_PH2,-3,-1,2,{w:2});
  A.bath(F_PH2,p2[2],'e',{tub:1,lux:1});A.bedroom(C,F_PH2,p2[3],'e',{king:1,c:0x5c6bc0});A.lights(F_PH2,p2[4],'flat',{sp:8});
  A.bedroom(C,F_PH2,p2[5],'n',{c:0x26a69a});A.bath(F_PH2,p2[6],'n',{});
- C.tv(F_PH2,8,-39.6,0,{d:3});HF.sofa(F_PH2,8,-33.6,2,{len:3,c:0x8d6e63});
+ C.tv(F_PH2,8,-39.6,0,{d:3});HF.sofa(F_PH2,8,-35,2,{len:3,c:0x8d6e63});
 
  // ---------- the roof ----------
  const rf=[R_('rbh',b,12,-40,24,-28,WOOD,'Roof stair house',{win:'glass'}),R_('obs',b,-24,-28,24,0,DECK,'Observation deck',{out:1}),R_('rpd',b,-24,-40,12,-28,TILE,'Rooftop pool deck',{out:1})];

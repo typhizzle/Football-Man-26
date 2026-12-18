@@ -12,7 +12,7 @@ const HVX=window.HVX={site,G0,G_ROAD,G_PATH,G_WALK,
  // a city skyline ring (seen from windows of the apartments, loft, condo, penthouse, tower)
  city(cx,cz,r0,o={}){const cols=[0x90a4ae,0x78909c,0xb0bec5,0x607d8b,0x8d9db0,0xa1887f];let s=7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280};
   const put_=[];for(let i=0;i<(o.k||46);i++){const a=i/(o.k||46)*Math.PI*2+rnd()*.1,r=r0+rnd()*40,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;let w=8+rnd()*10;const h=(o.h||30)+rnd()*(o.hv||70);
-   /* towers never run into each other: shrink to fit the gap to the nearest one, or leave it out */put_.forEach(q=>{const g=Math.max(Math.abs(q[0]-x),Math.abs(q[1]-z))-q[2]/2-1;if(g<w/2)w=Math.max(0,g*2)});if(w<4)continue;put_.push([x,z,w]);const P=HV.site(x,z,0);P.b(w,h,w,cols[i%cols.length],0,h/2,0);
+   /* towers never run into each other: shrink to fit the gap to the nearest one, or leave it out */put_.forEach(q=>{const g=Math.max(Math.abs(q[0]-x),Math.abs(q[1]-z))-q[2]/2-1;if(g<w/2)w=Math.max(0,g*2)});if(w<4)continue;put_.push([x,z,w]);const P=HV.site(x,z,0);P.b(w,h,w,cols[i%cols.length],0,h/2,0);P.col(w,w,0,0);   /* 2026-12-18: solid, you could walk into them */
    for(let y=4+(i%7)*.13;y<h-3;y+=6)P.b(w+.1+(i%3)*.02,.8,w+.1+(i%3)*.02,rnd()<.5?'effe9a8':'e5c6b8a',0,y,0)}}};   // bands start at a different height on neighbouring towers (no flicker where two overlap)
 // ---------------- Mom & Dad's house (you live in your old room, or in the garage) ----------------
 function parents(C){const gar=C.id=='garage',EXT=0xe6d8bf,IN=0xf1e3c6,TR=0xffffff,E={ext:1,trim:TR};
