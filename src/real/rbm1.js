@@ -19,7 +19,7 @@ const r=await pg.evaluate(async()=>{const o={f:[]};const F=(c,m)=>{if(!c)o.f.pus
  const pas=[];for(const c in PB)PB[c].forEach((p,i)=>{if(p[1]==='pass')pas.push([c,i])});g.ph='pre';pre();await wait(450);g.rbc=pas[0];pick(pas[0][0],pas[0][1]);await wait(450);hut();k=0;while(g.ph==='live'&&k++<300)await wait(50);
  F(g.st.att===0&&g.st.cmp===0&&g.st.yds===0,'QB passing counted as yours');F((g.qst||{}).att>=1||/SACK/i.test(g.msg),'the QB did not throw');u=0;while(g.ph==='dead'&&u++<120)await wait(50);ovHide();
  // a catch
- g.ph='pre';pre();await wait(450);const P=g.pl;g.ph='live';P.passed=true;P.car=P.rb;const rec0=g.st.rec||0;endPlay(g.los+8,'Caught',{});F((g.st.rec||0)===rec0+1&&(g.st.recy||0)>=8,'catch not counted as receiving');
+ g.ph='pre';pre();await wait(450);const P=g.pl;g.ph='live';P.passed=true;P.car=P.rb;const rec0=g.st.rec||0,ry0=g.st.recy||0;endPlay(g.los+8,'Caught',{});F((g.st.rec||0)===rec0+1&&(g.st.recy||0)-ry0>=8,'catch not counted as receiving ('+rec0+'/'+ry0+' -> '+g.st.rec+'/'+g.st.recy+')');   /* 2026-12-18: the QB's pass play before can go to you for minus yards, so check the 8 gained, not the total */
  // the box score
  g.st.rbm=1;const snap={...g.st},w0=S.wk||0,oi=g.oi;g.s=[14,7];endGame();const B=S.bx&&S.bx[bxKey(w0,0,oi)];F(!!B,'no box score');
  if(B){const A=B.A,me=(A.rush||[]).find(x=>x.n===S.name),pa=(A.pass||[])[0];F(me&&me.c===snap.rc&&me.y===snap.ry,'your rushing line is wrong');F(pa&&pa.n!==S.name,'the passing line has your name');F(!(A.pass||[]).some(x=>x.n===S.name),'you have a passing line')}
