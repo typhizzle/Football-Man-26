@@ -28,7 +28,7 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
  x.site(64,30,0xd7ccc8,0,16,x.G_PATH);HF.fountain(-18,16,{s:1.3});HF.fountain(18,16,{s:1.3});
  [-28,-8,8,28].forEach(q=>{HF.tree(q,27,{s:1.1});HF.bush(q,9)});[-12,-8,8,12].forEach(q=>HF.lampPost(q,24));
  [-4,0,4].forEach(q=>HV.site(q,28,0).cyl(.08,.08,9,0xbdbdbd,0,4.5,0,8).b(1.8,1.1,.04,q?0x1565c0:TC(),.9,8.3,0).col(.3,.3,0,0));
- HF.car(-24,32,1,{c:TC()});HF.car(24,32,3,{c:BLK});HF.car(-6,8.5,1,{c:BLK});
+ HF.car(-24,32,1,{c:TC()});HF.car(24,32,3,{c:BLK});HF.car(0,8.5,1,{c:BLK});
 
  const b=HV.bld('Your tower',-24,-40,24,0,F_ROOF);
  const EXT={inC:IN,extC:GL,trim:TR,plinth:0x455a64,door:DK,edoor:DK,win:'glass',frame:DK,ww:2.4,gap:1.2,railC:DK};
@@ -65,7 +65,7 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
   R_('lk',b,-24,-40,-6,-32,0x546e7a,'Locker room',{win:'none'}),lift(F_SPORT),R_('trn',b,6,-40,24,-32,0xeceff1,"Trainer's room")];
  A.storey(F_SPORT,sp,[['cor','crt','double',-16],['cor','gym','double',16],['crt','gym','open',-13,4],['cor','lk','door',-15],['cor','elv','open',0,8],['cor','trn','door',15]],EXT);
  HF.court(F_SPORT,-8,-13,1,{w:14,d:24});C.trophies(F_SPORT,-23.4,-22,1,2.4);
- C.gym(F_SPORT,8.6,-4,1,{room:1});HF.gym(F_SPORT,12,-10,0,{pro:1});HF.gym(F_SPORT,20,-10,0,{pro:1});HF.gym(F_SPORT,12,-19,1,{pro:1});HF.gym(F_SPORT,20,-20,3,{});
+ C.gym(F_SPORT,10.4,-4,1,{room:1});HF.gym(F_SPORT,12,-10,0,{pro:1});HF.gym(F_SPORT,20,-10,0,{pro:1});HF.gym(F_SPORT,12,-19,1,{pro:1});HF.gym(F_SPORT,20,-20,3,{});
  [-21,-17,-13,-9].forEach(q=>HV.pen(F_SPORT,q,-39.6,0).b(3.4,2.4,.6,0x1565c0,0,1.2,0).col(3.4,.6,0,0));HV.pen(F_SPORT,-15,-35.5,0).b(8,.45,1,WOOD,0,.45,0).col(8,1,0,0);
  HV.pen(F_SPORT,15,-36,0).b(2.2,.8,5,0xfafafa,0,.8,0).b(2.2,.15,1,0xfafafa,0,1.25,-2).col(2.2,5,0,0);HF.shelf(F_SPORT,23.4,-36,3,{w:3});HF.plant(F_SPORT,7,-33,{s:.8});
  NPC(F_SPORT,19,-35,Math.PI/2,{c1:'#2e7d32',c2:'#ffffff',sk:2,hr:1,pc:'#212121'},'Personal trainer','"Legs today. Don\'t give me that look."',2.4);
@@ -135,7 +135,7 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
  const p2=[R_('pms',b,-24,-26,-6,0,CPT,'Master suite',{win:'glass'}),R_('pmc',b,-6,-26,0,0,0x8d7b6a,'Walk-in closet',{win:'none'}),R_('pmb',b,0,-26,10,0,BATH,'Master bathroom'),
   R_('pb2',b,10,-26,24,0,CPT,'Bedroom 2',{win:'glass'}),R_('uph',b,-24,-32,24,-26,WOOD,'Upstairs hall',{win:{w:'glass',e:'glass'}}),
   R_('pb3',b,-24,-40,-4,-32,CPT,'Bedroom 3'),R_('pba',b,-4,-40,4,-32,BATH,'Bathroom',{win:'none'}),R_('pden',b,4,-40,12,-32,0x6d4c41,'Den'),R_('ust',b,12,-40,24,-32,WOOD,'Upper stair hall')];
- A.storey(F_PH2,p2,[['uph','pms','double',-15],['pms','pmc','door',-13],['pmc','pmb','door',-13],['uph','pb2','door',17],['uph','pb3','door',-14],['uph','pba','door',0],['uph','pden','open',8,4],['uph','ust','open',18,6]],EXT);
+ A.storey(F_PH2,p2,[['uph','pms','double',-15],['pms','pmc','door',-13],['pmc','pmb','door',-13],['uph','pb2','door',17],['uph','pb3','door',-14],['uph','pba','door',0],['uph','pden','open',8,4],['uph','ust','open',18.75,9.5]],EXT);
  HV.stairs(F_PH2,16,-35.8,22,-33.4,'-x',WOOD,{rail:GOLD});
  A.bedroom(C,F_PH2,p2[0],'w',{main:1,king:1,art:[0x263238,0xffffff,0xd4af37]});HF.sofa(F_PH2,-15,-1.4,2,{len:3.4,c:0xeeeeee});
  HF.closetRack(F_PH2,-3,-24,0,{w:4});HF.closetRack(F_PH2,-3,-17,1,{w:4});HF.closetRack(F_PH2,-3,-7,1,{w:4});HF.dresser(F_PH2,-3,-1,2,{w:2});

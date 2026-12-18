@@ -26,7 +26,7 @@ function pent(C){const x=X(),STONE=0xd8cbb3,ST2=0xb8a78a,IN=0xf6f3ec,TR=0xfffdf7
  const g=[R_('lby',b,-8,-22,8,0,MAR,'Marble lobby',{doors:[['s','double',0,4]],win:'glass'}),R_('rl',b,-22,-22,-8,0,0x5d4037,"Residents' lounge"),R_('mail',b,8,-12,22,0,MAR,'Mail room'),
   R_('pkg',b,8,-22,22,-12,0xeceff1,'Package room',{win:'none'}),R_('elv',b,-8,-30,8,-22,MAR,'Elevator lobby',{win:'none'}),R_('svc',b,-22,-30,-8,-22,0xeceff1,'Service hall',{win:'none'}),R_('wc',b,8,-30,22,-22,BATH,'Restrooms',{win:'none'})];
  A.storey(0,g,[['lby','rl','open',-11,6],['lby','mail','open',-6,5],['mail','pkg','door',15],['lby','elv','open',0,8],['elv','svc','door',-26],['elv','wc','door',-26]],EXT);
- HV.pen(0,0,-15,0).b(6,1.1,1.2,WAL,0,.55,0).b(6.2,.08,1.4,0x212121,0,1.14,0).col(6,1.2,0,0);HF.chandelier(0,0,-8,{s:1.2});HF.rug(0,0,-6,6,6,0x7b1f2e);
+ HV.pen(0,0,-15,0).b(6,1.1,1.2,WAL,0,.55,0).b(6.2,.08,1.4,0x212121,0,1.14,0).col(6,1.2,0,0);HF.chandelier(0,0,-8,{s:.85});HF.rug(0,0,-6,6,6,0x7b1f2e);
  NPC(0,0,-17,0,{c1:'#1b1b1b',c2:'#ffffff',sk:2,hr:0,pc:'#1b1b1b'},'Concierge','"Good evening. Your car is downstairs whenever you want it, and the elevator goes straight to your door."',2.4);
  HF.plant(0,-7,-1,{s:1.1});HF.plant(0,7,-1,{s:1.1});HF.art(0,-7.73,-12,1,{w:2,h:1.6});
  HF.sofa(0,-15,-3,2,{len:3.4,c:0x8d6e63});HF.armchair(0,-19,-8,1,{c:0x6d4c41});HF.fireplace(0,-15,-21.3,0,{w:3});HF.bookshelf(0,-21.6,-14,1,{w:3,c:0x3e2723});A.lights(0,g[1],'flat',{sp:6});
@@ -42,7 +42,7 @@ function pent(C){const x=X(),STONE=0xd8cbb3,ST2=0xb8a78a,IN=0xf6f3ec,TR=0xfffdf7
  // great room: two-storey glass, a big sectional, a grand piano, a fireplace wall
  A.lounge(C,P1,p[0],'w',{mainTv:1,sectional:1,len:6,c:0xf5f0e6,dist:8,rug:0xbcaaa4,rw:6});HF.piano(P1,3.6,-15,0);HF.chandelier(P2,-8,-12,{s:1.4});HF.plant(P1,5,-7,{s:1.1});HF.plant(P1,-21,-7,{s:1.1});
  HF.dining(P1,14,-15,0,{seats:8,c:0x212121});HF.chandelier(P1,14,-15,{s:.9});
- C.kitchen(P1,21.4,-9,3,{len:4,c:0x212121,top:0xfafafa});HF.island(P1,13,-9,0,{w:4,c:0x212121,top:0xfafafa});HF.pendant(P1,11.5,-9,{drop:.3});HF.pendant(P1,14.5,-9,{drop:.3});
+ C.kitchen(P1,21.05,-9,3,{len:4,c:0x212121,top:0xfafafa});HF.island(P1,13,-9,0,{w:4,c:0x212121,top:0xfafafa});HF.pendant(P1,11.5,-9,{drop:.3});HF.pendant(P1,14.5,-9,{drop:.3});
  HF.sectional(P1,-14,-3.4,0,{len:5,c:0xeeeeee});HF.lounger(10,-3,2,{n:P1});HF.lounger(16,-3,2,{n:P1});HF.plant(P1,-21,-1,{s:1});HF.plant(P1,21,-1,{s:1});
  HF.plant(P1,-5,-23,{s:.9});HF.art(P1,-4.5,-29.73,0,{w:1.6,h:1.2});A.lights(P1,p[4],'flat',{sp:6});A.lights(P1,p[5],'flat',{sp:8});
  HF.bookshelf(P1,-21.6,-26,1,{w:3,c:0x3e2723});HF.bookshelf(P1,-18,-29.6,0,{w:3,c:0x3e2723});HF.armchair(P1,-17,-25,2,{c:0x5d4037});
@@ -58,7 +58,7 @@ function pent(C){const x=X(),STONE=0xd8cbb3,ST2=0xb8a78a,IN=0xf6f3ec,TR=0xfffdf7
  HV.stairs(P2,14,-21.8,20,-19.4,'+x',WAL,{rail:BRASS});
  A.bedroom(C,P2,q[1],'e',{main:1,king:1,art:[0x263238,0xffffff,0xc9a227]});HF.sofa(P2,10,-7.4,2,{len:3,c:0xeeeeee});
  HF.closetRack(P2,-3,-29.4,0,{w:4});HF.closetRack(P2,-5.4,-26,1,{w:4});A.bath(P2,q[4],'n',{tub:1,lux:1});A.bedroom(C,P2,q[5],'n',{c:0x5c6bc0});A.bath(P2,q[6],'e',{});
- C.gym(P2,-10,-29.4,0,{room:1});HF.gym(P2,-10,-25,0,{pro:1});A.bedroom(C,P2,q[8],'n',{c:0x26a69a});A.lights(P2,q[2],'flat',{sp:8});HF.art(P2,-14,-21.73,0,{w:2,h:1.4});
+ C.gym(P2,-10,-29.4,0,{room:1});A.bedroom(C,P2,q[8],'n',{c:0x26a69a});A.lights(P2,q[2],'flat',{sp:8});HF.art(P2,-14,-21.73,0,{w:2,h:1.4});
 
  // ---------- the roof terrace ----------
  const r=[R_('pav',b,10,-30,22,-18,OAK,'Glass pavilion',{win:'glass'}),R_('rt',b,-22,-30,10,0,DECK,'Roof terrace',{out:1}),R_('rt2',b,10,-18,22,0,DECK,'Roof lounge',{out:1})];

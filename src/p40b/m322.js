@@ -22,7 +22,7 @@ function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0x
  HV.site(0,0,0).b(1400,.04,1400,WATER,0,-.08,0);HV.site(0,-6,0).b(370,.04,300,0x4fc3f7,0,-.05,0);
  x.site(330,260,SAND,0,-6,0);x.site(282,212,GRASS,0,-12,.015);
  // ---------- private roads and paths ----------
- x.site(6,132,ROAD,0,28,x.G_ROAD);                     // the dock road up to the villa
+ x.site(6,131.8,ROAD,0,27.9,x.G_ROAD);                     // the dock road up to the villa
  x.site(214,6,ROAD,8,2,x.G_ROAD);                      // the island road, east-west
  x.site(6,32,ROAD,-112,18,x.G_ROAD);x.site(6,26,ROAD,100,16,x.G_ROAD);x.site(6,99,ROAD,112,-47.5,x.G_ROAD);
  x.site(4,30,0xd7ccc8,-95,-15,x.G_PATH);x.site(24,4,0xd7ccc8,100,-66,x.G_PATH);x.site(4,30,0xd7ccc8,95,-15,x.G_PATH);
@@ -62,7 +62,7 @@ function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0x
  // (placed after the ground floor exists: furniture pens hang off a floor)
  NPC(0,7,108,-Math.PI/2,{c1:'#ffffff',c2:'#0d47a1',sk:3,hr:0,pc:'#0d47a1'},'Harbor master','"Boats are fuelled. Say the word and I\'ll take you out to the reef."',2.4);
  NPC(0,-150,-18,0,{c1:'#ff7043',c2:'#ffffff',sk:2,hr:1,pc:'#37474f'},'Beach bartender','"Coconut, something blue, or both?"',2.4);
- HV.stairs(0,20,-55.8,26,-53.4,'+x',TEAK,{rail:DK,glassRail:1});
+ HV.stairs(0,20,-55.8,26,-53.8,'+x',TEAK,{rail:DK,glassRail:1});
  const u=[R_('b2',b,-30,-52,-16,-40,CPT,'Bedroom 2'),R_('ba2',b,-16,-52,-12,-40,BATH,'Bathroom 2',{win:'none'}),R_('b3',b,-12,-52,2,-40,CPT,'Bedroom 3'),R_('ba3',b,2,-52,6,-40,BATH,'Bathroom 3',{win:'none'}),
   R_('lng',b,6,-52,18,-40,TEAK,'Upstairs lounge'),R_('b4',b,18,-52,30,-40,CPT,'Bedroom 4'),R_('uh',b,-30,-56,30,-52,TEAK,'Upstairs hall',{win:{w:'win',e:'win'}}),
   R_('mst',b,-30,-70,-6,-56,CPT,'Master suite',{win:'glass'}),R_('mcl',b,-6,-70,2,-56,0xc8b89a,'Walk-in closet',{win:'none'}),R_('mba',b,2,-70,14,-56,BATH,'Master bathroom'),
@@ -109,7 +109,7 @@ function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0x
   R_('cthr',cb,-112,34,-94,46,0x4a1420,'Screening room',{win:'none'})];
  A.storey(0,cr,[['cgym','cent','door',52],['cent','cthr','door',-103]],{inC:IN,extC:EX,trim:TR,plinth:0x8d8378,door:TEAK,edoor:0x37474f,win:'glass',frame:DK,ww:2.6,gap:1.4});
  HV.roofBox(cb,38,.5,26,0xfafafa,-112,ST+.25,46);HV.roofBox(cb,38.4,.35,26.4,TEAK,-112,ST+.65,46);
- C.gym(0,-112.6,40,3,{room:1});HF.gym(0,-126,44,1,{pro:1});HF.gym(0,-118,44,3,{pro:1});HF.gym(0,-126,52,1,{pro:1});HF.gym(0,-118,53,3,{});
+ C.gym(0,-114.2,50,3,{room:1});HF.gym(0,-126,44,1,{pro:1});HF.gym(0,-118,44,3,{pro:1});HF.gym(0,-126,52,1,{pro:1});HF.gym(0,-118,53,3,{});
  C.gaming(0,-103,57.4,2,{room:1});HF.poolTable(0,-106,50.5,1);HF.bar(0,-94.6,48.5,3,{w:3});HF.sectional(0,-99,53,1,{len:3.4,c:0x37474f});
  HF.theater(0,-103,40,1,{w:10,d:16,rows:3});A.lights(0,cr[1],'flat',{sp:7});
  x.site(10,4,0xd7ccc8,-89,52,x.G_PATH);x.site(4,48,0xd7ccc8,-86,28,x.G_PATH);
