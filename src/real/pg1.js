@@ -15,8 +15,8 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  const y0=calT();g=0;const startPy=S.py;while(g++<90){if(!adv())break;if(S.py===startPy+1&&!S.ofs&&!S.pb&&S.wk===0)break}o.yearLength=+(calT()-y0).toFixed(3);o.C_yearIs52=Math.abs(o.yearLength-52)<1e-6||(o.yearLength>52-23&&false);
  // 6-10: pregnancy on the clock. Conception during the regular season, crossing playoffs, offseason, into next season
  const P=pgS();P.cur=null;msgs.length=0;const c0=calT();P.cur={t0:c0,g:'b',who:(S.gf&&S.gf.n)||'Taylor',disc:0,tr:1};
- adv();o.D_hiddenAfter1wk=!P.cur.disc&&!msgs.some(m=>/pregnant/i.test(m));
- adv();o.D_toldAt2wks=P.cur.disc===1&&msgs.some(m=>/pregnant/i.test(m))&&Math.abs(P.cur.dt-c0-2)<1e-6;
+ {let k_=0;while(calT()<c0+1&&k_++<10)adv()}/* some steps (bye, events) do not move the calendar */o.D_hiddenAfter1wk=!P.cur.disc&&!msgs.some(m=>/pregnant/i.test(m));
+ {let k_=0;while(calT()<c0+2&&k_++<10)adv()}o.D_toldAt2wks=P.cur.disc===1&&msgs.some(m=>/pregnant/i.test(m))&&Math.abs(P.cur.dt-c0-2)<1e-6;
  const kids0=(S.kids||[]).length;g=0;while(g++<120&&P.cur){if(!adv())break}
  const born=(S.kids||[]).slice(-1)[0];o.E_born=(S.kids||[]).length===kids0+1;o.weeksToBirth=born?+(born.bt-born.ct).toFixed(3):null;o.E_at39=born&&born.bt-born.ct>=39&&born.bt-born.ct<39+3.625+1e-9;
  // conception in the offseason
