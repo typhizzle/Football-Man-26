@@ -8,8 +8,8 @@
 // for it (position it's short at; a quarterback when its QB need is C+ or lower) and it wants him clearly more than the team on
 // the clock does, it may trade up: the two teams swap spots for the rest of that round and the team moving up also hands over a
 // later-round pick (shown in the trade). Bigger jumps cost more and happen less. Teams with nothing to gain don't trade.
-window.DTP=[.15,.12,.11,.1,.09,.08,.07];   // chance per pick, by round, that a WILLING trade partner actually makes the call
-window.DTG=1.6;window.DTA=.5;window.DTMAX=18;   // Tyler: round 1 0-5, "doesn't need to be more than 15 to 20 trades total", fewer is better   // how much more the other team must want him; chance the team on the clock agrees
+window.DTP=[.15,.12,.11,.1,.09,.08,.07].map(x=>x*1.6);   /* Dec 19: fresh leagues got ~0 round-1 trades and ~2 total; now ~1-4 and ~9 */   // chance per pick, by round, that a WILLING trade partner actually makes the call
+window.DTG=1.0;window.DTA=.6;window.DTMAX=18;   // Tyler: round 1 0-5, "doesn't need to be more than 15 to 20 trades total", fewer is better   // how much more the other team must want him; chance the team on the clock agrees
 window.DTC=2.2;
 window.dtNeed=function(L,G){try{return Math.max(0,LGN[G]-lgCount(L,G))}catch(e){return 0}};
 window.dtWant=function(T,p){const G=lgGrp(p.pos);let w=(p.gr||p.ovr||60)+dtNeed(T.L,G)*2.5;if(typeof qbAdj=='function'&&p.pos==='QB')w+=qbAdj(T.pi!=null?T.pi:pIdx(T.t),p);return w};
