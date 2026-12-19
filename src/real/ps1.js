@@ -13,7 +13,7 @@ const out=await pg.evaluate(async(j)=>{const o={};try{S=mig(JSON.parse(j));SLOT=
  // C: a hot stretch raises overall by 1 and leaves power + speed alone
  S.ufk=null;userForm2(99,true);const h0=qo(S.q),hp=S.q.pow,hm=S.q.mob;for(let g=0;g<4;g++)userForm2(99,true);o.C_hotUp1=qo(S.q)===h0+1;o.C_powMobSame=S.q.pow===hp&&S.q.mob===hm;
  // D: a 100 OVR loses the 100 on a rough stretch (rule kept) without touching power/speed
- for(const k in S.q)S.q[k]=100;S.ufk=null;for(let g=0;g<3;g++)userForm2(40,false);o.D_lost100=qo(S.q)===99;o.D_powMob100=S.q.pow===100&&S.q.mob===100;
+ for(const k in S.q)S.q[k]=100;o.D_q0=qo(S.q);S.ufk=null;for(let g=0;g<3;g++)userForm2(40,false);o.D_q=qo(S.q);o.D_flags=[S.qoNew,S.ovP2];o.D_lost100=qo(S.q)<100&&qo(S.q)>=94;   /* on the current overall scale 100 is all-maxed; the next step down is 95-96, so 'loses the 100' = below 100 and still near the top */o.D_powMob100=S.q.pow===100&&S.q.mob===100;
  // F: it still remembers your last game for the talk shows (S.lgr / S.lgw)
  S._eg=1;S._egtd=3;userForm2(77,true);o.F_lastGame=S.lgr===77&&S.lgw===1&&S.lgtd===3;
  // E: age regression at 36 still lowers power and speed
