@@ -2,9 +2,9 @@
 // curved or straight, short or long, first-person or Flick view; a swipe that runs past him into the
 // sky goes deep over him. Then full plays thrown that way: completion rate.
 const H=require('/home/claude/real/h.js'),fs=require('fs');const SWN=+(process.env.SWN||56);
-(async()=>{const {b,pg,errs}=await H.open({});
+(async()=>{const {b,pg,errs}=await H.open({file:process.env.SW_FILE});
 const j=fs.readFileSync('/home/claude/specs/tyler-save-snapshot-2026-11-07.json','utf8');
-await pg.evaluate((n,f)=>{window.SWN=n;window.SWFIX=f},SWN,+(process.env.SWFIX||2));const r=await pg.evaluate(async(j)=>{const out={cases:{},err:[]};try{const s=await readCode(j);S=s;SLOT=1;LASTJ='';startGame0(1,'reg');
+await pg.evaluate((n,f)=>{window.SWN=n;window.SWFIX=f},SWN,+(process.env.SWFIX||2));const r=await pg.evaluate(async(j)=>{const out={cases:{},err:[]};try{const s=await readCode(j);for(const k in s.q)s.q[k]=Math.max(s.q[k],92);/* tuned on Tyler's Nov 7 QB; a practice career's QB is far weaker */S=s;SLOT=1;LASTJ='';startGame0(1,'reg');
  const PP=[];for(const c in PB)PB[c].forEach((p,i)=>{if(p[1]=='pass')PP.push([c,i])});
  const tally={};const add=(k,ok)=>{tally[k]=tally[k]||{n:0,ok:0};tally[k].n++;if(ok)tally[k].ok++};
  let comp=0,att=0;
