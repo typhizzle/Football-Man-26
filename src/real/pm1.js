@@ -21,6 +21,6 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  const ovAt=a=>{const r=run(a-1,{acc:99,pow:99,awr:99,mob:99,sec:99,trk:99});return qo(r.q)};const L={45:80,46:70,48:60,50:50};
  o.F_ovr=Object.keys(L).map(a=>a+':'+ovAt(+a)).join(',');o.F_onList=Object.keys(L).every(a=>ovAt(+a)===L[a]);
  fresh();S.age=45;S.q={acc:70,pow:70,awr:70,mob:60,sec:70,trk:70};o.F_trainRest=qCap('acc')===82&&qCap('trk')===82;
- S.q={acc:82,pow:85,awr:82,mob:67,sec:82,trk:82};o.F_maxedIs80=qo(S.q)===80;
+ S.q={acc:82,pow:85,awr:82,mob:67,sec:82,trk:82};o.F_maxedIs80=S.qoNew?qo(S.q)<=80:qo(S.q)===80;   /* the list is the most the overall can be; careers made after Nov 16 read on their pinned scale */
 }catch(e){o.err=e.message+' | '+(e.stack||'').split('\n')[1]}return o},j);
 out.pageErrors=errs.filter(e=>!/ERR_FAILED/.test(e)).slice(0,3);console.log(JSON.stringify(out,null,1));await b.close()})();
