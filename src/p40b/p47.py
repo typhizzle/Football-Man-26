@@ -1343,6 +1343,7 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m327.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # takeover: seasons before the takeover keep their real champions
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m328.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # seal: a player back from retirement is one man (skip his retired-list copy)
 r("if(sl==null)return;L[sl]=npxEntry(p,ov,cls)}","if(sl==null)return;npxBump(L,sl,t);L[sl]=npxEntry(p,ov,cls)}")   # PLM Dec 19: the player a named prospect replaces is kept (m330)
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m332.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m331.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m330.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("ovr:cl(x.ovr-ri(6,12),40,90),npx:undefined,qn:1}","ovr:cl(x.ovr-ri(6,12),40,90),npx:undefined,qn:1,pid:undefined,cm:undefined,h:[],cs:{},tm:[],aw:{}}")   # PLM Dec 19: the made-up player who takes a named prospect's roster spot gets his own id, never the prospect's
