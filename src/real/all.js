@@ -529,7 +529,7 @@ const TESTS=[
     if(d[k]!==true)return k+' = '+d[k];
    return null}},
 
- {f:'cr1.js', why:'every coach has a permanent id and career; seasons recorded with real W-L; retired coaches kept, never removed',
+ {f:'cr1.js', env:{CR_SAVE:'/home/claude/specs/gen4/fresh-long.json'}, why:'every coach has a permanent id and career; seasons recorded with real W-L; retired coaches kept, never removed',
   check:o=>{const d=J(o);if(!d)return 'no JSON';if(d.err)return d.err;
    if(!d.A_coaches||d.A_withId!==d.A_coaches)return 'coaches without id: '+(d.A_coaches-d.A_withId);
    if(!d.B_seasonsRecorded)return 'no coach seasons recorded';

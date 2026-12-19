@@ -2,7 +2,7 @@
 // with everything for them too." Each check CAN fail; A/B/C/D fail on V232 (no record).
 const H=require('/home/claude/real/h.js'),fs=require('fs');
 (async()=>{const {b,pg}=await H.open({});
-const j=fs.readFileSync('/home/claude/specs/tyler-save-snapshot-2026-11-07.json','utf8');
+const j=fs.readFileSync(process.env.CR_SAVE||'/home/claude/specs/tyler-save-snapshot-2026-11-07.json','utf8');
 const r=await pg.evaluate(async(j)=>{const out={};try{
  const s=await readCode(j);S=s;SLOT=1;LASTJ='';
  {let bad=0;try{crWalk(S,c=>{if(c.cid==='cNaN'){bad++;delete c.cid}})}catch(e){}if(bad&&S.cr){S.cr.c={};S.cr.tm={};S.cr.N=undefined;const M_={};crWalk(S,(c,t,role)=>{const k=c.n+'|'+role+'|'+(t?crLbl(t):'pool');if(M_[k])c.cid=M_[k];else{crId(c,S,role=='pool'?'free':'active');M_[k]=c.cid}});(S.pro||[]).forEach(t=>{const u=(S.T||[]).find(x=>x&&crLbl(x)===crLbl(t));if(!u)return;[['cch'],['gmr']].forEach(([f])=>{if(t[f]&&u[f]&&t[f].n===u[f].n)t[f].cid=u[f].cid})});try{crSync(S,yrN())}catch(e){}}   /* the same coach is stored on two copies of his team: same id for both */out.practiceNaNCleared=bad}   /* practice saves made before the coach-id fix: start their coach ids clean (Tyler's real saves never had cNaN) */
