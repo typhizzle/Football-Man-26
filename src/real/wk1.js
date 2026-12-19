@@ -12,11 +12,12 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  let acts=0;const _a=lrAct;lrAct=function(){acts++;return _a.apply(this,arguments)};
  const scenes={locker:()=>lroom(),home:()=>homeWalk(),field:()=>{startGame0(1,'reg');ovHide();fieldWalk()},grad:()=>gradWalk('col'),party:()=>evWalk('goat'),gala:()=>evWalk('gala'),celeb:()=>celRoom(),studio:()=>studioWalk(),pot:()=>potWalk()};
  const bad=[];o.places=0;
- for(const k in scenes){try{ovHide();ui.style.display='block';hub();scenes[k]();await new Promise(r=>setTimeout(r,250));ovHide();ctlStep();press(13);
+ for(const k in scenes){try{ovHide();ui.style.display='block';hub();scenes[k]();await new Promise(r=>setTimeout(r,700));ovHide();ctlStep();press(13);
   if(!(LR&&LR.pm&&document.getElementById('lrw').style.display==='block'&&!ctlRoot())){bad.push(k+': not walkable');continue}
   const p0={x:LR.p.x,z:LR.p.z};PAD.axes=[0,-.9,0,0];for(let i=0;i<30;i++){ctlStep();lrTick(1/30)}PAD.axes=[0,0,0,0];ctlStep();if(Math.hypot(LR.p.x-p0.x,LR.p.z-p0.z)<2)bad.push(k+': stick does not walk');
   const d0=V();PAD.axes=[0,0,.9,0];for(let i=0;i<15;i++){ctlStep();try{lrCam&&lrCam()}catch(e){}}PAD.axes=[0,0,0,0];ctlStep();if(!((LR.yaw||0)<0||(LR.yaw||0)>0))bad.push(k+': right stick does not turn');
-  const tg=(LR.O||[]).find(x=>x.m&&x.k)||(LR.O||[]).find(x=>x.k&&x.k!='eexit');if(tg){LR.p.x=tg.x+1.4;LR.p.z=tg.z;lrTick(1/30);const a0=acts;press(0);for(let i=0;i<30;i++)lrTick(1/30);if(acts===a0)bad.push(k+': A does nothing next to '+tg.k)}
+  const tg=(LR.O||[]).find(x=>x.m&&x.k)||(LR.O||[]).find(x=>x.k&&x.k!='eexit');if(tg){LR.p.x=tg.x+1.4;LR.p.z=tg.z;lrTick(1/30);const a0=acts;press(0);for(let i=0;i<30;i++)lrTick(1/30);await new Promise(r=>setTimeout(r,600));   /* the action runs a moment after the press (Dec 2026) */
+  if(acts===a0)bad.push(k+': A does nothing next to '+tg.k)}
   o.places++}catch(e){bad.push(k+': '+e.message.slice(0,80))}}
  o.B_allWalkable=bad.length===0;o.problems=bad.join(' | ');
  // C: right stick: push right = turn right, on a walk and on the sideline

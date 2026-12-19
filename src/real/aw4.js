@@ -6,7 +6,10 @@ const j=fs.readFileSync('/home/claude/specs/tyler-save-snapshot-2026-11-07.json'
 const r=await pg.evaluate(async(j)=>{const out={};try{const s=await readCode(j);S=s;SLOT=1;LASTJ='';
  const G=lhLeague(),hv=new Set(G.map(r=>r.yr)),HL=LGH0.filter(r=>!hv.has(r.yr)).concat(G);
  const hist=(n,k)=>HL.filter(r=>String(r[k]||'').replace(/^▶\s*/,'').trim()===n).length;
- const who=['Meters Ferret','Jarsh Fallon','Eric Rodney','Mac-Daddy Kelly'];
+ /* Dec 2026: the players with the most MVP / DPOY / Ultra Bowl MVP awards in League History who are on a roster in this save (was four names from Tyler's Nov 7 save) */
+ const onR=new Set();for(let i=0;i<S.T.length;i++)rost('h.'+i).forEach(z=>z&&z.n&&onR.add(z.n));
+ const tot={};HL.forEach(r=>['mvp','dpoy','sbm'].forEach(k=>{const n=String(r[k]||'').replace(/^▶\s*/,'').trim();if(n&&onR.has(n))tot[n]=(tot[n]||0)+(k==='dpoy'?10:1)}));
+ const who=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]).slice(0,4);out.who=who;
  const keys={dpoy:'DPOY',mvp:'MVP',sbm:'Ultra Bowl MVP'};
  out.rows=[];let bad=0;
  for(const n of who)for(const k of Object.keys(keys)){const h=hist(n,k);if(!h)continue;
@@ -19,7 +22,7 @@ const r=await pg.evaluate(async(j)=>{const out={};try{const s=await readCode(j);
   const lbN=L.map(e=>e.v);
   const ok=rec===h&&cardN===h&&L.length===1&&lbN[0]===h;if(!ok)bad++;
   out.rows.push({n,k,history:h,record:rec,card:cardN,leaders:lbN.join('+')||'none',ok});}
- lbV('pro','dpoy');const t=ui.innerText||'';out.screenFerretLines=(t.match(/M\. Ferret/g)||[]).length;out.screenFerretValue=(t.split('\n').find(l=>/M\. Ferret/.test(l))||'');
+ lbV('pro','dpoy');const t=ui.innerText||'';const top=who.find(n=>hist(n,'dpoy')>0)||who[0];out.top=top;const ab=abbr(top);out.screenFerretLines=t.split('\n').filter(l=>l.includes(ab)).length;out.screenFerretValue=(t.split('\n').find(l=>l.includes(ab))||'');
  out.mismatches=bad;
 }catch(e){out.err=e.message+' | '+(e.stack||'').split('\n')[1]}return out},j);
 console.log(JSON.stringify(r,null,1));await b.close()})();

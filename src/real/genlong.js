@@ -49,7 +49,7 @@ const H=require('/home/claude/real/h.js');
    if(!e){T_('pNext',()=>pNext());continue}
    if(e.t=='fa'&&Array.isArray(S.fa)&&S.fa.length){T_('faSign',()=>faSign(0));lastP.push('sign');continue}   // sign the first offer: a free agent who sits out skips the league's games
    if(e.t=='ret')break;
-   let ok=e.o!=null?adv([['simUser'],['play'],['pplay']]):e.t=='pbw'?adv([['pbgSim'],['pbwDo'],['play']]):e.t=='sum'?adv([['pNext'],['play'],['pplay']]):adv([['play'],['pplay'],['pNext']]);if(!ok)break;lastP.push(e.t);if(lastP.length>8)lastP.shift();
+   let ok=e.o!=null?adv([['simUser'],['play'],['pplay']]):e.t=='pbw'?adv([['pbgSim'],['pbwDo'],['play']]):e.t=='sum'?adv([['offRun',()=>{offStart();let k=0;while(S.ofs&&k++<20)offNext()}],['pNext'],['play'],['pplay']]):adv([['play'],['pplay'],['pNext']]);if(!ok)break;lastP.push(e.t);if(lastP.length>8)lastP.shift();
   }
   log.push('last pro events '+lastP.join(','));log.push('pro sim: '+(yrN()-y0)+' seasons, guard='+g+', now '+yrN());
 
