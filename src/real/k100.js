@@ -3,20 +3,20 @@
 // Can't become 100 at 36+. Winning it back: 99s maxed + an Ultra Bowl + a regular-season MVP after losing it.
 const H=require('/home/claude/real/h.js'),fs=require('fs');
 (async()=>{const {b,pg,errs}=await H.open({file:process.env.K100_FILE});const j=fs.readFileSync('/home/claude/specs/simothy-2037.json','utf8');
-const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;window.alert=()=>{};S=mig(JSON.parse(j));const realSave=save;save=()=>{};S.stage='pro';S.age=30;
+const out=await pg.evaluate(async(j)=>{const o={};try{/* 'loses it' = no longer 100. Careers made after Nov 16 keep their overall on a pinned scale, so 99s there can read below 99 (old careers: exactly 99) */window.confirm=()=>true;window.alert=()=>{};S=mig(JSON.parse(j));const realSave=save;save=()=>{};S.stage='pro';S.age=30;
  const to100=()=>{for(const k in S.q)S.q[k]=100;S.h100c=0;S.h100l=0;S.ufk=null};
  // A: under 36, C+ streak 3
  to100();userForm2(70,true);userForm2(71,true);userForm2(80,true);o.A_brokenStreakKeeps=qo(S.q)===100;
- userForm2(70,true);userForm2(69,true);o.A_twoStill100=qo(S.q)===100;userForm2(71,true);o.A_threeLoses=qo(S.q)===99&&/Lost 100 OVR/.test(S.aw[S.aw.length-1]);o.A_powMobKept=S.q.pow===100&&S.q.mob===100;
+ userForm2(70,true);userForm2(69,true);o.A_twoStill100=qo(S.q)===100;userForm2(71,true);o.A_threeLoses=qo(S.q)<100&&/Lost 100 OVR/.test(S.aw[S.aw.length-1]);o.A_powMobKept=S.q.pow===100&&S.q.mob===100;
  // B: under 36, losses 4
- to100();for(let i=0;i<3;i++)userForm2(90,false);o.B_threeLossesKeep=qo(S.q)===100;userForm2(90,false);o.B_fourLose=qo(S.q)===99;
+ to100();for(let i=0;i<3;i++)userForm2(90,false);o.B_threeLossesKeep=qo(S.q)===100;userForm2(90,false);o.B_fourLose=qo(S.q)<100;
  // C: 36+, C+ streak 2, losses 3
- S.age=37;to100();userForm2(70,true);o.C_oneKeeps=qo(S.q)===100;userForm2(70,true);o.C_twoLose=qo(S.q)===99;
- to100();userForm2(90,false);userForm2(90,false);o.C_twoLossKeep=qo(S.q)===100;userForm2(90,false);o.C_threeLose=qo(S.q)===99;
+ S.age=37;to100();userForm2(70,true);o.C_oneKeeps=qo(S.q)===100;userForm2(70,true);o.C_twoLose=qo(S.q)<100;
+ to100();userForm2(90,false);userForm2(90,false);o.C_twoLossKeep=qo(S.q)===100;userForm2(90,false);o.C_threeLose=qo(S.q)<100;
  // D: season checks (age is S.age-1 for the season just finished)
- S.age=31;to100();S.h100H=S.hist.length;S.h100y=S.py;S.h100f=1;S.hist.push({y:'P'+S.py,g:17,yds:4300,ry:400,td:36,rtd:4});h100Tick();o.D_under36Short=qo(S.q)===99;
+ S.age=31;to100();S.h100H=S.hist.length;S.h100y=S.py;S.h100f=1;S.hist.push({y:'P'+S.py,g:17,yds:4300,ry:400,td:36,rtd:4});h100Tick();o.D_under36Short=qo(S.q)<100;
  to100();S.py++;S.h100y=S.py;S.h100f=1;S.hist.push({y:'P'+S.py,g:17,yds:4500,ry:400,td:33,rtd:3});h100Tick();o.D_under36Keeps=qo(S.q)===100;
- S.age=38;to100();S.py++;S.h100y=S.py;S.h100f=1;S.hist.push({y:'P'+S.py,g:17,yds:4500,ry:400,td:44,rtd:0});h100Tick();o.D_36plusNeeds5000_45=qo(S.q)===99;
+ S.age=38;to100();S.py++;S.h100y=S.py;S.h100f=1;S.hist.push({y:'P'+S.py,g:17,yds:4500,ry:400,td:44,rtd:0});h100Tick();o.D_36plusNeeds5000_45=qo(S.q)<100;
  to100();S.py++;S.h100y=S.py;S.h100f=1;S.hist.push({y:'P'+S.py,g:17,yds:4700,ry:400,td:43,rtd:3});h100Tick();o.D_36plusKeeps=qo(S.q)===100;
  to100();S.py++;S.h100y=S.py-5;S.hist.push({y:'P'+S.py,g:17,yds:1000,ry:0,td:5,rtd:0});h100Tick();o.D_notJudgedIfNot100=qo(S.q)===100;
  // E: age regression never touches a 100 (real offseason code path)
@@ -26,11 +26,11 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  S.age=30;o.F_firstUnder36=qCap('acc')===100;S.age=36;o.F_not36=qCap('acc')===99;
  // G: winning it back
  S.age=31;S.e100=1;for(const k in S.q)S.q[k]=99;S.h100lostY=S.py;S.aw=S.aw.filter(a=>!/(Ultra Bowl Champion|: MVP)$/.test(a));
- S.aw.push('Pro yr '+S.py+': MVP');h100Tick();o.G_mvpOnlyNo=qo(S.q)===99;
- S.aw.push('Pro yr '+(S.py-1)+': Ultra Bowl Champion');h100Tick();o.G_oldTitleNo=qo(S.q)===99;
+ S.aw.push('Pro yr '+S.py+': MVP');h100Tick();o.G_mvpOnlyNo=qo(S.q)<100;
+ S.aw.push('Pro yr '+(S.py-1)+': Ultra Bowl Champion');h100Tick();o.G_oldTitleNo=qo(S.q)<100;
  S.q.acc=98;S.aw.push('Pro yr '+S.py+': Ultra Bowl Champion');h100Tick();o.G_not99sNo=qo(S.q)<100&&S.q.acc===98;
  const hb=hundInfo();o.G_backCard=/Win your 100 back/.test(hb)&&(hb.match(/✅/g)||[]).length===2&&(hb.match(/⬜/g)||[]).length===1;
- S.q.acc=99;S.age=36;h100Tick();o.G_36No=qo(S.q)===99;S.age=31;h100Tick();o.G_back=qo(S.q)===100&&/Earned back 100 OVR/.test(S.aw[S.aw.length-1]);
+ S.q.acc=99;S.age=36;h100Tick();o.G_36No=qo(S.q)<100;S.age=31;h100Tick();o.G_back=qo(S.q)===100&&/Earned back 100 OVR/.test(S.aw[S.aw.length-1]);
  // H: the checklist
  S.age=30;to100();S.ss={...Z(),g:8,yds:2500,ry:150,td:20,rtd:2};S.h100f=1;S.h100c=2;S.h100l=1;let h=hundInfo();
  o.H_under36=/4,800/.test(h)&&/at least 35 total touchdowns/i.test(h)&&/2\/3/.test(h)&&/1\/4/.test(h)&&/C\+ or lower/.test(h)&&!/rough stretch/.test(h);

@@ -52,7 +52,7 @@ window.h100Tick=function(){try{if(!S||!S.q||!Array.isArray(S.hist))return;try{ac
 // you can't become a 100 at 36 or older (a 100 you already have is yours to keep)
 (()=>{try{const _q=qCap;qCap=function(k){const c=_q.apply(this,arguments);try{if(c>=100&&(S.age||0)>=36&&qo(S.q)<100)return 99}catch(e){}return c}}catch(e){}})();
 // the upgrade screen
-(()=>{try{const _h=hundInfo;hundInfo=function(){let r=_h.apply(this,arguments);try{if(!S||S.stage!='pro')return r;const o=qo(S.q),age=S.age||0;if(o<99)return r;
+(()=>{try{const _h=hundInfo;hundInfo=function(){let r=_h.apply(this,arguments);try{if(!S||S.stage!='pro')return r;const o=qo(S.q),age=S.age||0;if(o<99&&!S.e100)return r;   /* a former 100 always sees the win-it-back checklist: careers made after Nov 16 read their maxed 99s below 99 on the pinned overall (2026-12-19) */
  const ck=v=>v?'✅':'⬜';
  if(o>=100){r='';const ss=S.ss||{},yd=(ss.yds||0)+(ss.ry||0),td=(ss.td||0)+(ss.rtd||0),b=h100Bar(),k=k100(),c=S.h100c||0,l=S.h100l||0;
   r=`<div class=card style="margin:6px 0"><b>💯 Keeping your 100${age>=36?' (36 and older: harder)':''}</b><br><small>Keep it until you retire by doing this every season:</small>
