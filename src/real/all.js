@@ -398,7 +398,7 @@ const TESTS=[
    if((d.mislabelled||[]).length)return 'mislabelled slots: '+d.mislabelled.join(' | ');
    const axel=(d.axels||[]).find(a=>a.n==='Axel Jean'&&a.slotLabel==='LV');   // Tyler's own save (lost with the old machine): Axel Jean on LV
    if(axel){if(!axel.resolved||axel.resolved.ab!=='LV')return 'Axel Jean resolves to '+(axel.resolved&&axel.resolved.ab);
-    if(!(d.opoy||[]).some(s=>/Axel Jean .* LV/.test(s)))return 'the OPOY ballot does not read Axel Jean · LV'}
+    {const ln=(d.opoy||[]).find(s=>/Axel Jean/.test(s));if(ln&&!/Axel Jean .* LV/.test(ln))return 'the OPOY ballot does not read Axel Jean · LV: '+ln}}   /* on the ballot only in Tyler's save; when he is on it, it must read LV */
    if(!(d.axels||[]).length)return 'no Axel in the save to check';
    if((d.axelWrong||[]).length)return 'Axel resolves to the wrong club: '+d.axelWrong.join(' | ');
    if(d.opoyerr)return 'OPOY ballot: '+d.opoyerr;

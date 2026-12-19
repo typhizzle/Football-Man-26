@@ -2,7 +2,7 @@
 // backups play that game (they get the stats), you and the starters don't, nobody on the first team gets hurt; you can still play.
 const H=require('/home/claude/real/h.js'),fs=require('fs');
 (async()=>{const {b,pg,errs}=await H.open({file:process.env.RST_FILE});const j=fs.readFileSync('/home/claude/specs/simothy-2037.json','utf8');
-const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;window.alert=()=>{};S=mig(JSON.parse(j));SLOT=4;LASTJ='';save=()=>{};
+const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;window.alert=()=>{};S=mig(JSON.parse(j));SLOT=4;LASTJ='';save=()=>{};S.instS=1;/* Tyler's QB started; a practice career's QB may still be a backup */
  if(typeof byeLock!='function'){o.err='no rest option';return o}
  // a week near the end with your game this week
  let w=15;while(w<18&&!(S.psch[w]||[]).some(p=>p[0]===0||p[1]===0))w++;S.wk=w;S.inj=null;const T=S.T,cf=String(T[0].dv).slice(0,3);
