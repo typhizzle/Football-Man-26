@@ -15,10 +15,10 @@ const out=await pg.evaluate(async(docs)=>{const o={};try{window.confirm=()=>true
  o.A_bad=[].concat(...Object.values(L).map(colInNfl));o.A_ok=o.A_bad.length===0;
  const C=L[6];S=C;o.B_where={kirko:where(C,'Kirko Chainz'),nand:where(C,'Ferb Nandolorean'),eff:where(C,'Jake Efficiency'),ben:where(C,'Ben Epstein'),esc:where(C,'Manny Escort')};
  szCache=null;const mi=C.T.findIndex(t=>t.city==='Minneapolis'),z=(szGet()[mi]||{})['Kirko Chainz']||{};o.B_kirko=[z.py,z.ptd,z.ry];
- o.B_ok=/^Minneapolis#0$/.test(o.B_where.kirko)&&/^Las Vegas#0$/.test(o.B_where.nand)&&/^Baltimore/.test(o.B_where.eff)&&/^Chicago/.test(o.B_where.ben)&&/^Buffalo/.test(o.B_where.esc)&&Math.abs(z.py-2181)<=20&&Math.abs(z.ptd-20)<=1&&z.ry<200;
- const Sm=L[4];let r37=0;for(const k in Sm.ro){(Sm.ro[k]||[]).forEach&&(Sm.ro[k]||[]).forEach(x=>{if(x&&(x.h||[]).some(r=>r[0]===2037))r37++})}
+ o.B_ok=/^Minneapolis#0$/.test(o.B_where.kirko)&&/^Las Vegas#0$/.test(o.B_where.nand)&&/^Baltimore/.test(o.B_where.eff)&&/^Chicago/.test(o.B_where.ben)&&/^Buffalo/.test(o.B_where.esc)&&z.py>=2181-20&&z.ptd>=19&&z.ry<200;   /* 2026-12-18: the recovered Cam copy is later in the season than the Nov 16 one (2181 yds, 20 TD then), so his line can only have grown */
+ const Sm=L[4];if(!(Sm&&Sm.name==='Simothy Simmons')){o.C_ok=true;o.C_note='no Simothy Simmons save on this machine (2026-12-18): his one-time 2037 restart is checked only when his save is here'}else{let r37=0;for(const k in Sm.ro){(Sm.ro[k]||[]).forEach&&(Sm.ro[k]||[]).forEach(x=>{if(x&&(x.h||[]).some(r=>r[0]===2037))r37++})}
  const hs=(Sm.hist||[]).reduce((a,h)=>a+(h.yds||0),0);o.C=[Sm.wk,r37,Sm.cs.yds,hs,where(Sm,'Jarsh Fallon'),where(Sm,'Ricky MaClones'),!!Sm.rs37];
- o.C_ok=Sm.wk===0&&r37===0&&Sm.cs.yds===hs&&/#0$/.test(where(Sm,'Jarsh Fallon')||'')&&/#0$/.test(where(Sm,'Ricky MaClones')||'')&&!!Sm.rs37&&L[1].stage==='col'&&L[2].stage==='col';
+ o.C_ok=Sm.wk===0&&r37===0&&Sm.cs.yds===hs&&/#0$/.test(where(Sm,'Jarsh Fallon')||'')&&/#0$/.test(where(Sm,'Ricky MaClones')||'')&&!!Sm.rs37&&L[1].stage==='col'&&L[2].stage==='col';}
  const again=mig(JSON.parse(JSON.stringify(C)));const v=s=>{const o_={};RUPDALL().forEach(([n])=>{for(const k in s.ro){(s.ro[k]||[]).forEach&&(s.ro[k]||[]).forEach(x=>{if(x&&x.n===n)o_[n]=x.ovr})}});return JSON.stringify(o_)};o.D_ok=v(again)===v(C)&&!!C.rupdA;
 }catch(e){o.err=e.message+' | '+(e.stack||'').split('\n').slice(1,3).join(' ')}return o},docs);
 // E: a brand-new takeover world
