@@ -1,0 +1,48 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Football Man graphics kit</title>
+<meta name="claude:search" content="A demo of the blocky 3D football player models from the Football Man game, running on a field. Buttons swap uniforms, faces and helmets, and the page shows the code to reuse the models in another three.js game.">
+<style>
+:root{--bg:#0f1720;--fg:#f3f4f6;--mut:#9aa4b2;--card:#18222e}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#eef2f6;--fg:#111827;--mut:#4b5563;--card:#ffffff}}
+:root[data-theme="dark"]{--bg:#0f1720;--fg:#f3f4f6;--mut:#9aa4b2;--card:#18222e}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif}
+header{padding:14px 16px 6px}h1{font-size:20px;margin:0}p{margin:4px 0;color:var(--mut)}
+#v{width:100%;height:58vh;display:block;touch-action:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px}
+button{background:var(--card);color:var(--fg);border:1px solid #3b4756;border-radius:10px;padding:9px 12px;font-size:14px}
+pre{background:var(--card);margin:8px 16px 20px;padding:12px;border-radius:10px;overflow:auto;font-size:12px;white-space:pre-wrap}
+</style>
+<header><h1>Football Man graphics kit</h1><p>The game's 3D player models in one file. Drag to spin. Tap a button to change the look.</p></header>
+<canvas id="v"></canvas>
+<div class="bar"><button id="b1">New uniforms</button><button id="b2">New looks</button><button id="b3">Helmets on/off</button><button id="b4">Run / stand</button></div>
+<pre>How to use in another game:
+1. Load three.js r128, then football-man-graphics-kit.js
+2. const p = FMK.player({c1:0x1d4ed8,c2:0xffffff,pc:0xf2f2f2,hc:0xeeeeee,nc:'#fff',d:1}, 1,
+     {sk:2,hr:1,hcl:'#2b1b12',fh:2,ht:1,bd:1}, {num:'7',nm:'SMITH'});
+   scene.add(p);
+3. Animate: p.L[0].rotation.x / p.L[1].rotation.x (legs), p.A[0] / p.A[1] (arms).
+Skin 0-16 · hair 0-5 · facial hair 0-3 · height 0-2 · build 0-2 · fem:true for the women's model.</pre>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="football-man-graphics-kit.js"></script>
+<script>
+(function(){
+const T=THREE,cv=document.getElementById('v'),rd=new T.WebGLRenderer({canvas:cv,antialias:true});rd.setPixelRatio(Math.min(2,devicePixelRatio||1));
+const sc=new T.Scene();sc.background=new T.Color(0x87c5ff);const cam=new T.PerspectiveCamera(50,1,.1,200);
+sc.add(new T.HemisphereLight(0xffffff,0x557744,.9));const sun=new T.DirectionalLight(0xffffff,.7);sun.position.set(6,12,4);sc.add(sun);
+const fld=new T.Mesh(new T.PlaneGeometry(60,40),new T.MeshLambertMaterial({color:0x3fa34d,map:FMK.grassTexture}));fld.rotation.x=-Math.PI/2;sc.add(fld);
+for(let i=-5;i<=5;i++){const l=new T.Mesh(new T.PlaneGeometry(.18,26),new T.MeshBasicMaterial({color:0xffffff}));l.rotation.x=-Math.PI/2;l.position.set(i*4,.02,0);sc.add(l)}
+const ball=new T.Mesh(new T.SphereGeometry(.28,14,10),new T.MeshLambertMaterial({color:0x7a3e16}));ball.scale.set(1,.62,.62);ball.position.set(0,.2,2.2);sc.add(ball);
+const TEAMS=[[0x1d4ed8,0xffffff],[0xb91c1c,0xfacc15],[0x111827,0xf97316],[0x047857,0xffffff],[0x6d28d9,0xfbbf24],[0xf8fafc,0x0ea5e9]];
+const NAMES=['SMITH','JONES','KING','REDD','LESS','CATCH'];let ti=0,helm=true,run=true,P=[];const rnd=n=>Math.floor(Math.random()*n);
+let looks=[0,1,2,3,4].map(()=>({sk:rnd(6),hr:rnd(6),hcl:['#2b1b12','#111111','#6b4423','#d4b483'][rnd(4)],fh:rnd(4),ht:rnd(3),bd:rnd(3)}));
+function build(){P.forEach(p=>sc.remove(p));P=looks.map((lk,i)=>{const t=TEAMS[(ti+(i>2?1:0))%TEAMS.length];const p=FMK.player({c1:t[0],c2:t[1],pc:0xf2f2f2,hc:t[0],nc:'#fff',d:i%3},1,lk,{num:String(rnd(99)+1),nm:NAMES[i]},!helm);p.position.set((i-2)*2.6,0,0);p.rotation.y=Math.PI;sc.add(p);return p})}
+build();
+document.getElementById('b1').onclick=()=>{ti=(ti+2)%TEAMS.length;build()};
+document.getElementById('b2').onclick=()=>{looks=looks.map(()=>({sk:rnd(17),hr:rnd(6),hcl:['#2b1b12','#111111','#6b4423','#d4b483','#c0392b'][rnd(5)],fh:rnd(4),ht:rnd(3),bd:rnd(3)}));build()};
+document.getElementById('b3').onclick=()=>{helm=!helm;build()};
+document.getElementById('b4').onclick=()=>{run=!run};
+let ang=0,drag=null;cv.addEventListener('pointerdown',e=>{drag=e.clientX});addEventListener('pointerup',()=>drag=null);addEventListener('pointermove',e=>{if(drag!=null){ang+=(e.clientX-drag)*.01;drag=e.clientX}});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+let t0=performance.now();function loop(t){const s=(t-t0)/1000;P.forEach((p,i)=>{const a=run?Math.sin(s*9+i)*.7:0;p.L[0].rotation.x=a;p.L[1].rotation.x=-a;p.A[0].rotation.x=-a;p.A[1].rotation.x=a});
+if(drag==null)ang+=.003;cam.position.set(Math.sin(ang)*13,5.5,Math.cos(ang)*13-0);cam.lookAt(0,1.6,0);rd.render(sc,cam);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+})();
+</script>
