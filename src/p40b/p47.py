@@ -1340,6 +1340,7 @@ h=h.replace("0.0.3.0002","0.0.3.0003")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m324.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # college-start money by stars
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m325.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # walk-in stores, cashiers, kennels, showroom
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m326.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # taps that land + loading sign
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m327.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # takeover: seasons before the takeover keep their real champions
 r("if(nr!==L.near){L.near=nr;const a=$('#lra');if(a)a.innerHTML=nr?`<button onclick=\"lrAct(LR.near)\">${lrLabel(nr)}</button>`:''}","if(nr!==L.near&&!(window.lraKeep&&lraKeep(L,p,nr))){L.near=nr;if(window.lraSet)lraSet(nr);else{const a=$('#lra');if(a)a.innerHTML=nr?`<button onclick=\"lrAct(LR.near)\">${lrLabel(nr)}</button>`:''}}")   # prompt button stays put (street taps)
 # Tyler 2026-12-13: "Fix all the Z fighting". A full beard was exactly as wide as the head, so its sides flickered against the cheeks.
 r("if(A.fh==3)bx(.62,.3,.12,hc,0,2.13,-.26,G)","if(A.fh==3)bx(.64,.3,.12,hc,0,2.13,-.26,G)")
