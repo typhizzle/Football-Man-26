@@ -11,6 +11,6 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  o.A_allFromTheGame=C.filter(c=>!c.me).every(c=>/in the Ultra Bowl/.test(c.ln)&&c.ubr);
  o.A_winnerOnBallot=!A.w.SBMVP||A.w.SBMVP.me||C.some(c=>c.n===A.w.SBMVP.n);
  // QB rushing TDs this season
- const F=szFlat().filter(x=>x.pa>50).sort((a,b)=>b.rtd-a.rtd);o.topQbRush=F.slice(0,4).map(x=>x.n+' '+x.rtd+' TD/'+x.ry+'y');o.B_qbRushOk=!F.length||F[0].rtd<=14;
+ const F=szFlat().filter(x=>x.pa>50).sort((a,b)=>b.rtd-a.rtd);o.topQbRush=F.slice(0,4).map(x=>x.n+' '+(x.pos||'?')+' pa'+x.pa+' '+x.rtd+' TD/'+x.ry+'y');o.B_qbRushOk=!F.length||F[0].rtd<=14;
 }catch(e){o.err=e.message+' | '+(e.stack||'').split('\n').slice(1,3).join(' ')}return o},j);
 out.pageErrors=errs.filter(e=>!/ERR_FAILED/.test(e)).slice(0,3);console.log(JSON.stringify(out,null,1));await b.close()})();

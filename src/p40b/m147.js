@@ -17,4 +17,4 @@ window.bxRbSplit=function(n,r,qbN){const p=qbRunP(qbN);let rb=0,qb=0,o=0;for(let
 // so a season lands near 100 / 240 / 450 / 700 yards with good and bad years. Same single dice roll.
 window.QBRUNY={'Mobile':42,'Scrambling strong arm':26,'Scrambler':26,'Deep passer':6,'Field General (balanced)':14,'Pocket passer':6};
 window.qbRunY=function(n,u){try{const st=(typeof QBSTY!='undefined'&&QBSTY[n])||'';const b=QBRUNY[st]!=null?QBRUNY[st]:14;return Math.round(b*(u*1.8-.15))}catch(e){return Math.round((u-.2)*30)}};
-window.QBRUNP['Mobile']=.28;window.QBRUNP['Scrambling strong arm']=.2;window.QBRUNP['Scrambler']=.2;
+window.QBRUNP['Mobile']=.22;window.QBRUNP['Scrambling strong arm']=.16;window.QBRUNP['Scrambler']=.16;   /* Dec 19: runners still reached 16-19 a season now and then; Tyler's ceiling is about 12-14 */
