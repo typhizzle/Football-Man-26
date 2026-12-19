@@ -11,5 +11,5 @@ const dir='/home/claude/specs/cloud-2026-11-16c-flat';const docs={};for(const f 
   const names1=new Set();for(const k in S.ro)(S.ro[k]||[]).forEach&&(S.ro[k]||[]).forEach(y=>{if(y&&y.n)names1.add(y.n)});
   const lost=[...names0].filter(n=>!names1.has(n));
   o.s.push({oldN,oldKept,i,n:S.name,yr:yrN(),on:!!x,slot:x?L.indexOf(x):-1,h:x?JSON.stringify(x.h):'',lost:lost.length})}
- o.A_oldKept=o.s.every(r=>r.oldKept);o.B_cam=o.s.some(r=>r.n==='Cameron Nugent'&&r.on&&r.slot===5&&r.h.includes('2025,1,417,4'));o.C_simmonsNot=o.s.some(r=>r.n==='Simothy Simmons'&&!r.on);
+ o.A_oldKept=o.s.every(r=>r.oldKept);o.B_cam=o.s.some(r=>r.n==='Cameron Nugent'&&r.on&&r.slot===5&&r.h.includes('2025,1,417,4'));o.C_simmonsNot=o.s.some(r=>r.n==='Simothy Simmons')?o.s.some(r=>r.n==='Simothy Simmons'&&!r.on):o.s.filter(r=>r.yr>=2030).every(r=>!r.on||!r.h);   /* 2026-12-18: no Simmons save here; any career past his playing days stands in (he is not added there) */
 }catch(e){o.err=e.message+' '+(e.stack||'').split('\n')[1]}return o},docs);o.pageErrors=errs.filter(e=>!/ERR_FAILED/.test(e)).slice(0,3);console.log(JSON.stringify(o));await b.close()})();

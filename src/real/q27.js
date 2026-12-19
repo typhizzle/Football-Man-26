@@ -19,7 +19,8 @@ const out=await pg.evaluate(async([docs,hs,sim])=>{const o={};try{window.confirm
  // F: QB kneel is a visible phase that ends with the next snap
  startGame0(1,'reg');ovHide();g.ph='pre';g.y=50;g.dn=1;g.tg=10;setup(0);const dn0=g.dn;kneel();o.F_phase=g.ph==='kneel';let kneeled=false;for(let i=0;i<60&&g.ph==='kneel';i++){knTick(.05);try{sy(g.pl.qb,g.mj,0,1);if(g.pl.qb.m&&g.pl.qb.m.position.y<-.3)kneeled=true}catch(e){}}o.F_drawn=kneeled;o.F_done=g.ph!=='kneel'&&g.dn===dn0+1;
  // G: suffix names on the field: put Miguel Penits II at QB for the other team and set up a play
- const opp=g.oi;const L=rost('h.'+opp);const keep=L[0];L[0]={...keep,n:'Miguel Penits II'};g.ph='pre';setup(1);o.G_nm=g.pl.qb.nm;o.G_suffix=/PENITS II/.test(String(g.pl.qb.nm));L[0]=keep;o.G_nmLast=nmLast('Jacque Hilton III')==='HILTON III'&&nmLast('Odell Beckham Jr.')==='BECKHAM JR.';
+ const opp=g.oi;const L=rost('h.'+opp);g.ph='pre';setup(1);const nm0=String(g.pl.qb.nm||'');let jq=L.findIndex(x=>x&&x.pos==='QB'&&nmLast(x.n)===nm0);if(jq<0)jq=0;   /* 2026-12-18: rename whichever QB the field actually puts out (in the recovered Cam game it is not roster slot 0) */
+ const keep=L[jq];L[jq]={...keep,n:'Miguel Penits II'};g.ph='pre';setup(1);o.G_nm=g.pl.qb.nm;o.G_was=nm0;o.G_suffix=/PENITS II/.test(String(g.pl.qb.nm));L[jq]=keep;o.G_nmLast=nmLast('Jacque Hilton III')==='HILTON III'&&nmLast('Odell Beckham Jr.')==='BECKHAM JR.';
  // H: high school has a shop
  S=mig(JSON.parse(hs));SLOT=3;hub();o.H_shopBtn=[...ui.querySelectorAll('button')].some(x=>/Shop/.test(x.textContent));try{shopV();o.H_shopOpens=/Shop/.test(ui.innerText)}catch(e){o.H_shopOpens=false;o.H_err=e.message}
 }catch(e){o.err=e.message+' | '+(e.stack||'').split('\n').slice(1,3).join(' ')}return o},[docs,hs,sim]);

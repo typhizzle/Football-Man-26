@@ -10,11 +10,12 @@ const out=await pg.evaluate(async([docs,sp])=>{const o={};try{window.confirm=()=
  const txt=()=>[...ui.querySelectorAll('button,.card')].map(b=>b.textContent.replace(/\s+/g,' ').trim()).join(' | ');
  // A: his real cloud: three careers load, Simmons shows as not-loaded (never "New career"), and while loading it says so
  let {p}=await boot({...docs},{slow:1});await new Promise(r=>setTimeout(r,250));o.A_loadingShown=/Slot 4: checking your cloud backup/.test(txt());await p;const t=txt();
- o.A_three=/Slot 1: Frank Castle/.test(t)&&/Slot 2: Bronny James/.test(t)&&/Slot 3: Matt Murdock/.test(t);o.A_simmonsWarned=/⚠️ Slot 4: Simothy Simmons/.test(t)&&/not deleted/.test(t);o.A_notNewCareer=!/Slot 4: New career/.test(t);
+ const NM=i=>{const x=docs['slot'+i];return x&&x.j?JSON.parse(x.j).name:''};const esc=v=>v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');   /* 2026-12-18: practice careers stand in for Frank Castle / Bronny James / Matt Murdock / Simmons (specs/standin-cut: slot 4's rosters cut off mid-backup) */
+ o.A_three=[1,2,3].every(i=>new RegExp('Slot '+i+': '+esc(NM(i))).test(t));o.A_simmonsWarned=new RegExp('⚠️ Slot 4: '+esc(NM(4))).test(t)&&/not deleted/.test(t);o.A_notNewCareer=!/Slot 4: New career/.test(t);
  let tot=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);tot+=localStorage.getItem(k).length}o.E_compressed=tot<1000000;o.E_chars=tot;
  // B: this device has a backup copy of Simmons (same career, older): its rosters are used, the career is the newer cloud one
- localStorage.clear();const cp=JSON.parse(sp);await kpPut('end_4_2037_t',JSON.stringify(cp),{name:cp.name,ts:cp.ts});({p}=await boot({...docs}));await p;const s4=load(4);
- o.B_loaded=!!(s4&&s4.name==='Simothy Simmons'&&s4.ro&&Object.keys(s4.ro).length>=30);o.B_careerIsNewest=!!(s4&&s4.ts===docs.slot4&&false)||!!(s4&&s4.wk===18)||!!(s4&&s4.rs37&&s4.wk===0);   /* 2026-11-16: Tyler's season restarted once */o.B_told=/rosters in the cloud copy were incomplete/.test(HM||'');
+ localStorage.clear();const cp=JSON.parse(sp);cp.ts=(cp.ts||Date.now())-3*864e5;   /* the device copy is OLDER than the cloud career (the practice saves are the same file) */await kpPut('end_4_2037_t',JSON.stringify(cp),{name:cp.name,ts:cp.ts});({p}=await boot({...docs}));await p;const s4=load(4);
+ o.B_loaded=!!(s4&&s4.name===NM(4)&&s4.ro&&Object.keys(s4.ro).length>=30);o.B_careerIsNewest=!!(s4&&s4.wk===JSON.parse(docs.slot4.j).wk&&s4.py===JSON.parse(docs.slot4.j).py);   /* 2026-11-16: Tyler's season restarted once */o.B_told=/rosters in the cloud copy were incomplete/.test(HM||'');
  await kpDel('end_4_2037_t');
  // C: a backup cut off before the head switches over leaves the previous copy whole
  const st={};const d1=mkDb(st);await cdPut2(d1,'x/slot5',{name:'Old',T:[1],v:1,big:'a'.repeat(400000)});const d2=mkDb(st,{failHead:'slot5'});let threw=false;try{await cdPut2(d2,'x/slot5',{name:'New',T:[1],big:'b'.repeat(500000)})}catch(e){threw=true}
