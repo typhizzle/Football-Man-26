@@ -3,7 +3,7 @@
 // finger/mouse, slightly off-target (up to ~8 degrees, 85-115% length), the clock stepped by hand, fixed dice. Locked against the 91% build (530aed3).
 const H=require('/home/claude/real/h.js'),fs=require('fs');
 (async()=>{const {b,pg}=await H.open({file:process.env.F,w:1280,h:800});const j=fs.readFileSync('/home/claude/specs/simothy-2037.json','utf8');
-const r=await pg.evaluate(async(j,CAM,N)=>{const o={cam:CAM};try{window.confirm=()=>true;window.alert=()=>{};S=mig(JSON.parse(j));save=()=>{};S.thm='swipe';
+const r=await pg.evaluate(async(j,CAM,N,process_env_Q)=>{const o={cam:CAM};try{window.confirm=()=>true;window.alert=()=>{};S=mig(JSON.parse(j));save=()=>{};S.thm='swipe';if(process_env_Q)for(const k in S.q)S.q[k]=Math.max(S.q[k],process_env_Q);o.qo=qo(S.q);   /* the benchmark was tuned on Tyler's prime-age QB; practice saves get a QB at that level */
  const U=upd;upd=function(){};const step=n=>{for(let i=0;i<n&&g.ph==='live';i++){try{U(1/30)}catch(e){break}}};
  const M0=Math.random;const seed=s=>{let a=s>>>0;Math.random=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
  startGame0(1,'reg');ovHide();CAMI=CAM;const passes=[];for(const c in PB)PB[c].forEach((p,i)=>{if(p[1]=='pass')passes.push([c,i])});await new Promise(r=>setTimeout(r,500));
@@ -21,4 +21,4 @@ const r=await pg.evaluate(async(j,CAM,N)=>{const o={cam:CAM};try{window.confirm=
   for(let u=0;u<200&&g.ph==='live';u++){step(1);if(P.ir){res='int';break}if(P.car&&P.car!==P.qb&&P.passed&&!P.air){res=P.wr.includes(P.car)?'cmp':'int';break}if(P.done)break}
   if(res==='cmp')R[cls].cmp++;if(res==='int')R[cls].int++}
  Math.random=M0;upd=U;const pc=(a,b)=>b?Math.round(a/b*100):null;for(const c in R){const x=R[c];o[c]={n:x.n,toAimed:pc(x.hit,x.n),caught:pc(x.cmp,x.n),int:pc(x.int,x.n)}}
- }catch(e){o.err=e.message+' '+e.stack.slice(0,200)}return o},j,+(process.env.CAM||0),+(process.env.N||210));console.log(JSON.stringify(r));await b.close()})();
+ }catch(e){o.err=e.message+' '+e.stack.slice(0,200)}return o},j,+(process.env.CAM||0),+(process.env.N||210),+(process.env.SWQ||92));console.log(JSON.stringify(r));await b.close()})();
