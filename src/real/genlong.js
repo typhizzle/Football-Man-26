@@ -47,6 +47,8 @@ const H=require('/home/claude/real/h.js');
   while(S.stage=='pro'&&g++<6000&&(yrN()-y0)<(+(window.SEASONS)||10)){
    const e=T_('pevt',()=>pevt());
    if(!e){T_('pNext',()=>pNext());continue}
+   if(e.t=='fa'&&Array.isArray(S.fa)&&S.fa.length){T_('faSign',()=>faSign(0));lastP.push('sign');continue}   // sign the first offer: a free agent who sits out skips the league's games
+   if(e.t=='ret')break;
    let ok=e.o!=null?adv([['simUser'],['play'],['pplay']]):e.t=='pbw'?adv([['pbgSim'],['pbwDo'],['play']]):e.t=='sum'?adv([['pNext'],['play'],['pplay']]):adv([['play'],['pplay'],['pNext']]);if(!ok)break;lastP.push(e.t);if(lastP.length>8)lastP.shift();
   }
   log.push('last pro events '+lastP.join(','));log.push('pro sim: '+(yrN()-y0)+' seasons, guard='+g+', now '+yrN());
@@ -55,5 +57,5 @@ const H=require('/home/claude/real/h.js');
   return {log,warn:warn.slice(0,10),hsJ,colJ,j:JSON.stringify(S),py:S.py,yr:yrN()};
  });
  if(out.fatal){console.log('FATAL',out.fatal,out.log,out.warn);process.exit(1)}
- const fs=require('fs');fs.writeFileSync('/home/claude/specs/fresh-long.json',out.j);fs.writeFileSync('/home/claude/specs/fresh-hs.json',out.hsJ);fs.writeFileSync('/home/claude/specs/fresh-col.json',out.colJ);
+ const fs=require('fs');const OD=process.env.GENOUT||'/home/claude/specs/';fs.writeFileSync(OD+'fresh-long.json',out.j);fs.writeFileSync(OD+'fresh-hs.json',out.hsJ);fs.writeFileSync(OD+'fresh-col.json',out.colJ);
  console.log(JSON.stringify({log:out.log,warn:out.warn,bytes:out.j.length,yr:out.yr,errs:errs.slice(0,5)}));await b.close()})();
