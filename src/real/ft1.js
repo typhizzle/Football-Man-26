@@ -12,6 +12,6 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  // C: locker room + home buttons under Play/Sim, blue
  LRNEXT=0;M_='';hub();const B=[...ui.querySelectorAll('button')];const iS=B.findIndex(b=>/simUser\(\)|^play\(\)/.test(b.getAttribute('onclick')||''));const iL=B.findIndex(b=>(b.getAttribute('onclick')||'')==='lroom()'),iH=B.findIndex(b=>(b.getAttribute('onclick')||'')==='homeWalk()');
  const sim=B.findIndex(b=>/simUser\(\)/.test(b.getAttribute('onclick')||''));const anchor=sim>=0?sim:iS;
- o.C_underPlaySim=iL===anchor+1&&iH===anchor+2;o.C_blue=iL>=0&&B[iL].style.background.includes('47, 111, 214')&&B[iH].style.background.includes('47, 111, 214');
+ o.C_underPlaySim=iL===anchor+1&&iH===anchor+2;o.C_btns=B.slice(0,12).map(b=>(b.textContent||'').slice(0,22));o.C_idx=[iS,sim,iL,iH];o.C_blue=iL>=0&&B[iL].style.background.includes('47, 111, 214')&&B[iH].style.background.includes('47, 111, 214');
 }catch(e){o.err=e.message+' | '+(e.stack||'').split('\n').slice(1,3).join(' ')}return o},j);
 out.pageErrors=errs.filter(e=>!/ERR_FAILED/.test(e)).slice(0,3);console.log(JSON.stringify(out,null,1));await b.close()})();
