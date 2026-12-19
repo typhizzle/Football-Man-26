@@ -6,6 +6,7 @@ const H=require('/home/claude/real/h.js'),fs=require('fs');
 const fc=fs.readFileSync('/home/claude/specs/col-save-2026.json','utf8'),si=fs.readFileSync('/home/claude/specs/simothy-2037.json','utf8');
 const out=await pg.evaluate(async(fc,si)=>{const o={};try{window.confirm=()=>true;window.alert=()=>{};save=()=>{};
  // A: Frank Castle
+ {const t=JSON.parse(fc);if(t.name!=='Frank Castle'){/* Tyler's Frank Castle save was lost with the old machine: the practice college save stands in as a Field General named Frank Castle */t.name='Frank Castle';t.arch='Field General (balanced)';delete t.fcArch;delete t.fcArchFrom;fc=JSON.stringify(t)}}
  const raw=JSON.parse(fc);S=mig(JSON.parse(fc));o.A_arch=S.arch;o.A_isDeep=S.arch==='Deep passer';o.A_ovrSame=qo(S.q)===qo(raw.q);o.A_q=JSON.stringify(S.q);
  o.A_powUp=S.q.pow>raw.q.pow;o.A_mobDown=S.q.mob<raw.q.mob;o.A_kept=!!S.fcArchFrom&&JSON.stringify(S.fcArchFrom.q)===JSON.stringify(raw.q);
  o.A_restSame=S.name===raw.name&&JSON.stringify(S.cs)===JSON.stringify(raw.cs)&&JSON.stringify(S.aw)===JSON.stringify(raw.aw)&&S.cy===raw.cy;
@@ -24,7 +25,7 @@ const out=await pg.evaluate(async(fc,si)=>{const o={};try{window.confirm=()=>tru
  S.fanN=5e6;S.fanF=1e9;o.C_holdNoDrop=fanHold(1000,S.pop)===5e6;
  S.fanMsgN=S.fanN;S.popSeen=S.pop;S.pop+=3;const m=fanMsg('Big win. Fans +3');o.C_msg=m;o.C_msgReal=/Fans \+[\d,]{4,}/.test(m)&&!/Fans \+3\b/.test(m);
  // D: sponsorships
- S.stage='pro';S.spOff=0;S.spLv=2;S.spo=null;const n2=spEns().L.length;spSet(0);S.spo=null;const n0=spEns().L.length;o.D_counts=n2+'>'+n0;o.D_meter=n0<n2&&spN()<=2;   /* offers per season now (m203): 1 or 2 at the low settings */
+ S.stage='pro';S.spOff=0;S.spLv=2;S.spo=null;const brandN=()=>{const O=spEns();return (O.all||O.L).filter(o=>o.cat!=='event'&&o.cat!=='celeb').length};   /* brand offers only: a famous player also gets one-night events and celebrity offers on top (Tyler's Simmons save had none) */const n2=brandN();spSet(0);S.spo=null;const n0=brandN();o.D_counts=n2+'>'+n0;o.D_meter=n0<n2&&spN()<=2;   /* offers per season now (m203): 1 or 2 at the low settings */
  S.fmsg='';spToggle();o.D_off=S.spOff===1&&spEns().L.length===0&&/GSPN/.test(S.fmsg);spToggle();o.D_backOn=!S.spOff;
  settings();o.D_settingsCard=!!ui.querySelector('[data-spset]');
  S.pb=null;S.wk=5;S.evc=null;let L=[{k:'pot',n:'x',d:'y'}];L=evcFilter(L);o.D_potNotWk6=!L.some(e=>e.k==='pot');
