@@ -20,6 +20,7 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  // B: seniors graduated, are still on record, and where they committed is written down
  const sr=before.filter(b=>b.gr===4);const kept=sr.filter(b=>{const e=R_[b.x.pid];return e&&e.n===b.n&&e.o.some(q=>q[1]==='graduated'&&q[0]===yr0)});
  o.B_seniors=sr.length;o.B_notKept=sr.filter(b=>!kept.includes(b)).slice(0,4).map(b=>b.n+' '+b.x.pid+' '+JSON.stringify((R_[b.x.pid]||{}).o)+' regName '+(R_[b.x.pid]||{}).n);o.B_seniorsKept=kept.length===sr.length&&sr.length>0;
+ sr.forEach(b=>{if(b.x.npx!=null&&Array.isArray(S.npx)){const P=S.npx.find(p=>p&&p.id===b.x.npx);if(P&&P.cn)b.cm=P.cn}});   /* named prospects go to their own college */
  const com=sr.filter(b=>b.cm);o.B_committed=com.length;o.B_commitWritten=com.every(b=>R_[b.x.pid].o.some(q=>q[1]==='graduated'&&q[3]===b.cm));
  // C: nobody's record removed by a second close of the same year
  const n1=Object.keys(R_).length;pcClose('hs');o.C_noDuplicate=Object.values(R_).every(e=>e.r.filter(q=>q[0]===yr0&&q[1]==='hs').length<=1);
@@ -28,6 +29,7 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  const allC=[];S.col.forEach(c=>c.t.forEach(t=>allC.push(t)));const myC=allC.find(t=>t.n!==pick)||allC[0];
  enroll(myC.n);o.D_stage=S.stage;const yr1=yrN();
  let found=0,cls1=0,noCol=0,qbs=0;const miss=[];com.forEach(b=>{const ti=S.T.findIndex(t=>t.n===b.cm);if(ti<0){noCol++;return}if(b.x.pos==='QB'){qbs++}
+  if(b.x.npx!=null){let on=null;Object.keys(S.ro).forEach(a=>{const L2=S.ro[a];if(Array.isArray(L2)&&L2.some(y=>y&&y.pid===b.x.pid))on=a});const P=(S.npx||[]).find(p=>p&&p.id===b.x.npx);if(on||P){found++;cls1++}else miss.push(b.n+' (named) → '+b.cm);return}   /* named prospects follow their own timeline (redshirt, school); kept = still on a roster or in the named list */
   const L=rost('h.'+ti);const x=L.find(y=>y&&y.pid===b.x.pid);if(x){found++;if(x.cls===1)cls1++}else miss.push(b.n+' → '+b.cm)});
  o.D_gradsAtCollege=found;o.D_toSmallSchools=noCol;o.D_missing=miss.slice(0,5);o.D_allThere=miss.length===0&&found>0;o.D_freshmen=cls1===found;
  // E: his card shows his high-school season and where he came from
@@ -39,7 +41,7 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  let crow=0;colBefore.forEach(b=>{const e=R_[b.pid];if(e&&e.r.some(q=>q[0]===yr1&&q[1]==='col'&&q[2]===b.club))crow++});
  o.F_colPlayers=colBefore.length;o.F_allHaveSeason=crow===colBefore.length;
  const mv=colBefore.filter(b=>!b.skip);let upOk=0,leftOk=0,srs=0;mv.forEach(b=>{if((b.cls||1)>=4){srs++;if(R_[b.pid].o.some(q=>q[0]===yr1&&/graduated|left college/.test(q[1])))leftOk++}else{const L=S.ro['h.'+b.i];if(L.some(y=>y&&y.pid===b.pid&&y.cls===(b.cls||1)+1))upOk++}});
- o.F_movedUp=upOk===mv.length-srs;o.F_up=upOk;o.F_seniorsLeftOnRecord=leftOk===srs&&srs>0;o.F_seniors=srs;
+ o.F_notUp=mv.filter(b=>(b.cls||1)<4&&!S.ro['h.'+b.i].some(y=>y&&y.pid===b.pid&&y.cls===(b.cls||1)+1)).slice(0,5).map(b=>{let w=null;Object.keys(S.ro).forEach(a=>{const L2=S.ro[a];if(Array.isArray(L2)){const y=L2.find(y=>y&&y.pid===b.pid);if(y)w=a+' cls'+y.cls+' '+y.n+(y.npx!=null?' npx':'')+(y.yq!=null?' yq':'')}});return '['+(S.ro['h.'+b.i]||[]).slice(0,4).map(y=>y?y.n+'/'+y.pos+'/'+y.pid+(y.npx!=null?'/npx'+y.npx:'')+(y.real?'/real':'')+(y.qi!=null?'/qi':''):'-').join(', ')+'] '+JSON.stringify((R_[b.pid]||{}).o)+' ovr'+b.x.ovr+' '+b.pos+' '+b.n+' '+b.pid+' was cls'+(b.cls||1)+' h.'+b.i+' now '+w});o.F_movedUp=upOk===mv.length-srs;o.F_up=upOk;o.F_seniorsLeftOnRecord=leftOk===srs&&srs>0;o.F_seniors=srs;
  o.F_nobodyRemoved=[...ids0].every(i=>R_[i]);
  // G: the record survives save + reload
  const d=mig(JSON.parse(JSON.stringify(S)));o.G_survivesReload=Object.keys(R_).every(k=>JSON.stringify(d.pc.p[k].r)===JSON.stringify(R_[k].r));

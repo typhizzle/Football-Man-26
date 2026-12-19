@@ -21,7 +21,7 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  menuMain();o.B_menuWarns=!!ui.querySelector('[data-kpw="4"]')&&new RegExp(PY+' week '+PW).test(ui.querySelector('[data-kpw="4"]').innerText);
  bkV();await new Promise(r=>setTimeout(r,2500));o.restoreTxt=ui.innerText.slice(0,700);o.C_restoreListsIt=/furthest you reached/.test(ui.innerText)&&new RegExp(PY+' · week '+PW).test(ui.innerText);
  if(typeof kpUse=='function'){await kpUse('top_4');await kpFlush()}o.C_restored=info()===o.played;
- o.C_olderKeptToo=(await (typeof kpAll=='function'?kpAll():[])).some(x=>String(x.id).startsWith('pre_4_')&&x.m.yr===OY&&x.m.wk===OW);
+ o.C_olderKeptToo=(await (typeof kpAll=='function'?kpAll():[])).some(x=>/^(pre|end|wk)_4_/.test(String(x.id))&&x.m.yr===OY&&x.m.wk===OW);   /* the older copy is kept under some name (pre_ before a restore, or end_/wk_ when the guard already took it) */
  menuMain();o.C_warningGone=!ui.querySelector('[data-kpw="4"]');
  // a new career in another slot: no false alarm
  const N=cp(base);N.name='Brand New';N.hist=[];N.wk=0;S=N;SLOT=5;LASTJ='';save();zFlush();N.wk=5;S=N;LASTJ='';save();zFlush();menuMain();o.F_noFalseAlarm=!ui.querySelector('[data-kpw]');

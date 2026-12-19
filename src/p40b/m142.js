@@ -46,10 +46,11 @@ window.pcClose=function(lv){try{if(!S||!S.T||!lv)return 0;const R_=pcS(),yr=yrN(
 // ---- high school: seniors graduate (recorded, never erased) ----
 (()=>{try{const _a=hsAge;hsAge=function(){try{if(S&&S.ro&&S.stage!='col'&&S.stage!='pro'){const R_=pcS(),yr=window.PCYR||yrN();   // the year that is closing (nextYr has already filed it)
   Object.keys(S.ro).forEach(a=>{if(a[0]!='h')return;const L=S.ro[a];if(!Array.isArray(L))return;const t=gt(a);
-   L.forEach((x,j)=>{if(!x||(a=='h.0'&&j==0)||x.npx!=null||!x.gr||x.gr<4)return;const id=pcId(x);if(!id)return;const e=R_.p[id];
+   L.forEach((x,j)=>{if(!x||(a=='h.0'&&j==0)||!x.gr||x.gr<4)return;   /* named prospects (npx) graduate on the record too (Dec 19); their own pipeline moves them, so no R_.g entry */const id=pcId(x);if(!id)return;const e=R_.p[id];
     if(e.o.some(q=>q[0]===yr&&q[1]==='graduated'))return;
-    e.o.push([yr,'graduated',(t&&t.n)||'',x.cm||null]);
-    if(x.cm)R_.g.push([id,x.cm,yr,x.pos,x.num,x.ovr])})})}}catch(e){}
+    const NP=x.npx!=null&&Array.isArray(S.npx)?S.npx.find(p=>p&&p.id===x.npx):null;   /* a named prospect goes to his own college, whatever the high-school board said */
+    e.o.push([yr,'graduated',(t&&t.n)||'',(NP&&NP.cn)||x.cm||null]);
+    if(x.cm&&x.npx==null)R_.g.push([id,x.cm,yr,x.pos,x.num,x.ovr])})})}}catch(e){}
  return _a.apply(this,arguments)}}catch(e){}})();
 (()=>{try{const _n=nextYr;nextYr=function(){try{if(S&&S.stage!='col'&&S.stage!='pro'&&!(S.yr>4)){window.PCYR=yrN();pcClose('hs')}}catch(e){}try{return _n.apply(this,arguments)}finally{window.PCYR=0}}}catch(e){}})();
 
