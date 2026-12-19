@@ -1,6 +1,6 @@
 // Every draft listed and watchable, live when it happens; Goatie's roster + Yeezers (Tyler 2026-11-14).
 const H=require('/home/claude/real/h.js'),fs=require('fs');
-(async()=>{const {b,pg,errs}=await H.open({file:process.env.DW_FILE});const j=fs.readFileSync('/home/claude/specs/simothy-2037.json','utf8');
+(async()=>{const {b,pg,errs}=await H.open({file:process.env.DW_FILE});const j=fs.readFileSync(process.env.DW_SAVE||'/home/claude/specs/simothy-drafts.json','utf8');
 const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;window.alert=()=>{};S=mig(JSON.parse(j));SLOT=4;LASTJ='';
  const held=Object.keys(S.dc||{}).filter(k=>S.dc[k].done).map(Number);o.held=held;
  if(typeof drYears!='function'){o.err='no full draft list';return o}

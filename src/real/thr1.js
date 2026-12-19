@@ -2,7 +2,7 @@
 const H=require('/home/claude/real/h.js'),fs=require('fs');
 (async()=>{const {b,pg,errs}=await H.open({});
 const j=fs.readFileSync('/home/claude/specs/tyler-save-snapshot-2026-11-07.json','utf8');const raw=JSON.parse(j);
-const ovr0={},dup={};Object.values(raw.ro).forEach(L=>Array.isArray(L)&&L.forEach(x=>{if(x&&x.n){if(x.n in ovr0)dup[x.n]=1;ovr0[x.n]=x.ovr}}));Object.keys(dup).forEach(n=>delete ovr0[n]);
+const ovr0={};Object.values(raw.ro).forEach(L=>Array.isArray(L)&&L.forEach(x=>{if(x&&x.pid)ovr0[x.pid]={o:x.ovr,n:x.n}}));   /* by player id: two different players can share a name */
 const r=await pg.evaluate(async(j,ovr0)=>{const out={};try{const s=await readCode(j);S=s;SLOT=1;LASTJ='';
  const at=(p,st)=>{const o=S.stage,q=S.q.pow;S.stage=st;S.q.pow=p;const v=thrR();S.stage=o;S.q.pow=q;return Math.round(v*10)/10};
  out.A_pro99=at(99,'pro');{const o=S.q.pow,st=S.stage;S.q.pow=99;S.stage='pro';out.F_mid=Math.round(thrD(.59)*10)/10;out.F_full=Math.round(thrD(1)*10)/10;S.q.pow=o;S.stage=st}
@@ -10,7 +10,7 @@ const r=await pg.evaluate(async(j,ovr0)=>{const out={};try{const s=await readCod
  const all=[];sealWalk(S,x=>all.push(x));const f=n=>all.find(x=>x.n===n);
  out.B_hilton=f('Jacque Hilton III')&&[f('Jacque Hilton III').pw,f('Jacque Hilton III').pwy];
  out.B_fallon=f('Jarsh Fallon')&&[f('Jarsh Fallon').pw,f('Jarsh Fallon').pwy];out.B_williams=f('Mallet Williams')&&[f('Mallet Williams').pw,f('Mallet Williams').pwy];
- const RD_={};try{RUPDALL().forEach(([n,d])=>RD_[n]=d)}catch(e){}out.B_ovrUnchanged=all.filter(x=>ovr0[x.n]!=null&&x.ovr!==ovr0[x.n]&&!(RD_[x.n]!=null&&x.ovr-ovr0[x.n]===RD_[x.n])).map(x=>x.n).slice(0,5);   /* Tyler's ratings orders (exact amount) are the only allowed change */
+ const RD_={};try{RUPDALL().forEach(([n,d])=>RD_[n]=d)}catch(e){}const onR=[];Object.values(S.ro).forEach(L=>Array.isArray(L)&&L.forEach(x=>{if(x&&x.pid)onR.push(x)}));out.B_ovrUnchanged=onR.filter(x=>ovr0[x.pid]&&x.ovr!==ovr0[x.pid].o&&!(RD_[x.n]!=null&&x.ovr-ovr0[x.pid].o===RD_[x.n])).map(x=>x.n+' '+ovr0[x.pid].o+'>'+x.ovr).slice(0,5);   /* Tyler's ratings orders (exact amount) are the only allowed change */
  // upgrade costs by archetype
  const cost=(arch,k)=>{S.arch=arch;S.pts=100;S.q[k]=70;const p=S.pts;up(k);return p-S.pts};
  out.C_mobile={mob:cost('Mobile','mob'),pow:cost('Mobile','pow'),acc:cost('Mobile','acc')};

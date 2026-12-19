@@ -1,11 +1,12 @@
 // Your box scores add up to your real season (Tyler 2026-11-16: "make sure all box scores match all stat seasonal ... update by the week
 // by the game ... no future stats shown"). Simmons 2037 (11 games): box scores said 2,417 yds / 16 TD; real season 2,843 / 27.
 const H=require('/home/claude/real/h.js'),fs=require('fs');
-(async()=>{const {b,pg,errs}=await H.open({});const j=fs.readFileSync('/home/claude/specs/simothy-2037.json','utf8');
+(async()=>{const {b,pg,errs}=await H.open({});const j=fs.readFileSync(process.env.UBX_SAVE||'/home/claude/specs/simothy-2037.json','utf8');
 const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;window.alert=()=>{};S=mig(JSON.parse(j));SLOT=4;LASTJ='';save=()=>{};
  const me=()=>{szCache=null;const z=(szGet()[0]||{})[S.name]||{};return {g:z.g,att:z.pa,cmp:z.pc,yds:z.py,td:z.ptd,int:z.pint,ry:z.ry,rtd:z.rtd}};
  const real=()=>{const s=uglSeason();return {g:s.g,att:s.att,cmp:s.cmp,yds:s.yds,td:s.td,int:s.int,ry:s.ry,rtd:s.rtd}};
  const eq=(a,b)=>['att','cmp','yds','td','int'].every(k=>a[k]===b[k]);
+ {let k=0,played=0;while(k++<120&&played<6){const e=pevt();if(!e)break;if(e.t=='pro'){if(!pStarter())S.instS=1;psim(e);played++}else if(e.t=='sum'){try{if(!S.psum)mkPsum();offStart();let q=0;while(S.ofs&&q++<20)offNext()}catch(x){}if(pevt().t=='sum')pNext()}else if(e.t=='fa'){if(Array.isArray(S.fa)&&S.fa.length)faSign(0);else S.fa=null}else if(e.t=='bye')pWeek(null);else if(e.t=='ppbye')ppAdv(0);else if(e.t=='pp'||e.t=='pbw')psim(e);else break}o.played=played}   /* practice saves can stop between seasons: play 6 games of the next season first */
  o.A_before=me();hub();o.A_after=me();o.A_real=real();o.A_match=eq(o.A_after,o.A_real)&&o.A_after.ry===o.A_real.ry&&o.A_after.rtd===o.A_real.rtd;
  // B: every game's line is sane (cmp<=att) and stays the same each time it's read
  const G=uglGames();o.B_games=G.length;o.B_sane=G.every(x=>{const L=S.ugl[x.k];return L&&L.cmp<=L.att&&L.yds>=0});
