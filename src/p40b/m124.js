@@ -38,7 +38,7 @@ window.hpAdd=function(x,yr,ti){try{
      if(i>=0){used[i]=true;return}
      x.hp=x.hp||[];x.hp.push(want.slice());back++;
     });
-    if(back)x.hp.sort((a,b)=>(a[0]||0)-(b[0]||0));
+    if(back&&Array.isArray(x.hp))x.hp.sort((a,b)=>(a[0]||0)-(b[0]||0));   /* back counts ALL players: a later man with no hp crashed here and stopped the walk (Dec 19) */
     // growth: a season newly played joins the seal
     (x.hp||[]).forEach(r=>{const sr=JSON.stringify(r);
      const have=old.hpL.filter(q=>q===sr).length,now=(x.hp||[]).filter(q=>JSON.stringify(q)===sr).length;
