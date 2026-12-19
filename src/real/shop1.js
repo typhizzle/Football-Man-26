@@ -2,7 +2,7 @@ const H=require('/home/claude/real/h.js'),fs=require('fs');
 (async()=>{const {b,pg}=await H.open({});
 const j=fs.readFileSync('/tmp/claude-0/-home-claude/c57e6934-02ef-509f-85a1-506e72ebaaa1/scratchpad/saveX.json','utf8');
 const r=await pg.evaluate(async(j)=>{const out={};try{
- const s=await readCode(j);S=s;SLOT=1;LASTJ='';S=mig(S);
+ const s=await readCode(j);if(!s.hwd){/* Tyler's save took part in Halloween 2026; the practice career never saw the event, so give it the record a player who took part has */s.hwd={c:[0,1,2,3,4,5,6]};out.seeded=true}S=s;SLOT=1;LASTJ='';S=mig(S);
  out.eventOver=!hwOn();
  out.shopCats=Object.keys(SHC);
  out.halloweenTab=('hw' in SHC);

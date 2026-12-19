@@ -21,7 +21,10 @@ const r=await pg.evaluate(async(j)=>{const out={};try{
   if(p){(out.axels=out.axels||[]).push({n:p.n,pos:p.pos,slot:i,slotLabel:TAS[i],team:S.T[i].n,tm:p.tm,rows:(p.h||[]).length,resolved:plTeam(p.n,S.yr)})}}
  // 3. the OPOY ballot as the screen renders it
  try{awFillAll();const A=S.law[S.py]||S.law[Object.keys(S.law).pop()];
-  out.opoy=(((A||{}).c||{}).OPOY||[]).slice(0,6).map(z=>z.n+' '+z.pos+' · '+z.tm);}catch(e){out.opoyerr=e.message}
+  out.opoy=(((A||{}).c||{}).OPOY||[]).slice(0,6).map(z=>z.n+' '+z.pos+' · '+z.tm);
+  /* any save (Tyler's Axel Jean case was on LV in his save, lost with the old machine): every man on the ballot reads the club he is on */
+  out.ballotWrong=(((A||{}).c||{}).OPOY||[]).slice(0,12).filter(z=>{try{const r=plTeam(z.n,S.yr);return r&&r.ab&&z.tm&&r.ab!==z.tm}catch(e){return false}}).map(z=>z.n+' '+z.tm+' vs '+plTeam(z.n,S.yr).ab);out.ballotN=(((A||{}).c||{}).OPOY||[]).length;}catch(e){out.opoyerr=e.message}
+ out.axelWrong=(out.axels||[]).filter(a=>!a.resolved||a.resolved.ab!==a.slotLabel).map(a=>a.n+' '+a.slotLabel+' vs '+(a.resolved&&a.resolved.ab));
  // 4. nothing was written: every history row still reads the same
  out.verify=plVerify();
  out.rows=0;for(let i=0;i<S.T.length;i++){let L;try{L=rost('h.'+i)}catch(e){continue}

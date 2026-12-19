@@ -396,10 +396,14 @@ const TESTS=[
   check:o=>{const d=J(o);if(!d)return 'no JSON';
    if(d.err)return d.err;
    if((d.mislabelled||[]).length)return 'mislabelled slots: '+d.mislabelled.join(' | ');
-   const axel=(d.axels||[]).find(a=>a.n==='Axel Jean');
-   if(!axel)return 'Axel Jean not found';
-   if(!axel.resolved||axel.resolved.ab!=='LV')return 'Axel Jean resolves to '+(axel.resolved&&axel.resolved.ab);
-   if(!(d.opoy||[]).some(s=>/Axel Jean .* LV/.test(s)))return 'the OPOY ballot does not read Axel Jean · LV';
+   const axel=(d.axels||[]).find(a=>a.n==='Axel Jean'&&a.slotLabel==='LV');   // Tyler's own save (lost with the old machine): Axel Jean on LV
+   if(axel){if(!axel.resolved||axel.resolved.ab!=='LV')return 'Axel Jean resolves to '+(axel.resolved&&axel.resolved.ab);
+    if(!(d.opoy||[]).some(s=>/Axel Jean .* LV/.test(s)))return 'the OPOY ballot does not read Axel Jean · LV'}
+   if(!(d.axels||[]).length)return 'no Axel in the save to check';
+   if((d.axelWrong||[]).length)return 'Axel resolves to the wrong club: '+d.axelWrong.join(' | ');
+   if(d.opoyerr)return 'OPOY ballot: '+d.opoyerr;
+   if(!(d.ballotN>0))return 'no OPOY ballot to check';
+   if((d.ballotWrong||[]).length)return 'ballot names the wrong club: '+d.ballotWrong.join(' | ');
    const v=d.verify||{};
    if((v.awardMismatches||[]).length)return 'award mismatches: '+v.awardMismatches.length;
    return null}},
