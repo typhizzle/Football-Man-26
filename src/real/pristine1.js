@@ -78,6 +78,7 @@ const SAVE='/tmp/claude-0/-home-claude/c57e6934-02ef-509f-85a1-506e72ebaaa1/scra
 
  console.log(JSON.stringify({
   baselineTakenFrom:'raw JSON, before any game code',
+  saveName:raw.name,
   baseRosters,basePlayers,
   playersChecked:out.checked,
   rostersNotYetGenerated:out.missing,
