@@ -1343,6 +1343,7 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m327.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # takeover: seasons before the takeover keep their real champions
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m328.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")   # seal: a player back from retirement is one man (skip his retired-list copy)
 r("if(sl==null)return;L[sl]=npxEntry(p,ov,cls)}","if(sl==null)return;npxBump(L,sl,t);L[sl]=npxEntry(p,ov,cls)}")   # PLM Dec 19: the player a named prospect replaces is kept (m330)
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m333.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m332.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m331.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m330.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")

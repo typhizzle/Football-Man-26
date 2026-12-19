@@ -50,14 +50,15 @@ const r=await pg.evaluate(async(j)=>{const out={};try{
  const find=pid=>{let f=null;walk(x=>{if(x.pid===pid)f=x});return f};
  const L=find(pick.ol&&pick.ol[2]);
  if(L){
-  const ti=L.hp[0][1];
-  L.hp.unshift([yr-1,ti]);sealCheck(S);              // a season from last year, sealed
-  L.hp=L.hp.filter(q=>q[0]!==yr-1);sealCheck(S);      // deleted
-  out.D_deletedSeasonBack=L.hp.some(q=>q[0]===yr-1&&q[1]===ti);
+  const ti=L.hp[0][1];const Y=Math.min(yr,...L.hp.map(q=>q[0]))-1;   /* a year he has no row for (practice linemen already have last season) */
+  L.hp.unshift([Y,ti]);sealCheck(S);              // a season from last year, sealed
+  L.hp=L.hp.filter(q=>q[0]!==Y);sealCheck(S);      // deleted
+  out.D_deletedSeasonBack=L.hp.some(q=>q[0]===Y&&q[1]===ti);
   L.hp=[];sealCheck(S);                               // wiped completely
-  out.D_wipedCareerBack=L.hp.some(q=>q[0]===yr-1);
-  L.hp.push([yr-1,(ti+1)%32]);sealCheck(S);           // a traded man: two clubs, one year
-  out.D_twoClubsOneYearBothKept=L.hp.filter(q=>q[0]===yr-1).length===2;
+  out.D_wipedCareerBack=L.hp.some(q=>q[0]===Y);
+  L.hp.push([Y,(ti+1)%32]);sealCheck(S);           // a traded man: two clubs, one year
+  out.D_rows=JSON.stringify(L.hp.filter(q=>q[0]===Y))+' ti'+ti+' all '+JSON.stringify(L.hp).slice(0,200);
+  out.D_twoClubsOneYearBothKept=L.hp.filter(q=>q[0]===Y).length===2;
   const f1=S.sealFix;sealCheck(S);sealCheck(S);
   out.E_settles=S.sealFix===f1;
  }
