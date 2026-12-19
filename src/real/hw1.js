@@ -11,7 +11,7 @@ const j=fs.readFileSync('/home/claude/specs/tyler-save-snapshot-2026-11-07.json'
 const r=await pg.evaluate(async(j)=>{const out={};try{
  const clr=()=>{for(const k of Object.keys(localStorage))localStorage.removeItem(k)};
  clr();
- const s=await readCode(j);S=s;SLOT=1;LASTJ='';save();try{zFlush()}catch(e){}
+ const s=await readCode(j);if(!hwTook(s))s.hwd={...(s.hwd||{}),c:[0]};/* practice careers never went trick-or-treating; Tyler's Nov 7 save did */S=s;SLOT=1;LASTJ='';save();try{zFlush()}catch(e){}
  const bar=()=>{try{return hwkBar()||''}catch(e){return 'ERR '+e.message}};
  // A: took part, never picked -> the treat waits in the menu
  out.A_offered=bar().includes('Open your treat');

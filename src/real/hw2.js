@@ -8,7 +8,7 @@ const r=await pg.evaluate(async(j)=>{const out={};try{
  const clr=()=>{for(const k of Object.keys(localStorage))localStorage.removeItem(k)};
  const bar=()=>{try{return hwkBar()||''}catch(e){return 'ERR'}};
  const imp=async code=>{clr();const s=await readCode(code);S=s;SLOT=1;LASTJ='';save();try{zFlush()}catch(e){}};
- clr();let s=await readCode(j);S=s;SLOT=1;LASTJ='';save();try{zFlush()}catch(e){}
+ clr();let s=await readCode(j);if(!hwTook(s))s.hwd={...(s.hwd||{}),c:[0]};/* practice careers never went trick-or-treating; Tyler's Nov 7 save did */S=s;SLOT=1;LASTJ='';save();try{zFlush()}catch(e){}
  // 1: friend trick-or-treated, never picked; copies his code; pastes it into a NEW copy
  let code=await mkCode();out.codeKind=String(code).slice(0,4);
  await imp(code);out.A_newCopyOffersTreat=bar().includes('Open your treat');
