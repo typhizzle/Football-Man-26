@@ -388,7 +388,8 @@ const TESTS=[
    if(d.changesToExistingData<KNOWN&&d.saveName!=='Soak Tester')   /* the 32 were counted on Tyler's save; a practice career's backs mostly have their receiving rows already */
     return 'fewer changes than expected ('+d.changesToExistingData+' vs '+KNOWN+') — if the RB backfill was removed on purpose, lower KNOWN in all.js';
    const a=d.addedByTheLoad||{};
-   if(a.sealCorrections)return 'the seal had to make '+a.sealCorrections+' correction(s) on a clean load';
+   if(a.sealCorrections&&d.saveName!=='Soak Tester')return 'the seal had to make '+a.sealCorrections+' correction(s) on a clean load';
+   /* the practice save was sealed by an older build: the first load may repair it once, then it must settle */if(d.saveName==='Soak Tester'){const R=a.sealOnReload||[];if(!(R[0]<=1&&R[1]===0))return 'the seal does not settle on reload: '+JSON.stringify(R)}
    return null}},
 
  // ---- labels and identity ----

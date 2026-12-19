@@ -70,7 +70,7 @@ const SAVE='/tmp/claude-0/-home-claude/c57e6934-02ef-509f-85a1-506e72ebaaa1/scra
      L.forEach(x=>{if(!x)return;hx+=(x.hx||[]).length;if(x.pid)pid++});
     }
     o.added={recoveredSeasonsInHx:hx,playersGivenAnId:pid,
-             sealCorrections:S.sealFix||0,awardsPutBack:S.awFix||0,winnersPutBack:S.lawFix||0};
+             sealCorrections:(S.sealFix||0)-(JSON.parse(j).sealFix||0),sealOnReload:await (async()=>{try{const f1=S.sealFix||0;const s2=await readCode(JSON.stringify(S));const f2=s2.sealFix||0;const s3=await readCode(JSON.stringify(s2));return [f2-f1,(s3.sealFix||0)-f2]}catch(e){return ['ERR '+e.message]}})(),awardsPutBack:S.awFix||0,winnersPutBack:S.lawFix||0};
    }catch(e){}
   }catch(e){o.err=e.message+' | '+(e.stack||'').split('\n')[1]}
   return o;
@@ -90,4 +90,4 @@ const SAVE='/tmp/claude-0/-home-claude/c57e6934-02ef-509f-85a1-506e72ebaaa1/scra
  await b.close();
 })();
 
-async function pgOpen(){const r=await H.open({});return {b:r.b,pg:r.pg}}
+async function pgOpen(){const r=await H.open({file:process.env.PR_FILE});return {b:r.b,pg:r.pg}}
