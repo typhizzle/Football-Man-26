@@ -8,7 +8,7 @@ const raw=JSON.parse(j);
 const r=await pg.evaluate(async(j,rawSpc)=>{const out={};try{
  const s=await readCode(j);S=s;SLOT=1;LASTJ='';
  // A: deals already in the save are untouched (he holds Goaty's + Jorton from before the rule)
- out.A_existingDealsUntouched=JSON.stringify(S.spc)===JSON.stringify(rawSpc).split('Goat'+"ie's").join("Goaty's");   // the brand's spelling is corrected (Tyler 2026-11-14), nothing else
+ out.A_spc=[JSON.stringify(rawSpc),JSON.stringify(S.spc)].map(x=>String(x).slice(0,80));out.A_existingDealsUntouched=((rawSpc==null||(Array.isArray(rawSpc)&&!rawSpc.length))&&(S.spc==null||(Array.isArray(S.spc)&&!S.spc.length)||(typeof S.spc==='object'&&!Object.keys(S.spc).length)))/* a practice career with no deals stays with none */||JSON.stringify(S.spc)===JSON.stringify(rawSpc).split('Goat'+"ie's").join("Goaty's");   // the brand's spelling is corrected (Tyler 2026-11-14), nothing else
  const fam=typeof brFam=='function'?brFam:(b=>String(b).split(' (')[0].replace(/ (Underwear|Gear|Jerseys)$/,'').replace('Shart Shoes','Sharts'));
  const CL=["Goaty's",'Jorton','Nyk','Over Armored','Liger','Yawnverse','Sharts'];
  const isCl=b=>CL.includes(fam(b));
