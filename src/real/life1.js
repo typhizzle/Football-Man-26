@@ -16,7 +16,7 @@ const H=require('/home/claude/real/h.js');
    if(stallN>=2){const bs=[...ui.querySelectorAll('button')].filter(x=>!x.disabled&&x.offsetParent!==null);const pick=bs.find(x=>/test|continue|ok|next|sim|accept|close|done|collect|got it/i.test(x.textContent))||bs[0];if(pick){T_('unstick',()=>pick.click());probsClicked.push(String(pick.textContent).trim().slice(0,30))}stallN=0}};
   const probsClicked=[];
   const snap=()=>{const o={};Object.keys(S.ro).sort().forEach(k=>(S.ro[k]||[]).forEach((x,i)=>{if(x)o[k+'#'+i]=x.n+'|'+(x.pid||'')}));return o};
-  const audit=(label)=>{const P=[];const seenN={},seenP={};let teams=0,players=0;
+  const audit=(label)=>{T_('save',()=>{if(S&&S.T)save()});const P=[];const seenN={},seenP={};let teams=0,players=0;
    for(const k in S.ro){const L=S.ro[k];if(!Array.isArray(L))continue;const isTeam=/^h\.\d+$/.test(k)||/^p\.\d+$/.test(k);if(/^h\.\d+$/.test(k))teams++;
     L.forEach((x,i)=>{if(!x||!x.n)return;if(k!=='fa'&&isTeam){players++;(seenN[x.n]=seenN[x.n]||[]).push(k+'#'+i);if(x.pid)(seenP[x.pid]=seenP[x.pid]||[]).push(k+'#'+i)}
      if(Array.isArray(x.h)){const ys=x.h.filter(r=>Array.isArray(r)&&typeof r[0]=='number').map(r=>r[0]+'/'+r[1]);if(new Set(ys).size!==ys.length){   /* same year AND same team twice = a real repeat; same year on two teams = a mid-season trade */P.push(x.n+' repeated season line: '+JSON.stringify(x.h.filter(r=>Array.isArray(r)).slice(-4)).slice(0,160));
@@ -35,8 +35,12 @@ const H=require('/home/claude/real/h.js');
    const me=S.ro['h.0']&&S.ro['h.0'][0];if(S.stage&&S.stage!=='hs'&&!(me&&me.n===S.name))P.push('you are not at the top of your roster');
    if(P.length)probs.push(label+': '+P.slice(0,6).join(' | '));return players};
   // reload check: pack, unpack, migrate: same people?
-  const reloadSame=(label)=>{try{const a=snap();const j=dz(ez(JSON.stringify(S)));const s2=mig(JSON.parse(j));const S0=S;S=s2;const b2=snap();S=S0;const dif=[];new Set([...Object.keys(a),...Object.keys(b2)]).forEach(k=>{if(a[k]!==b2[k])dif.push(k+': '+(a[k]||'-')+' -> '+(b2[k]||'-'))});if(dif.length){try{const ren=dif.find(d=>{const m=d.match(/^(\S+): (.+)\|(p\d+) -> (.+)\|(p\d+)$/);return m&&m[3]===m[5]&&m[2]!==m[4]});if(ren&&!window.__trap){window.__trap=1;const m=ren.match(/^(\S+): (.+)\|(p\d+) -> /);const o=JSON.parse(j);const L=o.ro[m[1].split('#')[0]];const ent=L[+m[1].split('#')[1]];let val=ent.n;const stacks=[];Object.defineProperty(ent,'n',{get(){return val},set(v){stacks.push(v+' <= '+new Error().stack.split('\n').slice(2,9).map(z=>z.trim().replace(/\(.*\/|\)/g,'')).join(' < '));val=v},enumerable:true,configurable:true});
-       const S1=S;try{mig(o)}catch(e){}S=S1;probs.push('RENAME TRACE '+ren+' :: '+stacks.slice(0,3).join(' ## ').slice(0,900))}}catch(e){probs.push('trap failed '+e.message)}
+  const reloadSame=(label)=>{try{const a=snap();const j=dz(ez(JSON.stringify(S)));const s2=mig(JSON.parse(j));const S0=S;S=s2;const b2=snap();S=S0;const dif=[];new Set([...Object.keys(a),...Object.keys(b2)]).forEach(k=>{if(a[k]!==b2[k])dif.push(k+': '+(a[k]||'-')+' -> '+(b2[k]||'-'))});if(dif.length){try{const ren=dif.find(d=>{const m=d.match(/^(\S+): (.+)\|(p\d+) -> (.+)\|(p\d+)$/);return m&&m[3]===m[5]&&m[2]!==m[4]});if(ren&&!window.__trap){window.__trap=1;const m=ren.match(/^(\S+): (.+)\|(p\d+) -> /);
+       const base=dz(ez(JSON.stringify(S)));const names=o=>{const r={};for(const k in o.ro)(o.ro[k]||[]).forEach((x,ii)=>{if(x)r[k+'#'+ii]=x.n});return r};const nm0=names(JSON.parse(base));const res=[];
+       const tryFn=(label,fn)=>{try{const o=JSON.parse(base);const S0=S;S=o;try{fn(o)}finally{S=S0}const n1=names(o);let c=0,ex='';for(const k in nm0)if(nm0[k]!==n1[k]){c++;if(!ex)ex=k+' '+nm0[k]+'->'+n1[k]}res.push(label+': '+c+' renamed'+(ex?' e.g. '+ex:''))}catch(e){res.push(label+': err '+e.message.slice(0,40))}};
+       ['plDupFix','laFix','nmMig','rosDupFix','starDedup','rosFix1','grenFix','nmFixLeg'].forEach(f=>{if(typeof window[f]==='function')tryFn(f,o=>window[f](o))});
+       tryFn('mig',o=>{const S1=S;S=null;try{mig(o)}finally{S=S1}});
+       probs.push('RENAME BISECT '+ren+' :: '+res.join(' | '))}}catch(e){probs.push('bisect failed '+e.message)}
      const diag=dif.slice(0,3).map(d=>{const old=(d.split(': ')[1]||'').split(' -> ')[0];const pid=(old.split('|')[1]||'');let c=0,where=[];for(const kk in S.ro)(S.ro[kk]||[]).forEach((y,ii)=>{if(y&&y.pid===pid){c++;where.push(kk+'#'+ii+' '+y.n)}});return pid+' held by '+c+': '+where.join(' & ')+(S.pc&&S.pc.p&&S.pc.p[pid]?' | pc has '+S.pc.p[pid].n:'')});probs.push(label+': '+dif.length+' spots differ after reload, e.g. '+dif.slice(0,4).join(' ; ')+' || '+diag.join(' || '))}}catch(e){probs.push(label+': reload crashed '+e.message)}};
   // HS -> college
   T_('jumpCol',()=>jumpCol());T_('enroll',()=>{const L=colPick();enroll(L&&L.length?L[0].n:undefined)});log.push('stage '+S.stage+' '+yrN());audit('after enroll');
@@ -51,5 +55,5 @@ const H=require('/home/claude/real/h.js');
      const before=sig();const j=dz(ez(JSON.stringify(S)));const s2=mig(JSON.parse(j));const S0=S;S=s2;let after;try{after=sig()}finally{S=S0}
      if(before!==after)probs.push('week 0 of '+lastY+': a reload changes the results (label, games, box scores, game log, records): '+before+' -> '+after);wk0n++});const n=audit('pro '+lastY);reloadSame('pro '+lastY);rows.push(lastY+': '+n+' players audited, you '+(S.ro['h.0'][0]||{}).n+' ovr '+(S.ro['h.0'][0]||{}).ovr)}}
   log.push('pro seasons played '+(yrN()-y0)+' guard '+g);
-  return{log,warn:warn.slice(0,8),probs,rows,clicked:[...new Set(probsClicked)].slice(0,12),inheritedIdsHealed:window.__wrong||0,sameNameDifferentMen:(window.__nc||[]).length,wk0checks:wk0n,name:S.name,stage:S.stage,year:yrN()}},POS,PRO,SEED);
+  return{log,warn:warn.slice(0,8),probs,rows,clicked:[...new Set(probsClicked)].slice(0,12),inheritedIdsHealed:window.__wrong||0,nmv:S.nmv,la1:S.la1,sameNameDifferentMen:(window.__nc||[]).length,wk0checks:wk0n,name:S.name,stage:S.stage,year:yrN()}},POS,PRO,SEED);
  console.log(JSON.stringify(out,null,1).slice(0,6000));console.log('ERRS',errs.filter(e=>!/ERR_FAILED/.test(e)).slice(0,5));await b.close()})();
