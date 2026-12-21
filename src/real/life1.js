@@ -19,7 +19,10 @@ const H=require('/home/claude/real/h.js');
   const audit=(label)=>{const P=[];const seenN={},seenP={};let teams=0,players=0;
    for(const k in S.ro){const L=S.ro[k];if(!Array.isArray(L))continue;const isTeam=/^h\.\d+$/.test(k)||/^p\.\d+$/.test(k);if(/^h\.\d+$/.test(k))teams++;
     L.forEach((x,i)=>{if(!x||!x.n)return;if(k!=='fa'&&isTeam){players++;(seenN[x.n]=seenN[x.n]||[]).push(k+'#'+i);if(x.pid)(seenP[x.pid]=seenP[x.pid]||[]).push(k+'#'+i)}
-     if(Array.isArray(x.h)){const ys=x.h.filter(r=>Array.isArray(r)&&typeof r[0]=='number').map(r=>r[0]);if(new Set(ys).size!==ys.length)P.push(x.n+' repeated season line: '+JSON.stringify(x.h.filter(r=>Array.isArray(r)).slice(-4)).slice(0,160));for(let j=1;j<ys.length;j++)if(ys[j]<ys[j-1])P.push(x.n+' history out of order');}
+     if(Array.isArray(x.h)){const ys=x.h.filter(r=>Array.isArray(r)&&typeof r[0]=='number').map(r=>r[0]);if(new Set(ys).size!==ys.length){P.push(x.n+' repeated season line: '+JSON.stringify(x.h.filter(r=>Array.isArray(r)).slice(-4)).slice(0,160));
+      if(!window.__dumped){window.__dumped=1;const D=[];for(const kk in S.ro)(S.ro[kk]||[]).forEach((y,ii)=>{if(y&&y.n===x.n)D.push(kk+'#'+ii+' pid='+y.pid+' pos='+y.pos+' ovr='+y.ovr+' age='+y.age+' cls='+y.cls+' al='+y.al+' h='+JSON.stringify((y.h||[]).slice(0,3)).slice(0,120))});
+       const R=(S.retd||[]).filter(y=>y&&y.n===x.n).map(y=>'RETD pid='+y.pid+' '+JSON.stringify(y).slice(0,200));const pcE=S.pc&&S.pc.p&&Object.keys(S.pc.p).filter(id=>S.pc.p[id].n===x.n).map(id=>'PC '+id+' '+JSON.stringify(S.pc.p[id]).slice(0,200));
+       probs.push('DUMP '+x.n+': '+D.join(' || ')+' '+R.join(' ')+' '+(pcE||[]).join(' '))}}for(let j=1;j<ys.length;j++)if(ys[j]<ys[j-1])P.push(x.n+' history out of order');}
      if(typeof x.age==='number'&&(x.age<16||x.age>48))P.push(x.n+' age '+x.age)})}
    Object.keys(seenN).forEach(n=>{if(seenN[n].length>1){const D=seenN[n].map(w=>{const [k,i]=w.split('#');const x=S.ro[k][+i];return w+' '+x.pos+' ovr'+x.ovr+' age'+x.age+' '+(x.pid||'noid')+' h'+((x.h||[]).length)});
      const ids=new Set(D.map(d=>d.split(' ')[4]));const same=D.every(d=>d.split(' ').slice(1,4).join()===D[0].split(' ').slice(1,4).join());
@@ -39,8 +42,9 @@ const H=require('/home/claude/real/h.js');
   const y0=yrN();g=0;lastY=y0;const rows=[];
   while(S.stage=='pro'&&g++<9000&&(yrN()-y0)<PRO){const e=T_('pevt',()=>pevt());if(!e){T_('pNext',()=>pNext());}else if(e.o!=null)T_('simUser',()=>simUser());else T_('pNext',()=>pNext());unstick();
    if(yrN()!==lastY){lastY=yrN();
-    T_('wk0',()=>{if((S.wk||0)>0)return;const j=dz(ez(JSON.stringify(S)));const s2=mig(JSON.parse(j));const S0=S;S=s2;let cnt=0,bxn=0,tw=0;try{if(S.grk===grK())(S.gr||[]).forEach(w=>cnt+=(w||[]).length);bxn=Object.keys(S.bx||{}).filter(k=>k.startsWith(grK()+'|')).length;(S.T||[]).forEach(t=>tw+=(t.w||0)+(t.l||0)+(t.t||0))}finally{S=S0}
-     if(cnt||bxn||tw)probs.push('week 0 of '+lastY+' after a reload: '+cnt+' old games counted, '+bxn+' old box scores, '+tw+' wins+losses already on the board');wk0n=(typeof wk0n=='undefined'?0:wk0n)+1});const n=audit('pro '+lastY);reloadSame('pro '+lastY);rows.push(lastY+': '+n+' players audited, you '+(S.ro['h.0'][0]||{}).n+' ovr '+(S.ro['h.0'][0]||{}).ovr)}}
+    T_('wk0',()=>{if((S.wk||0)>0)return;const sig=()=>JSON.stringify([S.grk,(S.gr||[]).reduce((a,w)=>a+(w||[]).length,0),Object.keys(S.bx||{}).length,Object.keys(S.ugl||{}).length,(S.T||[]).reduce((a,t)=>a+(t.w||0)+(t.l||0)+(t.t||0),0)]);
+     const before=sig();const j=dz(ez(JSON.stringify(S)));const s2=mig(JSON.parse(j));const S0=S;S=s2;let after;try{after=sig()}finally{S=S0}
+     if(before!==after)probs.push('week 0 of '+lastY+': a reload changes the results (label, games, box scores, game log, records): '+before+' -> '+after);wk0n++});const n=audit('pro '+lastY);reloadSame('pro '+lastY);rows.push(lastY+': '+n+' players audited, you '+(S.ro['h.0'][0]||{}).n+' ovr '+(S.ro['h.0'][0]||{}).ovr)}}
   log.push('pro seasons played '+(yrN()-y0)+' guard '+g);
   return{log,warn:warn.slice(0,8),probs,rows,clicked:[...new Set(probsClicked)].slice(0,12),sameNameDifferentMen:(window.__nc||[]).length,wk0checks:wk0n,name:S.name,stage:S.stage,year:yrN()}},POS,PRO,SEED);
  console.log(JSON.stringify(out,null,1).slice(0,6000));console.log('ERRS',errs.filter(e=>!/ERR_FAILED/.test(e)).slice(0,5));await b.close()})();
