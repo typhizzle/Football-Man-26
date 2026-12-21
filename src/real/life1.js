@@ -9,7 +9,7 @@ const H=require('/home/claude/real/h.js');
   const log=[],warn=[],probs=[];const T_=(s,f)=>{try{return f()}catch(e){warn.push(s+': '+e.message);return null}};
   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
   window.confirm=()=>true;window.alert=()=>{};
-  SLOT=1;T_('newC',()=>newC());set('nm',NM);set('nu','7');set('ht','Dallas');if(POS==='RB'){set('ps','RB')}
+  SLOT=1;T_('newC',()=>newC());set('nm',NM);set('nu','7');set('ht','Dallas');if(POS==='RB'){T_('posPick',()=>posPick('RB'))}
   T_('start',()=>start());
   if(!S||!S.seed)return{fatal:'no career'};
   var wk0n=0;let stallK='',stallN=0;const unstick=()=>{const k=S.stage+'|'+yrN()+'|'+(S.wk||0)+'|'+(S.cy||0);if(k===stallK){stallN++}else{stallK=k;stallN=0}
@@ -23,7 +23,10 @@ const H=require('/home/claude/real/h.js');
       if(!window.__dumped){window.__dumped=1;const D=[];for(const kk in S.ro)(S.ro[kk]||[]).forEach((y,ii)=>{if(y&&y.n===x.n)D.push(kk+'#'+ii+' pid='+y.pid+' pos='+y.pos+' ovr='+y.ovr+' age='+y.age+' cls='+y.cls+' al='+y.al+' h='+JSON.stringify((y.h||[]).slice(0,3)).slice(0,120))});
        const R=(S.retd||[]).filter(y=>y&&y.n===x.n).map(y=>'RETD pid='+y.pid+' '+JSON.stringify(y).slice(0,200));const pcE=S.pc&&S.pc.p&&Object.keys(S.pc.p).filter(id=>S.pc.p[id].n===x.n).map(id=>'PC '+id+' '+JSON.stringify(S.pc.p[id]).slice(0,200));
        probs.push('DUMP '+x.n+': '+D.join(' || ')+' '+R.join(' ')+' '+(pcE||[]).join(' '))}}for(let j=1;j<ys.length;j++)if(parseInt(ys[j])<parseInt(ys[j-1]))P.push(x.n+' history out of order');}
-     if(typeof x.age==='number'&&(x.age<16||x.age>48))P.push(x.n+' age '+x.age)})}
+     if(typeof x.age==='number'&&(x.age<16||x.age>48))P.push(x.n+' age '+x.age);if(x.pid&&S.pc&&S.pc.p&&S.pc.p[x.pid]&&S.pc.p[x.pid].n!==x.n){const old=x.pid,pn=S.pc.p[old].n,rows0=JSON.stringify(S.pc.p[old].r);window.__wrong=(window.__wrong||0)+1;
+      try{pcId(x)}catch(e){}   /* the game's own guard: an id on the wrong man is thrown away and he gets his own */
+      if(x.pid===old||!S.pc.p[x.pid]||S.pc.p[x.pid].n!==x.n)P.push('NOT HEALED: '+x.n+' still has '+pn+"'s id");
+      else if(!S.pc.p[old]||S.pc.p[old].n!==pn||JSON.stringify(S.pc.p[old].r)!==rows0)P.push('HEALING DAMAGED '+pn+"'s record when "+x.n+' got his own id')}})}
    Object.keys(seenN).forEach(n=>{if(seenN[n].length>1){const D=seenN[n].map(w=>{const [k,i]=w.split('#');const x=S.ro[k][+i];return w+' '+x.pos+' ovr'+x.ovr+' age'+x.age+' '+(x.pid||'noid')+' h'+((x.h||[]).length)});
      const ids=new Set(D.map(d=>d.split(' ')[4]));const same=D.every(d=>d.split(' ').slice(1,4).join()===D[0].split(' ').slice(1,4).join());
      if(ids.size<D.length||(ids.has('noid')&&same))P.push('LOOKS LIKE ONE MAN TWICE '+n+': '+D.join(' / '));else (window.__nc=window.__nc||[]).push(n)}});
@@ -32,11 +35,13 @@ const H=require('/home/claude/real/h.js');
    const me=S.ro['h.0']&&S.ro['h.0'][0];if(S.stage&&S.stage!=='hs'&&!(me&&me.n===S.name))P.push('you are not at the top of your roster');
    if(P.length)probs.push(label+': '+P.slice(0,6).join(' | '));return players};
   // reload check: pack, unpack, migrate: same people?
-  const reloadSame=(label)=>{try{const a=snap();const j=dz(ez(JSON.stringify(S)));const s2=mig(JSON.parse(j));const S0=S;S=s2;const b2=snap();S=S0;const dif=[];new Set([...Object.keys(a),...Object.keys(b2)]).forEach(k=>{if(a[k]!==b2[k])dif.push(k+': '+(a[k]||'-')+' -> '+(b2[k]||'-'))});if(dif.length){const diag=dif.slice(0,3).map(d=>{const old=(d.split(': ')[1]||'').split(' -> ')[0];const pid=(old.split('|')[1]||'');let c=0,where=[];for(const kk in S.ro)(S.ro[kk]||[]).forEach((y,ii)=>{if(y&&y.pid===pid){c++;where.push(kk+'#'+ii+' '+y.n)}});return pid+' held by '+c+': '+where.join(' & ')+(S.pc&&S.pc.p&&S.pc.p[pid]?' | pc has '+S.pc.p[pid].n:'')});probs.push(label+': '+dif.length+' spots differ after reload, e.g. '+dif.slice(0,4).join(' ; ')+' || '+diag.join(' || '))}}catch(e){probs.push(label+': reload crashed '+e.message)}};
+  const reloadSame=(label)=>{try{const a=snap();const j=dz(ez(JSON.stringify(S)));const s2=mig(JSON.parse(j));const S0=S;S=s2;const b2=snap();S=S0;const dif=[];new Set([...Object.keys(a),...Object.keys(b2)]).forEach(k=>{if(a[k]!==b2[k])dif.push(k+': '+(a[k]||'-')+' -> '+(b2[k]||'-'))});if(dif.length){try{const ren=dif.find(d=>{const m=d.match(/^(\S+): (.+)\|(p\d+) -> (.+)\|(p\d+)$/);return m&&m[3]===m[5]&&m[2]!==m[4]});if(ren&&!window.__trap){window.__trap=1;const m=ren.match(/^(\S+): (.+)\|(p\d+) -> /);const o=JSON.parse(j);const L=o.ro[m[1].split('#')[0]];const ent=L[+m[1].split('#')[1]];let val=ent.n;const stacks=[];Object.defineProperty(ent,'n',{get(){return val},set(v){stacks.push(v+' <= '+new Error().stack.split('\n').slice(2,9).map(z=>z.trim().replace(/\(.*\/|\)/g,'')).join(' < '));val=v},enumerable:true,configurable:true});
+       const S1=S;try{mig(o)}catch(e){}S=S1;probs.push('RENAME TRACE '+ren+' :: '+stacks.slice(0,3).join(' ## ').slice(0,900))}}catch(e){probs.push('trap failed '+e.message)}
+     const diag=dif.slice(0,3).map(d=>{const old=(d.split(': ')[1]||'').split(' -> ')[0];const pid=(old.split('|')[1]||'');let c=0,where=[];for(const kk in S.ro)(S.ro[kk]||[]).forEach((y,ii)=>{if(y&&y.pid===pid){c++;where.push(kk+'#'+ii+' '+y.n)}});return pid+' held by '+c+': '+where.join(' & ')+(S.pc&&S.pc.p&&S.pc.p[pid]?' | pc has '+S.pc.p[pid].n:'')});probs.push(label+': '+dif.length+' spots differ after reload, e.g. '+dif.slice(0,4).join(' ; ')+' || '+diag.join(' || '))}}catch(e){probs.push(label+': reload crashed '+e.message)}};
   // HS -> college
   T_('jumpCol',()=>jumpCol());T_('enroll',()=>{const L=colPick();enroll(L&&L.length?L[0].n:undefined)});log.push('stage '+S.stage+' '+yrN());audit('after enroll');
   let g=0,lastY=yrN();
-  while(S.stage=='col'&&g++<900){const e=T_('cevt',()=>cevt());if(!e)break;if(e.t=='sum'){audit('college '+yrN());reloadSame('college '+yrN());if((S.cy||1)>=3)break;T_('colNext',()=>colNext())}else if(e.o!=null)T_('simUser',()=>simUser());else T_('cWeek',()=>cWeek(null,null));unstick()}
+  while(S.stage=='col'&&g++<900){const e=T_('cevt',()=>cevt());if(!e)break;if(e.t=='sum'){audit('college '+yrN());reloadSame('college '+yrN());if((S.cy||1)>=3)break;T_('colNext',()=>colNext())}else if(e.o!=null)T_('simUser',()=>simUser());else if(e.t==='cfpbye')T_('cfpAdv',()=>{cfpAdv(0);save()});else if(e.t==='bye')T_('cwb',()=>{cWeek(null);save()});else T_('cWeek',()=>cWeek(null,null));unstick()}
   log.push('UI '+String((ui&&ui.innerText)||'').replace(/\n/g,' / ').slice(0,260)+' task '+JSON.stringify(S.task||null).slice(0,100));log.push('last cevt '+JSON.stringify(T_('ce',()=>cevt())).slice(0,160)+' wk '+S.wk+' ccu '+!!S.ccu+' cb '+!!S.cb+' csum '+!!S.csum);log.push('college end cy '+S.cy+' yr '+yrN()+' guard '+g+' stage '+S.stage);T_('declare',()=>{S.cdone=1;if(S.stage=='col')declare()});T_('draftStart',()=>{if(S.stage!='pro')draftStart()});T_('proStart',()=>{if(S.stage!='pro')proStart(5,10)});
   log.push('pro? '+S.stage+' '+yrN());if(S.stage!='pro')return{fatal:'never reached pro',log,warn,probs};
   const y0=yrN();g=0;lastY=y0;const rows=[];
@@ -46,5 +51,5 @@ const H=require('/home/claude/real/h.js');
      const before=sig();const j=dz(ez(JSON.stringify(S)));const s2=mig(JSON.parse(j));const S0=S;S=s2;let after;try{after=sig()}finally{S=S0}
      if(before!==after)probs.push('week 0 of '+lastY+': a reload changes the results (label, games, box scores, game log, records): '+before+' -> '+after);wk0n++});const n=audit('pro '+lastY);reloadSame('pro '+lastY);rows.push(lastY+': '+n+' players audited, you '+(S.ro['h.0'][0]||{}).n+' ovr '+(S.ro['h.0'][0]||{}).ovr)}}
   log.push('pro seasons played '+(yrN()-y0)+' guard '+g);
-  return{log,warn:warn.slice(0,8),probs,rows,clicked:[...new Set(probsClicked)].slice(0,12),sameNameDifferentMen:(window.__nc||[]).length,wk0checks:wk0n,name:S.name,stage:S.stage,year:yrN()}},POS,PRO,SEED);
+  return{log,warn:warn.slice(0,8),probs,rows,clicked:[...new Set(probsClicked)].slice(0,12),inheritedIdsHealed:window.__wrong||0,sameNameDifferentMen:(window.__nc||[]).length,wk0checks:wk0n,name:S.name,stage:S.stage,year:yrN()}},POS,PRO,SEED);
  console.log(JSON.stringify(out,null,1).slice(0,6000));console.log('ERRS',errs.filter(e=>!/ERR_FAILED/.test(e)).slice(0,5));await b.close()})();
