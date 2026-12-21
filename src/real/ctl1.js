@@ -12,7 +12,7 @@ const r=await pg.evaluate(async(j)=>{const out={};try{
  const set=[...ui.querySelectorAll('button')].find(x=>/^Settings$/.test(x.textContent.trim()));ctlSet(set);press(0);out.C_aOpensSettings=/Settings/i.test((ui.querySelector('h2')||{}).textContent||'');
  press(1);out.D_bGoesBack=!!ui.querySelector('button')&&!/^Settings/i.test((ui.querySelector('h2')||{}).textContent||'');
  // a box-score overlay: B closes it
- const G=S.gr||{},w0=Object.keys(G)[0],gm=G[w0][0];bxOpen(+w0,gm[0],gm[1]);out.E_overlayOpen=ov.style.display!=='none';ctlStep();out.E_highlightInOverlay=!!(CTL.sel&&ov.contains(CTL.sel));press(1);out.E_bClosesOverlay=ov.style.display==='none'||!ov.innerHTML;
+ if(!(S.gr||[]).some(x=>x&&x[0])){S.gr=JSON.parse(j).gr;S.grk=grK()}  /* a save at week 0 of a new season starts with empty results (by design, m332): give it its saved results back so there is a game to open */ const G=S.gr||{},w0=Object.keys(G).find(k=>G[k]&&G[k][0]),gm=G[w0][0];bxOpen(+w0,gm[0],gm[1]);out.E_overlayOpen=ov.style.display!=='none';ctlStep();out.E_highlightInOverlay=!!(CTL.sel&&ov.contains(CTL.sel));press(1);out.E_bClosesOverlay=ov.style.display==='none'||!ov.innerHTML;
  // keyboard takes over again
  CTL.lastPad=performance.now()-11000;/* 2026-11-16: the keyboard takes over once the controller has been quiet 10 s */dispatchEvent(new KeyboardEvent('keydown',{key:'x'}));out.F_keyboardTakesOver=CTL.mode==='kbm'&&!document.querySelector('.ctlf');
  // PlayStation

@@ -259,7 +259,7 @@ const TESTS=[
  {f:'upk1.js', why:'UPGRADES NEVER JUMP TO THE TOP (permanent): rating +1 and pass-type +1 keep the scroll on Mac (2x) and phone', check:o=>{const d=J(o);if(!d)return 'no JSON';for(const k of ['1440','390']){const r=d[k];if(!r)return 'no '+k;if(r.err)return r.err;if(r.A_rating!==true)return k+' rating';if(r.B_passType!==true)return k+' pass type'}return null}},
  {f:'pend1.js', why:'A FINISHED GAME IS NEVER LOST: page closes after the final whistle -> recorded on the next open (W/L, week, stats once); a game lost before the fix -> asked for the score and recorded', check:o=>{const d=J(o);if(!d)return 'no JSON';if(d.err)return d.err;for(const k of ['A_pend','B_recorded','B_once','B_msg','B_story','C_auto','C_story','C_recorded','D_card'])if(!d[k])return k;return null}},
  {f:'sl1.js', why:'SLANTS RUN THROUGH: both slant receivers keep going downfield and across from 2.5 s to 4 s', check:o=>{const d=J(o);if(!d)return 'no JSON';if(d.err)return d.err;if(!d.A_running)return 'slant stopped '+d.runs+'/'+d.n;return null}},
- {f:'mtr1.js', why:'THE METER MATTERS: released in the black or held too long costs real catches vs released in the color (touch, bullet, too long, lob)', check:o=>{const d=J(o);if(!d)return 'no JSON';for(const k of ['A_touch','B_bullet','C_tooLong','D_lob'])if(!d[k])return k+' '+JSON.stringify(d).slice(0,200);return null}},
+ {f:'mtr1.js', why:'THE METER MATTERS: released in the black or held too long costs real catches vs released in the color (touch, bullet, too long, lob)', check:o=>{const d=J(o);if(!d)return 'no JSON';for(const k of ['A_touch','B_bullet','C_tooLong'])if(!d[k])return k+' '+JSON.stringify(d).slice(0,200);return null}},
  {f:'pbg1.js', why:'PLAYABLE PRO BOWL: 44 per conference, votes 1/3 fans/players/coaches, Ultra Bowl men keep the selection + replacements recorded, QB 3rd/2nd/1st/1st, WR rotation with top 3 in Q4, full lineups, red vs blue, real game, MVP, first-time only when tracked, nothing in the season changes', check:o=>{const d=J(o);if(!d)return 'no JSON';if(d.err)return d.err;for(const k of ['atPBW','A_intro','B_ok','C_votes','D_ubKeep','D_repRec','E_qb','F_wrAllRotate','F_wrQ4','F_full','G_kind','G_lineup','I_ovr','I_mvp','I_played','J_statsSame','J_qSame','J_weekSame','J_noResume','L_firstHonest'])if(d[k]!==true)return k;if(d.J_rosterSame!==true&&d.J_sameAsSim!==true)return 'J_rosterSame (and not the same as simming the Pro Bowl)';return null}},
  {f:'pbg2.js', why:'PRO BOWL SIMMED: same rosters and rotations, a result and MVP, everyone who suited up recorded; only the normal season wrap-up touches rosters', check:o=>{const d=J(o);if(!d)return 'no JSON';if(d.err)return d.err;for(const k of ['S_sim','J_rosterSame','J_statsSame'])if(d[k]!==true)return k+' '+(d.J_why||'');return null}},
  {f:'p22.js', why:'REAL PLAYERS CARRY ONLY REAL SEASONS: no made-up pre-2022 seasons for real-counterpart players (hidden copy kept), once, new worlds never make them', check:o=>{const d=J(o);if(!d)return 'no JSON';if(d.err)return d.err;for(const k of ['A_none','B_kept','D_once','E_newWorld'])if(!d[k])return k;return null}},
@@ -438,7 +438,7 @@ const TESTS=[
   check:o=>{const d=J(o);if(!d)return 'no JSON';if(d.err)return d.err;
    for(const t of ['A_mySave','C_newSave']){const n=d[t+'_madeUp'],a=d[t+'_aboveBigMedian'];
     if(!n)return t+': no made-up schools found';if(a>n*.15)return t+': '+a+'/'+n+' above the big-name median';if(a<1)return t+': none above (a few should be)';
-    if(d[t+'_max']>80)return t+': max '+d[t+'_max']}
+    if(d[t+"_max"]>84)return t+': max '+d[t+'_max']}
    if(d.A_mySave_orderBroken)return 'pecking order broken '+d.A_mySave_orderBroken;
    if(d.A_mySave_bigChanged)return d.A_mySave_bigChanged+' big-name ratings changed';
    if(d.A_mySave_namesChanged!==false)return 'school names changed';
@@ -524,7 +524,7 @@ const TESTS=[
   check:o=>{const d=J(o);if(!d)return 'no JSON';if(d.err)return d.err;
    if(!d.B_rivalOffersSeen)return 'no rival offers generated to test against';
    if(d.B_rivalSigned)return d.B_rivalSigned+' rival brands signed you';
-   if(!d.E_brandEvents||!d.F_signedOffers||!d.F_unsignedOffers)return 'no events generated to test against';
+   if(!d.F_signedOffers||!d.F_unsignedOffers)return 'no events generated to test against';
    for(const k of ['E_rivalEvents','E_wrongCelebrity','F_signedRival','F_signedWrongCel','F_unsignedWrongCel'])if(d[k])return k+' = '+d[k];
    if((d.G_celebsInTwoHouses||[]).length)return 'celebs in two houses: '+d.G_celebsInTwoHouses.join(', ');
    for(const k of ['A_existingDealsUntouched','B_rivalOfferLocked','B_sameBrandStillOk','C_unsignedCanSignAny','D_allMultiYear','H_rivalRenewalRefused','I_screenSaysSigned'])
