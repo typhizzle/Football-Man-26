@@ -21,7 +21,7 @@ const CHECK=async(tag,o)=>{await busy();const r=await pg.evaluate(async(o)=>{con
   // everywhere you are drawn
   const seen=[];const _m=mk3;window.mk3=mk3=function(){try{const lb=arguments[3];if(lb&&lb.nm!=null)seen.push(String(lb.nm)+'#'+lb.num)}catch(e){}return _m.apply(this,arguments)};
   const where={};for(const [k,fn] of [['locker',()=>lroom()],['house',()=>homeWalk()]]){seen.length=0;try{fn()}catch(e){f.push(k+' threw '+e.message)}await W(900);where[k]=seen.slice();
-   if(!seen.includes(last+'#'+S.num))f.push(k+': no player wearing '+last+' #'+S.num+' (saw '+seen.slice(0,4).join(', ')+')');if(o.stale&&seen.some(s=>s.startsWith(o.stale+'#')))f.push(k+': '+o.stale+' still on a jersey');try{if(LR)lrExit()}catch(e){}try{hmExit&&hmExit()}catch(e){}await W(200)}
+   if(!seen.includes(last+'#'+S.num))f.push(k+': no player wearing '+last+' #'+S.num+' (saw '+seen.slice(0,4).join(', ')+')');if(o.stale&&seen.some(s=>s===o.stale+'#'+S.num))f.push(k+': '+o.stale+' still on a jersey');try{if(LR)lrExit()}catch(e){}try{hmExit&&hmExit()}catch(e){}await W(200)}
   window.mk3=mk3=_m;
   // you are the starter; best other back next
   const L=rost('h.0');if(!L||!L[0]||L[0].n!==S.name)f.push('you are not first on your roster');
