@@ -1366,3 +1366,8 @@ h=h.replace("if(!atParents&&!S.dogMine)return;","if(!atParents&&!S.dogMine&&!d.o
 r("const g_=typeof crGrams=='function'?crGrams():0;","const g_=(typeof crGrams=='function'?crGrams():0)-(window.cyD8?cyD8():0);")
 
 # uNm name guard (2026-12-21) moved to patch3.py: nmOK now covers every name generator, not just uNm (2026-12-26)
+
+# 📱 two-phone play check (2026-12-26): the running back never sees the QB's throwing line, and in multiplayer his phone doesn't say "tap to hut" (only the QB can snap)
+r("if(aim&&Math.hypot(aim.px,aim.py)>=14){","if(aim&&!g.mpF&&!(window.rbOn&&rbOn())&&Math.hypot(aim.px,aim.py)>=14){")
+r("cx.fillText('TAP TO HUT',W/2+3,H*.86+3);","cx.fillText(g.mpF?'GET SET':'TAP TO HUT',W/2+3,H*.86+3);")
+r("cx.fillText('TAP TO HUT',W/2,H*.86);","cx.fillText(g.mpF?'GET SET':'TAP TO HUT',W/2,H*.86);")
