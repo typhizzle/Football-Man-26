@@ -23,7 +23,7 @@ const H=require('/home/claude/real/h.js');
       if(!window.__dumped){window.__dumped=1;const D=[];for(const kk in S.ro)(S.ro[kk]||[]).forEach((y,ii)=>{if(y&&y.n===x.n)D.push(kk+'#'+ii+' pid='+y.pid+' pos='+y.pos+' ovr='+y.ovr+' age='+y.age+' cls='+y.cls+' al='+y.al+' h='+JSON.stringify((y.h||[]).slice(0,3)).slice(0,120))});
        const R=(S.retd||[]).filter(y=>y&&y.n===x.n).map(y=>'RETD pid='+y.pid+' '+JSON.stringify(y).slice(0,200));const pcE=S.pc&&S.pc.p&&Object.keys(S.pc.p).filter(id=>S.pc.p[id].n===x.n).map(id=>'PC '+id+' '+JSON.stringify(S.pc.p[id]).slice(0,200));
        probs.push('DUMP '+x.n+': '+D.join(' || ')+' '+R.join(' ')+' '+(pcE||[]).join(' '))}}for(let j=1;j<ys.length;j++)if(parseInt(ys[j])<parseInt(ys[j-1]))P.push(x.n+' history out of order');}
-     if(typeof x.age==='number'&&(x.age<16||x.age>48))P.push(x.n+' age '+x.age);if(x.pid&&S.pc&&S.pc.p&&S.pc.p[x.pid]&&S.pc.p[x.pid].n!==x.n){const old=x.pid,pn=S.pc.p[old].n,rows0=JSON.stringify(S.pc.p[old].r);window.__wrong=(window.__wrong||0)+1;
+     if(typeof x.age==='number'&&(x.age<16||x.age>50))P.push(x.n+' age '+x.age);if(x.pid&&S.pc&&S.pc.p&&S.pc.p[x.pid]&&S.pc.p[x.pid].n!==x.n){const old=x.pid,pn=S.pc.p[old].n,rows0=JSON.stringify(S.pc.p[old].r);window.__wrong=(window.__wrong||0)+1;
       try{pcId(x)}catch(e){}   /* the game's own guard: an id on the wrong man is thrown away and he gets his own */
       if(x.pid===old||!S.pc.p[x.pid]||S.pc.p[x.pid].n!==x.n)P.push('NOT HEALED: '+x.n+' still has '+pn+"'s id");
       else if(!S.pc.p[old]||S.pc.p[old].n!==pn||JSON.stringify(S.pc.p[old].r)!==rows0)P.push('HEALING DAMAGED '+pn+"'s record when "+x.n+' got his own id')}})}

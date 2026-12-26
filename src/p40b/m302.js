@@ -126,7 +126,7 @@ try{const _l=land;land=function(){const P=g&&g.pl;try{if(AUTH()&&P&&P.air&&P.air
 // ---------------- snapshots: what the RB device sees ----------------
 const R2=v=>Math.round((v||0)*100)/100;
 const ents=P=>[P.qb,...P.ol,...P.dl,...P.wr,...P.lb,...P.db];
-function dSnap(){const P=g.pl;const o={t:'d.s',gid:g.mpGid,ph:g.ph,s:g.s,clk:Math.round(g.clk),dn:g.dn,tg:g.tg,y:R2(g.y),los:R2(g.los),fd:R2(g.fd),to:g.to,msg:g.msg||'',fl:g.ft>0?g.flash:'',ft:R2(g.ft),tk:g.tk,stage:g.stage,sel:g.sel,sw:g.sw,ok:g.out&&g.out.k,title:g.title||'',pc:R2(g.pc)};
+function dSnap(){const P=g.pl;const o={t:'d.s',gid:g.mpGid,ph:g.ph,s:g.s,clk:Math.round(g.clk),dn:g.dn,tg:g.tg,y:R2(g.y),los:R2(g.los),fd:R2(g.fd),to:g.to,msg:g.msg||'',fl:g.ft>0?g.flash:'',ft:R2(g.ft),tk:g.tk,stage:g.stage,sel:g.sel,sw:g.sw,ok:g.out&&g.out.k,title:g.title||'',pc:R2(g.pc),tz:(typeof TST!=='undefined'&&TST)?1:0};
  if(P&&P.qb&&P.ol){const E=ents(P);o.pid=P.pid||0;o.n=[1,P.ol.length,P.dl.length,P.wr.length,P.lb.length,P.db.length];o.rb=E.indexOf(P.rb);
   o.st=E.map(e=>[e.pos||'',e.num==null?'':e.num,e.nm||'',e.fn||'']);o.e=E.map(e=>[R2(e.x),R2(e.y),R2(e.vx),R2(e.vy),e.kd?1:0,R2(e.stun),R2(e.mv),e.mt||'',R2(e.kdr)]);
   o.car=E.indexOf(P.car);o.pa=P.passed?1:0;o.hd=P.handed?1:0;o.dn_=P.done?1:0;o.call=P.call;o.fy=P.fy;o.spk=P.spk?performance.now()-P.spk:null;o.wb=P.wb||null;o.uc=P.rb&&P.rb.uc?1:0;
@@ -152,7 +152,7 @@ function buildP(m){try{newDyn()}catch(e){}const N=m.n,E=m.st.map((s,i)=>({pos:s[
  const P={pid:m.pid,t:0,air:null,car:null,done:false,passed:false,run:false,call:m.call||{t:'pass'},mpF:1};P.qb=take(1)[0];P.ol=take(N[1]);P.dl=take(N[2]);P.wr=take(N[3]);P.lb=take(N[4]);P.db=take(N[5]);P.rb=E[m.rb]||P.wr[4];P.rb.me=1;P.rb.fn=S.name;P.rb.nm=String(S.name).split(' ').lnPop().toUpperCase().slice(0,13);P.rb.num=S.num;
  P.def=[...P.dl,...P.db,...P.lb];P.E=E;return P}
 mpOn('d.s',m=>{if(!amRB()||!g||!g.mpF||m.gid!==g.mpGid)return;F.last=m;F.t0=performance.now();
- ['ph','s','clk','dn','tg','y','los','fd','to','msg','tk','stage','sel','sw','title','pc'].forEach(k=>{if(m[k]!==undefined)g[k]=m[k]});if(m.fl&&m.fl!==g.flash){g.flash=m.fl;g.ft=Math.max(g.ft||0,m.ft||1.5)}else if(!m.fl&&m.ph==='pre'&&m.stage==='call'){g.flash='🏈 '+String(ptName()).split(' ')[0]+' is calling the play…';g.ft=.4}noCall();g.out=m.ok?{k:m.ok}:g.out;
+ ['ph','s','clk','dn','tg','y','los','fd','to','msg','tk','stage','sel','sw','title','pc'].forEach(k=>{if(m[k]!==undefined)g[k]=m[k]});if(m.fl&&m.fl!==g.flash){g.flash=m.fl;g.ft=Math.max(g.ft||0,m.ft||1.5)}else if(!m.fl&&m.ph==='pre'&&m.stage==='call'){g.flash=m.tz?'🪙 Coin toss…':'🏈 '+String(ptName()).split(' ')[0]+' is calling the play…';g.ft=.4}noCall();g.out=m.ok?{k:m.ok}:g.out;
  if(m.st&&(!g.pl||g.pl.pid!==m.pid))g.pl=buildP(m);const P=g.pl;if(!P||!m.e)return;const E=P.E;
  m.e.forEach((d,i)=>{const e=E[i];if(!e)return;e.tx=d[0];e.ty=d[1];e.vx=d[2];e.vy=d[3];e.kd=d[4];e.stun=d[5];e.mv=d[6];e.mt=d[7];e.kdr=d[8];if(e.x==null){e.x=d[0];e.y=d[1]}});
  P.car=m.car>=0?E[m.car]:null;P.passed=!!m.pa;P.handed=!!m.hd;P.done=!!m.dn_;P.call=m.call||P.call;P.fy=m.fy;P.wb=m.wb;P.spk=m.spk!=null?performance.now()-m.spk:null;P.rb.uc=m.uc;
