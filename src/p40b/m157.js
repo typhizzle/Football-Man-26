@@ -29,6 +29,10 @@ window.pbwDo=function(){try{if(S.pb){S.pb.pbw=1;HM='🌴 Pro Bowl week. The leag
 // ---- 👶 pregnancy ----
 window.pgS=function(){S.pg=S.pg||{enc:[],cur:null,hist:[]};return S.pg};
 window.pgTick=function(){try{if(!S||S.stage!=='pro')return;const P=pgS(),now=calT();
+ // declaring straight from the last season skips the college year-end (cdone = that year-end already ran), so college kids missed that birthday (2026-12-26)
+ if((S.py||1)===1&&!(S.wk>0)&&!S.ofs&&!S.cdone&&!S.kidPro){S.kidPro=1;(S.kids||[]).forEach(k=>{if(k&&k.bt==null&&k.born!=null){const y=yrN()-k.born;if(y===(k.age||0)+1)k.age=y}})}
+ // a baby from an earlier season is due now ("they arrive next season"): it used to restart a 37-week clock in the pros
+ if(S.preg&&!P.cur&&S.preg.yr!=null&&S.preg.yr<yrN()){const n0=(S.kids||[]).length;babyYear();const k=(S.kids||[])[n0];if(k){k.bt=now;k.mom=(S.gf&&S.gf.n)||'';HM=(HM?HM+' ':'')+(S.fmsg||'');S.fmsg='';save()}}
  // an old-style pregnancy ("arrives next season") moves onto the clock, already told
  if(S.preg&&!P.cur){P.cur={t0:now-2,g:S.preg.g,who:(S.gf&&S.gf.n)||'',disc:1,tr:1,mig:1};S.preg=null}
  const c=P.cur;if(!c)return;

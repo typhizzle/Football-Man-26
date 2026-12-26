@@ -104,6 +104,13 @@ exec(open('/home/claude/p40b/p44.py').read())
 exec(open('/home/claude/p40b/p45.py').read())
 exec(open('/home/claude/p40b/p46.py').read())
 exec(open('/home/claude/p40b/p47.py').read())
+# 🧍 PLM 2026-12-26: about 35 places draw a first + last name. None may draw a name that an old-save rename changes on the next load
+# (a college filler "Eli Manning" came back as the star "Elijah Manny"). Same random draws; only those exact names change (next last name in the list).
+h,_n1=re.subn(r"NF\[([^\[\]]+)\]\+' '\+NL\[([^\[\]]+)\]",r"nmOK(NF[\1],NL[\2],' ')",h)
+h,_n2=re.subn(r"NF\[([^\[\]]+)\]\[0\]\+'\. '\+NL\[([^\[\]]+)\]",r"nmOK(NF[\1][0],NL[\2],'. ')",h)
+assert _n1>=29 and _n2==1,(_n1,_n2)
+assert not re.search(r"NF\[[^\[\]]+\]\+' '\+NL\[",h)
+h=h.replace('<script>\n',"<script>\nfunction nmOK(f,l,s){const B=nmOK.b||(nmOK.b=new Set(['Pete Man'+'ling','P. Man'+'ling','Archer Man'+'ling','Eli Man'+'ning','E. Man'+'ning','Jake Smothers'+'-Ninja','Luka Oku'+'dah']));let n=f+s+l;if(!B.has(n))return n;let j=NL.indexOf(l),k=0;do{j=(j+1)%NL.length;n=f+s+NL[j]}while(B.has(n)&&k++<NL.length);return n}\n",1)
 open(P,'w').write(h)
 m=re.search(r'<script>\n(.*)</script>',h,re.S);open(os.environ.get('OUTJS','/home/claude/game.js'),'w').write(m.group(1))
 # A syntax error here ships a game that does not start at all, so the build refuses to
