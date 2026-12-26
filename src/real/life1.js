@@ -5,6 +5,7 @@ const H=require('/home/claude/real/h.js');
 (async()=>{
  const POS=process.env.POS||'QB',PRO=+(process.env.PRO||12),SEED=process.env.NM||'Life Tester';
  const {b,pg,errs}=await H.open({file:process.env.F});
+ await pg.evaluate(require('./stepg.js').src);
  const out=await pg.evaluate(async(POS,PRO,NM)=>{
   const log=[],warn=[],probs=[];const T_=(s,f)=>{try{return f()}catch(e){warn.push(s+': '+e.message);return null}};
   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
@@ -50,11 +51,11 @@ const H=require('/home/claude/real/h.js');
   log.push('UI '+String((ui&&ui.innerText)||'').replace(/\n/g,' / ').slice(0,260)+' task '+JSON.stringify(S.task||null).slice(0,100));log.push('last cevt '+JSON.stringify(T_('ce',()=>cevt())).slice(0,160)+' wk '+S.wk+' ccu '+!!S.ccu+' cb '+!!S.cb+' csum '+!!S.csum);log.push('college end cy '+S.cy+' yr '+yrN()+' guard '+g+' stage '+S.stage);T_('declare',()=>{S.cdone=1;if(S.stage=='col')declare()});T_('draftStart',()=>{if(S.stage!='pro')draftStart()});T_('proStart',()=>{if(S.stage!='pro')proStart(5,10)});
   log.push('pro? '+S.stage+' '+yrN());if(S.stage!='pro')return{fatal:'never reached pro',log,warn,probs};
   const y0=yrN();g=0;lastY=y0;const rows=[];
-  while(S.stage=='pro'&&g++<9000&&(yrN()-y0)<PRO){const e=T_('pevt',()=>pevt());if(!e){T_('pNext',()=>pNext());}else if(e.o!=null)T_('simUser',()=>simUser());else T_('pNext',()=>pNext());unstick();
+  while(S.stage=='pro'&&g++<9000&&(yrN()-y0)<PRO){const r=T_('step',()=>gStep());if(r==='ret')break;if(r>25){probs.push('STUCK '+JSON.stringify(__cnt));break}if(r>0)await new Promise(z=>setTimeout(z,60));
    if(yrN()!==lastY){lastY=yrN();
     T_('wk0',()=>{if((S.wk||0)>0)return;const sig=()=>JSON.stringify([S.grk,(S.gr||[]).reduce((a,w)=>a+(w||[]).length,0),Object.keys(S.bx||{}).length,Object.keys(S.ugl||{}).length,(S.T||[]).reduce((a,t)=>a+(t.w||0)+(t.l||0)+(t.t||0),0)]);
      const before=sig();const j=dz(ez(JSON.stringify(S)));const s2=mig(JSON.parse(j));const S0=S;S=s2;let after;try{after=sig()}finally{S=S0}
      if(before!==after)probs.push('week 0 of '+lastY+': a reload changes the results (label, games, box scores, game log, records): '+before+' -> '+after);wk0n++});const n=audit('pro '+lastY);reloadSame('pro '+lastY);rows.push(lastY+': '+n+' players audited, you '+(S.ro['h.0'][0]||{}).n+' ovr '+(S.ro['h.0'][0]||{}).ovr)}}
   log.push('pro seasons played '+(yrN()-y0)+' guard '+g);
-  return{log,warn:warn.slice(0,8),probs,rows,clicked:[...new Set(probsClicked)].slice(0,12),inheritedIdsHealed:window.__wrong||0,nmv:S.nmv,la1:S.la1,sameNameDifferentMen:(window.__nc||[]).length,wk0checks:wk0n,name:S.name,stage:S.stage,year:yrN()}},POS,PRO,SEED);
+  return{log,warn:warn.slice(0,8),probs,rows,clicked:[...new Set(probsClicked)].slice(0,12),inheritedIdsHealed:window.__wrong||0,nmv:S.nmv,la1:S.la1,sameNameDifferentMen:(window.__nc||[]).length,wk0checks:wk0n,advances:__cnt,name:S.name,stage:S.stage,year:yrN()}},POS,PRO,SEED);
  console.log(JSON.stringify(out,null,1).slice(0,6000));console.log('ERRS',errs.filter(e=>!/ERR_FAILED/.test(e)).slice(0,5));await b.close()})();

@@ -110,8 +110,9 @@ function lgFill(){const TT=lgTeams(),FA=lgFA(),Y=yrN();
   lgTx({t:'sign',n:S.name,pos:'QB',ovr:qo(S.q),age:S.age,from:old?'':'' ,to:tAb(S.T[0]),d:'You signed with the '+tn(S.T[0]),big:1})}catch(e){console.warn(e)}return r}})();
 // free agents and retired players can't be "brought back" by the old star-fixers
 (()=>{const gone=n=>{try{return lgFA().some(p=>p.n==n)||(S.retd||[]).some(p=>p.n==n)||(S.svRet||[]).includes(n)}catch(e){return false}};
- const _p=pkIns;pkIns=function(){const sv=[];PKS.forEach(q=>{if(gone(q[2])){sv.push([q,q[0]]);q[0]=-99}});try{return _p.apply(this,arguments)}finally{sv.forEach(([q,v])=>q[0]=v)}};
- const _q=qbbEns;qbbEns=function(){const sv=[];QBB.forEach(b=>{if(gone(b[0])){sv.push([b,b[3]]);b[3]=-99}});try{return _q.apply(this,arguments)}finally{sv.forEach(([b,v])=>b[3]=v)}}})();
+ const goneSet=()=>{try{const s=new Set();lgFA().forEach(p=>s.add(p.n));(S.retd||[]).forEach(p=>s.add(p.n));(S.svRet||[]).forEach(n=>s.add(n));return n=>s.has(n)}catch(e){return gone}};   /* same answer as gone(), built once per call: it searched every list for every star, 2 seconds on the first main screen of a week (2026-12-26) */
+ const _p=pkIns;pkIns=function(){const sv=[],isGone=goneSet();PKS.forEach(q=>{if(isGone(q[2])){sv.push([q,q[0]]);q[0]=-99}});try{return _p.apply(this,arguments)}finally{sv.forEach(([q,v])=>q[0]=v)}};
+ const _q=qbbEns;qbbEns=function(){const sv=[],isGone=goneSet();QBB.forEach(b=>{if(isGone(b[0])){sv.push([b,b[3]]);b[3]=-99}});try{return _q.apply(this,arguments)}finally{sv.forEach(([b,v])=>b[3]=v)}}})();
 // ---------- the screen: transactions, free-agent pool, draft classes ----------
 let LOFF='all',LOFY=null;
 function lgV(f,y){if(f)LOFF=f;if(y!=null)LOFY=+y;const Ys=[...new Set((S.tx||[]).map(e=>e.y))].sort((a,b)=>b-a);if(LOFY==null||!Ys.includes(LOFY))LOFY=Ys[0]||yrN();
