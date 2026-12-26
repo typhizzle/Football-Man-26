@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Football Man</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><title>Football Man</title><meta name="claude:search" content="Football Man is a football career simulator you play in the browser. Start in high school as a quarterback or running back, play games, go through college and the draft, and build a pro career with a team, contracts, a family and houses. Colorful blocky 3D look; also known as a football GM and career game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Graduate&display=swap" rel="stylesheet">
 <style>
@@ -2521,7 +2521,7 @@ const uParse=s=>s.split(';').map(l=>{const a=l.split(' ');return{y:+a[0],tm:a[1]
 let UQ=null,UC=null;const uQ=()=>UQ||(UQ=Object.fromEntries(Object.entries(RQS).map(([k,v])=>[k,uParse(v)]))),uC=()=>UC||(UC=Object.fromEntries(Object.entries(RQC).map(([k,v])=>[k,uParse(v)])));
 const uDeb=qi=>{const L=uQ()[qi];return L&&L.length?L[0].y:qi>=32&&QBB[qi-32]&&QBB[qi-32][5]?2026:(S.y0||2022)},uY0=()=>S&&S.y0||2022;
 const uSch=code=>{for(const c of (S.col||[])){const t=c.t.find(t=>t.ab==code);if(t)return t}return null};
-const uNm=r=>NF[r()*NF.length|0]+' '+NL[r()*NL.length|0];
+const uNmBad=new Set(['Pete Man'+'ling','P. Man'+'ling','Archer Man'+'ling','Eli Man'+'ning','E. Man'+'ning','Jake Smothers'+'-Ninja','Luka Oku'+'dah']); /* PLM 2026-12-21: never draw a name an old-save rename would change on the next load (Eli Manning -> Elijah Manny turned a filler into the star's name). A colliding draw takes the next last name in the list (same number of random draws, so nothing after it shifts); every other name is identical. */ const uNm=r=>{const i=r()*NF.length|0,j=r()*NL.length|0;let n=NF[i]+' '+NL[j],k=0;while(uNmBad.has(n)&&k++<NL.length)n=NF[i]+' '+NL[(j+1+k)%NL.length];return n};
 // how much of season Y has been played (the current season moves along with yours)
 function uFrac(Y){const cur=yrN();if(Y<cur)return 1;if(Y>cur)return 0;const st=S.stage||'hs';if(st=='hs'){let n=10;try{n=mkSched().length||10}catch(e){}return S.sum?1:Math.min(.97,(S.wk||0)/n)}if(st=='col')return S.csum?1:Math.min(.97,(S.wk||0)/((S.csch&&S.csch.length)||12));return 1}
 const uMvpT=(Y,qi)=>{const x=uPro(Y).find(x=>x.q.some(q=>q.qi===qi));return x?x.ti:qi};
@@ -18805,11 +18805,12 @@ window.lgRelink=function(s){try{if(!s||!Array.isArray(s.T))return s;
   s.T=s.T.map(x=>x&&!F.includes(x)?(F.find(y=>y&&y.n==x.n)||x):x)}
 }catch(e){}return s};
 (()=>{try{const _m=mig;mig=function(){return lgRelink(_m.apply(this,arguments))}}catch(e){}})();
-// A new season starts with its own results (Dec 19). After the offseason the year turns over at week 0; if the game was loaded before
-// the first game of the new season, the load-time repair (grRepair) moved LAST season's results under the new season's label, so the new
-// season's standings, leaders and box scores counted both seasons. At week 0 a new label now starts empty, exactly like the first game
-// of a season already does (grRec). Mid-season label changes still keep the results (the Hilton III fix).
-(()=>{try{if(typeof grRepair!=='function')return;const _r=grRepair;grRepair=function(){try{if(S&&(S.stage==='pro'||S.stage==='col')&&S.grk&&typeof grK==='function'){const K=grK();if(S.grk!==K&&(S.wk||0)<=0){S.gr=[];S.grk=K}}}catch(e){}return _r.apply(this,arguments)}}catch(e){}})();
+// A new season starts with its own results (Dec 19, narrowed Dec 21). After the offseason the year turns over at week 0; if the game was
+// loaded before the first game of the new season, the load-time repair (grRepair) moved LAST season's results under the new season's label,
+// so the new season's standings, leaders and box scores counted both seasons. Now at week 0 the repair does nothing: the label stays the old
+// one until the first game (grRec), where the game already starts the new season empty. Mid-season label changes still keep the results
+// (the Hilton III fix). (First version wiped the results at load; that disturbed other season bookkeeping: two 2022 lines on a few veterans.)
+(()=>{try{if(typeof grRepair!=='function')return;const _r=grRepair;grRepair=function(){try{if(S&&(S.stage==='pro'||S.stage==='col')&&S.grk&&typeof grK==='function'&&S.grk!==grK()&&(S.wk||0)<=0)return 0}catch(e){}return _r.apply(this,arguments)}}catch(e){}})();
 // Award ballots: a finalist who has since retired is found in the retired records (full career kept in S.retq),
 // so his season line shows instead of only "98 OVR" (aw5, Dec 19).
 (()=>{try{if(typeof awFind!=='function')return;const _f=awFind;awFind=function(n){const r=_f.apply(this,arguments);if(r)return r;
