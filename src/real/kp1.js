@@ -13,6 +13,7 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  const info=()=>{try{zFlush()}catch(e){}const f=bkInfo(localStorage.getItem(K+'_4'));return f?f.yr+' wk'+f.wk:null};
  put(A);put(Bk);put(C);o.played=info();
  // the old cloud restore: an older copy written straight into the slot
+ S=null; /* no career open: otherwise a slow machine's autosave puts the newer save back before the menu is drawn */
  localStorage.setItem(K+'_4',ez(JSON.stringify(Bk)));o.afterOverwrite=info();
  if(typeof kpFlush=='function')await kpFlush();
  const L=typeof kpAll=='function'?await kpAll():[];

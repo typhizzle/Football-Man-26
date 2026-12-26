@@ -1371,3 +1371,5 @@ r("const g_=typeof crGrams=='function'?crGrams():0;","const g_=(typeof crGrams==
 r("if(aim&&Math.hypot(aim.px,aim.py)>=14){","if(aim&&!g.mpF&&!(window.rbOn&&rbOn())&&Math.hypot(aim.px,aim.py)>=14){")
 r("cx.fillText('TAP TO HUT',W/2+3,H*.86+3);","cx.fillText(g.mpF?'GET SET':'TAP TO HUT',W/2+3,H*.86+3);")
 r("cx.fillText('TAP TO HUT',W/2,H*.86);","cx.fillText(g.mpF?'GET SET':'TAP TO HUT',W/2,H*.86);")
+# draft night: the GM's phone popup tapped after the draft screen closed (2026-12-26)
+r("function dnPhoneOk(){ovHide();","function dnPhoneOk(){ovHide();if(!DN)return;")
