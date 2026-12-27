@@ -53,7 +53,7 @@ function pent(C){const x=X(),STONE=0xd8cbb3,ST2=0xb8a78a,IN=0xf6f3ec,TR=0xfffdf7
  const q=[R_('vgr',b,-22,-18,6,-6,0,'',{void:1}),R_('mst',b,6,-18,22,-6,CPT,'Master suite',{win:'glass'}),R_('gal2',b,-22,-22,22,-18,OAK,'Upper gallery',{win:{w:'win',e:'win'}}),
   R_('mcl',b,-6,-30,0,-22,0x8d7b6a,'Walk-in closet',{win:'none'}),R_('mba',b,0,-30,8,-22,BATH,'Master bathroom'),R_('b2',b,8,-30,18,-22,CPT,'Bedroom 2'),R_('ba2',b,18,-30,22,-22,BATH,'Bathroom 2',{win:'none'}),
   R_('gym',b,-14,-30,-6,-22,0x37474f,'Home gym'),R_('b3',b,-22,-30,-14,-22,CPT,'Bedroom 3')];
- A.storey(P2,q,[['vgr','gal2','open',-8,14],['vgr','mst','wall'],['gal2','mst','double',14],['gal2','mcl','door',-3],['mcl','mba','door',-26],['gal2','b2','door',11],['b2','ba2','door',-26],
+ A.storey(P2,q,[['vgr','gal2','open',-2.2,2.4],['vgr','mst','wall'],['gal2','mst','double',14],['gal2','mcl','door',-3],['mcl','mba','door',-26],['gal2','b2','door',11],['b2','ba2','door',-26],
   ['gal2','gym','door',-10],['gal2','b3','door',-18]],{...EXT,win:'glass'});
  HV.stairs(P2,14,-21.8,20,-19.4,'+x',WAL,{rail:BRASS});
  A.bedroom(C,P2,q[1],'e',{main:1,king:1,art:[0x263238,0xffffff,0xc9a227]});HF.sofa(P2,10,-7.4,2,{len:3,c:0xeeeeee});
@@ -67,11 +67,11 @@ function pent(C){const x=X(),STONE=0xd8cbb3,ST2=0xb8a78a,IN=0xf6f3ec,TR=0xfffdf7
  HF.pool(-8,-22,18,7,{n:PR,deck:0xeeeeee});HF.hottub(5,-13,{n:PR});[-14,-9,-4].forEach(q_=>HF.lounger(q_,-15,0,{n:PR}));
  HF.bar(PR,-21.4,-8,1,{w:5});HF.grill(-20,-2,1,{n:PR});HF.sectional(PR,16,-6,2,{len:5,c:0xeeeeee});HF.coffee(PR,16,-9,0,{});
  HV.pen(PR,4,-4,0).cyl(1.2,1.3,.5,0x616161,0,.25,0,12).cyl(.8,.8,.2,0xff7043,0,.55,0,10).col(2.4,2.4,0,0);HF.plant(PR,-21,-1,{s:1.1});HF.plant(PR,9,-1,{s:1});
- HF.bar(PR,21.4,-24,3,{w:4});HF.sofa(PR,14,-24,1,{len:3,c:0xeeeeee});
+ HF.bar(PR,21.4,-24,3,{w:4});HF.sofa(PR,14,-26,1,{len:3,c:0xeeeeee});
 
  // ---------- the building: limestone shaft, setbacks, a stepped Art Deco crown with gold fins ----------
  HV.roof(b,-22,-30,22,0,ST,'flat',0x6d6253,{trim:TR});SHELL(b,-22,-30,22,0,ST+.5,P1*ST-.4,STONE,ST2);
-  const H=(PR+1)*ST;[[-22.4,.4],[22.4,.4],[-22.4,-30.4],[22.4,-30.4]].forEach(([a,c])=>HV.roofBox(b,.8,P1*ST,.8,ST2,a,P1*ST/2,c));
+  const H=(PR+1)*ST;[[-22.4,.4],[22.4,.4],[-22.4,-30.4],[22.4,-30.4]].forEach(([a,c])=>HV.roofBox(b,.8,P1*ST-ST,.8,ST2,a,(P1*ST+ST)/2,c));
  [-15,-7,7,15].forEach(a=>HV.roofBox(b,.5,P1*ST-ST,.5,ST2,a,(P1*ST+ST)/2,.35));
  HV.roofBox(b,8,6,8,STONE,-14,H+3,-24);HV.roofBox(b,5,5,5,ST2,-14,H+8.5,-24);HV.roofBox(b,2,6,2,GOLD,-14,H+14,-24);HV.roofBox(b,.4,8,.4,GOLD,-14,H+21,-24);
  [-20.6,-7.4].forEach(a=>HV.roofBox(b,.3,5,.3,GOLD,a,H+2.5,-20.6));

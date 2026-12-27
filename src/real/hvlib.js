@@ -44,6 +44,7 @@ window.hvCheck=function(id,opts){opts=opts||{};const out={id,fails:[],stats:{}};
  const save={p:{...L.p},lv:L.lv,onSt:L.onSt};
  const BK=4,bix={};const bucket=n=>{if(bix[n])return bix[n];const cs=((K.lv[n]||{cols:[]}).cols).concat(L.props||[]),m=new Map();cs.forEach(([x1,x2,z1,z2])=>{for(let a=Math.floor((x1-.6)/BK);a<=Math.floor((x2+.6)/BK);a++)for(let c=Math.floor((z1-.6)/BK);c<=Math.floor((z2+.6)/BK);c++){const k=a*100003+c;let v=m.get(k);if(!v)m.set(k,v=[]);v.push([x1,x2,z1,z2])}});return bix[n]=m};
  const isFree=(n,x,z)=>{const v=bucket(n).get(Math.floor(x/BK)*100003+Math.floor(z/BK));if(!v||!v.some(([x1,x2,z1,z2])=>x>x1-.5&&x<x2+.5&&z>z1-.5&&z<z2+.5))return true;   /* nothing near: lrWall would not move you */
+  if(v.some(([x1,x2,z1,z2])=>x>x1-.05&&x<x2+.05&&z>z1-.05&&z<z2+.05))return false;   /* standing in the railing itself: two pushes can cancel out there, but nobody can walk in (2026-12-27) */
   L.lv=n;L.onSt=null;const p={x,z};lrWall(p,.5);return Math.hypot(p.x-x,p.z-z)<.02};
  const I=x=>Math.round((x-bd[0])/G),J=z=>Math.round((z-bd[2])/G),X=i=>bd[0]+i*G,Zc=j=>bd[2]+j*G;
  const ni=I(bd[1]),nj=J(bd[3]);
@@ -58,6 +59,9 @@ window.hvCheck=function(id,opts){opts=opts||{};const out={id,fails:[],stats:{}};
    nb.forEach(c=>{const k=kc(...c);if(reach.has(k))return;const stairCell=K.stairs.some(s=>inSt(s,X(c[1]),Zc(c[2]))&&(s.n===c[0]||s.n+1===c[0]));if(!stairCell&&!ok(...c))return;reach.add(k);q.push(c)})}}
  out.stats.reach=reach.size;
  const R=[...reach].map(dk);free.clear();
+ // 2026-12-27: never walk on air: upstairs, every spot you can reach has a floor of a real room under it (the penthouse gallery had a 14 ft gap in its railing)
+ {const air=R.filter(([n,i,j])=>{if(n<1)return false;const x=X(i),z=Zc(j);if(K.stairs.some(s=>(s.n===n||s.n+1===n)&&x>s.x0-.35&&x<s.x1+.35&&z>s.z0-.35&&z<s.z1+.35))return false;const Q=K.rooms.filter(r=>(r.n||0)===n&&x>r.x0-.3&&x<r.x1+.3&&z>r.z0-.3&&z<r.z1+.3);return !Q.some(r=>!r.void)});out.stats.air=air.length;
+  if(air.length)F('you can walk on air in '+air.length+' spots, e.g. '+air.slice(0,5).map(([n,i,j])=>'floor '+(n+1)+' ('+X(i)+','+Zc(j)+')').join(' '))}
  const RH=(n,i,j)=>reach.has(kc(n,i,j));
  K.rooms.forEach(r=>{let hit=false;for(let i=Math.ceil((r.x0-bd[0])/G);!hit&&X(i)<r.x1;i++)for(let j=Math.ceil((r.z0-bd[2])/G);Zc(j)<r.z1;j++)if(X(i)>r.x0&&Zc(j)>r.z0&&RH(r.n,i,j)){hit=true;break}if(!hit)F('room not reachable: '+r.name+' (floor '+(r.n+1)+')')});
  L.all.forEach(o=>{if(o.lv==null||o.x==null)return;const n=o.lv;let hit=false;for(let i=I(o.x-2);!hit&&i<=I(o.x+2);i++)for(let j=J(o.z-2);j<=J(o.z+2);j++)if(Math.hypot(X(i)-o.x,Zc(j)-o.z)<1.9&&RH(n,i,j)){hit=true;break}if(!hit)F('cannot reach '+(o.n||o.k)+' ('+o.k+') at '+o.x.toFixed(1)+','+o.z.toFixed(1)+' floor '+(n+1))});
