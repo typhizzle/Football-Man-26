@@ -230,6 +230,7 @@ function dealer(s){const x0=SWO,z0=-96,z1=s.z0;
  COL(SWO,40,-118.8,-118);
  return {door:CY.door(s),lot:{x:26,z:-108}}}
 function repair(s){const x0=SWO,z0=s.z1,z1=s.z0,zc=(z0+z1)/2;
+ if(CY.garage){CY.garage(s);return {door:CY.door(s)}}   /* walk-in garage: m325 */
  B(23,8.5,z1-z0,0x8d8d8d,x0+11.5+.5,4.25,zc);B(.3,.5,z1-z0,0x5d5d5d,x0,8.6,zc);
  [-5.5,5.5].forEach(o=>{B(.2,5,8,0x2a2a2a,x0-.05,2.5,zc+o);B(.25,.8,8.4,0x9e9e9e,x0-.06,5.4,zc+o)});   // two open bays
  // a car up on the lift in the first bay (seen through the opening)
@@ -247,6 +248,7 @@ function gas(s){const z0=s.z1,z1=s.z0,cz=(z0+z1)/2;
  HV.site(SWO+1.2,z0+2,0).b(.5,9,.5,0x9e9e9e,0,4.5,0).col(.6,.6,0,0);CY.sign('GAS','pump',3.4,2.2,'#0d3b8c','#ffffff',SWO+.92,9.6,z0+2,-Math.PI/2);
  {const c=document.createElement('canvas');c.width=256;c.height=200;const t=c.getContext('2d');t.fillStyle='#111';t.fillRect(0,0,256,200);t.fillStyle='#ffd600';t.font='bold 44px monospace';t.fillText('REG 3.49',14,60);t.fillText('PLS 3.89',14,115);t.fillText('PRM 4.29',14,170);const m=new T3.Mesh(new T3.PlaneGeometry(3.2,2.5),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(c)}));m.position.set(SWO+.92,7,z0+2);m.rotation.y=-Math.PI/2;PL.add(m)}
  // the mini-mart (walk in)
+ if(CY.mini){const c=CY.mini(s);return {pumps,door:c.door,counter:c.talk,cx:(cx0+cx1)/2,cz}}   /* m325 */
  const mx0=38,mx1=56,mz0=z0+1,mz1=z1-3;HV.bld('Gas station mart',mx0,mz0,mx1,mz1,0);HV.room(0,mx0,mz0,mx1,mz1,0xe0e0e0,'Gas station mart');
  HV.wall(0,mx0,mz1,mx0,mz0,0xfafafa,[[5,2.4,'door'],[12,8,'glass',.9,3.6]],{ext:true});HV.wall(0,mx0,mz1,mx1,mz1,0xfafafa,[],{ext:true});HV.wall(0,mx0,mz0,mx1,mz0,0xfafafa,[],{ext:true});HV.wall(0,mx1,mz1,mx1,mz0,0xfafafa,[],{ext:true});
  HV.roof(HV.cur().cb,mx0,mz0,mx1,mz1,HV.ST,'flat',0x0d3b8c);
@@ -300,7 +302,7 @@ window.cityWalk=function(o){o=o||{};try{ovHide()}catch(e){}
  CY.SHOPS.forEach(s=>{if(s.id=='club'||s.id=='gas')return;const sp=CY.shopSpots&&CY.shopSpots[s.id],d=sp?sp.talk:CY.door(s);A('cyshop',d.x,d.z,sp?sp.lab:'🚪 Enter '+s.n,{id:s.id})});   // walk-in stores: the prompt is the cashier at the counter
  A('cyshop',pl.club.door.x,pl.club.door.z,'🎶 Nightclub door',{id:'club'});
  A('cyclub',pl.club.floor.x,pl.club.floor.z,'💃 Dance',{w:'dance'});A('cyclub',pl.club.bar.x,pl.club.bar.z,'🍹 Bar',{w:'bar'});A('cyclub',pl.club.dj.x,pl.club.dj.z,'🎧 Talk to the DJ',{w:'dj'});A('cyclub',pl.club.booth.x,pl.club.booth.z,'🛋️ VIP booth',{w:'booth'});
- pl.gas.pumps.forEach((p,i)=>A('cypump',p.x,p.z,'⛽ Pump '+(i+1),{i}));A('cyshop',pl.gas.counter.x,pl.gas.counter.z,'🏪 Gas station counter',{id:'gas'});
+ pl.gas.pumps.forEach((p,i)=>A('cypump',p.x,p.z,'⛽ Pump '+(i+1),{i}));A('cyshop',pl.gas.counter.x,pl.gas.counter.z,CY.shopSpots&&CY.shopSpots.gas?CY.shopSpots.gas.lab:'🏪 Gas station counter',{id:'gas'});
  A('cyhome',-8.6,26,'🏠 Go home');A('cytf',st.x,st.z,'🏟️ Team Facilities');A('cyprac',pf.x,pf.z,'🏈 Practice field');
  A('weights',tr.weights.x,tr.weights.z,'🏋️ Weight room');A('film',tr.film.x,tr.film.z,'🎬 Film room');A('cydrill',tr.turf.x,tr.turf.z,'🏃 Agility drills');
  CY.pl=pl;CY.tr=tr;CY.st=st;CY.pf=pf;
