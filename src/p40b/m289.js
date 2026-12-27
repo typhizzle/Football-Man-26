@@ -6,7 +6,7 @@ const R_=(k,b,x0,z0,x1,z1,c,name,ex)=>({k,b,x0,z0,x1,z1,c,name,...(ex||{})});
 const NPC=window.HVNPC=function(n,x,z,ry,look,name,say,ad){ad=ad||1.3;try{HV.grab(n,()=>{const m=mk3({c1:look.c1||'#555555',c2:look.c2||'#ffffff',d:0,pc:look.pc||'#2b2b2b'},window.HVS||.9,0,null,{fem:look.fem?1:0,sk:look.sk||0,hr:look.hr!=null?look.hr:1,hcl:look.hcl||'#2b1b12',fh:look.fh||0,ht:0,bd:look.bd||1},1);m.position.set(x,n*ST,z);m.rotation.y=ry||0;PL.add(m)});HV.pen(n,x,z,0).col(.7,.7,0,0);
   if(name)HV.act(n,'hvinfo',name,x+Math.sin(ry||0)*ad,z+Math.cos(ry||0)*ad,{say,lab:'💬 '+name})}catch(e){console.warn('npc',e)}};
 // a big sign on a building front (always visible from the street)
-const SIGN=window.HVSIGN=function(text,w,h,x,y,z,ry,bg,fg){try{posterM(w,h,(t,W_,H_)=>{t.fillStyle=bg||'#1b1b1b';t.fillRect(0,0,W_,H_);t.fillStyle=fg||'#ffffff';t.font='900 '+Math.round(H_*.55)+'px Georgia,serif';t.textAlign='center';t.textBaseline='middle';t.fillText(text,W_/2,H_/2+2)},x,y,z,ry||0)}catch(e){}};
+const SIGN=window.HVSIGN=function(text,w,h,x,y,z,ry,bg,fg){try{posterM(w,h,(t,W_,H_)=>{t.fillStyle=bg||'#1b1b1b';t.fillRect(0,0,W_,H_);t.fillStyle=fg||'#ffffff';{let f=Math.round(H_*.55);do{t.font='900 '+f+'px Georgia,serif';f-=2}while(f>8&&t.measureText(text).width>W_*.92)}t.textAlign='center';t.textBaseline='middle';t.fillText(text,W_/2,H_/2+2)},x,y,z,ry||0)}catch(e){}};
 
 // =============== COLLEGE DORM: a three-storey brick residence hall on the quad. Lobby with the RA desk, a lounge (TV, pool table), laundry and a
 // fitness room downstairs; a real staircase up to your floor: a corridor of rooms, the shared bathroom, a floor kitchen. Your room: two beds,
@@ -78,7 +78,7 @@ function apt(C){const x=X(),EX=0xcfd8dc,IN=0xf2efe9,TR=0xffffff,WOOD=0xb0835a,TI
  HV.roof(b,-18,-18,18,0,2*ST,'flat',0x455a64,{trim:0xeceff1});
  HV.roofBox(b,36.4,2*ST-.48,18.4,EX,0,2*ST+.48+(2*ST-.48)/2,-9);HV.roofBox(b,36.9,.4,18.9,0xeceff1,0,4*ST+.2,-9);
  for(let f=2;f<4;f++){const y=f*ST+2.2;[-15,-9,-3,3,9,15].forEach(q=>{HV.roofBox(b,2.4,1.8,.1,'e9fd3ff',q,y,.28);HV.roofBox(b,2.4,1.8,.1,'e9fd3ff',q,y,-18.28)});[-15,-9,-3].forEach(q=>{HV.roofBox(b,.1,1.8,2.4,'e9fd3ff',-18.28,y,q);HV.roofBox(b,.1,1.8,2.4,'e9fd3ff',18.28,y,q)})}
- HV.roofBox(b,6,.25,2.4,0x37474f,-12,ST-.2,1.4);SIGN('THE MERIDIAN',8,1.2,-12,ST-.95,.3,0,'#263238','#ffffff');
+ HV.roofBox(b,6,.25,2.4,0x37474f,-12,ST-.2,1.4);SIGN('OAKWOOD FLATS',8,.8,-12,ST+.5,.3,0,'#263238','#ffffff');
  HV.lift('Elevator',[{n:0,x:-9,z:-17.4,r:0,name:'Lobby'},{n:1,x:-9,z:-17.4,r:0,name:'Floor 2 (your floor)'}]);
  // lobby + café
  HF.counterDesk(0,-4,-6.5,3,{w:3.4,c:0x5d4037});HF.sofa(0,-15,-1.2,2,{len:3.4,c:0x37474f});HF.plant(0,-17.2,-8.4);HF.art(0,-9,-8.8,0,{w:2.4,h:1.4});

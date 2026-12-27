@@ -183,6 +183,8 @@ const TESTS=[
  {f:'rbm2.js', why:'RUNNING BACK CAREER part 2 (Tyler 2026-12-04): draft like a QB but valued as a back; Heisman / best-RB / MVP ballots read your RB line; RB max money; pro sims use the real QB; play as an existing pro or college RB with one copy of him (PLM)', check:o=>{const d=J(o);return d&&d.ok?null:JSON.stringify(d&&(d.err||d.f||d.pageErrors))}},
  {f:'rbpr1.js',check:o=>/PASS rbpr1/.test(o)?null:(o.match(/FAIL rbpr1[^\n]*/)||['rbpr1: no result'])[0]},
 {f:'city1.js', why:"CITY STREET (Tyler 2026-12-12 spec): every shop once and in his order, each door opens its own store with only its own goods, money/wardrobe/pets/cars/repair/gas really change and persist, people walk and talk, TEAM FACILITIES has exactly Play Next Game + Training Facility and both work, traffic keeps its lane and faces its way, the camera never enters a building, home to city and back", check:o=>/CITY OK 24\/24/.test(o)?null:String(o).slice(-900)},
+ {f:'owner1.js', to:300000, why:'BRAND OWNERS + MY CONTRACTS (Tyler 2026-12-12): meet Michael Jordan / Tommy Chew Toy in the office, accept/negotiate/wait/decline, better players get more, no text back until you sign with HIS brand, contracts page', check:o=>/OWNER OK/.test(o)?null:'no OWNER OK line'},
+ {f:'hvc1.js', to:1800000, why:'EVERY HOUSE (Tyler: real houses, no z-fighting, no items through each other, camera never fails): all 18, every room reachable, nobody walks on air', check:o=>/PASS hvc1/.test(o)?null:'no PASS hvc1 line'},
 {f:'walkin1.js', to:900000, why:"WALK-IN STORES (Tyler 2026-12-13): walk in each door to the counter, the cashier opens that store, one shopper inside, every dog for sale in a kennel, dealership showroom with a salesman, one prompt per store", check:o=>/WALKIN OK/.test(o)?null:'no WALKIN OK line'},
  {f:'spin1.js', to:600000, why:"LOADING SIGN (Tyler 2026-12-13): a tap whose work freezes the game has the spinner armed when the work starts, it goes after, quick taps and the walk stick never leave it up", check:o=>/SPIN OK/.test(o)?null:'no SPIN OK line'},
  {f:'sttap1.js', to:600000, why:"STREET TAPS (Tyler 2026-12-13): every street button fires on a real touch tap", check:o=>/STTAP OK/.test(o)?null:'no STTAP OK line'},
@@ -632,7 +634,7 @@ const TESTS=[
   // a test with no check of its own passes when it prints its PASS line (2026-12-06: these were all reported as 'check threw')
   if(!err){try{err=typeof t.check==='function'?t.check(out):(/^PASS /m.test(out)?null:((out.match(/^FAIL .*$/m)||['no PASS line'])[0]+' '+out.slice(-300).replace(/\s+/g,' ')))}catch(e){err='check threw: '+e.message}}
   // 2026-12-06: a test killed by timeout leaves its Chrome running and eating CPU, which made later tests crash. Reap every browser between tests (tests run one at a time).
-  try{require('child_process').execSync('pkill -9 -f chrome-linux64/chrome || true')}catch(e){}
+  try{require('child_process').execSync('pkill -9 -f '+(process.env.PKPAT||'chrome-linux64/chrome')+' || true')}catch(e){}
   const secs=((Date.now()-t0)/1000).toFixed(0);
   const fn=t.f+(t.env&&t.env.ONLY?':'+t.env.ONLY:'');rows.push({f:fn,ok:!err,why:t.why,err,secs});
   if(err)failed++;
