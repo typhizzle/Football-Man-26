@@ -785,3 +785,9 @@ Tyler: balancing is for SIMULATED seasons only; games he plays keep what happene
   celebrity room and studio all crashed from 0.0.1.0012 to 0.0.1.0016 (gate wk1/wo1 were red and it still shipped). Renamed to `clkBnr`.
   Before adding any window.X, grep game.js for `function X(` and `X=`.
 - k100's version check now accepts any `V 0.0.N.NNNN` label (it hard-coded 0011 and had been failing).
+
+## Traps found 2026-12-27
+- **Tests must open the build under test.** h.js used to fall back to /mnt/user-data/outputs/football-man.html when a test did not pass `file`, so 152 of 224 tests ran on an older copy. h.js now uses `process.env.F` first; dup1 reads F too. When a fix "does nothing" in a test, check which file it opened.
+- camload, camload2 and cam1 need the private copy (CAMFIX): run them with F=/mnt/user-data/outputs/football-man.html after mkout.sh.
+- Two runners with the same PKPAT kill each other's Chrome ("harness crashed"/"Target closed"). Give each its own Chrome copy, and never put the PKPAT text in the shell command line itself.
+- Live since 2026-12-27: build rh15 (houses on), main fa1ffbd.
