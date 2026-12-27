@@ -50,9 +50,9 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  const sn=pickN(t=>t.snitch&&!t.cop&&CY.weedTop(t,3)>=1&&t.gMax>=1&&!t.gMin);o.snitchFound=!!sn;
  if(sn){c.inv2=null;if(c.d8g)c.d8g[3]=0;CY.copClear&&CY.copClear();sheriffAway();as(sn);CY.sx=CY.sellable().find(x=>x.k=='w3');CY.sg=1;const snSx=CY.sx&&CY.sx.k,snTr=CY.trait(sn),snB=JSON.stringify(CY.buyerOf(sn)||null),snG=JSON.stringify(c.wd);CY.sellOffer(1);o.snDbg={sn,snSx,snitch:snTr.snitch,att:snTr.att,weed:snTr.weed,top:CY.weedTop(snTr,3),B:snB,wd:snG,ov:ov().slice(0,200)};o.copCalled=!!(CY.cop&&CY.cop.m)&&!c.inv2;
   const d0=CY.cop?Math.hypot(CY.cop.x-pl().x,CY.cop.z-pl().z):0;o.copFarStart=d0>40;ovHide();CY.untalk();
-  await w(1500);const d1=CY.cop?Math.hypot(CY.cop.x-pl().x,CY.cop.z-pl().z):0;o.copRunsAtYou=d1<d0-3;
+  for(let i=0;i<45;i++)lrTick(1/30);await w(100);const d1=CY.cop?Math.hypot(CY.cop.x-pl().x,CY.cop.z-pl().z):0;o.copRunsAtYou=d1<d0-3;
   if(!CY.cop){o.copLost={sale:CY.lastSale,inv2:c.inv2,sh:(CY.peds.filter(CY.isSheriff).map(x=>Math.round(Math.hypot(x.x-pl().x,x.z-pl().z)))),ov:ov().slice(0,160),city:!!(LR&&LR.city),d0,d1,dbg:o.snDbg};throw new Error('cop vanished '+JSON.stringify(o.copLost))}
-  CY.cop.x=pl().x+3;CY.cop.z=pl().z;await w(900);o.copStops=/Let them arrest you/.test(ov())&&/Run for it/.test(ov());
+  CY.cop.x=pl().x+3;CY.cop.z=pl().z;for(let i=0;i<30&&!/Let them arrest you/.test(ov());i++)lrTick(1/30);await w(100);o.copStops=/Let them arrest you/.test(ov())&&/Run for it/.test(ov());
   CY.copRun();await w(300);o.wanted=!!(crEns().want)&&!(LR&&LR.city);ovHide();
   const g0=typeof g!='undefined'?g:null;try{startGame(1,'reg')}catch(e){}o.cantPlay=/WANTED/.test(ov())&&(typeof g=='undefined'?null:g)===g0;ovHide();
   hub();o.hubCard=/WANTED/.test(document.getElementById('ui').innerText);CY.turnIn();o.turnIn=/under arrest/i.test(ov())&&/fleeing/i.test(ov())&&!crEns().want;o.turnTxt=ov().slice(0,200);ovHide();
@@ -159,7 +159,7 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  }catch(e){o.err=e.stack.slice(0,400)}return o});
 if(r.err)console.log('ERR',r.err);
 F('A_residents_fixed_unique',r.resN==320&&r.resUnique&&r.resSame&&r.allResidents&&r.namesUnique,r);
-F("A_how_many",r.peds==35&&r.club==12&&r.shop==8,{street:r.peds,club:r.club,inStores:r.shop});
+F("A_how_many",r.peds==35&&r.club==12&&r.shop==10,{street:r.peds,club:r.club,inStores:r.shop});
 F('B_rates_55_and_2',Math.abs(r.weedRate-.55)<.03&&Math.abs(r.snitchRate-.02)<.007,{weed:r.weedRate,snitch:r.snitchRate});
 F('C_same_face_every_visit',(r.overlap||0)>=3&&!r.faceChanged,{overlap:r.overlap,changed:r.faceChanged});
 F('D_sell_button',r.sellBtn,null);

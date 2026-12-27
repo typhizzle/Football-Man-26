@@ -1373,3 +1373,6 @@ r("cx.fillText('TAP TO HUT',W/2+3,H*.86+3);","cx.fillText(g.mpF?'GET SET':'TAP T
 r("cx.fillText('TAP TO HUT',W/2,H*.86);","cx.fillText(g.mpF?'GET SET':'TAP TO HUT',W/2,H*.86);")
 # draft night: the GM's phone popup tapped after the draft screen closed (2026-12-26)
 r("function dnPhoneOk(){ovHide();","function dnPhoneOk(){ovHide();if(!DN)return;")
+# brand owners + My contracts (2026-12-27)
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m335.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("<button class=g onclick=spV()>🤝 Sponsors${S.spe&&", "<button class=g onclick=myCtV()>📄 My contracts</button><button class=g onclick=spV()>🤝 Sponsors${S.spe&&")
