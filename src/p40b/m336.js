@@ -13,3 +13,6 @@ window.crSync=function(s,yr){try{const R_=crS(s);if(!R_)return;const now={};crWa
   if((was||R_.init)&&!e.hired.some(q=>q[0]===yr&&q[2]===L))e.hired.push([yr,crLv(t),L]);
   R_.tm[key]=id;e.st='active'});
  R_.init=1}catch(e){}}}catch(e){}})();
+// ===== 🕐 watched drive: the clock never flicks back when a play ends (2026-12-27) =====
+// On the frame a watched play ended, the clock showed the time the play started (up to 40 seconds back) until the next frame.
+(()=>{try{const _t=wTick;wTick=function(dt){const r=_t.apply(this,arguments);try{if(typeof W_!=='undefined'&&W_&&W_.ck!=null&&g&&g.watch&&g.ph==='wdead'&&g.clk<W_.ck)g.clk=W_.ck}catch(e){}return r};window.wTick=wTick}catch(e){}})();

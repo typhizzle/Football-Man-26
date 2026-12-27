@@ -20,7 +20,7 @@ const carry=async()=>{for(let a=0;a<10;a++){await pg.evaluate(()=>{CAMI=1});awai
 const release=async S1=>{await T('touchEnd',[]);await pg.evaluate(()=>{joy=null;window.__hold=0})};
 const res={};
 // SPRINT: hold it with finger 2 (and let the thumb drift a little): top speed goes up and stays up
-{const S1=await carry();await pg.evaluate(()=>{window.__hold=0});await w(500);const v0=await pg.evaluate(()=>{const r=g.pl.rb;return Math.hypot(r.vx,r.vy)});const b=await btn('SPRINT');
+{let S1,v0,b=null;for(let q=0;q<8;q++){S1=await carry();await pg.evaluate(()=>{window.__hold=0});await w(500);const z=await pg.evaluate(()=>{const r=g.pl&&g.pl.rb;return {live:g.ph==='live'&&g.pl.car===r,v:r?Math.hypot(r.vx,r.vy):0}});v0=z.v;b=await btn('SPRINT');const still=await pg.evaluate(()=>g.ph==='live'&&!!g.pl&&g.pl.car===g.pl.rb);if(b||(z.live&&still))break;/* tackled inside half a second: the buttons are rightly gone, take another carry */await T('touchEnd',[]);await waitPre()}
  if(b){const S2={x:b.x,y:b.y,id:2};await T('touchStart',[S1,S2]);await w(150);S2.x+=22;await T('touchMove',[S1,S2]);await w(500);const v1=await pg.evaluate(()=>({v:Math.hypot(g.pl.rb.vx,g.pl.rb.vy),spr:RBIN.spr,live:g.ph}));res.sprint={v0,v1};
   ok(v1.live!=='live'||(v1.spr===1&&v1.v>v0*1.12),'SPRINT held (thumb drifted) must keep sprint on and be clearly faster '+JSON.stringify(res.sprint));await T('touchEnd',[S2]);await w(150);ok(await pg.evaluate(()=>RBIN.spr===0),'letting go of SPRINT (thumb still on the stick) must stop sprinting')}else F.push('no SPRINT button while carrying');
  await release(S1)}

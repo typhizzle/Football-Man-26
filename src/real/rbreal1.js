@@ -51,6 +51,7 @@ ok(fpCarry&&fpCarry.cam===1&&fpCarry.arms&&fpCarry.ball,'first person while carr
 const nx=await pg.evaluate(()=>{CAMI=0;try{g.paused=1}catch(e){}let e=evt();startGame(e.o,e.t);TST=null;ovHide();g.paused=0;pre();return {cam:CAMI,saved:S.rbCam,lab:$('#camb').textContent}});
 ok(nx.cam===1&&/First-person/.test(nx.lab),'the next game must start in the camera you picked '+JSON.stringify(nx));
 // first person: the tackler right on top of you is not drawn inside your eyes
+for(let k=0;k<40;k++){if(await pg.evaluate(()=>!!(g&&g.pl&&g.pl.def&&g.pl.def.some(o=>o.m))))break;await w(200)}/* the new game draws its players on the next frames */
 const near=await pg.evaluate(()=>{g.paused=1;const P=g.pl,rb=P.rb;CAMI=1;const d=P.def.find(o=>o.m);d.x=rb.x+.1;d.y=rb.y+.6;try{draw()}catch(e){}const a=d.m.visible;d.y=rb.y+8;try{draw()}catch(e){}return {close:a,back:d.m.visible}});
 ok(near.close===false&&near.back===true,'first person: a player on top of you must not fill the screen, and comes back when he moves off '+JSON.stringify(near));
 const pe=errs.filter(e=>!/ERR_FAILED|favicon|ERR_INTERNET|net::/.test(e));if(pe.length)F.push('page errors '+pe.slice(0,3).join(' | '));
