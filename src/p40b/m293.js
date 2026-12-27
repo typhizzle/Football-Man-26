@@ -40,6 +40,6 @@ const LBL=k=>/^(sim|ivSim|cmSim|pbgSim|pztSim|wedSim|pbSimTo|skipW|lgWeek)/i.tes
 window.addEventListener('click',e=>{try{const t=e.target&&e.target.closest&&e.target.closest('[onclick]');if(!t||t.closest('#busy')||t.__bp)return;
   if(t.parentElement&&t.parentElement.closest('[onclick]'))return;   /* nested tap targets keep their normal order */
   const code=t.getAttribute('onclick')||'',k=keyOf(code);if(!k||NOPE.test(code)||live())return;
-  if(SLOW.has(k)||LEARN[k]){e.stopImmediatePropagation();e.preventDefault();busyGo(LBL(k),()=>{t.__bp=1;try{t.click()}finally{t.__bp=0}});return}   /* the same tap again once the circle is drawn: every other listener (the save-slot guard...) runs as before */
+  if(SLOW.has(k)||LEARN[k]){e.stopImmediatePropagation();e.preventDefault();const who=()=>{try{return S?SLOT+'|'+S.name:''}catch(x){return ''}},w0=who();busyGo(LBL(k),()=>{const w1=who();if(w0&&w1&&w0!==w1)return;/* a tap made in one career never lands in another (2026-12-27) */t.__bp=1;try{t.click()}finally{t.__bp=0}});return}   /* the same tap again once the circle is drawn: every other listener (the save-slot guard...) runs as before */
   const t0=performance.now();setTimeout(()=>{if(performance.now()-t0>350&&!live())learn(k)},0)}catch(x){}},true);
 })();
