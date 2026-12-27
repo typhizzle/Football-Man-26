@@ -1378,3 +1378,4 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("<button class=g onclick=spV()>🤝 Sponsors${S.spe&&", "<button class=g onclick=myCtV()>📄 My contracts</button><button class=g onclick=spV()>🤝 Sponsors${S.spe&&")
 # the hint never sits on top of the action button (2026-12-27)
 r("#lrh{position:absolute;left:0;right:0;","#lra:not(:empty)~#lrh{display:none}#lrh{position:absolute;left:0;right:0;")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m336.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")

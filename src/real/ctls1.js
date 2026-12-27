@@ -1,6 +1,6 @@
 // CONTROLLER ON THE TITLE SCREEN (Tyler 2026-11-17): the highlight starts on your last-used save slot and one X/✕ press loads it (it used to start on the event button above the list).
 const H=require('/home/claude/real/h.js'),fs=require('fs');
-(async()=>{const {b,pg}=await H.open({w:1366,h:768,file:process.env.CT_FILE});const j=fs.readFileSync('/home/claude/specs/tyler-save-snapshot-2026-11-07.json','utf8');
+(async()=>{const {b,pg}=await H.open({w:1366,h:768,file:process.env.CT_FILE||undefined});const j=fs.readFileSync('/home/claude/specs/tyler-save-snapshot-2026-11-07.json','utf8');
 const r=await pg.evaluate(async(j)=>{const o={};try{
  const mk=id=>({id,connected:true,buttons:Array.from({length:17},()=>({pressed:false,value:0})),axes:[0,0,0,0]});let PAD=mk('DualSense Wireless Controller (STANDARD GAMEPAD Vendor: 054c)');navigator.getGamepads=()=>[PAD];
  const press=i=>{PAD.buttons[i]={pressed:true,value:1};ctlStep();PAD.buttons[i]={pressed:false,value:0};ctlStep()};

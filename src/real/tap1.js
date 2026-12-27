@@ -60,6 +60,7 @@ async function walk(stage,snap,open){await restore(snap);const ok=await pg.evalu
   const res=await pg.evaluate(()=>({act:__act.slice(),sig:__sig(),lr:!!(typeof LR!=='undefined'&&LR)}));const er=errs.slice(e0).filter(x=>!/ERR_FAILED|favicon|Failed to load/.test(x));
   if(er.length)BAD.push(stage+' walk '+open+' ['+o.n+'] :: ERROR '+er[0].slice(0,140));
   else if(!res.act.length)BAD.push(stage+' walk '+open+' ['+o.n+'] button "'+bt.t+'" :: DEAD (no action)');
+  else if(/🪑 Sit/.test(bt.t)){const q=await pg.evaluate(()=>{const L=typeof LR!=='undefined'&&LR,s=L&&L.sit;if(!s)return 'not sitting';const p=L.pm.position,x=s.o.sx!=null?s.o.sx:s.o.x,z=s.o.sz!=null?s.o.sz:s.o.z;return Math.hypot(p.x-x,p.z-z)<.05&&L.pm.L[0].rotation.x<-1?'ok':'not on the seat '+[p.x-x,p.z-z,L.pm.L[0].rotation.x].map(v=>v.toFixed(2))});if(q!=='ok')BAD.push(stage+' walk '+open+' ['+o.n+'] button "'+bt.t+'" :: '+q);await pg.evaluate(()=>{try{hvStand()}catch(e){}})}
   else if(res.sig===bt.sig)BAD.push(stage+' walk '+open+' ['+o.n+'] button "'+bt.t+'" :: DEAD (nothing happened)');
   if(!res.lr){await restore(snap);await pg.evaluate(o=>{try{(new Function(o))()}catch(e){}},open);await w(900)}
   await pg.evaluate(()=>{try{ovHide()}catch(e){}})}
