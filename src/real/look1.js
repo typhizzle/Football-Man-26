@@ -4,6 +4,9 @@ const r=await pg.evaluate(async()=>{window.confirm=()=>true;window.alert=()=>{};
  // every star has a look and is drawn with it
  SLOT=1;newC();start();try{ovHide()}catch(e){}const N=new Set();PKS.forEach(q=>N.add(q[2]));QBB.forEach(q=>N.add(q[0]));QBP.forEach(q=>N.add(q[0]));o.stars=N.size;
  N.forEach(n=>{const p=PLK[n];if(!p)return F.push('no look: '+n);const a=slLook({n,pos:'RB'});if(a.sk!==sk[p.s])F.push('wrong skin '+n);if(p.st==='braids'&&a.hr<6)F.push('no braids '+n);if(!faceOK('mate',n))F.push('no face '+n)});
+ // Tyler 2026-12-28 "make sure every character looks like them self, not just Gibbs": his own hair + facial hair, never drawn as a woman, and no named man on any roster or in free agency without a look
+ Object.keys(LOOKT).forEach(n=>{const t=LOOKT[n],a=slLook({n,pos:'WR'});if(a.sk!==sk[t[0]]||a.hr!==t[1]||a.fh!==t[2]||a.fem)F.push('not himself '+n)});
+ for(let i=0;i<32;i++)rost('p.'+i).forEach(x=>{if(x&&!isGen(x.n)&&!PLK[x.n])F.push('no look on roster: '+x.n)});(S.ro.fa||[]).forEach(x=>{if(x&&!isGen(x.n)&&!PLK[x.n])F.push('no look in free agency: '+x.n)});
  // take him over
  S=null;SLOT=1;newC();start();await W8(200);const e=rbTkList().find(x=>x.n==='Jah Sawyer');if(!e)return {F:['not in the RB list']};rbTkGo(e.i,e.k);await W8(400);
  o.me={n:S.name,num:S.num,ap:S.ap,rn:rost('h.0')[0].num};if(S.num!==0||o.me.rn!==0)F.push('his number is '+S.num+'/'+o.me.rn);if(S.ap.sk!==4||S.ap.hr!==7||S.ap.fh!==4)F.push('his look is wrong');

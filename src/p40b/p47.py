@@ -1385,7 +1385,7 @@ r("aim:{R:[.155,-.11,-.42,.9,.15,3],L:[-.12,-.24,-.86,.35,-.2,-1.1],B:[.15,-.05,
 r("fpSet(FPA.ball,B,k,mir);FPA.ball.position.y+=bb}\nif(FPB&&FPB.visible)","fpSet(FPA.ball,B,k,mir);FPA.ball.position.y+=bb;FPA.ball.scale.setScalar(Math.min(1,Math.max(.4,-FPA.ball.position.z/.64)))}\nif(FPB&&FPB.visible)")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m336.js')+M('m337.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 # ---- 2026-12-28 real players look like themselves (m338) ----
-r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m338.js')+M('m339.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m338.js')+M('m339.js')+M('m340.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("if(H==5){bx(.7,.2,.7,hc,0,2.72,0,G);bx(.7,.16,.16,hc,0,2.6,-.3,G)}}","if(H==5){bx(.7,.2,.7,hc,0,2.72,0,G);bx(.7,.16,.16,hc,0,2.6,-.3,G)}if(H>=6)brdHair(G,A,0)}")
 r("bx(.06,.3,.06,0x888888,0,2.33,-.42,G)}\nif(lb&&lb.num!==''","bx(.06,.3,.06,0x888888,0,2.33,-.42,G);if(A.hr>=6)brdHair(G,A,1)}if(ap)lookX(G,A,nh);\nif(lb&&lb.num!==''")
 r("{sk:(i*5)%6,hr:i%5,hcl:'#1b1b1b',fh:i%3,ht:1,bd:2},1);m.position.set(C.x-6.5","{...slLook({n:x.n,pos:x.pos}),ht:1,bd:2},1);m.position.set(C.x-6.5")
@@ -1410,8 +1410,8 @@ r("S.age=17+cls;S.cy=cls;fitOvr(me.ovr||60);","S.age=17+cls;S.cy=cls;rbTkRate({.
 r("['None','Stubble','Mustache','Beard']","['None','Stubble','Mustache','Beard','Goatee','Mustache + goatee']")
 r("PE_HRN=['Bald','Short','Curly','Spiky','Long / locs','Braids'],PE_FHN=['None','Mustache','Goatee','Full beard']","PE_HRN=['Bald','Short','Curly','Mohawk','Long / locs','Swept','Long braids','Long braids + headband'],PE_FHN=['None','Stubble','Mustache','Full beard','Goatee','Mustache + goatee']")
 r("FY_FH=['None','Full beard','Mustache','Big beard']","FY_FH=['None','Full beard','Mustache','Big beard','Goatee','Mustache + goatee']")
-r("beard=c.bd?`","beard=c.bd>=2?`${c.bd==3?`<path d=\"M41 72Q50 68 59 72Q50 74.5 41 72Z\" fill=\"${hc}\"/>`:''}<path d=\"M42 88Q50 85 58 88L55 93Q50 95 45 93Z\" fill=\"${hc}\"/>`:c.bd?`")
+r("beard=c.bd?`","beard=c.bd==4?`<path d=\"M22 60Q24 95 50 95Q76 95 78 60Q73 83 50 85Q27 83 22 60Z\" fill=\"${hc}\" opacity=.3 />`:c.bd==5?`<path d=\"M40 72Q50 67 60 72Q50 75 40 72Z\" fill=\"${hc}\"/>`:c.bd>=2?`${c.bd==3?`<path d=\"M41 72Q50 68 59 72Q50 74.5 41 72Z\" fill=\"${hc}\"/>`:''}<path d=\"M42 88Q50 85 58 88L55 93Q50 95 45 93Z\" fill=\"${hc}\"/>`:c.bd?`")
 
 r("L.bd=(F.dad.fh||0)>=2?1:0","L.bd=F.dad.fh==4?2:F.dad.fh==5?3:(F.dad.fh||0)>=2?1:0")
 r("if(A.fh)bx(.5,.2,.04,hc,0,2.18,-.32,G);","if(A.fh==4||A.fh==5){bx(.24,.1,.04,hc,0,2.09,-.32,G);if(A.fh==5)bx(.32,.06,.04,hc,0,2.27,-.32,G)}else if(A.fh)bx(.5,.2,.04,hc,0,2.18,-.32,G);")
-r('${f.bd?`<path d="M16 35','${f.bd>1?`${f.bd==3?`<path d="M25 36Q32 33 39 36Q32 38 25 36Z" fill="${h}"/>`:""}<path d="M27 46Q32 44 37 46L35 50Q32 51 29 50Z" fill="${h}"/>`:f.bd?`<path d="M16 35')
+r('${f.bd?`<path d="M16 35','${f.bd==4?`<path d="M16 35 Q17 47 32 47 Q47 47 48 35 L48 40 Q46 51 32 51 Q18 51 16 40Z" fill="${h}" opacity=".3"/>`:f.bd==5?`<path d="M25 36Q32 33 39 36Q32 38 25 36Z" fill="${h}"/>`:f.bd>1?`${f.bd==3?`<path d="M25 36Q32 33 39 36Q32 38 25 36Z" fill="${h}"/>`:""}<path d="M27 46Q32 44 37 46L35 50Q32 51 29 50Z" fill="${h}"/>`:f.bd?`<path d="M16 35')

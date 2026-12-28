@@ -803,3 +803,5 @@ Tyler: balancing is for SIMULATED seasons only; games he plays keep what happene
 - REALAT (m339) = real attributes per star; overall is Tyler's and never changes. Kyle Chriss has none (unknown who he is based on). Test attr1.
 - Existing RB takeover careers keep their trained ratings; only the look (and #0) is fixed once (S.tkLk).
 - ea.com forbids scraping its ratings in robots.txt: do not pull from it.
+- m340 LOOKT = every counterpart's own look (skin, hair, facial hair, hair color). Tyler: use the hairstyles already in the game; ASK HIM before adding a new hairstyle. "Stubble" draws as a full block beard and curly = a giant afro: use sparingly. Jort Valentine (Jordan Love), Camerick Big (Cam Little, white), Darnold Mansion (Darian Mensah) had the wrong skin.
+- Gate: at most 2 shards at once on this machine; duo*/mp* tests (two browsers each) alone, or they crash from load.
