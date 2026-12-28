@@ -1378,4 +1378,9 @@ r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m
 r("<button class=g onclick=spV()>🤝 Sponsors${S.spe&&", "<button class=g onclick=myCtV()>📄 My contracts</button><button class=g onclick=spV()>🤝 Sponsors${S.spe&&")
 # the hint never sits on top of the action button (2026-12-27)
 r("#lrh{position:absolute;left:0;right:0;","#lra:not(:empty)~#lrh{display:none}#lrh{position:absolute;left:0;right:0;")
-r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m336.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+# 2026-12-28: the ball you pull back (and the target ring) were drawn at the scale of the camera's distance to the QB: 10 px behind the QB, 130 px in first person
+r("cx.ellipse(bp[0],bp[1],sc*.9,sc*.55,.5,0,7)","{const bs_=Math.min(sc*.9,Math.min(W,H)*.034);cx.ellipse(bp[0],bp[1],bs_,bs_*.61,.5,0,7)}")
+r("cx.ellipse(tp[0],tp[1],sc*1.5,sc*.65,0,0,7);cx.stroke();cx.beginPath();cx.ellipse(tp[0],tp[1],sc*.6,sc*.26,0,0,7)","const ts_=Math.min(sc,Math.min(W,H)*.035);cx.ellipse(tp[0],tp[1],ts_*1.5,ts_*.65,0,0,7);cx.stroke();cx.beginPath();cx.ellipse(tp[0],tp[1],ts_*.6,ts_*.26,0,0,7)")
+r("aim:{R:[.155,-.11,-.42,.9,.15,3],L:[-.12,-.24,-.86,.35,-.2,-1.1],B:[.15,-.05,-.5,-1,.15,0]}","aim:{R:[.2,-.23,-.8,.9,.15,3],L:[-.14,-.3,-.95,.35,-.2,-1.1],B:[.195,-.17,-.88,-1,.15,0]}")   # first person: the cocked ball sat 0.5 from your eye and filled a quarter of the screen
+r("fpSet(FPA.ball,B,k,mir);FPA.ball.position.y+=bb}\nif(FPB&&FPB.visible)","fpSet(FPA.ball,B,k,mir);FPA.ball.position.y+=bb;FPA.ball.scale.setScalar(Math.min(1,Math.max(.4,-FPA.ball.position.z/.64)))}\nif(FPB&&FPB.visible)")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m336.js')+M('m337.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")

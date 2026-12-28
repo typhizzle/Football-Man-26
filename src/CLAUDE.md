@@ -791,3 +791,8 @@ Tyler: balancing is for SIMULATED seasons only; games he plays keep what happene
 - camload, camload2 and cam1 need the private copy (CAMFIX): run them with F=/mnt/user-data/outputs/football-man.html after mkout.sh.
 - Two runners with the same PKPAT kill each other's Chrome ("harness crashed"/"Target closed"). Give each its own Chrome copy, and never put the PKPAT text in the shell command line itself.
 - Live since 2026-12-28: build rh16 (houses on; no loading signs inside a game, see m293 inGameNow and nold1).
+
+## 2026-12-28: city camera v2, flicker, slingshot ball (m337)
+- m337 owns CY.cam and wraps lrTick last: thin things never pull the camera, buildings slide it, any sudden view change becomes a 0.55 s ease. Test: cycam1.
+- City near plane is .5 (.3 indoors), back to .1 on leaving. Flicker test cyfl1 = same view at 3 near planes must be identical (catches any z-fight, signs included).
+- `sc` = pixels per yard AT THE QB for the current camera (10 behind QB, 145 in first person). Never size 2D overlays with bare `sc`; cap it. Test: slbig1.

@@ -53,7 +53,7 @@ CY.sign=function(text,lg,w,h,bg,fg,x,y,z,ry,o){o=o||{};const key=[text,lg,w,h,bg
   const fit=()=>{t.font='900 '+f+'px Impact,"Arial Black",system-ui,sans-serif';while(f>10&&t.measureText(text).width>mw){f-=2;t.font='900 '+f+'px Impact,"Arial Black",system-ui,sans-serif'}};fit();
   t.fillText(text,x0,o.sub?H_*.4:H_*.53);if(o.sub){t.font='700 '+Math.round(H_*.17)+'px system-ui,sans-serif';t.globalAlpha=.85;t.fillText(o.sub,x0,H_*.76);t.globalAlpha=1}
   tx=TXC[key]=new T3.CanvasTexture(c);tx.anisotropy=4}
- const m=new T3.Mesh(new T3.PlaneGeometry(w,h),new T3.MeshBasicMaterial({map:tx,side:o.two?T3.DoubleSide:T3.FrontSide}));m.position.set(x,y,z);m.rotation.y=ry||0;PL.add(m);return m};
+ const m=new T3.Mesh(new T3.PlaneGeometry(w,h),new T3.MeshBasicMaterial({map:tx,side:o.two?T3.DoubleSide:T3.FrontSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-4}));m.position.set(x,y,z);m.rotation.y=ry||0;PL.add(m);return m};
 // ---- road: one continuous ribbon (bends included), double yellow centre line, white edge lines ----
 function strip(z0,z1,step,off0,off1,y,mat){const P=[],I=[];let i=0;for(let z=z0;z>=z1-1e-6;z-=step){const zc=z,x=CY.cx(zc),dx=(CY.cx(zc-.5)-CY.cx(zc+.5)),nx=1,nz=dx/1;const nl=Math.hypot(nx,nz);const ux=nx/nl,uz=nz/nl;   // across the road
   P.push(x+ux*off0,y,zc+uz*off0,x+ux*off1,y,zc+uz*off1);if(i)I.push((i-1)*2,(i-1)*2+1,i*2,(i-1)*2+1,i*2+1,i*2);i++}
@@ -221,7 +221,7 @@ function dealer(s){const x0=SWO,z0=-96,z1=s.z0;
   B(.15,1.9,2.6,0x0d2b6b,x0+.1,5.2,dz);B(.3,4.2,.2,0x90a4ae,x0+.12,2.1,dz-1.35);B(.3,4.2,.2,0x90a4ae,x0+.12,2.1,dz+1.35)}   /* open doorway (Tyler 2026-12-13: "dealership should look like a real dealership on the inside") */
  B(18,.5,z1-z0+.4,0xfafafa,x0+9,6.4,(z0+z1)/2);B(.42,6,.42,0x90a4ae,x0+.2,3,z1-.2);B(.42,6,.42,0x90a4ae,x0+.2,3,z0+.2);
  B(1,6.6,z1-z0,0xcfd8dc,x0+18,3.3,(z0+z1)/2);
- CY.sign('CAR DEALERSHIP','car',14,2.8,'#0d2b6b','#ffffff',x0-.1,8.2,(z0+z1)/2,-Math.PI/2,{hi:1});B(.4,2.6,15,0x0d2b6b,x0+.1,8.2,(z0+z1)/2);
+ CY.sign('CAR DEALERSHIP','car',14,2.8,'#0d2b6b','#ffffff',x0-.17,8.2,(z0+z1)/2,-Math.PI/2,{hi:1});B(.4,2.6,15,0x0d2b6b,x0+.1,8.2,(z0+z1)/2);
  {const dz=CY.door(s).z;B(17.4,6.1,.3,0xeceff1,x0+8.9,3.05,z0+.45);B(17.4,6.1,.3,0xeceff1,x0+8.9,3.05,z1-.45);
   COL(x0-.2,x0+.5,z0,dz-1.3);COL(x0-.2,x0+.5,dz+1.3,z1);COL(x0,x0+18.5,z0,z0+.62);COL(x0,x0+18.5,z1-.62,z1);COL(x0+17.4,x0+18.5,z0,z1);
   CY.showroom&&CY.showroom(s,x0,z0,z1,dz)}
