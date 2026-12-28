@@ -1410,4 +1410,4 @@ r("S.age=17+cls;S.cy=cls;fitOvr(me.ovr||60);","S.age=17+cls;S.cy=cls;rbTkRate({.
 r("['None','Stubble','Mustache','Beard']","['None','Stubble','Mustache','Beard','Goatee']")
 r("PE_HRN=['Bald','Short','Curly','Spiky','Long / locs','Braids'],PE_FHN=['None','Mustache','Goatee','Full beard']","PE_HRN=['Bald','Short','Curly','Mohawk','Long / locs','Swept','Long braids','Long braids + headband'],PE_FHN=['None','Stubble','Mustache','Full beard','Goatee']")
 r("FY_FH=['None','Full beard','Mustache','Big beard']","FY_FH=['None','Full beard','Mustache','Big beard','Goatee']")
-r("beard=c.bd?`","beard=c.bd==2?`<path d=\"M42 72Q50 69 58 72Q50 74.5 42 72Z\" fill=\"${hc}\"/><path d=\"M42 88Q50 85 58 88L55 93Q50 95 45 93Z\" fill=\"${hc}\"/>`:c.bd?`")
+r("beard=c.bd?`","beard=c.bd==2?`<path d=\"M42 88Q50 85 58 88L55 93Q50 95 45 93Z\" fill=\"${hc}\"/>`:c.bd?`")
