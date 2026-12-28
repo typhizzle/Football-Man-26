@@ -6,6 +6,10 @@ const r=await pg.evaluate(async()=>{window.confirm=()=>true;window.alert=()=>{};
  N.forEach(n=>{const p=PLK[n];if(!p)return F.push('no look: '+n);const a=slLook({n,pos:'RB'});if(a.sk!==sk[p.s])F.push('wrong skin '+n);if(p.st==='braids'&&a.hr<6)F.push('no braids '+n);if(!faceOK('mate',n))F.push('no face '+n)});
  // Tyler 2026-12-28 "make sure every character looks like them self, not just Gibbs": his own hair + facial hair, never drawn as a woman, and no named man on any roster or in free agency without a look
  Object.keys(LOOKT).forEach(n=>{const t=LOOKT[n],a=slLook({n,pos:'WR'});if(a.sk!==sk[t[0]]||a.hr!==t[1]||a.fh!==t[2]||a.fem)F.push('not himself '+n)});
+ // real height and weight on the real model; every counterpart and every college prospect has a look and a body; a made-up player keeps the normal size; menus still work after a takeover
+ NPX0.forEach(q=>{if(!LOOKT[q[0]])F.push('prospect without a look '+q[0])});Object.keys(LOOKT).concat(['Jah Sawyer']).forEach(n=>{if(n!=='Jacque Hilton'&&!BODYT[n])F.push('no body '+n)});
+ const sz=n=>{const m=mk3({c1:'#fff',c2:'#000'},1,0,{nm:'',num:''},slLook({n,pos:'WR'}),1);return [m.scale.x,m.scale.y]},gN=sz('Zed Nobody'),tall=sz('Vito Ve'),sm=sz('Clay Roses');if(gN[1]!==1||!(tall[1]>1.02&&tall[0]>1.2&&sm[1]<.95&&sm[0]<1))F.push('body sizes '+JSON.stringify([gN,tall,sm]));
+ if(S.ap&&(S.ap.hts||S.ap.bds))F.push('your own body is locked');
  for(let i=0;i<32;i++)rost('p.'+i).forEach(x=>{if(x&&!isGen(x.n)&&!PLK[x.n])F.push('no look on roster: '+x.n)});(S.ro.fa||[]).forEach(x=>{if(x&&!isGen(x.n)&&!PLK[x.n])F.push('no look in free agency: '+x.n)});
  // take him over
  S=null;SLOT=1;newC();start();await W8(200);const e=rbTkList().find(x=>x.n==='Jah Sawyer');if(!e)return {F:['not in the RB list']};rbTkGo(e.i,e.k);await W8(400);
