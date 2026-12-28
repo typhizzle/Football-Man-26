@@ -790,4 +790,4 @@ Tyler: balancing is for SIMULATED seasons only; games he plays keep what happene
 - **Tests must open the build under test.** h.js used to fall back to /mnt/user-data/outputs/football-man.html when a test did not pass `file`, so 152 of 224 tests ran on an older copy. h.js now uses `process.env.F` first; dup1 reads F too. When a fix "does nothing" in a test, check which file it opened.
 - camload, camload2 and cam1 need the private copy (CAMFIX): run them with F=/mnt/user-data/outputs/football-man.html after mkout.sh.
 - Two runners with the same PKPAT kill each other's Chrome ("harness crashed"/"Target closed"). Give each its own Chrome copy, and never put the PKPAT text in the shell command line itself.
-- Live since 2026-12-27: build rh15 (houses on), main fa1ffbd.
+- Live since 2026-12-28: build rh16 (houses on; no loading signs inside a game, see m293 inGameNow and nold1).
