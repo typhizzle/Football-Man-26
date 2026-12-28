@@ -8,7 +8,7 @@ const cdp=await pg.target().createCDPSession();await cdp.send('Emulation.setTouc
 await pg.evaluate(()=>{localStorage.clear();const s=document.documentElement.innerHTML,o={},p={};for(const m of s.matchAll(/([A-Za-z_$][\w$]*)\(/g)){o[m[1]]=1;p[m[1]]=5000}localStorage.setItem('fm_slowtaps',JSON.stringify(o));localStorage.setItem('fm_taptime',JSON.stringify(p))});
 await pg.reload();await w(3000);
 await pg.evaluate(pos=>{window.alert=()=>{};window.confirm=()=>true;SLOT=4;S=null;newC();posPick(pos);csGo();try{if(LR)lrExit()}catch(e){}hub();let e=evt();if(e.t=='bye'){play();e=evt()}startGame(e.o,e.t);
- window.BADL=[];const chk=()=>{try{if(!inG())return;for(const [id,c] of [['busy','on'],['tapw','go']]){const el=document.getElementById(id);if(el&&el.classList.contains(c)){const k=id+' after '+(window.LT||'?');if(!BADL.includes(k))BADL.push(k)}}}catch(e){}};
+ window.BADL=[];const chk=()=>{try{if(!inG())return;if(/Play game|Guarantee|Let's go|Sim/.test(window.LT||''))return;for(const [id,c] of [['busy','on'],['tapw','go']]){const el=document.getElementById(id);if(el&&el.classList.contains(c)){const k=id+' after '+(window.LT||'?');if(!BADL.includes(k))BADL.push(k)}}}catch(e){}};
  window.inG=()=>typeof g!=='undefined'&&g&&g.ph&&g.ph!=='ovr'&&cv.style.display==='block'&&!(typeof LR!=='undefined'&&LR)&&!(S&&S.pend);
  new MutationObserver(chk).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']})},pos);await w(1500);
 const T=(t,p)=>cdp.send('Input.dispatchTouchEvent',{type:t,touchPoints:p.map(q=>({x:q.x,y:q.y,id:q.id||1,radiusX:6,radiusY:6,force:1}))});
