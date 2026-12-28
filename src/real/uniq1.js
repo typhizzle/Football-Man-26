@@ -15,4 +15,8 @@ ok(r.runs===250,'ran '+r.runs);ok(r.nb===0,'a new league held a name twice '+JSO
 // existing save: reload from storage, open it, the repeat stays
 const ex=await pg.evaluate(v=>{S=null;window.__nmPend=0;try{S=load(2)}catch(e){}if(!S)return {err:'no save'};try{hub()}catch(e){}const n=Object.values(S.ro).reduce((a,L)=>a+(Array.isArray(L)?L.filter(p=>p&&p.n===v).length:0),0);return {n,nmNew:!!S.nmNew}},r.victim);
 ok(ex.n===2,'an existing save had a player renamed '+JSON.stringify(ex));
-const pe=errs.filter(e=>!/ERR_FAILED/.test(e));ok(!pe.length,'page errors '+pe.slice(0,2));console.log(JSON.stringify({r,ex,F}));console.log(F.length?'FAIL uniq1':'PASS uniq1');await b.close();process.exit(F.length?1:0)})();
+// the rare case, forced: a teammate, an opponent and a free man all rolled YOUR name (2026-12-28: a teammate was skipped)
+const same=await pg.evaluate(()=>{const o=[];for(const P of ['QB','RB']){localStorage.clear();S=null;SLOT=1;newC();posPick(P);csGo();try{if(LR)lrExit()}catch(e){}hub();const L=rost('h.0'),me=L.findIndex(p=>p&&p.n===S.name),mine=JSON.stringify(L[me]),t2=Object.keys(S.ro).find(t=>t!=='h.0'&&t!=='fa'&&Array.isArray(S.ro[t])&&S.ro[t].length>6);
+  const js=[3,7].filter(i=>i!==me&&L[i]&&L[i].npx==null);js.forEach(i=>{L[i].n=S.name;L[i].ovr=99});S.ro[t2][4].n=S.name;delete S.ro[t2][4].npx;nameDedupe();const left=Object.values(S.ro).reduce((a,l)=>a+(Array.isArray(l)?l.filter(p=>p&&p.n===S.name).length:0),0);o.push({P,forced:js.length+1,left,meSame:JSON.stringify(L[me])===mine})}return o});
+same.forEach(q=>ok(q.left===1&&q.meSame,'someone else kept your name '+JSON.stringify(q)));
+const pe=errs.filter(e=>!/ERR_FAILED/.test(e));ok(!pe.length,'page errors '+pe.slice(0,2));console.log(JSON.stringify({r,same,ex,F}));console.log(F.length?'FAIL uniq1':'PASS uniq1');await b.close();process.exit(F.length?1:0)})();

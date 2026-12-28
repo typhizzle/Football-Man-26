@@ -805,3 +805,5 @@ Tyler: balancing is for SIMULATED seasons only; games he plays keep what happene
 - ea.com forbids scraping its ratings in robots.txt: do not pull from it.
 - m340 LOOKT = every counterpart's own look (skin, hair, facial hair, hair color). Tyler: use the hairstyles already in the game; ASK HIM before adding a new hairstyle. "Stubble" draws as a full block beard and curly = a giant afro: use sparingly. Jort Valentine (Jordan Love), Camerick Big (Cam Little, white), Darnold Mansion (Darian Mensah) had the wrong skin.
 - Gate: at most 2 shards at once on this machine; duo*/mp* tests (two browsers each) alone, or they crash from load.
+- Shared-name bug (1 in 250 new careers, also on rh16): nameDedupe skipped a random TEAMMATE who rolled your name. Fixed in m306 (myRec = your own roster line); uniq1 forces the case.
+- Next idea agreed with Tyler (not started): DEFENSIVE END careers: timing meter to beat your man, the lineman has a counter meter, then run to the QB and sack him; every defensive snap; same camera as RB; Flick view camera for all positions.
