@@ -1407,7 +1407,11 @@ h=h.replace("'Long hair','Swept']","'Long hair','Swept','Long braids','Long brai
 r("const H=A.hr==null?4:A.hr;if(H==4){bx(.58","const H=A.hr==null||A.hr>5?4:A.hr;if(H==4){bx(.58")
 
 r("S.age=17+cls;S.cy=cls;fitOvr(me.ovr||60);","S.age=17+cls;S.cy=cls;rbTkRate({...me,ovr:me.ovr||60});")
-r("['None','Stubble','Mustache','Beard']","['None','Stubble','Mustache','Beard','Goatee']")
-r("PE_HRN=['Bald','Short','Curly','Spiky','Long / locs','Braids'],PE_FHN=['None','Mustache','Goatee','Full beard']","PE_HRN=['Bald','Short','Curly','Mohawk','Long / locs','Swept','Long braids','Long braids + headband'],PE_FHN=['None','Stubble','Mustache','Full beard','Goatee']")
-r("FY_FH=['None','Full beard','Mustache','Big beard']","FY_FH=['None','Full beard','Mustache','Big beard','Goatee']")
-r("beard=c.bd?`","beard=c.bd==2?`<path d=\"M42 88Q50 85 58 88L55 93Q50 95 45 93Z\" fill=\"${hc}\"/>`:c.bd?`")
+r("['None','Stubble','Mustache','Beard']","['None','Stubble','Mustache','Beard','Goatee','Mustache + goatee']")
+r("PE_HRN=['Bald','Short','Curly','Spiky','Long / locs','Braids'],PE_FHN=['None','Mustache','Goatee','Full beard']","PE_HRN=['Bald','Short','Curly','Mohawk','Long / locs','Swept','Long braids','Long braids + headband'],PE_FHN=['None','Stubble','Mustache','Full beard','Goatee','Mustache + goatee']")
+r("FY_FH=['None','Full beard','Mustache','Big beard']","FY_FH=['None','Full beard','Mustache','Big beard','Goatee','Mustache + goatee']")
+r("beard=c.bd?`","beard=c.bd>=2?`${c.bd==3?`<path d=\"M41 72Q50 68 59 72Q50 74.5 41 72Z\" fill=\"${hc}\"/>`:''}<path d=\"M42 88Q50 85 58 88L55 93Q50 95 45 93Z\" fill=\"${hc}\"/>`:c.bd?`")
+
+r("L.bd=(F.dad.fh||0)>=2?1:0","L.bd=F.dad.fh==4?2:F.dad.fh==5?3:(F.dad.fh||0)>=2?1:0")
+r("if(A.fh)bx(.5,.2,.04,hc,0,2.18,-.32,G);","if(A.fh==4||A.fh==5){bx(.24,.1,.04,hc,0,2.09,-.32,G);if(A.fh==5)bx(.32,.06,.04,hc,0,2.27,-.32,G)}else if(A.fh)bx(.5,.2,.04,hc,0,2.18,-.32,G);")
+r('${f.bd?`<path d="M16 35','${f.bd>1?`${f.bd==3?`<path d="M25 36Q32 33 39 36Q32 38 25 36Z" fill="${h}"/>`:""}<path d="M27 46Q32 44 37 46L35 50Q32 51 29 50Z" fill="${h}"/>`:f.bd?`<path d="M16 35')

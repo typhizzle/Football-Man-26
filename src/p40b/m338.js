@@ -19,7 +19,7 @@ window.brdHair=function(G,A,hel){const c=A.hcl||'#17110e';
  [-.27,-.135,0,.135,.27].forEach((x,i)=>bx(.09,.32-(i%2)*.06,.08,c,x,2.17+(i%2)*.03,.37,G));
  if(A.hr===7)bx(.735,.17,.735,A.hb||'#b9bdc4',0,2.615,0,G)};
 window.lookX=function(G,A,nh){try{
- if(A.fh==4){const c=A.hcl||'#17110e';bx(.24,.1,.05,c,0,2.09,-.325,G);}
+ if(A.fh==4||A.fh==5){const c=A.hcl||'#17110e';bx(.24,.1,.05,c,0,2.09,-.325,G);if(A.fh==5)bx(.32,.06,.04,c,0,2.27,-.335,G)}   /* 4 = goatee only, 5 = mustache + goatee (Tyler 2026-12-28: two different things) */
  if(A.chn&&nh)[[.21,1.73],[.17,1.8]].forEach(([w,y])=>[-1,1].forEach(s=>{const h=1.95-y,m=bx(.035,+Math.hypot(w,h).toFixed(3),.03,'#e6eaf0',s*w/2,(1.95+y)/2,-.325,G);m.rotation.z=-s*Math.atan2(w,h)}))}catch(e){}};
 // you take over an RB: you look like him and wear his number (0 included)
 window.rbTkLook=function(me){try{S.ap={...(S.ap||{}),...(typeof slLook==='function'?slLook(me):plAp(me.n,S.ap||{})),fem:0};if(me.num!=null)S.num=+me.num;const x=rost('h.0')[0];if(x&&x.n===S.name)x.num=S.num}catch(e){console.warn(e)}};
