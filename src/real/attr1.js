@@ -1,7 +1,7 @@
 // Every star has his own attributes and they reach the field; overalls are never changed (Tyler 2026-12-28).
 const H=require('./h.js');(async()=>{const {b,pg,errs}=await H.open({file:process.env.F});
 const r=await pg.evaluate(async()=>{window.confirm=()=>true;const F=[],o={},W8=ms=>new Promise(r=>setTimeout(r,ms)),A=REALAT,g_={RB:'RB',WR:'RC',TE:'RC',DT:'DL',DE:'DL',MLB:'LB',OLB:'LB',CB:'DB',S:'DB'};
- o.none=[];PKS.forEach(q=>{const t=g_[q[6]||POSL[q[1]]];if(t&&!A[t][q[2]])o.none.push(q[2])});if(o.none.some(n=>n!=='Kyle Chriss'))F.push('no attributes: '+o.none);
+ o.none=[];PKS.forEach(q=>{const t=g_[q[6]||POSL[q[1]]];if(t&&!A[t][q[2]])o.none.push(q[2])});if(o.none.length)F.push('no attributes: '+o.none);
  [...QBP.map(q=>[q[0],q[1]]),...QBB.map(q=>[q[0],q[1]])].forEach(([n,v])=>{const q=qbShape(n,v);if(!q)return F.push('QB without ratings '+n);const m=Math.round((q.acc+q.pow+q.awr+q.mob+q.sec+q.trk)/6);if(Math.abs(m-v)>1&&!(typeof QBX26!=='undefined'&&QBX26[n]))F.push(n+' overall '+v+' -> '+m)});
  PKS.filter(q=>A.RB[q[2]]).forEach(q=>{const s=rbShape(q[2],q[3]);if(rbcOvr(s)!==q[3])F.push(q[2]+' overall '+q[3]+' -> '+rbcOvr(s));if(s.spd!==A.RB[q[2]][0])F.push(q[2]+' speed')});
  SLOT=1;newC();start();await W8(200);const av=(n,i,k)=>{const q=PKS.find(q=>q[2]===n);let s=0;for(let j=0;j<40;j++){const o={sp:0};rateApply(o,{n,ovr:q[3],pos:'X'},i);s+=o[k]}return s/40};

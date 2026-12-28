@@ -800,7 +800,7 @@ Tyler: balancing is for SIMULATED seasons only; games he plays keep what happene
 ## 2026-12-28: real players' looks and attributes (m338, m339)
 - PLK = look per star (hair 6 = long braids, 7 = braids + headband; facial hair 4 = goatee only, 5 = mustache + goatee; 2D bd 2 / 3). Any model of a named player must use slLook({n,pos}), never position/index colors. Test look1.
 - Jersey 0 is a real number: use `??`, never `num||`.
-- REALAT (m339) = real attributes per star; overall is Tyler's and never changes. Kyle Chriss has none (unknown who he is based on). Test attr1.
+- REALAT (m339) = real attributes per star; overall is Tyler's and never changes. Kyle Chriss = Mike Evans (Tyler). Test attr1.
 - Existing RB takeover careers keep their trained ratings; only the look (and #0) is fixed once (S.tkLk).
 - ea.com forbids scraping its ratings in robots.txt: do not pull from it.
 - m340 LOOKT = every counterpart's own look (skin, hair, facial hair, hair color). Tyler: use the hairstyles already in the game; ASK HIM before adding a new hairstyle. "Stubble" draws as a full block beard and curly = a giant afro: use sparingly. Jort Valentine (Jordan Love), Camerick Big (Cam Little, white), Darnold Mansion (Darian Mensah) had the wrong skin.
