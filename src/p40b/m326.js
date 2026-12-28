@@ -32,15 +32,17 @@ addEventListener('blur',()=>purge(null));document.addEventListener('visibilitych
 const st=document.createElement('style');st.textContent=
  '#tapw{position:fixed;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;z-index:2147483100;pointer-events:none;opacity:0;visibility:hidden;border-radius:50%;background:rgba(10,14,24,.78);box-shadow:0 2px 12px #0008}'+
  '#tapw:after{content:"";position:absolute;left:12px;top:12px;width:40px;height:40px;box-sizing:border-box;border-radius:50%;border:5px solid #ffffff33;border-top-color:#ffd600;animation:tapsp .7s linear infinite}'+
- '#tapw.go{visibility:visible;animation:tapin .15s .3s ease-out forwards}'+
+ '#tapw.go{visibility:visible;animation:tapin .15s .5s ease-out forwards}'+
  '@keyframes tapsp{to{transform:rotate(360deg)}}@keyframes tapin{from{opacity:0}to{opacity:1}}';
 document.head.appendChild(st);
 const el=()=>{let e=document.getElementById('tapw');if(!e){e=document.createElement('div');e.id='tapw';e.setAttribute('aria-label','Loading');document.body.appendChild(e)}return e};
-let arm=0,safety=0;const off=()=>{arm=0;clearTimeout(safety);const e=document.getElementById('tapw');if(e)e.classList.remove('go')};
+let arm=0,safety=0,held=0,lifted=0;const off=()=>{arm=0;clearTimeout(safety);const e=document.getElementById('tapw');if(e)e.classList.remove('go')};
 const after2=f=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(f,0)));
 window.TAPW={on(){const e=el();e.classList.remove('go');void e.offsetWidth;e.classList.add('go');arm=1;clearTimeout(safety);safety=setTimeout(off,20000)},off};
 const tappable=t=>t&&t.closest&&t.closest('button,a,select,label,[onclick],.btn');   // not the walk/field screens: a held thumb there is moving, not loading
-addEventListener('pointerdown',e=>{if(!tappable(e.target))return;try{TAPW.on()}catch(_){}},true);
+// 2026-12-28: never inside a game, and never just because a finger is resting on a button (holding SPRINT used to bring it up)
+addEventListener('pointerdown',e=>{const t=tappable(e.target);if(!t)return;try{if(window.inGameNow&&inGameNow()&&!tapLeaves(t.getAttribute&&t.getAttribute('onclick')))return;TAPW.on();const n=++held;setTimeout(()=>{if(arm&&held===n&&!lifted)off()},420)}catch(_){}lifted=0},true);
+addEventListener('pointerup',()=>{lifted=1},true);
 // work done for this tap runs on pointerup / click; once two frames have been drawn after it, the sign goes
 addEventListener('click',()=>{if(arm)after2(()=>{if(arm)off()})},true);   // the click's own work runs right after this, so these frames come after it
 addEventListener('pointerup',()=>{if(arm)setTimeout(()=>{if(arm)after2(()=>{if(arm)off()})},350)},true);   // no click came (finger slid off): still goes

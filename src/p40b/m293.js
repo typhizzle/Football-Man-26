@@ -8,9 +8,10 @@
 //  - Taps that are known to take a while (open a save, play / sim, start or continue a career, the draft, the offseason,
 //    walking into a house / the locker room / the field, the prison, weddings, imports...) first show a dark screen with the
 //    moving circle and "Loading…", let the phone draw it, THEN do the work. The circle stays until the new screen is drawn.
-//  - Any OTHER tap that turns out to take a while on your phone (over 0.35 s) is remembered on that phone, and from then on
-//    it gets the circle too. Nothing has to be added by hand for a slow screen to be covered.
-//  - Never during live plays (the controls stay instant), never for taps that open the keyboard, a file picker or copy text.
+//  - 2026-12-28 (Tyler: "way too many loading screens when I'm playing ... if it needs to load before a game that's fine, but not
+//    while you're pressing buttons"): NEVER inside a game, kickoff to final whistle (before, one slow moment put it on that button forever).
+//    Outside games each tap goes by how long it took LAST time on this phone: quick last time = no circle, slow last time = circle.
+//  - Never for taps that open the keyboard, a file picker or copy text.
 //  - window.busyGo(label, fn) and busyOn()/busyOff() are there for code that loads in the background (cloud, imports).
 (()=>{
 const st=document.createElement('style');
@@ -29,17 +30,22 @@ window.busyGo=function(label,fn){busyOn(label);after(2,()=>setTimeout(()=>{BUSYL
 const SLOW=new Set(('load play simUser cont skipW seasonRestart start csStart csEnd tkGo rbTkGo rbTcGo tcGo proStart enroll enrollAsk declare '+
  'dnStart dnStartPro dnFinish dnSkipWalk dnToMe dnWatch homeWalk fieldWalk lroom pzWalk wedWalk wedSim offNext offStart pbgStart pbgSim '+
  'ivSim ivStart cmSim cmStart cmNext pbSimTo pztSim lgWeek rsLoad crJStart crSleepWk crYear crSurrender crGo gradEnd retireNow resume resumeG '+
- 'trashRec lostSave impS colNext pNext nextYr hvWalk gbEnd bwNext lrExit hmExit fwExit pzExit evExit rsExit cmExit injRest seasonRestart').split(' '));
-const LK='fm_slowtaps';let LEARN={};try{LEARN=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){}
-const learn=k=>{try{LEARN[k]=1;localStorage.setItem(LK,JSON.stringify(LEARN))}catch(e){}};
+ 'trashRec lostSave impS colNext pNext nextYr hvWalk gbEnd bwNext lrExit hmExit fwExit pzExit evExit rsExit cmExit injRest seasonRestart fin').split(' '));
+const LK='fm_taptime';let TT={};try{localStorage.removeItem('fm_slowtaps');TT=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){}
+const timed=(k,ms)=>{try{ms=Math.round(ms);const o=TT[k];TT[k]=ms;if(o==null?ms>250||SLOW.has(k):(o>250)!==(ms>250)||(o>700)!==(ms>700))localStorage.setItem(LK,JSON.stringify(TT))}catch(e){}};
+// a tap known to load shows the circle unless it was quick last time; any other tap only if it was really slow last time
+const wants=k=>SLOW.has(k)?!(TT[k]<=250):TT[k]>700;
 const NOPE=/focus\(|\.click\(|\.select\(|clipboard|execCommand|share\(|Fullscreen|showPicker|prompt\(|navigator\.|download|getUserMedia/i;
 const keyOf=code=>{const m=String(code).match(/(?:^|[^.\w$])([A-Za-z_$][\w$]*)\s*\(/);return m?m[1]:''};
-const live=()=>{try{return typeof g!=='undefined'&&g&&g.ph==='live'}catch(e){return false}};
-window.busyKey=keyOf;window.busySlow=k=>SLOW.has(k)||!!LEARN[k];
+// on the field: from the kickoff until the game is over (walking around your house, the street... is not a game)
+window.inGameNow=()=>{try{return !!(typeof g!=='undefined'&&g&&g.ph&&g.ph!=='ovr'&&cv.style.display==='block'&&!(S&&S.pend)/* set at the final whistle: the game is over */&&!(typeof LR!=='undefined'&&LR))}catch(e){return false}};
+window.tapLeaves=code=>/\bfin\(/.test(String(code||''));   // the button that ends the game and closes the week: that one may load
+const live=code=>inGameNow()&&!tapLeaves(code);
+window.busyKey=keyOf;window.busySlow=wants;
 const LBL=k=>/^(sim|ivSim|cmSim|pbgSim|pztSim|wedSim|pbSimTo|skipW|lgWeek)/i.test(k)||k==='simUser'?'Simulating…':'Loading…';
 window.addEventListener('click',e=>{try{const t=e.target&&e.target.closest&&e.target.closest('[onclick]');if(!t||t.closest('#busy')||t.__bp)return;
   if(t.parentElement&&t.parentElement.closest('[onclick]'))return;   /* nested tap targets keep their normal order */
-  const code=t.getAttribute('onclick')||'',k=keyOf(code);if(!k||NOPE.test(code)||live())return;
-  if(SLOW.has(k)||LEARN[k]){e.stopImmediatePropagation();e.preventDefault();const who=()=>{try{return S?SLOT+'|'+S.name:''}catch(x){return ''}},w0=who();busyGo(LBL(k),()=>{const w1=who();if(w0&&w1&&w0!==w1)return;/* a tap made in one career never lands in another (2026-12-27) */t.__bp=1;try{t.click()}finally{t.__bp=0}});return}   /* the same tap again once the circle is drawn: every other listener (the save-slot guard...) runs as before */
-  const t0=performance.now();setTimeout(()=>{if(performance.now()-t0>350&&!live())learn(k)},0)}catch(x){}},true);
+  const code=t.getAttribute('onclick')||'',k=keyOf(code);if(!k||NOPE.test(code)||live(code))return;
+  if(wants(k)){e.stopImmediatePropagation();e.preventDefault();const who=()=>{try{return S?SLOT+'|'+S.name:''}catch(x){return ''}},w0=who();busyGo(LBL(k),()=>{const w1=who();if(w0&&w1&&w0!==w1)return;/* a tap made in one career never lands in another (2026-12-27) */const a0=performance.now();t.__bp=1;try{t.click()}finally{t.__bp=0}after(2,()=>timed(k,performance.now()-a0))});return}   /* the same tap again once the circle is drawn: every other listener (the save-slot guard...) runs as before */
+  const t0=performance.now();after(2,()=>{if(!inGameNow()||SLOW.has(k))timed(k,performance.now()-t0)})}catch(x){}},true);
 })();
