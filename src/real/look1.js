@@ -6,7 +6,7 @@ const r=await pg.evaluate(async()=>{window.confirm=()=>true;window.alert=()=>{};
  N.forEach(n=>{const p=PLK[n];if(!p)return F.push('no look: '+n);const a=slLook({n,pos:'RB'});if(a.sk!==sk[p.s])F.push('wrong skin '+n);if(p.st==='braids'&&a.hr<6)F.push('no braids '+n);if(!faceOK('mate',n))F.push('no face '+n)});
  // take him over
  S=null;SLOT=1;newC();start();await W8(200);const e=rbTkList().find(x=>x.n==='Jah Sawyer');if(!e)return {F:['not in the RB list']};rbTkGo(e.i,e.k);await W8(400);
- o.me={n:S.name,num:S.num,ap:S.ap,rn:rost('h.0')[0].num};if(S.num!==0||o.me.rn!==0)F.push('his number is '+S.num+'/'+o.me.rn);if(S.ap.sk!==4||S.ap.hr!==7)F.push('his look is wrong');
+ o.me={n:S.name,num:S.num,ap:S.ap,rn:rost('h.0')[0].num};if(S.num!==0||o.me.rn!==0)F.push('his number is '+S.num+'/'+o.me.rn);if(S.ap.sk!==4||S.ap.hr!==7||S.ap.fh!==4)F.push('his look is wrong');
  const names=rost('h.0').filter(Boolean).map(x=>x.n+'|'+x.num);if(new Set(names.map(x=>x.split('|')[1])).size!==names.length)F.push('two men share a number');
  // a career started on the old version (white, old number): fixed once, then left alone
  let un=1;while(rost('h.0').some(x=>x&&+x.num===un))un++;S.num=un;rost('h.0')[0].num=un;const all0=JSON.stringify(rost('h.0').slice(1));delete S.tkLk;S.ap={...S.ap,sk:0,hr:1};delete S.ap.chn;rbTkFix();o.old={num:S.num,sk:S.ap.sk,hr:S.ap.hr};if(S.num!==0||S.ap.sk!==4)F.push('old career not fixed');

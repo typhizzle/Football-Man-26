@@ -796,3 +796,10 @@ Tyler: balancing is for SIMULATED seasons only; games he plays keep what happene
 - m337 owns CY.cam and wraps lrTick last: thin things never pull the camera, buildings slide it, any sudden view change becomes a 0.55 s ease. Test: cycam1.
 - City near plane is .5 (.3 indoors), back to .1 on leaving. Flicker test cyfl1 = same view at 3 near planes must be identical (catches any z-fight, signs included).
 - `sc` = pixels per yard AT THE QB for the current camera (10 behind QB, 145 in first person). Never size 2D overlays with bare `sc`; cap it. Test: slbig1.
+
+## 2026-12-28: real players' looks and attributes (m338, m339)
+- PLK = look per star (hair 6 = long braids, 7 = braids + headband; facial hair 4 = goatee). Any model of a named player must use slLook({n,pos}), never position/index colors. Test look1.
+- Jersey 0 is a real number: use `??`, never `num||`.
+- REALAT (m339) = real attributes per star; overall is Tyler's and never changes. Kyle Chriss has none (unknown who he is based on). Test attr1.
+- Existing RB takeover careers keep their trained ratings; only the look (and #0) is fixed once (S.tkLk).
+- ea.com forbids scraping its ratings in robots.txt: do not pull from it.

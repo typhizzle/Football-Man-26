@@ -1,0 +1,39 @@
+// REAL PLAYERS PLAY LIKE THEMSELVES (Tyler 2026-12-28: "Could u also do a attribute check, make sure every character matched their attributes
+// irl" / "use madden 26 as a guide" / "If u think Madden is off tho use ur own rating"). Overalls are Tyler's and never change here.
+// Before: only QBs had a shape; everyone else's speed/hands/tackling came from his overall, and any RB you took over got the creator's build.
+(()=>{
+// RB: speed, acceleration, agility, strength, carrying, vision, catching, elusiveness, trucking, stiff arm
+const RB={'Christopher McCunngingham':[90,93,95,74,92,97,95,93,78,82],'Jah Sawyer':[97,96,95,70,93,93,90,95,74,78],'Kevin Sprinter':[94,94,94,76,90,88,78,95,82,82],'Tay Johnson':[95,94,88,82,90,93,78,86,86,88],'Daryl Henny':[92,88,80,94,91,94,64,78,98,99],
+ 'Axel Jean':[91,93,92,83,90,91,82,94,92,86],'Dijon Mustardson':[93,95,96,78,91,95,90,97,83,84],'Jameson Potts':[94,94,92,70,90,92,80,91,72,76],'Quinton Truckems':[91,90,84,86,90,86,72,80,90,88],'Bravebeyond Denderson':[95,94,90,70,94,84,86,88,68,72],
+ 'Daniel Hate':[96,95,92,74,90,88,84,92,76,78],'Byron Dillems':[86,88,90,78,92,95,80,87,82,80],'Phony Caller':[93,91,87,74,90,86,78,84,74,78],'Jake Flossing-Liar':[90,89,86,76,82,80,60,83,76,78],'Bubba Wifey':[91,89,84,76,88,86,78,81,78,80],
+ 'Cameron Skat':[84,86,85,84,88,87,82,85,92,88],'DaBron Eight-Chains':[98,96,93,62,88,90,89,92,60,66],'Jaquan Barker':[94,93,92,84,93,93,84,90,84,86],'Jamonte Williard':[88,88,86,84,88,86,76,84,89,87],'EJ Dobber':[91,90,88,78,89,88,74,86,80,82],'Jaden Wardell':[88,90,88,84,88,88,82,88,88,84]};
+// WR / TE: speed, hands, after the catch, route running
+const RC={'James Smothers-Ninja':[90,98,90,98],'Shamar Catch':[95,95,94,96],'Nuka Biten':[89,98,91,95],'Jacob Jackson':[93,97,90,99],'Hooper Bol':[86,92,82,94],'Lavante Snaggems':[88,95,84,98],'Jordan Give-Itt':[90,96,82,88],'NFL Youngboy':[90,96,82,88],'BB Deer':[91,94,92,96],
+ 'Peter Lincoln':[90,90,88,86],'Doobie Emmanuel':[90,84,94,82],'Marco Harris':[92,88,80,88],'Nigel Ballins':[90,95,84,92],'Tractor Huntley':[95,90,92,84],'JD Less':[93,88,90,88],'Sacramento Blue':[95,80,84,84],'JA Blue':[91,94,88,92],'Racer Noodle':[91,90,93,88],'Zavier Pennies':[99,80,88,82],
+ 'Tiktok Guy':[84,84,76,82],'Osmell Wrectomm Jr.':[86,88,82,90],'Carmel Grape':[92,92,84,88],'Gamble Bentley':[92,82,84,90],'Drake Ups':[90,90,88,89],'Esteban Shovel':[88,95,82,97],'Berry Flooring':[94,94,82,93],'Toot McVillain':[90,92,80,88],'Mordecai Neighbors':[94,93,93,91],
+ 'Lavante Smothers':[90,96,82,97],'Michael Apple':[90,88,86,87],"Tankin O'dell":[93,84,88,88],'Ty Huggle':[88,95,76,88],'Jaden Penguins':[97,88,88,90],'Cort Cutler':[88,92,76,86],'Miguel Pittboy':[87,91,76,88],'DK Midcalf':[95,82,84,82],
+ 'Tractor Swift':[78,92,72,92],'Eddie Bowser':[89,96,90,92],'Jordan Cattle':[87,92,80,88],'Gunter Henny':[81,88,62,82],'Slingshot Elm':[82,82,68,76],'Darryn Plum':[86,84,72,84],'Houston Godfrey':[82,90,74,85],'Taylor Wardawg':[84,90,86,82],'Dolph Shula':[78,88,64,82],'Everett Erving':[87,84,80,84]};
+// DL: pass rush, strength, tackling
+const DL={'Mac-Daddy Kelly':[96,92,96],'Meters Ferret':[99,97,92],'Eric Darnold':[99,99,94],'Will Sackerson Jr.':[97,88,90],'Kareem Jabarter':[88,80,78],'Ben Epstein':[92,96,88],'Walker Old':[90,86,80],'Nate Bosen':[96,92,92],'Joseph Bosen':[92,88,80],'Jadeveon Carton':[94,97,86],'Danny Hunter-Gatherer':[95,90,88],'Cam Haywire':[86,95,90]};
+// LB: speed, tackling, pass rush   ·   DB: speed, coverage, tackling
+const LB={'Ned Brothers':[88,97,72],'Teej Waddle':[85,90,98],'Michael Parkins':[94,88,97],'Barbell Geese':[92,84,84],'Daddy Wildes':[94,82,72],'Vin Maller':[82,76,84],'Nicholas Banner':[90,78,95],'Patterson King':[91,86,76],'Jaxon Saw':[83,84,84]};
+const DB={'Hooper Dalean':[92,93,90],'Saucer Garden':[94,92,66],'Tradonte Shovel':[90,76,55],'Matthew Curtain':[93,98,80],'Darryl Bee':[94,96,68],'Jalon Rammer':[90,88,88],'Camaro Lasso':[90,88,88],'Manny Escort':[88,86,84],'Blake Ups':[90,86,88],'Pitre Dish':[91,86,92]};
+window.REALAT={RB,RC,DL,LB,DB};
+// QBs that had none: accuracy, throw power, awareness, speed, carrying, truck
+Object.assign(QBSH,{'Ferb Nandolorean':[86,84,84,76,74,72],'Famous Dubstin':[76,93,76,60,66,74],'David Pov':[78,80,78,86,80,82],'Hadouken Sandler':[82,80,76,74,70,62],'Clyde Gabriella':[82,78,80,76,74,58],'Markie Goata':[78,84,80,86,78,68],'Mac Dadderson':[86,82,84,62,68,60],'Todd Simperson':[82,84,80,78,74,66],
+ 'Antonio Ricard':[66,98,66,93,76,90],'John Flack':[84,90,88,45,58,58],'Chase Leenum':[78,80,86,60,66,58],'David Miller':[82,86,80,66,68,60],'Tooth Nah':[88,80,78,68,66,50],'Andrew Dawson':[80,78,86,55,64,58],'Mason Reindeer':[78,86,78,60,64,64],'Andrew Keys':[76,92,74,74,66,64]});
+const base={};PKS.forEach(q=>{base[q[2]]=q[3]});
+const SP={rb:s=>6.3+(s-80)*.099,wr:s=>7.25+(s-80)*.099,te:s=>6.9+(s-76)*.105,lb:s=>6.75+(s-78)*.096,db:s=>7.05+(s-80)*.0924};
+// on the field: his own numbers; they rise and fall with his overall as he develops and ages
+{const _r=rateApply;rateApply=function(o,x,i){const r=_r.apply(this,arguments);try{const n=x&&x.n,b=base[n];if(b==null||!i||!(x.ovr>0))return r;const dl=x.ovr-b,v=a=>cl(a+dl+(R()-.5)*3,35,99),s=a=>cl(a+dl*.5,60,99);let A;
+ if(i===1&&(A=RB[n])){o.sp=SP.rb(s(A[0]));o.elu=v(A[7]*.7+A[8]*.3);o.hands=v(A[6])}
+ else if(i>=2&&i<=5&&(A=RC[n])){o.sp=(i===5?SP.te:SP.wr)(s(A[0]));o.hands=v(A[1]);o.elu=v(A[2]);o.rr=v(A[3])}
+ else if(i>=11&&i<=14&&(A=DL[n])){o.rush=v(A[0]);o.str=v(A[1]);o.tkl=v(A[2])}
+ else if(i>=15&&i<=17&&(A=LB[n])){o.sp=SP.lb(s(A[0]));o.tkl=v(A[1]);o.rush=v(A[2])}
+ else if(i>=18&&i<=21&&(A=DB[n])){o.sp=SP.db(s(A[0]));o.cov=v(A[1]);o.tkl=v(A[2])}}catch(e){}return r}}
+// you take over an RB: his build at exactly his overall (strongest traits hit the 99 cap first, weak ones stay weak)
+window.rbShape=function(n,ovr){let A=RB[n];if(!A){const t=RBT[[1,3,4][Math.abs(hsh(n))%3]].a;A=RBK.map(k=>ovr+(t[k]||0))}
+ const mk=t=>{const q={rb:1};RBK.forEach((k,i)=>q[k]=RB[n]&&i<2?A[i]:cl(Math.round(A[i]+t),30,99));return q};let best=null;for(let t=-60;t<=60;t+=.25){const q=mk(t),d=Math.abs(rbcOvr(q)-ovr);if(!best||d<best.d||(d===best.d&&Math.abs(t)<Math.abs(best.t)))best={d,t,q}}
+ const q=best.q;q.mob=q.spd;q.sec=q.car;q.awr=q.vis;q.pow=q.str;q.acc=40;return q};
+window.rbTkRate=function(me){try{S.q=rbShape(me.n,me.ovr||70);const q=S.q,A=RB[me.n]||RBK.map(k=>q[k]),T=A[8]>=86&&A[8]>=A[7]-3?1:A[0]>=94?3:A[6]>=88?4:A[7]>A[8]+6?2:0;S.arch=RBT[T].n;const x=rost('h.0')[0];if(x&&x.n===S.name)x.ovr=qo(S.q)}catch(e){console.warn(e)}};
+})();

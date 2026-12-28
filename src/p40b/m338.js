@@ -4,13 +4,13 @@
 // New hair styles: 6 = long braids, 7 = long braids + headband. Braided players used to be drawn with "Swept".
 (()=>{
 const B='#17110e',BR='#3b2416',P=(n,s,h,st,bd,x)=>{PLK[n]={s,h,st,bd:bd?1:0,...(x||{})};
- try{FKNOWN.unshift([new RegExp('^'+n.replace(/[.*+?^${}()|[\]\\&]/g,'\\$&')+'$'),{s,h,st,bd:bd?1:0,...(x&&x.hb?{band:x.hb}:{})}])}catch(e){}};
+ try{FKNOWN.unshift([new RegExp('^'+n.replace(/[.*+?^${}()|[\]\\&]/g,'\\$&')+'$'),{s,h,st,bd:x&&x.gt?2:bd?1:0,...(x&&x.hb?{band:x.hb}:{})}])}catch(e){}};
 P('Jah Sawyer',4,B,'braids',0,{hb:'#a3a7ad',chn:1,gt:1});
 P('Miguel Pittboy',3,B,'short',1);P('DK Midcalf',4,B,'short',1);P('Jaden Wardell',4,B,'braids',0);P('Jalon Rammer',4,B,'short',1);P('Cam Haywire',4,B,'short',1);
 P('Patterson King',5,B,'braids',0);P('Jaxon Saw',0,BR,'short',1);P('David Pov',1,B,'short',1);P('Antonio Ricard',4,B,'braids',0);P('John Flack',0,BR,'short',1);
 P('Chase Leenum',0,BR,'short',1);P('David Miller',0,BR,'short',0);P('Tooth Nah',2,B,'short',1);P('Andrew Dawson',0,'#a8501f','short',1);P('Mason Reindeer',0,BR,'short',0);P('Andrew Keys',0,BR,'short',1);
 // braided players get real braids; the headband, chains and chin hair come along
-{const _p=plAp;plAp=function(n,d){const r=_p.apply(this,arguments);try{const p=PLK[n];if(p){const ed=S&&S.pled&&S.pled[n];if(p.st==='braids'&&!(ed&&ed.hr!=null))r.hr=p.hb?7:6;['hb','chn','gt'].forEach(k=>{if(p[k])r[k]=p[k];else delete r[k]})}}catch(e){}return r}}
+{const _p=plAp;plAp=function(n,d){const r=_p.apply(this,arguments);try{const p=PLK[n];if(p){const ed=S&&S.pled&&S.pled[n];if(p.st==='braids'&&!(ed&&ed.hr!=null))r.hr=p.hb?7:6;if(p.gt&&!(ed&&ed.fh!=null))r.fh=4;['hb','chn'].forEach(k=>{if(p[k])r[k]=p[k];else delete r[k]})}}catch(e){}return r}}
 // hanging braids. hel = helmet on: only what comes out under it at the back
 window.brdHair=function(G,A,hel){const c=A.hcl||'#17110e';
  if(hel){[-.24,-.08,.08,.24].forEach((x,i)=>bx(.09,.17,.08,c,x,2.065+(i%2)*.02,.38,G));return}
@@ -19,7 +19,7 @@ window.brdHair=function(G,A,hel){const c=A.hcl||'#17110e';
  [-.27,-.135,0,.135,.27].forEach((x,i)=>bx(.09,.32-(i%2)*.06,.08,c,x,2.17+(i%2)*.03,.37,G));
  if(A.hr===7)bx(.735,.17,.735,A.hb||'#b9bdc4',0,2.615,0,G)};
 window.lookX=function(G,A,nh){try{
- if(A.gt&&!A.fh&&nh){bx(.2,.07,.04,A.hcl||'#17110e',0,2.08,-.325,G)}
+ if(A.fh==4){const c=A.hcl||'#17110e';bx(.24,.1,.05,c,0,2.09,-.325,G);bx(.26,.045,.04,c,0,2.255,-.33,G);[-.135,.135].forEach(x=>bx(.045,.14,.04,c,x,2.17,-.327,G))}
  if(A.chn&&nh)[[.21,1.73],[.17,1.8]].forEach(([w,y])=>[-1,1].forEach(s=>{const h=1.95-y,m=bx(.035,+Math.hypot(w,h).toFixed(3),.03,'#e6eaf0',s*w/2,(1.95+y)/2,-.325,G);m.rotation.z=-s*Math.atan2(w,h)}))}catch(e){}};
 // you take over an RB: you look like him and wear his number (0 included)
 window.rbTkLook=function(me){try{S.ap={...(S.ap||{}),...(typeof slLook==='function'?slLook(me):plAp(me.n,S.ap||{})),fem:0};if(me.num!=null)S.num=+me.num;const x=rost('h.0')[0];if(x&&x.n===S.name)x.num=S.num}catch(e){console.warn(e)}};
