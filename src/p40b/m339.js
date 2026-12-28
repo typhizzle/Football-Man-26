@@ -33,7 +33,13 @@ const SP={rb:s=>6.3+(s-80)*.099,wr:s=>7.25+(s-80)*.099,te:s=>6.9+(s-76)*.105,lb:
  else if(i>=18&&i<=21&&(A=DB[n])){o.sp=SP.db(s(A[0]));o.cov=v(A[1]);o.tkl=v(A[2])}}catch(e){}return r}}
 // you take over an RB: his build at exactly his overall (strongest traits hit the 99 cap first, weak ones stay weak)
 window.rbShape=function(n,ovr){let A=RB[n];if(!A){const t=RBT[[1,3,4][Math.abs(hsh(n))%3]].a;A=RBK.map(k=>ovr+(t[k]||0))}
- const mk=t=>{const q={rb:1};RBK.forEach((k,i)=>q[k]=RB[n]&&i<2?A[i]:cl(Math.round(A[i]+t),30,99));return q};let best=null;for(let t=-60;t<=60;t+=.25){const q=mk(t),d=Math.abs(rbcOvr(q)-ovr);if(!best||d<best.d||(d===best.d&&Math.abs(t)<Math.abs(best.t)))best={d,t,q}}
+ let pin=!!RB[n];const mk=t=>{const q={rb:1};RBK.forEach((k,i)=>q[k]=pin&&i<2?A[i]:cl(Math.round(A[i]+t),30,99));return q};let best=null;const go=()=>{for(let t=-60;t<=60;t+=.25){const q=mk(t),d=Math.abs(rbcOvr(q)-ovr);if(!best||d<best.d||(d===best.d&&Math.abs(t)<Math.abs(best.t)))best={d,t,q}}};go();if(best.d){pin=false;go()}/* 99s need more than his real speed */
  const q=best.q;q.mob=q.spd;q.sec=q.car;q.awr=q.vis;q.pow=q.str;q.acc=40;return q};
-window.rbTkRate=function(me){try{S.q=rbShape(me.n,me.ovr||70);const q=S.q,A=RB[me.n]||RBK.map(k=>q[k]),T=A[8]>=86&&A[8]>=A[7]-3?1:A[0]>=94?3:A[6]>=88?4:A[7]>A[8]+6?2:0;S.arch=RBT[T].n;const x=rost('h.0')[0];if(x&&x.n===S.name)x.ovr=qo(S.q)}catch(e){console.warn(e)}};
+window.rbTkRate=function(me){try{S.q=rbShape(me.n,me.ovr||70);const q=S.q,A=RB[me.n]||RBK.map(k=>q[k]),T=A[8]>=86&&A[8]>=A[7]-3?1:A[0]>=94?3:A[6]>=88?4:A[7]>A[8]+6?2:0;S.arch=RBT[T].n;if(me.n==='Jah Sawyer')S.jahQ=1;const x=rost('h.0')[0];if(x&&x.n===S.name)x.ovr=qo(S.q)}catch(e){console.warn(e)}};
+// Tyler 2026-12-28: "If you're able to change Jahmyr Gibbs go ahead" = a Jah Sawyer career already going gets his real build ONCE. The overall
+// is exactly what it was (or nothing changes); the old ratings are kept in S.qOld.
+window.jahFix=function(){try{if(!S||S.tk!=='Jah Sawyer'||!S.tkRB||S.jahQ||S.stage!=='pro'||!S.q||!S.q.rb)return 0;if(S.cr&&S.cr.jb)return 0;/* a boost is on: wait until it is over */S.jahQ=1;const old={...S.q},ov=qo(S.q);
+ const q=rbShape('Jah Sawyer',rbcOvr(old)),nq={...old};RBK.forEach(k=>nq[k]=q[k]);nq.mob=nq.spd;nq.sec=nq.car;nq.awr=nq.vis;nq.pow=nq.str;Object.assign(S.q,nq);
+ if(qo(S.q)!==ov){Object.assign(S.q,old);save();return 0}S.qOld=old;S.arch='Speed back';save();return 1}catch(e){console.warn(e);return 0}};
+{const _h=hub;hub=function(){jahFix();return _h.apply(this,arguments)};window.hub=hub}
 })();
