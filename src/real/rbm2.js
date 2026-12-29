@@ -7,6 +7,8 @@
 const H=require('/home/claude/real/h.js'),fs=require('fs');
 (async()=>{const {b,pg,errs}=await H.open({file:process.env.F,w:390,h:844});const j=fs.readFileSync('/home/claude/specs/col-save-2026.json','utf8');
 const r=await pg.evaluate(async j=>{const o={f:[]};const F=(c,m)=>{if(!c)o.f.push(m)};const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ // a tap can sit behind the loading screen on a busy machine: wait for the result itself, up to 8 s
+ const until=async f=>{for(let i=0;i<160;i++){try{if(f())return true}catch(e){}await wait(50)}return false};const h2=re=>()=>re.test(ui.querySelector('h2').textContent);
  const copies=n=>{let c=0;for(const k in S.ro){const R_=S.ro[k];if(Array.isArray(R_))R_.forEach(x=>{if(x&&x.n===n)c++})}return c};
  try{window.confirm=()=>true;window.alert=()=>{};
  const mk=elite=>{S=mig(JSON.parse(j));save=()=>{};S.q=elite?{rb:1,spd:95,acl:94,agi:94,str:85,car:92,vis:94,cth:88,elu:94,trk:88,sta:90,mob:94,sec:85,acc:40,pow:40,awr:90}:{rb:1,spd:76,acl:74,agi:74,str:70,car:72,vis:70,cth:64,elu:72,trk:70,sta:70,mob:76,sec:74,acc:40,pow:40,awr:68};S.pos='RB';hub()};
@@ -27,13 +29,13 @@ const r=await pg.evaluate(async j=>{const o={f:[]};const F=(c,m)=>{if(!c)o.f.pus
   S.ss=Object.assign(Z(),{g:17,rc:330,ry:1900,rtd:17,rec:50,recy:500,rectd:3});S.ssr={...S.ss};S.ssrk='pro'+S.py;S.T[0].w=13;S.psum=null;mkPsum();F(S.psum.aw.includes('MVP'),'2,400 yards from scrimmage, 20 TD, 13 wins: no MVP');const A=S.law[S.py];F(A.w.MVP&&A.w.MVP.me,'MVP ballot winner is not you');const mm=(A.c.MVP||[]).find(z=>z.me);F(mm&&mm.pos==='RB'&&/total yds/.test(mm.ln),'MVP ballot line is not a running back line');
   F(!gpQBR().some(x=>x.me),'you are in the QB rankings')}
  // play as an existing pro RB
- localStorage.clear();SLOT=5;newC();pos.value='RB';rbPosUI();F([...ui.querySelectorAll('button')].some(b=>/existing pro RB/.test(b.textContent)),'no existing pro RB button');tkStart();await wait(300);F(/existing pro RB/.test(ui.querySelector('h2').textContent),'pro RB list');
+ localStorage.clear();SLOT=5;newC();pos.value='RB';rbPosUI();F([...ui.querySelectorAll('button')].some(b=>/existing pro RB/.test(b.textContent)),'no existing pro RB button');tkStart();await until(h2(/existing pro RB/));F(/existing pro RB/.test(ui.querySelector('h2').textContent),'pro RB list');
  const E=rbTkList()[0],fa0=(S.ro.fa||[]).filter(x=>x.pos==='RB').map(x=>x.n);rbTkGo(E.i,E.k);save=()=>{};const L=rost('h.0');F(S.name===E.n&&L[0].n===E.n&&L[0].pos==='RB'&&qo(S.q)===E.ovr,'pro takeover: you are not him');F(copies(E.n)===1,'pro takeover: two of him');
  F(L[1]&&L[1].pos==='RB'&&L[1].n!==E.n&&fa0.includes(L[1].n)&&!(S.ro.fa||[]).some(x=>x.n===L[1].n),'his spot was not filled by a free-agent back');F(rbTQ(L).pos==='QB'&&rbTQ(L).n!==E.n,'pro takeover: no team QB');F(S.ct.sal<=capMax('RB'),'pro takeover contract over the RB max');
  // play as an existing college RB
- localStorage.clear();SLOT=5;newC();pos.value='RB';rbPosUI();tcStart();await wait(300);F(/existing college RB/.test(ui.querySelector('h2').textContent),'college RB school list');ui.querySelector('.row button').click();await wait(80);
- const bk=ui.querySelector('.row button');F(!!bk,'no backs on the school list');if(bk){const nm_=ui.querySelector('.row b').textContent;bk.click();await wait(80);save=()=>{};const C=rost('h.0');F(S.name===nm_&&C[0].n===nm_&&C[0].pos==='RB'&&S.stage==='col','college takeover: you are not him');F(copies(nm_)===1,'college takeover: two of him');F(rbTQ(C).n!==nm_,'college takeover: no team QB')}
+ localStorage.clear();SLOT=5;newC();pos.value='RB';rbPosUI();tcStart();await until(h2(/existing college RB/));F(/existing college RB/.test(ui.querySelector('h2').textContent),'college RB school list');{const b0=ui.querySelector('.row button');b0.click();await until(()=>!b0.isConnected&&ui.querySelector('.row button')&&ui.querySelector('.row b'))}
+ const bk=ui.querySelector('.row button');F(!!bk,'no backs on the school list');if(bk){const nm_=ui.querySelector('.row b').textContent;bk.click();await until(()=>S.name===nm_&&S.stage==='col');save=()=>{};const C=rost('h.0');F(S.name===nm_&&C[0].n===nm_&&C[0].pos==='RB'&&S.stage==='col','college takeover: you are not him');F(copies(nm_)===1,'college takeover: two of him');F(rbTQ(C).n!==nm_,'college takeover: no team QB')}
  // QB careers: the QB lists are still QB lists
- localStorage.clear();SLOT=5;newC();tkStart();await wait(300);F(/existing QB/.test(ui.querySelector('h2').textContent),'QB takeover list changed');
+ localStorage.clear();SLOT=5;newC();tkStart();await until(h2(/existing QB/));F(/existing QB/.test(ui.querySelector('h2').textContent),'QB takeover list changed');
  }catch(e){o.err=e.message+' '+(e.stack||'').slice(0,300)}o.ok=!o.err&&!o.f.length;return o},j);
 r.pageErrors=errs.filter(e=>!/ERR_FAILED/.test(e)).slice(0,3);if(r.pageErrors.length)r.ok=false;console.log(JSON.stringify(r));await b.close();process.exit(r.ok?0:1)})();
