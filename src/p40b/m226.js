@@ -31,4 +31,4 @@ window.txLoad=async function(c){const h=txHead(await txGet(c));if(!h)return null
  if(!short)return _r.apply(this,arguments);let first=null;try{const r=await _r.apply(this,arguments);if(r)return r}catch(e){first=e}
  const full=await txLoad(s.toUpperCase());if(full)return _r.call(this,full);throw first||new Error('Code "'+s.toUpperCase()+'" not found. Check the spelling (capitals don\'t matter).')};window.readCode=readCode}catch(e){}})();
 // the name box shows a free name for this phone
-(()=>{try{const _s=settings;settings=function(){const r=_s.apply(this,arguments);try{(async()=>{let B=null;try{B=await scDb()}catch(e){}if(B)return;const i=$('#scn');if(!i)return;const d0=i.value;const f=await txFree(d0);if(i.value===d0&&f!==d0)i.value=f})()}catch(e){}return r}}catch(e){}})();
+(()=>{try{const _s=settings;settings=function(){const r=_s.apply(this,arguments);try{(async()=>{let B=null;try{B=await scDb()}catch(e){}if(B)return;const i=$('#scn');if(!i)return;const d0=i.value;let f=d0;try{f=await txFree(d0)}catch(e){return}   /* only a suggestion: no internet, no suggestion */ if(i.value===d0&&f!==d0)i.value=f})()}catch(e){}return r}}catch(e){}})();

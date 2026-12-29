@@ -27,7 +27,7 @@ const out=await pg.evaluate(async()=>{const o={};try{
  // G: delete your own
  await scDel('CASTLE');o.G_deleted=!store.has('codes/CASTLE')&&!scNamed().some(x=>x.c==='CASTLE');
  // H: off claude.ai: the full code instead
- delete window.claude;settings();await new Promise(r=>setTimeout(r,50));$('#scn').value='ZED';await scMake();await new Promise(r=>setTimeout(r,300));o.H_fallback=!store.has('codes/ZED')&&/^(FM|[A-Z0-9]{5}$)/.test($('#xc').value);   /* 2026-11-16: off claude.ai the name goes online (m226); when the online save can't be reached (no network here), the full backup code is shown instead */
+ delete window.claude;settings();await new Promise(r=>setTimeout(r,50));$('#scn').value='ZED';$('#xc').value='';await scMake();o.H_fallback=!store.has('codes/ZED')&&/reach/.test($('#xm').textContent)&&/safe/.test($('#xm').textContent)&&$('#xc').value.length<=10;   /* 2026-12-29: no internet = it says so and the game stays safe; never a long code (Tyler 2026-11-29) */   /* 2026-11-16: off claude.ai the name goes online (m226); when the online save can't be reached (no network here), the full backup code is shown instead */
  // I: 8 slots
  o.I_n=NSLOT;const keep=JSON.stringify(S);SLOT=8;S.name='Eight Slot';LASTJ='';save();menuMain();o.I_menu=(ui.innerText.match(/Slot \d/g)||[]).length+' / '+/Slot 8/.test(ui.innerText);const l8=load(8);o.I_slot8=!!l8&&l8.name==='Eight Slot';
  impScreen();o.I_import=[...ui.querySelectorAll('button')].filter(x=>/Import into slot/.test(x.textContent)).length;
