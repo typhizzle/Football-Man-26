@@ -2,7 +2,7 @@
 // phone screen, real taps. New screens open at the top · the QB card comes before the first play call, once, clock stopped · pause menu
 // keeps it · a career with games played never gets it · RB keeps its own card · upgrades keep their place · locker floor is not burnt white.
 const H=require('/home/claude/real/h.js');
-(async()=>{const {b,pg,errs}=await H.open({w:390,h:844});const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const {b,pg,errs}=await H.open({newbie:1,w:390,h:844});const wait=ms=>new Promise(r=>setTimeout(r,ms));
 await pg.setViewport({width:390,height:844,isMobile:true,hasTouch:true});await pg.evaluate(()=>localStorage.clear());await pg.reload();await wait(2000);
 const f=[],T0=Date.now(),D=m=>process.env.DBG&&console.log('  '+((Date.now()-T0)/1000).toFixed(1)+' '+m),F=(c,m)=>{D((c?'ok ':'BAD ')+m);if(!c)f.push(m)};
 const until=async(fn,ms=15000)=>{for(let i=0;i<ms/150;i++){if(await pg.evaluate(fn).catch(()=>false))return true;await wait(150)}return false};
