@@ -1358,7 +1358,8 @@ r("if(nr!==L.near){L.near=nr;const a=$('#lra');if(a)a.innerHTML=nr?`<button oncl
 # Tyler 2026-12-13: "Fix all the Z fighting". A full beard was exactly as wide as the head, so its sides flickered against the cheeks.
 r("if(A.fh==3)bx(.62,.3,.12,hc,0,2.13,-.26,G)","if(A.fh==3)bx(.64,.3,.12,hc,0,2.13,-.26,G)")
 # Tyler 2026-12-13: "this update can be 0.0.4.0000 since its a big update" (city street)
-h=h.replace("0.0.3.0003","0.0.4.0000")
+# Tyler 2026-12-28: "Next update is V 0.0.5.0000"
+h=h.replace("0.0.3.0003","0.0.5.0000")
 # City pet store (Tyler 2026-12-12): a dog you bought (d.own) lives at YOUR place, not only at your parents'
 _n=h.count("if(!atParents&&!S.dogMine)return;")+h.count("if(!o.atParents&&!S.dogMine)return;");assert _n>=1,_n
 h=h.replace("if(!atParents&&!S.dogMine)return;","if(!atParents&&!S.dogMine&&!d.own)return;").replace("if(!o.atParents&&!S.dogMine)return;","if(!o.atParents&&!S.dogMine&&!d.own)return;")
