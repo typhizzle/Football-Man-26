@@ -79,16 +79,16 @@ function ranch(C){const x=X(),LIME=0xe9dcc0,CEDAR=0x8d5a3b,IN=0xf3ead8,TR=0xf5ef
  [[-19.6,-33,1],[-16,-36.8,0],[-12.4,-33,3]].forEach(([p,q,r])=>HF.armchair(0,p,q,r,{c:0x8d6e63}));
  // ---- the detached garage: three bays, the trucks, the workbench ----
  const gg=HV.bld('Garage',38,-14,54,0,0);
- A.storey(0,[R_('gar',gg,38,-14,54,0,0x9e9e9e,'Garage',{doors:[['s','open',41.5,4,0,4],['s','open',46,4,0,4],['s','open',50.5,4,0,4],['w','door',-10]],win:{s:'none',n:'win',e:'win',w:'none'}})],[],
+ A.storey(0,[R_('gar',gg,38,-14,54,0,0x9e9e9e,'Garage',{doors:[['s','roll',41.5,4,0,4],['s','roll',46,4,0,4],['s','roll',50.5,4,0,4],['w','door',-10]],win:{s:'none',n:'win',e:'win',w:'none'}})],[],
   {inC:IN,extC:CEDAR,trim:TR,plinth:STONE,door:DKW,edoor:DKW,win:'win',frame:TR});
  HV.roof(gg,38,-14,54,0,ST,'gableX',TIN,{rise:2.4});
  HF.car(41.5,-6.6,0,{c:TC()});HF.car(46,-6.6,0,{c:0xb71c1c});HF.car(50.5,-6.6,0,{c:0x37474f});HF.workbench(0,46,-13.4,0);HF.shelf(0,53.4,-11,3,{w:2.4});HF.boxes(0,39,-13,{k:2});
  // ---- the barn: five stalls with horses, a tack room, the hayloft up the stairs ----
  const bn=HV.bld('Barn',-78,-40,-54,-16,1);
- const bg=[R_('ais',bn,-69,-40,-63,-16,0x8d7b63,'Barn aisle',{doors:[['s','open',-66,4.4,0,4.2],['n','open',-66,4.4,0,4.2]],win:'none'}),
+ const bg=[R_('ais',bn,-69,-40,-63,-16,0x8d7b63,'Barn aisle',{doors:[['s','double',-66,4.4,0,4.2],['n','double',-66,4.4,0,4.2]],win:'none'}),
   R_('s1',bn,-78,-24,-69,-16,0xb39b74,'Stall 1'),R_('s2',bn,-78,-32,-69,-24,0xb39b74,'Stall 2'),R_('s3',bn,-78,-40,-69,-32,0xb39b74,'Stall 3'),
   R_('tk',bn,-63,-24,-54,-16,WOOD,'Tack room'),R_('s4',bn,-63,-32,-54,-24,0xb39b74,'Stall 4'),R_('s5',bn,-63,-40,-54,-32,0xb39b74,'Stall 5')];
- A.storey(0,bg,[['ais','s1','open',-20,3],['ais','s2','open',-28,3],['ais','s3','open',-36,3],['ais','tk','door',-18.4],['ais','s4','open',-28,3],['ais','s5','open',-36,3]],
+ A.storey(0,bg,[['ais','s1','stall',-20,3],['ais','s2','stall',-28,3],['ais','s3','stall',-36,3],['ais','tk','door',-18.4],['ais','s4','stall',-28,3],['ais','s5','stall',-36,3]],
   {inC:BARNW,extC:RED,trim:0xffffff,plinth:STONE,door:DKW,edoor:DKW,win:'win',frame:0xffffff,ww:2,gap:2.6});
  HV.stairs(0,-62.5,-23.6,-56.5,-21.2,'-x',WOOD,{rail:DKW});
  A.storey(1,[R_('hl',bn,-78,-40,-54,-16,0xc9a640,'Hayloft')],[],{inC:BARNW,extC:RED,trim:0xffffff,win:'win',frame:0xffffff,ww:2,gap:3});
@@ -100,8 +100,8 @@ function ranch(C){const x=X(),LIME=0xe9dcc0,CEDAR=0x8d5a3b,IN=0xf3ead8,TR=0xf5ef
  BALES(1,-74,-36,3,2);BALES(1,-74,-20,3,2);BALES(1,-58,-36,3,1);BALES(1,-58,-30,2,2);BALES(1,-70,-28,2,1);
  // ---- pastures, horses, the windmill and stock tank, the live oaks ----
  const FC=0x8d6e63;
- HF.fence(-130,-10,-84,-10,{c:FC});HF.fence(-130,-120,-130,-10,{c:FC});HF.fence(-130,-120,-84,-120,{c:FC});HF.fence(-84,-120,-84,-60,{c:FC});HF.fence(-84,-50,-84,-10,{c:FC});
- HF.fence(-40,-130,60,-130,{c:FC});HF.fence(-40,-130,-40,-60,{c:FC});HF.fence(60,-130,60,-60,{c:FC});HF.fence(-40,-60,0,-60,{c:FC});HF.fence(10,-60,60,-60,{c:FC});
+ HF.fence(-130,-10,-84,-10,{c:FC});HF.fence(-130,-120,-130,-10,{c:FC});HF.fence(-130,-120,-84,-120,{c:FC});HF.fence(-84,-120,-84,-10,{c:FC,gap:[65,5]});
+ HF.fence(-40,-130,60,-130,{c:FC});HF.fence(-40,-130,-40,-60,{c:FC});HF.fence(60,-130,60,-60,{c:FC});HF.fence(-40,-60,60,-60,{c:FC,gap:[45,5]});
  [[-110,-40,0,0x6d4c41],[-100,-80,2,0xd7ccc8],[-118,-95,1,0x3e2723],[-20,-90,1,0x8d6e63],[20,-105,3,0x212121],[40,-80,2,0xa1887f]].forEach(([p,q,r,c])=>HF.horse(p,q,r,{c}));
  [[-104,-60],[-96,-100],[0,-100],[30,-115]].forEach(([p,q])=>HF.hay(p,q));
  {const P=HV.site(-60,-95,0);[[-1.2,-1.2],[1.2,-1.2],[-1.2,1.2],[1.2,1.2]].forEach(([a,c])=>P.b(.2,16,.2,0x9e9e9e,a*.5,8,c*.5));P.b(1.4,.2,1.4,0x9e9e9e,0,16,0).cyl(.3,.3,.6,0x9e9e9e,0,16.4,.8,8);

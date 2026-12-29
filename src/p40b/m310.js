@@ -3,9 +3,9 @@
 const ST=HV.ST,A=HVA,X=()=>window.HVX,NPC=(...a)=>window.HVNPC(...a),SIGN=(...a)=>window.HVSIGN(...a);
 const R_=(k,b,x0,z0,x1,z1,c,name,ex)=>({k,b,x0,z0,x1,z1,c,name,...(ex||{})});
 const TC=()=>{try{return HF.tc()[0]}catch(e){return 0x1565c0}};
-// a driveway gate: two stone piers and two iron leaves standing open
-const GATE=window.HVGATE=function(x,z,w,c){const P=HV.site(x,z,0);[-1,1].forEach(s=>{P.b(1.2,3.4,1.2,c||0xd7ccc8,s*(w/2+.6),1.7,0).b(1.5,.3,1.5,0x9e9e9e,s*(w/2+.6),3.55,0).col(1.2,1.2,s*(w/2+.6),0);P.col(.4,w/2+.2,s*(w/2-.1),-w/4-.2);
- for(let i=0;i<6;i++)P.b(.08,2.6,.08,0x212121,s*(w/2-.1),1.4,-.25-i*w/12);P.b(.1,.12,w/2,0x212121,s*(w/2-.1),2.6,-w/4-.2).b(.1,.12,w/2,0x212121,s*(w/2-.1),.5,-w/4-.2)})};
+// a driveway gate: two stone piers and two iron leaves that open as you walk up
+const GATE=window.HVGATE=function(x,z,w,c){const P=HV.site(x,z,0);[-1,1].forEach(s=>{P.b(1.2,3.4,1.2,c||0xd7ccc8,s*(w/2+.6),1.7,0).b(1.5,.3,1.5,0x9e9e9e,s*(w/2+.6),3.55,0).col(1.2,1.2,s*(w/2+.6),0);});
+ HV.gate(x,z,w-.1,true,{h:2.7,c:0x212121,iron:1,swing:-1})};   // the iron gates open as you walk up (they used to stand open)
 
 // =============== LUXURY HOME: a modern two-storey villa behind a gate. A landscaped drive to the entrance and a three-car garage; a glass foyer
 // with a floating staircase; a huge double-height living room under a gallery; formal dining; a gourmet kitchen with two islands; a home theater,
@@ -18,7 +18,7 @@ function lux(C){const x=X(),EX=0xf5f5f2,EX2=0x37474f,IN=0xf7f6f2,TR=0xffffff,OAK
  const g=[R_('foy',b,-5,-10,5,0,STN,'Entrance foyer',{doors:[['s','double',0,3.4]],win:G}),R_('liv',b,-24,-16,-5,0,OAK,'Living room',{win:{s:'glass',w:'glass'}}),
   R_('hal',b,-5,-14,24,-10,STN,'Main hall'),R_('kit',b,-5,-26,9,-14,STN,'Gourmet kitchen',{doors:[['n','slide',2,4]]}),R_('din',b,5,-10,15,0,OAK,'Formal dining room',{win:G}),
   R_('gym',b,15,-10,24,0,0x37474f,'Private gym',{win:G}),R_('th',b,9,-26,24,-14,0x4a148c,'Home theater',{win:'none'}),R_('gam',b,-24,-26,-12,-16,0x37474f,'Gaming room',{doors:[['n','slide',-18,3.4]],win:{w:'none'}}),
-  R_('ba',b,-12,-26,-5,-16,BATH,'Bathroom',{win:'none'}),R_('sto',b,24,-26,36,-14,0x8d6e63,'Wine room & storage',{win:'none'}),R_('gar',b,24,-14,36,0,CON,'Three-car garage',{doors:[['s','open',26.4,3.8,0,4.0],['s','open',30.2,3.4,0,4.0],['s','open',33.8,3.4,0,4.0]],win:'none'})];
+  R_('ba',b,-12,-26,-5,-16,BATH,'Bathroom',{win:'none'}),R_('sto',b,24,-26,36,-14,0x8d6e63,'Wine room & storage',{win:'none'}),R_('gar',b,24,-14,36,0,CON,'Three-car garage',{doors:[['s','roll',26.4,3.8,0,4.0],['s','roll',30.2,3.4,0,4.0],['s','roll',33.8,3.4,0,4.0]],win:'none'})];
  A.storey(0,g,[['foy','liv','open',-5,5],['foy','hal','open',-.8,4],['liv','hal','open',-12,3],['hal','kit','open',2,5],['hal','din','open',10,4],['hal','gym','door',16.3],['hal','th','double',16.5],
   ['liv','gam','door',-18],['liv','ba','door',-8.5],['hal','gar','door',-12,1.6],['gar','sto','door',30,1.6]],{inC:IN,extC:EX,trim:TR,plinth:DK,door:0x4e342e,edoor:0x212121,win:'win',frame:DK,ww:3,gap:1.4});
  HV.stairs(0,2.4,-9.8,4.8,-3.8,'-z',OAK,{rail:DK,float:1,glassRail:1});

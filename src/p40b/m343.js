@@ -30,7 +30,7 @@ window.jtNote=function(t){try{let n=document.getElementById('jtnote');if(!n){n=d
 window.jtVeil=function(on){try{let n=document.getElementById('jtveil');if(on&&!n){n=document.createElement('div');n.id='jtveil';n.style.cssText='position:fixed;inset:0;z-index:8999;background:#000b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;text-align:center;padding:20px';n.textContent='🔗 Checking your other devices…';document.body.appendChild(n)}else if(!on&&n)n.remove()}catch(e){}};
 // free to change screens: not in a game, a walk scene or a pop-up
 window.jtIdle=function(){try{return !!S&&!!S.jt&&ui&&ui.style.display!=='none'&&cv.style.display!=='block'&&(typeof LR==='undefined'||!LR)&&(!ov||ov.style.display==='none'||!ov.innerHTML)&&!window.RSEDIT}catch(e){return false}};
-window._jtBusy=0;
+window._jtBusy=0;window._jtLate=0;window._jtP=null;
 window.jtSync=async function(veil){if(!S||!S.jt||_jtBusy)return;_jtBusy=1;const s0=S,sl=SLOT,j=S.jt;let vt=0;if(veil){jtVeil(1);vt=setTimeout(()=>jtVeil(0),7000)}
  try{const h=await jtHead(j);if(S!==s0||SLOT!==sl)return;const st=jtSt(),dirty=jtSig(S)!==st.sig,newer=h&&h.tag!==st.tag;
   if(h&&h.id!==j.id){jtSet({err:'That name and PIN now belong to another career. Turn joint save off and pick a new name.'});return}

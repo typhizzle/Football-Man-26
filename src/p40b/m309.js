@@ -16,7 +16,7 @@ function house2(C){const x=X(),EX=0xf5f0e6,IN=0xf3ede2,TR=0xffffff,WOOD=0xa8794e
  const g=[R_('foy',b,-4,-10,4,0,0xe8e4dc,'Foyer',{doors:[['s','double',0,3]]}),R_('liv',b,-18,-12,-4,0,WOOD,'Living room'),R_('din',b,4,-10,18,0,WOOD,'Formal dining room'),
   R_('hal',b,-4,-14,4,-10,WOOD,'Hallway'),R_('kit',b,-4,-22,10,-14,TILE,'Kitchen'),R_('fam',b,-18,-22,-4,-12,WOOD,'Family room',{doors:[['n','slide',-11,3.4]],win:{w:'none'}}),
   R_('pwd',b,4,-14,8,-10,BATH,'Powder room',{win:'none'}),R_('mud',b,8,-14,18,-10,TILE,'Mudroom',{win:'none'}),R_('brk',b,10,-22,18,-14,TILE,'Breakfast nook',{doors:[['n','slide',14,3.4]]}),
-  R_('gar',b,18,-12,30,0,CON,'Two-car garage',{doors:[['s','open',21,5,0,4.0],['s','open',27,5,0,4.0]],win:'none'})];
+  R_('gar',b,18,-12,30,0,CON,'Two-car garage',{doors:[['s','roll',21,5,0,4.0],['s','roll',27,5,0,4.0]],win:'none'})];
  A.storey(0,g,[['foy','liv','open',-5,4],['foy','din','open',-2.5,2.4],['foy','hal','open',-1.2,4],['hal','kit','open',0,4],['liv','fam','open',-11,4],['fam','kit','open',-18,5],
   ['hal','pwd','door',-12],['kit','mud','door',9],['mud','gar','door',-11,1.6],['kit','brk','open',-18,5]],{inC:IN,extC:EX,trim:TR,plinth:0x8d6e63,door:0x5d4037,edoor:0x7f0000,win:'win',frame:SH});
  HV.stairs(0,1.3,-9.8,3.7,-3.8,'-z',0x6d4c41,{rail:0xffffff});

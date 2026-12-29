@@ -46,6 +46,10 @@ HV.pen=function(n,x,z,r,site){r=((r||0)%4+4)%4;const y0=(n||0)*ST,b=site?null:BG
   col(w,d,lx,lz){const[wx,wz]=tf(lx||0,lz||0);const sw=r%2?d:w,sd=r%2?w:d;const cc=[wx-sw/2,wx+sw/2,wz-sd/2,wz+sd/2];cc.P=P;P.hasCol=1;LV(n).cols.push(cc);return P},   /* cc.P: how tall the piece is (the camera may pass over a sofa, never through a wall) */
   at(lx,lz){return tf(lx||0,lz||0)}};if(!site&&K.cb){const L_=LV(n);(L_.pcs||(L_.pcs=[])).push(P)}return P};
 HV.site=(x,z,r)=>HV.pen(0,x,z,r,1);
+// a gate in a fence: leaves swing open as you walk up and close behind you. alongX: the fence runs along x. o.iron = tall bars
+HV.gate=function(x,z,w,alongX,o){o=o||{};const zl_=HV.ZLOG;HV.ZLOG=null;const h=o.h||1.3,c=o.c||0xf5f5f5,two=w>3.2,lw=two?w/2:w;(two?[-1,1]:[-1]).forEach(sd=>{const piv=new T3.Group(),M=MB(),L=lw-.08,bx=(l,hh,u,y,th)=>mbox(M,c,alongX?l:th,hh,alongX?th:l,alongX?-sd*u:0,y,alongX?0:-sd*u);piv.position.set(alongX?x+sd*w/2:x,0,alongX?z:z+sd*w/2);
+ bx(L,.13,L/2+.03,h*.9,.13);bx(L,.13,L/2+.03,.22,.13);if(!o.iron&&h>.9)bx(L,.1,L/2+.03,h*.55,.11);const N=Math.max(2,Math.round(L/(o.iron?.5:o.rail?1.6:.5)));for(let i=0;i<=N;i++)bx(.1,h-.05,.08+i*(L-.1)/N,h/2+.06,.1);
+ HV._zy=0;mfin(M,piv);PL.add(piv);K.doors.push({w:{cut:0,gh:0},n:0,piv,x,z,a:0,nr:w/2+2.6,sw:sd*(alongX?-1:1)*(o.swing||1)})});HV.ZLOG=zl_};
 // a floor (room) on storey n: slab with the stairwells cut out; name -> where-am-I label
 HV.room=function(n,x0,z0,x1,z1,c,name){BG(K.cb,n);K.cb.floors.push({n,x0,z0,x1,z1,c});if(name)K.rooms.push({n,x0,z0,x1,z1,name,b:K.cb});return K.cb};
 HV.floor=HV.room;
@@ -62,7 +66,7 @@ HV.wall=function(n,ax0,az0,ax1,az1,c,ops,o){o=o||{};HV._pid='W';const t=o.t||(o.
  const colr=(s0,s1)=>{if(s1-s0<.01)return;const m=(s0+s1)/2,L_=s1-s0,cx=alongX?ax0+sgn*m:ax0,cz=alongX?az0:az0+sgn*m;const cc=alongX?[cx-L_/2,cx+L_/2,cz-t/2-.05,cz+t/2+.05]:[cx-t/2-.05,cx+t/2+.05,cz-L_/2,cz+L_/2];cc.W=W_;LV(n).cols.push(cc)};   /* cc.W: which wall (an inside wall can turn see-through for the camera) */
  const O=(ops||[]).map(q=>({a:q[0]-q[1]/2,b:q[0]+q[1]/2,k:q[2]||'door',sill:q[3]!=null?q[3]:(q[2]=='win'?1.2:0),head:q[4]!=null?q[4]:(q[2]=='win'?3.7:q[2]=='glass'||q[2]=='slide'?h-.25:DH)})).sort((p,q)=>p.a-q.a);
  let s=0,cs=0;const trim=o.trim||0xf4f1ea,fr=o.frame||0x2b2f36;
- O.forEach(q=>{put(s,q.a,0,h,c);const walk=q.k=='door'||q.k=='double'||q.k=='open'||q.k=='slide';if(walk){colr(cs,q.a);cs=q.b;{const m_=(q.a+q.b)/2,L_=q.b-q.a,cx_=alongX?ax0+sgn*m_:ax0,cz_=alongX?az0:az0+sgn*m_,lv_=LV(n);(lv_.lins=lv_.lins||[]).push({r:alongX?[cx_-L_/2,cx_+L_/2,cz_-t/2-.05,cz_+t/2+.05]:[cx_-t/2-.05,cx_+t/2+.05,cz_-L_/2,cz_+L_/2],y:y0+q.head-.12,W:W_})}}   /* the wall above a doorway (its header): the camera never looks through it */
+ O.forEach(q=>{put(s,q.a,0,h,c);const walk=q.k=='door'||q.k=='double'||q.k=='open'||q.k=='slide'||q.k=='roll'||q.k=='stall';if(walk){colr(cs,q.a);cs=q.b;{const m_=(q.a+q.b)/2,L_=q.b-q.a,cx_=alongX?ax0+sgn*m_:ax0,cz_=alongX?az0:az0+sgn*m_,lv_=LV(n);(lv_.lins=lv_.lins||[]).push({r:alongX?[cx_-L_/2,cx_+L_/2,cz_-t/2-.05,cz_+t/2+.05]:[cx_-t/2-.05,cx_+t/2+.05,cz_-L_/2,cz_+L_/2],y:y0+q.head-.12,W:W_})}}   /* the wall above a doorway (its header): the camera never looks through it */
   put(q.a,q.b,q.head,h,c);if(q.sill>0)put(q.a,q.b,0,q.sill,c);
   const m=(q.a+q.b)/2,cx=alongX?ax0+sgn*m:ax0,cz=alongX?az0:az0+sgn*m,wd=q.b-q.a;
   if(q.k=='win'||q.k=='glass'||q.k=='slide'){ // frame + glass
@@ -74,7 +78,12 @@ HV.wall=function(n,ax0,az0,ax1,az1,c,ops,o){o=o||{};HV._pid='W';const t=o.t||(o.
    if(q.k=='door'||q.k=='double'){const leaves=q.k=='double'?[[q.a,wd/2,1],[q.b,wd/2,-1]]:[[q.a,wd,1]];leaves.forEach(([hs,lw,dir])=>{const hx=alongX?ax0+sgn*hs:ax0,hz=alongX?az0:az0+sgn*hs;
      const piv=new T3.Group();piv.position.set(hx,y0,hz);const leaf=new T3.Mesh(new T3.BoxGeometry(alongX?lw-.1:.1,q.head-.16,alongX?.1:lw-.1),mat(o.door||0x8a5a33));leaf.position.set(alongX?sgn*dir*(lw/2):0,(q.head-.16)/2+.02,alongX?0:sgn*dir*(lw/2));piv.add(leaf);
      const kn=new T3.Mesh(new T3.BoxGeometry(.12,.12,.12),mat(0xd4af37));kn.position.set(alongX?sgn*dir*(lw-.3):(.1),1.6,alongX?.1:sgn*dir*(lw-.3));piv.add(kn);
-     b.wg[n].add(piv);K.doors.push({w:W_,n,piv,x:alongX?ax0+sgn*m:ax0,z:alongX?az0:az0+sgn*m,a:0,sw:dir*sgn*(alongX?1:-1)*(o.swing||1)})})}}
+     b.wg[n].add(piv);K.doors.push({w:W_,n,piv,x:alongX?ax0+sgn*m:ax0,z:alongX?az0:az0+sgn*m,a:0,nr:wd>3.4?wd/2+2:3,sw:dir*sgn*(alongX?1:-1)*(o.swing||1)})})}
+   /* 2026-12-29 (Tyler: "the ranch has the animals with the doors just open. Make sure the houses make sense"): 'roll' = a garage door that rolls up as you walk up, 'stall' = a horse stall gate that slides into the wall */
+   if(q.k=='roll'||q.k=='stall'){const zl_=HV.ZLOG;HV.ZLOG=null;const rl=q.k=='roll',cx=alongX?ax0+sgn*m:ax0,cz=alongX?az0:az0+sgn*m,W2=wd-.08,piv=new T3.Group(),LM=MB(),bx=(w,h_,c_,u,y,th)=>mbox(LM,c_,alongX?w:th,h_,alongX?th:w,alongX?u:0,y,alongX?0:u);
+    if(rl){const H4=(q.head-.14)/4;piv.position.set(cx,y0+q.head-.1,cz);for(let i=0;i<4;i++){bx(W2,H4-.05,o.gdoor||0xf5f5f5,0,-H4*(i+.5),.12);bx(W2-.02,.05,0x9e9e9e,0,-H4*(i+1)+.025,.09)}for(let i=0;i<3;i++)bx(W2/4,H4*.5,'glass',(i-1)*W2/3.4,-H4*.5,.16)}
+    else{const c_=o.door||0x6d4c33;piv.position.set(cx,y0,cz);bx(W2,.14,c_,0,2.05,.13);bx(W2,.14,c_,0,1.1,.13);bx(W2,.14,c_,0,.2,.13);const N=6;for(let i=0;i<=N;i++)bx(.12,1.95,c_,-W2/2+.06+i*(W2-.12)/N,1.13,.1)}
+    HV.ZLOG=zl_;HV._zy=0;mfin(LM,piv);b.wg[n].add(piv);K.doors.push({w:W_,n,piv,x:cx,z:cz,a:0,nr:rl?wd/2+2.2:2.6,lift:rl?1:0,sl:rl?null:alongX?[-(wd-.35),0]:[0,-(wd-.35)],px:cx,pz:cz})}}
   s=q.b;if(!walk){/* windows stay solid */}});
  put(s,len,0,h,c);colr(cs,len);
  // exterior trims: plinth + top band
@@ -199,7 +208,7 @@ HV.tick=function(L,dt){const H_=L.hv2;if(!H_)return;const p=L.p,lv=L.lv||0,top=L
  const segHit=(b)=>{const x0=C.x,z0=C.z,x1=p.x,z1=p.z;for(let i=1;i<12;i++){const f=i/12,x=x0+(x1-x0)*f,z=z0+(z1-z0)*f;if(x>b.x0&&x<b.x1&&z>b.z0&&z<b.z1)return true}return false};
  H_.blds.forEach(b=>{const blk=!inside&&segHit(b);for(const n in b.g){const vis=!blk||+n<=top;b.g[n].visible=vis;b.wg[n].visible=vis}b.roof.visible=!blk});
  // doors swing open as you come near (same storey)
- H_.doors.forEach(d=>{const near=d.n===lv&&Math.hypot(d.x-p.x,d.z-p.z)<3;const tg=near?1.35:0;d.a+=(tg-d.a)*Math.min(1,dt*6);d.piv.rotation.y=d.a*d.sw;let vis=!d.w.cut&&!d.w.gh;
+ H_.doors.forEach(d=>{const near=d.n===lv&&Math.hypot(d.x-p.x,d.z-p.z)<(d.nr||3);const tg=near?1.35:0;d.a+=(tg-d.a)*Math.min(1,dt*6);if(d.lift)d.piv.scale.y=1-.93*d.a/1.35;else if(d.sl)d.piv.position.set(d.px+d.sl[0]*d.a/1.35,d.piv.position.y,d.pz+d.sl[1]*d.a/1.35);else d.piv.rotation.y=d.a*d.sw;let vis=!d.w.cut&&!d.w.gh;
   // an open door never stands between the camera and you (2026-12-12: the studio bathroom door filled the whole screen)
   if(vis&&inside&&d.n===lv){d.piv.updateMatrixWorld(true);const bb=(HV._bb||(HV._bb=new T3.Box3())).setFromObject(d.piv);const e=.3;
    for(let i=0;i<=12&&vis;i++){const f=i/12,x=C.x+(p.x-C.x)*f,z=C.z+(p.z-C.z)*f;if(x>bb.min.x-e&&x<bb.max.x+e&&z>bb.min.z-e&&z<bb.max.z+e&&f<.92)vis=false}

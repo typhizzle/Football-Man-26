@@ -19,7 +19,7 @@ function beach(C){const x=X(),EX=0xfafafa,IN=0xfbfaf7,TR=0xffffff,OAK=0xd7b98e,T
  x.site(6,28,0xd7ccc8,17,32,x.G_PATH);x.site(4,24,0xd7ccc8,0,14,x.G_PATH);
  const b=HV.bld('Your beach house',-22,-26,22,0,1);const G={n:'glass'};
  const g=[R_('foy',b,-4,-8,4,0,TILE,'Entrance',{doors:[['s','double',0,3.4]]}),R_('gst',b,-22,-8,-12,0,CPT,'Guest bedroom'),R_('gba',b,-12,-8,-4,0,BATH,'Powder room',{win:'none'}),
-  R_('mud',b,4,-8,12,0,TILE,'Beach mudroom & laundry',{win:'none'}),R_('gar',b,12,-8,22,0,0x9e9e9e,'Garage',{doors:[['s','open',14.8,4.2,0,4.0],['s','open',19.4,4.2,0,4.0]],win:'none'}),
+  R_('mud',b,4,-8,12,0,TILE,'Beach mudroom & laundry',{win:'none'}),R_('gar',b,12,-8,22,0,0x9e9e9e,'Garage',{doors:[['s','roll',14.8,4.2,0,4.0],['s','roll',19.4,4.2,0,4.0]],win:'none'}),
   R_('hal',b,-4,-14,22,-8,OAK,'Hall'),R_('grt',b,-22,-26,-4,-8,OAK,'Great room',{win:{n:'glass',w:'glass'},doors:[['n','slide',-13,4]]}),
   R_('kit',b,-4,-26,10,-14,TILE,'Coastal kitchen',{win:G,doors:[['n','slide',3,3.4]]}),R_('din',b,10,-26,22,-14,OAK,'Dining room',{win:{n:'glass',e:'glass'},doors:[['n','slide',16,3.4]]})];
  A.storey(0,g,[['foy','hal','open',0,4],['foy','gba','door',-4],['hal','grt','open',-11,5],['grt','kit','open',-20,10],['hal','kit','open',8,3],['hal','din','open',11.5,2.4],['kit','din','open',-20,8],
