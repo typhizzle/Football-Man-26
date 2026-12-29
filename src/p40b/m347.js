@@ -37,6 +37,8 @@ try{new MutationObserver(()=>{try{if(window.__mpScr!=='lobby'||!ui.querySelector
  const n=document.createElement('button');n.type='button';n.className='g';n.id='mphelp';n.textContent='🎮 How to play';n.onclick=()=>window.qbHelp('lobby');b.parentNode.insertBefore(n,b)}catch(e){}}).observe(ui,{childList:true,subtree:true})}catch(e){}
 // headings and the line under your name stay readable on bright team colours
 try{const st=document.createElement('style');st.textContent='#ui>div>h2{background:rgba(0,0,0,.62);width:fit-content;max-width:100%;box-sizing:border-box;padding:5px 9px;margin-left:-4px}#ui>div>p:not(:empty){text-shadow:0 0 3px #000,0 0 5px #000,1px 1px 0 #000}';document.head.appendChild(st)}catch(e){}
+// 2c. a punt: the camera stayed over the punter, so on a phone the return man ran off the side of the screen. Follow him instead.
+try{const _k=kScene;kScene=function(P,o,t){const r=_k.apply(this,arguments);try{P.kret=o&&o.kind==='punt'&&o.ret&&t>.9&&!(r&&r.end)?o.ret:null}catch(e){}return r}}catch(e){console.log('m347 punt',e)}
 // 3. locker room light: the room has no roof over the front, soften the sun there (houses, city and offices keep their own light)
 try{const soft=()=>{try{if(LR&&!LR.field&&!LR.gr&&M==='walk'&&!(typeof HM_LT!=='undefined'&&HM_LT)&&sun.intensity>.16)sun.intensity=.16}catch(e){}};
  const _r=rd.render.bind(rd);rd.render=function(s,c){if(LR&&!LR.field)soft();return _r(s,c)}}catch(e){console.log('m347 light',e)}

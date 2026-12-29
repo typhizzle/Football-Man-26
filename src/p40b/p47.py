@@ -1385,6 +1385,7 @@ r("cx.ellipse(tp[0],tp[1],sc*1.5,sc*.65,0,0,7);cx.stroke();cx.beginPath();cx.ell
 r("aim:{R:[.155,-.11,-.42,.9,.15,3],L:[-.12,-.24,-.86,.35,-.2,-1.1],B:[.15,-.05,-.5,-1,.15,0]}","aim:{R:[.2,-.23,-.8,.9,.15,3],L:[-.14,-.3,-.95,.35,-.2,-1.1],B:[.195,-.17,-.88,-1,.15,0]}")   # first person: the cocked ball sat 0.5 from your eye and filled a quarter of the screen
 r("fpSet(FPA.ball,B,k,mir);FPA.ball.position.y+=bb}\nif(FPB&&FPB.visible)","fpSet(FPA.ball,B,k,mir);FPA.ball.position.y+=bb;FPA.ball.scale.setScalar(Math.min(1,Math.max(.4,-FPA.ball.position.z/.64)))}\nif(FPB&&FPB.visible)")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m336.js')+M('m337.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("(P.car||P.qb).x)-26.5:0)-fxs","(P.kret||P.car||P.qb).x)-26.5:0)-fxs")   # punts: follow the returner sideways (2026-12-29)
 # ---- 2026-12-28 real players look like themselves (m338) ----
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m338.js')+M('m339.js')+M('m340.js')+M('m341.js')+M('m342.js')+M('m343.js')+M('m344.js')+M('m345.js')+M('m346.js')+M('m347.js')+M('m348.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("if(H==5){bx(.7,.2,.7,hc,0,2.72,0,G);bx(.7,.16,.16,hc,0,2.6,-.3,G)}}","if(H==5){bx(.7,.2,.7,hc,0,2.72,0,G);bx(.7,.16,.16,hc,0,2.6,-.3,G)}if(H>=6)brdHair(G,A,0)}")
