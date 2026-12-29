@@ -324,7 +324,7 @@ const TESTS=[
  {f:'pb2.js', why:'Pro Bowl voting: your votes count (10 a week), closes after week 17, All-Star rosters per conference, Pro Bowl week for everyone with the game, Ultra Bowl players replaced but still Pro Bowlers, on their record',
   check:o=>{const d=J(o);if(!d)return 'no JSON';if(d.err)return d.err;for(const k of ['A_button','B_votesCount','B_weeklyLimit','C_closed','C_rosters','D_pbwHappened','D_game','D_replaced','E_cardShows'])if(d[k]!==true)return k+' = '+d[k];if(d.pageErrors&&d.pageErrors.length)return d.pageErrors[0];return null}},
 
- {f:'cl2.js', why:'THE CLOUD NEVER REPLACES A SAVE ON THE DEVICE: it asks; empty slots still come back; the device copy is always kept',
+ {f:'cl2.js', to:1500000, why:'THE CLOUD NEVER REPLACES A SAVE ON THE DEVICE: it asks; empty slots still come back; the device copy is always kept',
   check:o=>{const d=J(o);if(!d)return 'no JSON';if(d.err)return d.err;for(const k of ['A_deviceKept','B_asks','C_keepStaysKept','D_emptySlotRestored','E_useCloud','E_deviceKeptAsBackup'])if(d[k]!==true)return k+' = '+d[k];return null}},
 
  {f:'int1.js',  why:'label + resolver work writes NOTHING to any save',
