@@ -18,5 +18,5 @@ const r=await pg.evaluate(async(j)=>{S=await readCode(j);SLOT=1;LASTJ='';hub();c
  const withAp=seen.filter(x=>x.hcl!=null).length;o.E_allOwnLook=withAp>=20;o.E_n=[withAp,seen.length];
  const ks=new Set(seen.map(x=>x.hr+'|'+x.hcl+'|'+x.sk));o.E_varied=ks.size>=5;
  // a substitute gets his own look, not the starter's
- const w=P2.wr[0];const nm0=w.fn;w.fn='Lamarcus Action';delete w.m;seen.length=0;sy(w,g.mj,0,0);const L=seen[0]||{};o.F_sub=L.hcl==='#17110e'&&L.hr===5;
+ const w=P2.wr[0];const nm0=w.fn;w.fn='Lamarcus Action';delete w.m;seen.length=0;sy(w,g.mj,0,0);const L=seen[0]||{};o.F_sub=L.hcl==='#17110e'&&L.hr===6;   /* his own braids since 2026-12-28 (m340) */
  }catch(e){o.err=e.message+' '+e.stack.slice(0,200)}return o},j);console.log(JSON.stringify(r));await b.close()})();

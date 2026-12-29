@@ -10,6 +10,8 @@ await pg.select('#rbt','3');const arch=await pg.evaluate(()=>{csGo();return S.ar
 const old=await pg.evaluate(()=>{S.arch='Elusive back';try{save()}catch(e){}const k=JSON.parse(JSON.stringify(S));const m=mig(k);return m&&m.arch});ok(old==='Elusive back','an existing Elusive back lost his type: '+old);
 // 2. your own route on a pass play
 await pg.evaluate(()=>{try{jsave(1)}catch(e){}try{if(LR)lrExit()}catch(e){}hub();let e=evt();if(e.t=='bye'){play();e=evt()}startGame(e.o,e.t)});await w(1500);
+// a rivalry opener starts with the coach's speech: tap through it
+for(let i=0;i<8;i++){if(await pg.evaluate(()=>!!g))break;await pg.evaluate(()=>{const b=[...document.querySelectorAll('#ov button')].filter(x=>x.offsetParent!==null)[0];if(b)b.click()});await w(500)}
 for(let i=0;i<12;i++){const t=await pg.evaluate(()=>typeof TST!=='undefined'&&!!TST);if(!t)break;await pg.evaluate(()=>{const b=[...document.querySelectorAll('#ov button')].filter(x=>x.offsetParent!==null)[0];if(b)b.click()});await w(400)}
 const pas=await pg.evaluate(()=>{const o=[];for(const c in PB)PB[c].forEach((p,i)=>{if(p[1]==='pass'&&c!=='Deep')o.push([c,i])});return o});
 let got=null;const trace=[];
