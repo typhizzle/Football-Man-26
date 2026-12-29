@@ -795,6 +795,9 @@ Tyler: balancing is for SIMULATED seasons only; games he plays keep what happene
 - Before that, 2026-12-28: build rh16 (houses on; no loading signs inside a game, see m293 inGameNow and nold1).
 
 ## 2026-12-28: city camera v2, flicker, slingshot ball (m337)
+- m345: save() waits 250 ms; another slot saving inside that window used to drop the first slot's last change. It now writes the waiting save first. Test: slotsw1.
+- m199/m200 bxHurt(x): a box score's backups are picked by who was hurt THE WEEK OF THE GAME (gmOut), never by today's x.inj, or finished games change later. Test: bx4.
+- m344 joint save is offered on import of a short code (never in Settings). Tests: joint1, joint2.
 - m337 owns CY.cam and wraps lrTick last: thin things never pull the camera, buildings slide it, any sudden view change becomes a 0.55 s ease. Test: cycam1.
 - City near plane is .5 (.3 indoors), back to .1 on leaving. Flicker test cyfl1 = same view at 3 near planes must be identical (catches any z-fight, signs included).
 - `sc` = pixels per yard AT THE QB for the current camera (10 behind QB, 145 in first person). Never size 2D overlays with bare `sc`; cap it. Test: slbig1.
