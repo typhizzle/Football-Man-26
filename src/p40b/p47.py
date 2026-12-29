@@ -1358,8 +1358,8 @@ r("if(nr!==L.near){L.near=nr;const a=$('#lra');if(a)a.innerHTML=nr?`<button oncl
 # Tyler 2026-12-13: "Fix all the Z fighting". A full beard was exactly as wide as the head, so its sides flickered against the cheeks.
 r("if(A.fh==3)bx(.62,.3,.12,hc,0,2.13,-.26,G)","if(A.fh==3)bx(.64,.3,.12,hc,0,2.13,-.26,G)")
 # Tyler 2026-12-13: "this update can be 0.0.4.0000 since its a big update" (city street)
-# Tyler 2026-12-28: "Next update is V 0.0.5.0000"
-h=h.replace("0.0.3.0003","0.0.5.0000")
+# Tyler 2026-12-28: "Next update is V 0.0.5.0000", then "The next updates can be .0001 and so forth"
+h=h.replace("0.0.3.0003","0.0.5.0001")
 # City pet store (Tyler 2026-12-12): a dog you bought (d.own) lives at YOUR place, not only at your parents'
 _n=h.count("if(!atParents&&!S.dogMine)return;")+h.count("if(!o.atParents&&!S.dogMine)return;");assert _n>=1,_n
 h=h.replace("if(!atParents&&!S.dogMine)return;","if(!atParents&&!S.dogMine&&!d.own)return;").replace("if(!o.atParents&&!S.dogMine)return;","if(!o.atParents&&!S.dogMine&&!d.own)return;")
@@ -1386,7 +1386,7 @@ r("aim:{R:[.155,-.11,-.42,.9,.15,3],L:[-.12,-.24,-.86,.35,-.2,-1.1],B:[.15,-.05,
 r("fpSet(FPA.ball,B,k,mir);FPA.ball.position.y+=bb}\nif(FPB&&FPB.visible)","fpSet(FPA.ball,B,k,mir);FPA.ball.position.y+=bb;FPA.ball.scale.setScalar(Math.min(1,Math.max(.4,-FPA.ball.position.z/.64)))}\nif(FPB&&FPB.visible)")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m336.js')+M('m337.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 # ---- 2026-12-28 real players look like themselves (m338) ----
-r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m338.js')+M('m339.js')+M('m340.js')+M('m341.js')+M('m342.js')+M('m343.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m338.js')+M('m339.js')+M('m340.js')+M('m341.js')+M('m342.js')+M('m343.js')+M('m344.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("if(H==5){bx(.7,.2,.7,hc,0,2.72,0,G);bx(.7,.16,.16,hc,0,2.6,-.3,G)}}","if(H==5){bx(.7,.2,.7,hc,0,2.72,0,G);bx(.7,.16,.16,hc,0,2.6,-.3,G)}if(H>=6)brdHair(G,A,0)}")
 r("bx(.06,.3,.06,0x888888,0,2.33,-.42,G)}\nif(lb&&lb.num!==''","bx(.06,.3,.06,0x888888,0,2.33,-.42,G);if(A.hr>=6)brdHair(G,A,1)}if(ap)lookX(G,A,nh);\nif(lb&&lb.num!==''")
 r("{sk:(i*5)%6,hr:i%5,hcl:'#1b1b1b',fh:i%3,ht:1,bd:2},1);m.position.set(C.x-6.5","{...slLook({n:x.n,pos:x.pos}),ht:1,bd:2},1);m.position.set(C.x-6.5")
