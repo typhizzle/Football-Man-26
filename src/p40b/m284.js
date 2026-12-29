@@ -30,6 +30,11 @@ F.tv=(n,x,z,r,o={})=>{const P=P_(n,x,z,r),s=o.size||1,w=1.6+s*1.3,h=w*.56;P.b(w+
  if(!o.wall){P.b(Math.max(2.4,w*.8),.6,.6,o.stand||DARK,0,.3,.05);P.col(Math.max(2.4,w*.8),.6,0,.05)}if(s>=2){[-1,1].forEach(q=>P.b(.35,1.2,.35,BLACK,q*(w/2+.5),.6,.1))}return P};
 F.oldTv=(n,x,z,r)=>{const P=P_(n,x,z,r);P.b(1.2,.9,1,0x3a3a3a,0,1.25,0).b(.9,.65,.04,'e3d6b8a',0,1.27,.51).b(1.4,.8,.9,WOOD,0,.4,0);P.col(1.4,1,0,0);return P};
 F.fireplace=(n,x,z,r,o={})=>{const P=P_(n,x,z,r);P.b(3,2.4,.8,o.c||0xb0a89a,0,1.2,0).b(1.6,1.1,.3,0x1b1b1b,0,.6,.3).b(1.2,.5,.1,'eff7a1a',0,.35,.42).b(3.4,.15,1,o.c2||WOOD,0,2.45,.05);P.col(3,.8,0,0);return P};
+// a wine rack: dark wood cubbies with bottles lying in them
+F.wineRack=(n,x,z,r,o={})=>{const P=P_(n,x,z,r),w=o.w||2.2,h=o.h||3.2,c=o.c||0x4e342e,nx=Math.max(3,Math.round(w/.45)),ny=6,ch=(h-.2)/ny,cw=(w-.1)/nx;P.b(w,h,.12,c,0,h/2,-.2);
+ for(let i=0;i<=nx;i++)P.b(.05,h-.02,.4,c,-w/2+.05+i*cw,h/2,.06);for(let j=0;j<=ny;j++)P.b(w-.16,.05,.36,c,0,.1+j*ch,.06);
+ const B=[0x4a0e1a,0x1b3a26,0x5d1a24,0x2d4a1e];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)if((i*3+j*5)%7)P.b(.17,.17,.26,B[(i+j*2)%4],-w/2+.05+(i+.5)*cw,.1+j*ch+.115,.07).b(.08,.08,.1,0xd4af37,-w/2+.05+(i+.5)*cw,.1+j*ch+.115,.25);
+ P.col(w,.6,0,0);return P};
 F.bookshelf=(n,x,z,r,o={})=>{const P=P_(n,x,z,r),w=o.w||2.4,h=o.h||3.2,cols=[0xc0392b,0x2980b9,0x27ae60,0xf1c40f,0x8e44ad,0xecf0f1,0x34495e,0xd35400];P.b(w,h,.5,o.c||WOOD,0,h/2,0);
  const rows=Math.floor(h/.75);for(let r_=0;r_<rows;r_++){let xx=-w/2+.15;let i=r_*3;while(xx<w/2-.2){const bw=.08+((i*7)%5)*.02,bh=.4+((i*3)%4)*.06;P.b(bw,bh,.36,cols[i%cols.length],xx+bw/2,.15+r_*.75+bh/2,.1);xx+=bw+.02;i++}}P.col(w,.5,0,0);return P};
 F.plant=(n,x,z,o={})=>{const P=P_(n,x,z,0),s=o.s||1;P.b(.5*s,.6*s,.5*s,o.pot||0xd7ccc8,0,.3*s,0).sph(.55*s,o.c||0x2e7d32,0,1.05*s,0,1.2).sph(.4*s,0x388e3c,.15*s,1.5*s,.1*s);if(!o.noCol)P.col(1.1*s,1.1*s,0,0);return P};

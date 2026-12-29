@@ -30,7 +30,8 @@ function pent(C){const x=X(),STONE=0xd8cbb3,ST2=0xb8a78a,IN=0xf6f3ec,TR=0xfffdf7
  NPC(0,0,-17,0,{c1:'#1b1b1b',c2:'#ffffff',sk:2,hr:0,pc:'#1b1b1b'},'Concierge','"Good evening. Your car is downstairs whenever you want it, and the elevator goes straight to your door."',2.4);
  HF.plant(0,-7,-1,{s:1.1});HF.plant(0,7,-1,{s:1.1});HF.art(0,-7.73,-16,1,{w:2,h:1.6});
  HF.sofa(0,-15,-3,2,{len:3.4,c:0x8d6e63});HF.armchair(0,-19,-8,1,{c:0x6d4c41});HF.fireplace(0,-15,-21.3,0,{w:3});HF.bookshelf(0,-21.6,-14,1,{w:3,c:0x3e2723});A.lights(0,g[1],'flat',{sp:6});
- [-3,-6,-9].forEach(q=>HV.pen(0,21.6,q,0).b(.4,2.4,2.6,BRASS,0,1.6,0).col(.4,2.6,0,0));HF.shelf(0,21.6,-17,3,{w:3});HF.boxes(0,12,-20.5,{});A.bath(0,g[6],'e',{});
+ [-3,-6,-9].forEach(q=>HV.pen(0,21.6,q,0).b(.4,2.4,2.6,BRASS,0,1.6,0).col(.4,2.6,0,0));HF.shelf(0,21.6,-17,3,{w:3});HF.boxes(0,12,-20.5,{});A.bath(0,g[6],'e',{});HF.shelf(0,-18,-29.4,0,{w:4});HF.washer(0,-12,-29.3,0);HF.boxes(0,-20.8,-24.4,{k:3});HF.workbench(0,-14.6,-22.7,2);   // the service hall is a working room
+
 
  // ---------- the 41st floor ----------
  const p=[R_('grt',b,-22,-18,6,-6,OAK,'Great room',{win:'glass'}),R_('ter',b,-22,-6,22,0,DECK,'Wraparound terrace',{out:1}),R_('din',b,6,-18,22,-12,OAK,'Dining room',{win:'glass'}),

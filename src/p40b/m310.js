@@ -46,7 +46,7 @@ function lux(C){const x=X(),EX=0xf5f5f2,EX2=0x37474f,IN=0xf7f6f2,TR=0xffffff,OAK
  HF.theater(0,16.5,-20,0,{w:11,d:11});C.gaming(0,-18,-16.6,2,{room:1});HF.sofa(0,-18,-21,0,{len:3.6,c:0x263238});HF.poolTable(0,-14.6,-21,0);HF.bar(0,-22.15,-21,1,{w:4});
  C.gym(0,21,-9.4,2,{room:1});HF.gym(0,19.5,-3.4,0,{pro:1});A.bath(0,g[8],'e',{});
  // garage: cars
- HF.car(26.4,-6,0,{c:TC()});HF.car(30.2,-6,0,{c:0x212121});HF.car(33.8,-6,0,{c:0xb71c1c});[25.6,28,30.4,32.8].forEach(q=>HF.bookshelf(0,q,-25.4,0,{w:2.2,c:0x4e342e}));HF.dining(0,30,-19.5,0,{seats:4,c:0x3e2723});
+ HF.car(26.4,-6,0,{c:TC()});HF.car(30.2,-6,0,{c:0x212121});HF.car(33.8,-6,0,{c:0xb71c1c});[25.6,28,30.4,32.8].forEach(q=>HF.wineRack(0,q,-25.4,0,{w:2.2}));HF.dining(0,30,-19.5,0,{seats:4,c:0x3e2723});
  // upstairs
  A.bedroom(C,1,u[5],'e',{main:1,king:1,art:[0x8d6e63,0xffffff,0x263238]});HF.sofa(1,14,-2,1,{len:3,c:0xbcaaa4});C.trophies(1,18.6,-11.4,2.4);
  HF.closetRack(1,12.6,-19,1,{w:6});HF.closetRack(1,17.4,-19,3,{w:6});HF.dresser(1,15,-25.4,0,{w:2.4,mirror:1});A.bath(1,u[7],'w',{tub:1,lux:1});

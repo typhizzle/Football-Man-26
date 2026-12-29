@@ -54,6 +54,9 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
  SIGN('THE '+(((window.S&&S.name)||'').split(/\s+/).pop()||'GOAT').toUpperCase()+' GRILL',5,.8,-18,3.4,-23.7,0,'#1b1b1b','#ffca28');
  C.kitchen(0,-18,-39.4,0,{len:8,c:0xeceff1,top:0x37474f});HF.island(0,-18,-31,0,{w:6,c:0x546e7a,top:0xfafafa});HF.shelf(0,-23.4,-30,1,{w:3});
  NPC(0,-15,-35,Math.PI,{c1:'#fafafa',c2:'#fafafa',sk:4,hr:1,pc:'#212121'},'Head chef','"Kitchen\'s open whenever you are. Steak\'s on the house — it\'s your house."',2.4);
+ // coat check, mail room
+ HF.closetRack(0,-11.5,-36.5,1,{w:5});HF.closetRack(0,-6.5,-36.5,3,{w:5});HF.closetRack(0,-9,-39.5,0,{w:3});
+ [-34.2,-36.9].forEach(q=>HV.pen(0,11.6,q,0).b(.4,2.4,2.5,0xb8943a,0,1.6,0).col(.4,2.5,0,0));HF.shelf(0,8,-39.4,0,{w:3});HF.boxes(0,6.8,-37.6,{k:2});
  // lounge, security, restrooms
  HF.sectional(0,18,-4,2,{len:5,c:0x263238});HF.coffee(0,18,-7,0,{});C.tv(0,23.6,-10,3,{d:3.6});HF.bar(0,13,-14,1,{w:3});HF.plant(0,23,-1,{s:1});
  HF.desk(0,18,-28,0,{w:3.4});C.tv(0,23.6,-24,3,{d:3.4});HF.armchair(0,18,-26,0,{c:0x263238});
@@ -80,6 +83,7 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
  HV.pen(F_POOL,15,-6.5,0).b(5.4,.5,1.6,0xa1764b,0,.85,5).b(5.4,.5,1.6,0xa1764b,0,.4,3.6).b(.9,.9,.9,0x424242,-2,.45,-1).col(5.4,3.2,0,4.3).col(1,1,-2,-1);
  HV.pen(F_POOL,21,-6.5,0).b(5.4,.5,1.4,0xeceff1,0,.45,5.2).col(5.4,1.4,0,5.2);
  HV.pen(F_POOL,-15,-39.6,0).b(14,2.2,.6,0xeceff1,0,1.1,0).col(14,.6,0,0);HV.pen(F_POOL,-15,-35.5,0).b(8,.45,1,WOOD,0,.45,0).col(8,1,0,0);
+ HF.shelf(F_POOL,-23.4,-35,1,{w:2.4});
  HF.bar(F_POOL,15,-39.4,0,{w:7});HF.dining(F_POOL,10,-35,0,{seats:2,c:0xfafafa});HF.dining(F_POOL,20,-35,0,{seats:2,c:0xfafafa});A.lights(F_POOL,pl[0],'flat',{sp:8});
 
  // ---------- entertainment ----------
@@ -103,6 +107,8 @@ function tower(C){const x=X(),GL=0x7fa7c9,IN=0xf5f5f2,TR=0xeceff1,DK=0x263238,MA
  A.storey(F_GST,gs,[['cor','gs1','door',-18],['gs1','gb1','door',-13],['cor','gs2','door',-2],['gs2','gb2','door',-13],['cor','gs3','door',14],['gs3','gb3','door',-13],
   ['cor','glo','open',-15,6],['cor','elv','open',0,8],['cor','gk','open',15,6]],EXT);
  A.bedroom(C,F_GST,gs[0],'w',{king:1,c:0x5c6bc0});A.bath(F_GST,gs[1],'e',{});A.bedroom(C,F_GST,gs[2],'w',{king:1,c:0x26a69a});A.bath(F_GST,gs[3],'e',{});
+ // every suite has its own sitting area by the window
+ [-18,-2,14].forEach((q,i)=>{HF.rug(F_GST,q,-3.4,6,5,[0x9fa8da,0x80cbc4,0xffcc80][i]);HF.sofa(F_GST,q,-1.4,2,{len:3.4,c:[0x3949ab,0x00897b,0xe65100][i]});HF.coffee(F_GST,q,-3.6,0,{});HF.armchair(F_GST,q-2.6,-4.6,1,{c:0xd7ccc8});HF.plant(F_GST,q+4.6,-1.4,{s:.9})});
  A.bedroom(C,F_GST,gs[4],'w',{king:1,c:0xef6c00});A.bath(F_GST,gs[5],'e',{});
  HF.sectional(F_GST,-15,-36,1,{len:4,c:0x6d4c41});C.tv(F_GST,-23.6,-36,1,{d:3});HF.plant(F_GST,-7,-33,{s:.8});
  C.kitchen(F_GST,15,-39.4,0,{len:8,c:0xfafafa,top:0x37474f});HF.dining(F_GST,15,-35,0,{seats:4,c:WOOD});A.lights(F_GST,gs[6],'flat',{sp:8});

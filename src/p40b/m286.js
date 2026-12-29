@@ -47,12 +47,11 @@ function parents(C){const gar=C.id=='garage',EXT=0xe6d8bf,IN=0xf1e3c6,TR=0xfffff
  // ---- the garage ----
  const g=HV.bld(gar?'Your garage':'Garage',11,-12,19,0,0);
  RM(0,11,-12,19,0,CONC,gar?'Your garage':'Garage');
- W(0,11,0,19,0,EXT,[[4,5.6,'open',0,4.0]],E);W(0,11,-12,19,-12,EXT,[[4,2.4,'win']],E);W(0,19,-12,19,0,EXT,[[2,2,'door']],{...E,door:0x546e7a});
+ W(0,11,0,19,0,EXT,[[4,5.6,'roll',0,4.0]],E);W(0,11,-12,19,-12,EXT,[[4,2.4,'win']],E);W(0,19,-12,19,0,EXT,[[2,2,'door']],{...E,door:0x546e7a});
  HV.roof(g,11,-12,19,0,ST,'gableX',0x5d4037,{rise:2.2});
- HV.roofBox(g,5.5,.08,3.4,0xeeeeee,15,ST-.35,-1.9);HV.roofBox(g,.1,.1,3.6,0x9e9e9e,12.4,ST-.25,-1.9);HV.roofBox(g,.1,.1,3.6,0x9e9e9e,17.6,ST-.25,-1.9);// the door rolled up along its ceiling track
  if(gar){C.mattress(0,12.45,-9.6,0);C.trophies(0,14,-11.7,2.4);HF.heater(0,17.2,-11.2,0);HF.boxes(0,16.05,-11.35,{k:1});HF.workbench(0,18.4,-6.8,3);HF.shelf(0,18.4,-4.4,3,{w:2.4});
   HV.pen(0,11.9,-6.3,1).b(.9,1,.9,0xe0e0e0,0,.5,0).b(.95,.06,.95,0x9e9e9e,0,1.02,0).col(.9,.9,0,0);
-  HV.pen(0,15,-6,0).b(.05,.6,.05,0x333333,0,ST-.4,0).b(.3,.3,.3,'efff3c4',0,ST-.8,0);
+  HV.pen(0,15,-6,0).b(.05,.3,.05,0x333333,0,ST-.25,0).b(.3,.3,.3,'efff3c4',0,ST-.5,0);
   C.tv(0,11.65,-2.9,1,{d:2.4,size:1});C.gaming(0,18.4,-1.45,3);C.gym(0,14.8,-5.6,0,{compact:1});   // nothing walls in the mattress / TV / trophies any more
   HV.grab(0,()=>{try{const T=(S.T&&S.T[0])||{n:'TEAM',c1:'#2255aa',c2:'#ffffff'};posterM(3,1.4,(t,w,h)=>{t.fillStyle=T.c1||'#2255aa';t.fillRect(0,0,w,h);t.fillStyle=T.c2||'#fff';t.font='900 '+Math.round(h*.42)+'px Impact,sans-serif';t.textAlign='center';t.textBaseline='middle';t.fillText(String(T.n||'TEAM').toUpperCase().slice(0,14),w/2,h/2)},17.2,3.1,-11.75,0)}catch(e){}})}
  else{HF.car(15,-6,0,{c:0x8d6e63,n:0});HF.shelf(0,17.9,-3.4,3,{w:3});HF.boxes(0,12.2,-11.2,{k:3});HF.workbench(0,16.4,-11.4,0)}

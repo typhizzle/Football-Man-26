@@ -17,7 +17,7 @@ function mkCtx(id,H,own){const has=i=>own.includes(i),sz=H[5];
   info(n,x,z,name,say,lab){return act(n,'hvinfo',name,x,z,{say,lab})},
   bed(n,x,z,r,o={}){const P=HF.bed(n,x,z,r,o);const [ax,az]=P.at((o.king?1.5:o.single?.8:1.2)+(o.noStands?.9:1.6),0);if(!o.noAct&&!HV.K.O.some(q=>q.k=='hbed'))act(n,'hbed','Bed',ax,az);return P},
   mattress(n,x,z,r){const P=HF.mattress(n,x,z,r);const [ax,az]=P.at(0,2.4);act(n,'hbed','Mattress',ax,az);return P},
-  tv(n,x,z,r,o={}){if(!tvL&&id!='garage')return null;const P=(id=='garage'&&!tvL)?HF.oldTv(n,x,z,r):HF.tv(n,x,z,r,{size:tvL||1,...o});const [ax,az]=P.at(0,o.d||2.6);if(!HV.K.O.some(q=>q.k=='htv'&&q.lv===n&&Math.hypot(q.x-ax,q.z-az)<4))act(n,'htv','TV',ax,az);return P},
+  tv(n,x,z,r,o={}){if(!tvL&&id!='garage')return null;const P=(id=='garage'&&!tvL)?HF.oldTv(n,x+[0,.25,0,-.25][r],z+[.25,0,-.25,0][r],r):HF.tv(n,x,z,r,{size:tvL||1,...o});const [ax,az]=P.at(0,o.d||2.6);if(!HV.K.O.some(q=>q.k=='htv'&&q.lv===n&&Math.hypot(q.x-ax,q.z-az)<4))act(n,'htv','TV',ax,az);return P},
   kitchen(n,x,z,r,o={}){const chef=has('ch')&&sz>=3;const P=HF.kitchen(n,x,z,r,{...o,c:chef?(o.c||0x263238):o.c,top:chef?0xeeeeee:o.top});if(chef){P.b(1.4,.1,.8,0x212121,(o.len||5)*.2,1.42,0).b(1.6,.8,.6,0xb0b7bf,(o.len||5)*.2,2.95,-.1)}
    const [ax,az]=P.at(0,1.8);if(!HV.K.O.some(q=>q.k=='hfr'))act(n,'hfr',chef?'Chef kitchen':'Kitchen',ax,az);return P},
   gaming(n,x,z,r,o={}){const g=has('gm1')||has('gm2');if(g){const P=HF.gaming(n,x,z,r,{pro:has('gm2')});const [ax,az]=P.at(0,2.4);act(n,'hgame','Gaming setup',ax,az);return P}
@@ -28,7 +28,7 @@ function mkCtx(id,H,own){const has=i=>own.includes(i),sz=H[5];
    if(mine)act(n,'hpool','Pool',ax,az);else C.info(n,ax,az,'Pool','The pool is here. '+BUY('Pool & hot tub'),'🏊 Pool');if(mine&&o.tub!==false){const [tx,tz]=P.at(w/2+2.6,-d/2+1.8);HF.hottub(tx,tz,{n:n||undefined})}return P},
   theater(n,x,z,r,o={}){const P=HF.theater(n,x,z,r,o);const [ax,az]=P.at(0,(o.d||9)/2-1);if(has('th'))act(n,'htv','Home theater',ax,az,{lab:'🎬 Watch in the theater'});else C.info(n,ax,az,'Theater','Rows of red seats and a big screen. '+BUY('Home theater'),'🎬 Theater');return P},
   court(n,x,z,r,o={}){const P=HF.court(n,x,z,r,o);const [ax,az]=P.at(0,0);if(has('bb'))C.info(n,ax,az,'Basketball court','You hit seven threes in a row. Nobody saw it.','🏀 Shoot around');else C.info(n,ax,az,'Basketball court',BUY('Indoor basketball court'),'🏀 Basketball court');return P},
-  trophies(n,x,z,w){HF.trophies(n,x,z,0,w);if(!HV.K.O.some(q=>q.k=='htr'||q.k=='htrs'))act(n,'htrs','Trophies',x,z+1.8)},
+  trophies(n,x,z,a,b){const r=b!=null?a:0,w=b!=null?b:a;HF.trophies(n,x,z,r,w);if(!HV.K.O.some(q=>q.k=='htr'||q.k=='htrs'))act(n,'htrs','Trophies',x+[0,1.8,0,-1.8][r],z+[1.8,0,-1.8,0][r])},
   trophyRoom(n,x,z,w){if(!(has('tr')&&sz>=5))return false;HF.trophies(n,x,z,0,w);HV.pen(n,x,z,0).b(w+.4,.3,.6,0x1b1b1b,0,.15,0).b(w+.4,.05,4,0x7f0000,0,.08,2.2);HV.K.O=HV.K.O.filter(q=>q.k!='htrs');act(n,'htr','Trophy room',x,z+1.8);return true},
   heli(x,z,n){HF.helipad(x,z,n);if(has('heli'))HF.heli(x,z-.5,n,0)},
   dogPark(x0,z0,x1,z1){if(!has('dog'))return;HV.site((x0+x1)/2,(z0+z1)/2,0).b(Math.abs(x1-x0),.03,Math.abs(z1-z0),0x7cb342,0,.06,0).b(1.4,1.2,1.4,0xa1887f,(x1-x0)/2-1.2,.6,(z1-z0)/2-1.2).b(.7,.7,.05,0x3e2723,(x1-x0)/2-1.2,.4,(z1-z0)/2-.48);HF.fence(x0,z0,x1,z0,{h:1});HF.fence(x0,z1,x1,z1,{h:1,gap:[Math.abs(x1-x0)/2,2]});HF.fence(x0,z0,x0,z1,{h:1});HF.fence(x1,z0,x1,z1,{h:1})}};

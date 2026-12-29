@@ -157,6 +157,8 @@ A.lights(0,g[8],'flat',{sp:7});
  A.lounge(C,2,t[3],'n',{});
  A.bath(2,t[4],'w',{tub:1,lux:1});HF.closetRack(2,34,-13.4,0,{w:6});HF.closetRack(2,34,-.6,2,{w:6});A.bedroom(C,2,t[6],'e',{main:1,king:1,c:0x5c6bc0});HF.sofa(2,49,-1.4,2,{len:3.4,c:0xd7ccc8});
  A.lights(2,t[7],'flat',{sp:8});A.lights(2,t[8],'flat',{sp:8});A.lights(2,t[9],'flat',{sp:8});HF.art(2,-38,-18.73,2,{w:2,h:1.4});HF.art(2,38,-18.73,2,{w:2,h:1.4});
+ // the guest suites are suites: a sitting corner on the west side
+ [10,12,14,16,18,20].forEach((k,i)=>{const r=t[k],q=r.x0;HF.rug(2,q+2.6,-25.5,4.4,5,[0xa5d6a7,0xffe0b2,0xb2dfdb,0xffcdd2,0xd7ccc8,0xd1c4e9][i]);HF.sofa(2,q+1,-25.5,1,{len:3,c:[0x2e7d32,0xef6c00,0x00897b,0xc62828,0x5d4037,0x5e35b1][i]});HF.coffee(2,q+2.9,-25.5,1,{w:1.8});HF.plant(2,q+1,-28.4,{s:.8})});
  A.bedroom(C,2,t[10],'n',{king:1,c:0x43a047});A.bath(2,t[11],'e',{});A.bedroom(C,2,t[12],'n',{king:1,c:0xffb74d});A.bath(2,t[13],'e',{});
  A.bedroom(C,2,t[14],'n',{c:0x26a69a});A.bath(2,t[15],'e',{});A.bedroom(C,2,t[16],'n',{c:0xef5350});A.bath(2,t[17],'e',{});
  A.bedroom(C,2,t[18],'n',{king:1,c:0x795548});A.bath(2,t[19],'e',{});A.bedroom(C,2,t[20],'n',{king:1,c:0x7e57c2});A.bath(2,t[21],'e',{});
