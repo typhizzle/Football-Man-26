@@ -193,6 +193,7 @@ const TESTS=[
  {f:'newp1.js', why:"A BRAND NEW PERSON (2026-12-29): new screens open at the top, the How to play QB card comes once before the first play call with the clock stopped and stays in the pause menu, the locker room floor is not burnt white", check:o=>/"ok":true/.test(o)?null:String(o).slice(-500)},
  {f:'memo1.js', why:"THE MENU OPENS EACH CAREER ONCE (2026-12-29): the second menu draw is fast, copies are never shared, a save / a cloud write / a delete are seen at once", check:o=>/"ok":true/.test(o)?null:String(o).slice(-500)},
  {f:'puntcam1.js', why:"THE CAMERA FOLLOWS THE PUNT RETURNER (2026-12-29): on a phone he ran off the side of the screen", check:o=>/"ok":true/.test(o)?null:String(o).slice(-400)},
+ {f:'two1.js', why:"TWO-POINT TRIES (2026-12-29): never in the stats, never cut off by halftime or the final whistle, the next drive is normal, kept in a mid-game save", check:o=>/"ok":true/.test(o)?null:String(o).slice(-500)},
  {f:'colcash1.js', to:900000, why:"COLLEGE STARTING MONEY (Tyler 2026-12-13): a career that starts in college gets money by stars (QB 5k/9k/30k/125k/300k, RB 4k/8k/25k/65k/105k); high school still starts at $0; backing out pays nothing", check:o=>/COLCASH OK/.test(o)?null:'no COLCASH OK line'},
 {f:'cyhub1.js', to:600000, why:"ENTER THE STREET on the main screen (Tyler 2026-12-13: 'put it at the bottom of all that' + 'Enter the street is better'): once, last in the blue group at HS/college/pro, a real tap opens the street", check:o=>/CYHUB OK/.test(o)?null:'no CYHUB OK line'},
 {f:'sell1.js', to:1200000, why:"STREET LIFE (Tyler 2026-12-12): 320 named residents, 35 on the street + 12 in the club, sell anything at your price (weed first), buyer types, 55% weed / 2% snitch, 75% ask your number, snitch calls 911 and an officer runs at you (arrest / run = wanted, no games until you turn yourself in), Sheriff Buford T. Justice busts deals within his circle, people rotate 7-25 min with equal chance, fans/haters by fame, friendly/rude, Crit Morton, TyPhizzle, Wesscoastt, Tommy Chew Toy, Sharquille O'Beall, Snoop Hogg, crimes (steal, assault beaten 35%, murder only unseen)", check:o=>/SELL OK (\d+)\/\1/.test(o)?null:'no SELL OK n/n line'},
@@ -633,7 +634,7 @@ const TESTS=[
  // MOST IMPORTANT FIRST (Tyler 2026-12-13: "do the important stuff first ... player lives matter would probably be the most important"):
  // 1 player lives + saves, 2 every button works, 3 what this update changed, 4 multiplayer/RB, then everything else in its old order.
  const PRI=['carry1','uniq1','dup1','dup2','int1','seal1','seal2','sv1','kp1','cl1','cl2','bk1','slot1','plm1','plm2','pristine1','aw1','aw2',
-  'nmopen1','popown1','newp1','memo1','puntcam1','tap1','walkin1','spin1','sttap1','city1','sell1','cyhub1','colcash1','camo1','duo1','duo2','mpsame1','mplobby1','rbm1','rbmv2','rbreal1'];
+  'nmopen1','popown1','newp1','memo1','puntcam1','two1','tap1','walkin1','spin1','sttap1','city1','sell1','cyhub1','colcash1','camo1','duo1','duo2','mpsame1','mplobby1','rbm1','rbmv2','rbreal1'];
  const pr=t=>{const i=PRI.indexOf(t.f.replace('.js',''));return i<0?999:i};
  const base=only.length?TESTS.filter(t=>only.some(o=>t.f.indexOf(o)>=0)):TESTS;
  const list=base.map((t,i)=>[t,i]).sort((a,b)=>(pr(a[0])-pr(b[0]))||(a[1]-b[1])).map(x=>x[0]);
