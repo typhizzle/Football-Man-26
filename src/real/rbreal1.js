@@ -7,7 +7,7 @@ const cdp=await pg.target().createCDPSession();await cdp.send('Emulation.setTouc
 await pg.evaluate(()=>{localStorage.clear();window.alert=()=>{};window.confirm=()=>true;SLOT=4;S=null;newC();posPick('RB');csGo();try{jsave(1)}catch(e){}try{if(LR)lrExit()}catch(e){}hub();let e=evt();if(e.t=='bye'){play();e=evt()}startGame(e.o,e.t)});await w(1500);
 // the test browser draws a few frames a second and a busy machine is slower still: game time moves ONLY when this test moves it (its own
 // tick, in phone-size steps), so a carry can never be over before the thumb lands. Touches, buttons and drawing stay real.
-await pg.evaluate(()=>{const U=upd,K=kTick,P=preTick;window.__in=0;upd=function(d){if(window.__in)return U.apply(this,arguments)};kTick=function(d){if(window.__in)return K.apply(this,arguments)};preTick=function(d){if(window.__in)return P.apply(this,arguments)};
+await pg.evaluate(()=>{const U=upd,K=kTick,P=preTick;window.__in=0;upd=function(d){if(window.__in||(g&&g.watch))return U.apply(this,arguments)};kTick=function(d){if(window.__in||(g&&g.watch))return K.apply(this,arguments)};preTick=function(d){if(window.__in||(g&&g.watch))return P.apply(this,arguments)};
  window.__adv=ms=>{for(let t=0;t<ms;t+=16){try{if(!g||cv.style.display!=='block'||g.paused)return;const dt=.016;window.__in=1;preTick(dt);inp=(kb.x||kb.y)?kb:joy||{x:0,y:0};if(g.ft>0)g.ft-=dt;if(g.ph=='live')upd(dt);else if(g.ph=='kick')kTick(dt);else if(g.ph=='dead'){g.dt-=dt;if(g.dt<=0)after()}}catch(e){}finally{window.__in=0}}}});
 const w0=w,wg=async ms=>{await w0(12);await pg.evaluate(ms=>__adv(ms),ms);await pg.evaluate(()=>new Promise(r=>{requestAnimationFrame(()=>r());setTimeout(r,400)}))};
 const vis=()=>pg.evaluate(()=>[...document.querySelectorAll('button,[onclick]')].filter(x=>{const r=x.getBoundingClientRect();if(!r.width||!r.height||x.offsetParent===null)return false;const e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return e&&(e===x||x.contains(e))}).map(x=>{const r=x.getBoundingClientRect();return {id:x.id,t:x.textContent.trim().slice(0,40),x:r.left+r.width/2,y:r.top+r.height/2}}));
@@ -17,7 +17,7 @@ const tap=async(x,y)=>{await T('touchStart',[{x,y,id:9}]);await wg(60);await T('
 const MOVES=['SPRINT','SPIN','DIVE','STIFF','TRUCK','HURDLE','◀ JUKE','JUKE ▶'],done={},tries={};let fp=false,snaps=0,camBad=[],watchTaps=0,carries=0,fpCarry=null,runCalls=0;
 const MOK={SPRINT:null,SPIN:s=>s.mt==='spin'||/SPIN/.test(s.fl),DIVE:s=>s.dv||/DIVE/.test(s.fl+s.msg),STIFF:s=>s.sa||/STIFF/.test(s.fl),TRUCK:s=>s.mt==='truck'||/TRUCK/.test(s.fl),HURDLE:s=>s.hu||/HURDLE/.test(s.fl),'◀ JUKE':s=>s.mt==='juke'||/JUKE/.test(s.fl),'JUKE ▶':s=>s.mt==='juke'||/JUKE/.test(s.fl)};
 const t0=Date.now();
-for(let i=0;i<600&&Date.now()-t0<2400000;i++){const s=await st(),v=await vis();
+for(let i=0;i<20000&&Date.now()-t0<1200000;i++){const s=await st(),v=await vis();
  if(MOVES.every(m=>done[m])&&snaps>=10&&watchTaps>=3&&fp)break;
  const cb=v.find(a=>a.id==='camb');
  // a player picks first person once, before the first snap, with the camera button
