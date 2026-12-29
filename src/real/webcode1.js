@@ -1,0 +1,19 @@
+// SAVE CODES OFF CLAUDE (Tyler 2026-12-28: castle save would not import on the website; "should work like that for any code ... all people I've
+// made"). Three careers are sent from a Claude copy (button, copy) and pasted on the website copy; each must come out the same career, then
+// load by its short name on a third device. The online store is a stand-in (nothing leaves this test), with hiccups.
+const H=require('/home/claude/real/h.js'),fs=require('fs');
+(async()=>{const F=[],ok=(c,m)=>{if(!c)F.push(m)},DB={};let hic=0;
+const open=async cl=>{const o=await H.open({});await o.pg.exposeFunction('__db',(m,k,v)=>{if(++hic%4===0)return {s:500};if(m==='POST')DB[k]=v;return {s:200,t:DB[k]||''}});
+ await o.pg.evaluate(cl=>{const of=fetch;window.fetch=async(u,q)=>{if(!String(u).includes('textdb'))return of(u,q);if(cl)throw new TypeError('blocked by claude.ai');const r=await __db((q&&q.method)||'GET',decodeURIComponent(String(u).split('/data/')[1]),q&&q.body);return new Response(r.t||'',{status:r.s})};window.confirm=()=>true;
+  if(cl){window.__cl={};const D={};window.claude={use:async n=>n==='db'?{doc:p=>({get:async()=>({exists:p in D,data:()=>D[p]}),set:async v=>{D[p]=v},delete:async()=>{delete D[p]}})}:n==='user'?{id:async()=>'u1'}:null}}
+  window.__clip='';try{Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{window.__clip=t}},configurable:true})}catch(e){}},cl);return o};
+const A=await open(true),B=await open(false),C=await open(false);const J=["simothy-2037.json"].map(f=>fs.readFileSync('/home/claude/specs/'+f,'utf8'));
+const sig=`(s=>[s.name,s.stage||'hs',s.wk,s.cash,s.pts,JSON.stringify(s.q),(s.T||[]).length,((s.ro||{})['h.0']||[]).slice(0,22).map(x=>x&&x.n).join(',')].join('|'))`;
+for(const [nm,mk] of [['CASTLE','pro'],['HILTON','hs'],['GOAT2','rb']]){
+ const a=await A.pg.evaluate(async(nm,mk,j,sig)=>{SLOT=4;if(mk==='pro'){S=mig(JSON.parse(j));S.name='Test '+nm}else{S=null;newC();posPick(mk==='rb'?'RB':'QB');csGo();S.name='Test '+nm}save();settings();const b=document.querySelector('.websend');if(!b)return {e:'no button'};$('#scn').value=nm;b.click();for(let k=0;k<100&&!window._webTx;k++)await new Promise(r=>setTimeout(r,100));const b2=document.querySelector('.webcopy'),lab=b2?b2.textContent:'none';if(b2)b2.click();for(let k=0;k<40&&!__clip.startsWith('FMWEB|'+nm);k++)await new Promise(r=>setTimeout(r,100));return {lab,clip:__clip,msg:$('#xm').textContent,sig:eval(sig)(S)}},nm,mk,J[0],sig);
+ ok(!a.e&&/Copy it now/.test(a.lab)&&a.clip.startsWith('FMWEB|'+nm+'|FMZ1'),nm+' copy: '+(a.e||a.lab+' '+a.msg));if(a.e)continue;
+ const imp=async(P,paste)=>P.pg.evaluate(async(nm,clip,sig)=>{impScreen();const i=$('#xc');if(clip){const d=new DataTransfer();d.setData('text',clip);i.dispatchEvent(new ClipboardEvent('paste',{clipboardData:d,bubbles:true,cancelable:true}));for(let k=0;k<150&&!/Pick a slot below|pick a slot below|not|did not/.test($('#xm').textContent);k++)await new Promise(r=>setTimeout(r,100))}else i.value=nm.toLowerCase();const m=($('#xm')||{}).textContent,box=i.value;S=null;await impS(5);await new Promise(r=>setTimeout(r,800));return {m,box,after:($('#xm')||{}).textContent,sig:S&&eval(sig)(S)}},nm,paste,sig);
+ const b=await imp(B,a.clip);ok(b.sig===a.sig,nm+' website: '+JSON.stringify(b)+' want '+a.sig);ok(b.box===nm,nm+' name kept '+b.box);const c=await imp(C,'');ok(c.sig===a.sig,nm+' third device by name: '+JSON.stringify(c)+' want '+a.sig)}
+const miss=await C.pg.evaluate(async()=>{impScreen();$('#xc').value='NOPE9';await impS(6);return $('#xm').textContent});ok(/isn't online/.test(miss),'miss message: '+miss);
+const keep=await C.pg.evaluate(()=>!document.querySelector('.websend')&&(settings(),!document.querySelector('.websend')));ok(keep,'website shows the Claude-only button');
+console.log((F.length?'FAIL':'PASS')+' webcode1 '+F.join('; '));for(const o of [A,B,C])await o.b.close()})().catch(e=>{console.log('FAIL webcode1 '+e.stack);process.exit(1)});
