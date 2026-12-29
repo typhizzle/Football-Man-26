@@ -3,7 +3,7 @@
 // load by its short name on a third device. The online store is a stand-in (nothing leaves this test), with hiccups.
 const H=require('/home/claude/real/h.js'),fs=require('fs');
 (async()=>{const F=[],ok=(c,m)=>{if(!c)F.push(m)},DB={};let hic=0;
-const open=async cl=>{const o=await H.open({});await o.pg.exposeFunction('__db',(m,k,v)=>{if(++hic%4===0)return {s:500};if(m==='POST')DB[k]=v;return {s:200,t:DB[k]||''}});
+const open=async cl=>{const o=await H.open({});await o.pg.exposeFunction('__db',(m,k,v)=>{if(/BROKE$/.test(k))return {s:500};if(++hic%4===0)return {s:500};if(m==='POST')DB[k]=v;return {s:200,t:DB[k]||''}});
  await o.pg.evaluate(cl=>{const of=fetch;window.fetch=async(u,q)=>{if(!String(u).includes('textdb'))return of(u,q);if(cl)throw new TypeError('blocked by claude.ai');const r=await __db((q&&q.method)||'GET',decodeURIComponent(String(u).split('/data/')[1]),q&&q.body);return new Response(r.t||'',{status:r.s})};window.confirm=()=>true;
   if(cl){window.__cl={};const D={};window.claude={use:async n=>n==='db'?{doc:p=>({get:async()=>({exists:p in D,data:()=>D[p]}),set:async v=>{D[p]=v},delete:async()=>{delete D[p]}})}:n==='user'?{id:async()=>'u1'}:null}}
   window.__clip='';try{Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{window.__clip=t}},configurable:true})}catch(e){}},cl);return o};
@@ -14,6 +14,16 @@ for(const [nm,mk] of [['CASTLE','pro'],['HILTON','hs'],['GOAT2','rb']]){
  ok(!a.e&&/Copy it now/.test(a.lab)&&a.clip.startsWith('FMWEB|'+nm+'|FMZ1'),nm+' copy: '+(a.e||a.lab+' '+a.msg));if(a.e)continue;
  const imp=async(P,paste)=>P.pg.evaluate(async(nm,clip,sig)=>{impScreen();const i=$('#xc');if(clip){const d=new DataTransfer();d.setData('text',clip);i.dispatchEvent(new ClipboardEvent('paste',{clipboardData:d,bubbles:true,cancelable:true}));for(let k=0;k<150&&!/Pick a slot below|pick a slot below|not|did not/.test($('#xm').textContent);k++)await new Promise(r=>setTimeout(r,100))}else i.value=nm.toLowerCase();const m=($('#xm')||{}).textContent,box=i.value;S=null;await impS(5);await new Promise(r=>setTimeout(r,800));return {m,box,after:($('#xm')||{}).textContent,sig:S&&eval(sig)(S)}},nm,paste,sig);
  const b=await imp(B,a.clip);ok(b.sig===a.sig,nm+' website: '+JSON.stringify(b)+' want '+a.sig);ok(b.box===nm,nm+' name kept '+b.box);const c=await imp(C,'');ok(c.sig===a.sig,nm+' third device by name: '+JSON.stringify(c)+' want '+a.sig)}
+// 2026-12-28 Tyler: "if someone else makes their own it should be like CASTLE1 or CASTLE2": other people get a number and never touch the first one
+const own0=DB['footballman26-CASTLE'];const mkc=(P,nm)=>P.pg.evaluate(async nm=>{SLOT=6;S=null;newC();csGo();S.name='Other';save();settings();const i=$('#scn');i.value=nm;await scMake();const m1=$('#xm').textContent,v1=i.value;if(v1!==nm){await scMake()}return {m1,v1,m2:$('#xm').textContent}},nm);
+const o1=await mkc(C,'CASTLE');ok(o1.v1==='CASTLE1'&&/CASTLE1/.test(o1.m2)&&DB['footballman26-CASTLE1'],'second person gets CASTLE1: '+JSON.stringify(o1));await C.pg.evaluate(()=>localStorage.setItem('fm_dev','thirdperson'));
+const o2=await mkc(C,'CASTLE');ok(o2.v1==='CASTLE2'&&DB['footballman26-CASTLE2'],'third person gets CASTLE2: '+JSON.stringify(o2));ok(DB['footballman26-CASTLE']===own0,'the first CASTLE is untouched');
+const o3=await mkc(C,'ABCDEFGHIJ');await C.pg.evaluate(()=>localStorage.setItem('fm_dev','four'));const o4=await mkc(C,'ABCDEFGHIJ');ok(o4.v1==='ABCDEFGHI1','a 10-letter name still fits: '+o4.v1);
+// the owner sends the same name again from Claude: it updates in place
+const re=await A.pg.evaluate(async()=>{settings();$('#scn').value='CASTLE';document.querySelector('.websend').click();for(let k=0;k<100&&!window._webTx;k++)await new Promise(r=>setTimeout(r,100));return _webTx});
+const up=await C.pg.evaluate(async t=>{impScreen();await webTake(t);return $('#xc').value+' '+$('#xm').textContent},re);ok(/^CASTLE "/.test(up)&&DB['footballman26-CASTLE']!==own0,'the owner updates his own code: '+up);
+// a name the online store has broken still works, on every device
+const br=await mkc(B,'BROKE');const bl=await C.pg.evaluate(async()=>{impScreen();$('#xc').value='BROKE';S=null;await impS(7);await new Promise(r=>setTimeout(r,500));return S&&S.name||$('#xm').textContent});ok(bl==='Other'&&br.v1==='BROKE','broken name still works: '+JSON.stringify(br)+' '+bl);
 const miss=await C.pg.evaluate(async()=>{impScreen();$('#xc').value='NOPE9';await impS(6);return $('#xm').textContent});ok(/isn't online/.test(miss),'miss message: '+miss);
 const keep=await C.pg.evaluate(()=>!document.querySelector('.websend')&&(settings(),!document.querySelector('.websend')));ok(keep,'website shows the Claude-only button');
 console.log((F.length?'FAIL':'PASS')+' webcode1 '+F.join('; '));for(const o of [A,B,C])await o.b.close()})().catch(e=>{console.log('FAIL webcode1 '+e.stack);process.exit(1)});

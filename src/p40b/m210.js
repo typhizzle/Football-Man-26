@@ -13,12 +13,14 @@ window.scDb=async function(){try{if(window.claude&&claude.use){const d=await cla
 window.scGet=async function(d,c){try{const sn=await d.doc('codes/'+c).get();return sn&&sn.exists?(typeof sn.data=='function'?sn.data():sn.data):null}catch(e){return null}};
 // mine: made by this account (or by this phone, for codes made before names had owners)
 window.scMine=function(dd,c,id){if(!dd)return true;if(dd.own&&id&&dd.own===id)return true;if(!dd.own&&scNamed().some(x=>x.c===c))return true;return false};
-window.scFree=async function(base){const B=scDb&&await scDb();if(!B)return base;const b=base.slice(0,9);for(let k=0;k<30;k++){const c=k?(b+(k+1)).slice(0,10):base;const dd=await scGet(B.d,c);if(scMine(dd,c,B.id))return c}return base};
+window.scFree=async function(base){const B=scDb&&await scDb();if(!B)return base;for(let k=0;k<200;k++){const c=scNum(base,k);const dd=await scGet(B.d,c);if(scMine(dd,c,B.id))return c}throw new Error('Too many saves use that name. Try another one.')};
+// a taken name gets a number: CASTLE, CASTLE1, CASTLE2 (Tyler 2026-12-28)
+window.scNum=(base,k)=>k?base.slice(0,10-String(k).length)+k:base;
 window.scMake=async function(){const xm=$('#xm'),xc=$('#xc'),inp=$('#scn');const say=t=>{if(xm)xm.textContent=t};
  const c=scClean(inp&&inp.value);if(c.length<2)return say('Give your code a name: 2 to 10 letters or numbers.');if(c.startsWith('FM'))return say('Codes can\'t start with "FM". Try another name.');
  const B=await scDb();if(!B){say('Save codes can\'t be stored on this copy of the game. Open the game from your claude.ai link and make the code there.');return expS()}
  say('Checking "'+c+'"…');const dd=await scGet(B.d,c);
- if(!scMine(dd,c,B.id)){const f=await scFree(c);if(inp)inp.value=f;return say('"'+c+'" is already taken by someone else. "'+f+'" is free — tap Create again to use it.')}
+ if(!scMine(dd,c,B.id)){let f;try{f=await scFree(c)}catch(e){return say(String(e&&e.message||e))}if(inp)inp.value=f;return say('"'+c+'" is already taken by someone else. "'+f+'" is free — tap Create again to use it.')}
  if(dd&&!confirm('Update your code "'+c+'" to right now? It will load from this point from now on.'))return say('Kept "'+c+'" where it was.');
  say('Saving "'+c+'"…');let full='';try{window._scNoRand=1;full=await mkCode()}finally{window._scNoRand=0}
  if(!full||!full.startsWith('FMZ1')){if(xc)xc.value=full||'';return say('Could not make the code right now. Your game is still saved.')}

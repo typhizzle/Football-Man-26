@@ -11,9 +11,10 @@ window.txGet=async function(k){try{const r=await fetch(TXU+encodeURIComponent(TX
 window.txPut=async function(k,v){const r=await fetch(TXU+encodeURIComponent(TXP+k),{method:'POST',headers:{'Content-Type':'text/plain'},body:v});if(!r.ok)throw new Error('online save refused ('+r.status+')');return true};
 window.txDev=function(){try{let d=localStorage.getItem('fm_dev');if(!d){d=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('fm_dev',d)}return d}catch(e){return 'nodev'}};
 window.txHead=function(t){try{if(!t||t.slice(0,5)!=='FMS1|')return null;const p=t.split('|');return {n:+p[1],tag:p[2],own:p[3],d:p.slice(4).join('|')}}catch(e){return null}};
-window.txFree=async function(base){const b=base.slice(0,9);for(let k=0;k<30;k++){const c=k?(b+(k+1)).slice(0,10):base;const h=txHead(await txGet(c));if(!h||h.own===txDev())return c}return base};
+window.txFree=async function(base){for(let k=0;k<200;k++){const c=scNum(base,k);const h=txHead(await txGet(c));if(!h||txMine(h))return c}throw new Error('Too many saves use that name. Try another one.')};
+window.txOwns=()=>{try{return JSON.parse(localStorage.getItem('fm_owns')||'[]')}catch(e){return []}};window.txMine=h=>h.own===txDev()||txOwns().includes(h.own);
 window.txMake=async function(c){const xm=$('#xm'),xc=$('#xc'),inp=$('#scn');const say=t=>{if(xm)xm.textContent=t};
- say('Checking "'+c+'"…');const h0=txHead(await txGet(c));if(h0&&h0.own!==txDev()){const f=await txFree(c);if(inp)inp.value=f;return say('"'+c+'" is already taken. "'+f+'" is free — tap Create again to use it.')}
+ say('Checking "'+c+'"…');const h0=txHead(await txGet(c));if(h0&&!txMine(h0)){const f=await txFree(c);if(inp)inp.value=f;return say('"'+c+'" is already taken. "'+f+'" is free — tap Create again to use it.')}
  if(h0&&!confirm('Update your code "'+c+'" to right now? It will load from this point from now on.'))return say('Kept "'+c+'" where it was.');
  say('Saving "'+c+'"…');let full='';try{window._scNoRand=1;full=await mkCode()}finally{window._scNoRand=0}if(!full||!full.startsWith('FMZ1')){if(xc)xc.value=full||'';return say('Could not make the code right now. Your game is still saved.')}
  const data=full.slice(4),P=[];for(let i=0;i<data.length;i+=TXCH)P.push(data.slice(i,i+TXCH));const tag=Date.now().toString(36);
