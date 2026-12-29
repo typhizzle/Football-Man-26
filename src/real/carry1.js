@@ -17,7 +17,7 @@ const STEPDEF=()=>pg.evaluate(()=>{window.STEP=function(){window.__st='';const b
  if(main&&/Play game|Play scrimmage|Kick ?off|Resume/i.test(main.textContent)){if(sim){sim.click();return 'sim'}simUser();return 'simUser'}
  if(main){window.__st='main '+main.textContent.trim().slice(0,30)+'@'+main.getAttribute('onclick');main.click();return 'main:'+main.textContent.trim().slice(0,30)}play();return 'play'}});
 await STEPDEF();
-const PLAN=[[1,'hsQB',9],[2,'hsRB',9],[3,'colQB',7],[4,'proRB',6],[5,'tkPro',6],[6,'tcCol',6],[7,'proQBlong',40]];
+const PLAN=[[1,'hsQB',9],[2,'hsRB',9],[3,'colQB',7],[4,'proRB',6],[5,'tkPro',6],[6,'tcCol',6],[7,'proQBlong',40]].filter(p=>!process.env.ONLYS||process.env.ONLYS.split(',').includes(String(p[0])));
 const made={};
 for(const [slot,kind,n] of PLAN){
  const r=await pg.evaluate(async(slot,kind,n)=>{const W_=ms=>new Promise(r=>setTimeout(r,ms));const log=[];
@@ -42,11 +42,12 @@ for(const [slot,kind,n] of PLAN){
  made[slot]=r;ok(r.ok,'could not make a '+kind+' career on the live version '+JSON.stringify(r))}
 // what each career looks like on the live version
 const DIG=`(()=>{const nm=[];const walk=(o,d)=>{if(!o||d>3)return;if(Array.isArray(o)){o.forEach(x=>{if(x&&typeof x==='object'&&typeof x.n==='string')nm.push(x.n);else walk(x,d+1)})}else if(typeof o==='object')for(const k in o)walk(o[k],d+1)};walk(S.ro,0);
+ const at={};for(const k in S.ro||{}){const L=S.ro[k];if(Array.isArray(L))L.forEach((x,i)=>{if(x&&x.n)at[k+'#'+i]=x.n})}
  const cnt={};nm.forEach(n=>cnt[n]=(cnt[n]||0)+1);
  return {name:S.name,num:String(S.num),stage:S.stage||'hs',yr:S.yr,cy:S.cy,wk:S.wk,age:S.age,cash:S.cash,earn:S.earn,pos:(S.q&&S.q.rb)?'RB':'QB',
   q:JSON.stringify(S.q),cs:JSON.stringify(S.cs),ss:JSON.stringify(S.ss),cst:JSON.stringify(S.cst||null),hist:JSON.stringify(S.hist||[]),aw:JSON.stringify(S.aw||[]),gs:JSON.stringify(S.gs||[]),
   team:S.T&&S.T[0]&&S.T[0].n,teams:(S.T||[]).map(t=>t.n).join('|'),rec:JSON.stringify(S.T&&S.T[0]&&[S.T[0].w,S.T[0].l]),pop:S.pop,trust:S.trust,
-  npx:JSON.stringify((S.npx||[]).map(p=>p.n)),names:cnt,own:JSON.stringify(S.own||[])}})()`;
+  npx:JSON.stringify((S.npx||[]).map(p=>p.n)),names:cnt,at,own:JSON.stringify(S.own||[])}})()`;
 const A={};for(const [slot] of PLAN){A[slot]=await pg.evaluate((slot,DIG)=>{S=null;SLOT=slot;S=load(slot);if(!S)return null;return eval(DIG)},slot,DIG)}
 const raw=await pg.evaluate(()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}return o});
 // the update: the same phone opens the new build
@@ -58,8 +59,8 @@ for(const [slot,kind] of PLAN){if(!A[slot]){F.push(kind+': no career was stored 
  B[slot]=await pg.evaluate((slot,DIG)=>{S=null;SLOT=slot;S=load(slot);if(!S)return null;return eval(DIG)},slot,DIG);
  if(!B[slot]){F.push(kind+': the new build could not open this career');continue}
  const a=A[slot],bb=B[slot];
- for(const k of Object.keys(a)){if(k==='names')continue;if(JSON.stringify(a[k])!==JSON.stringify(bb[k]))F.push(kind+': '+k+' changed on update: '+String(JSON.stringify(a[k])).slice(0,160)+' -> '+String(JSON.stringify(bb[k])).slice(0,160))}
- const lost=Object.keys(a.names).filter(n=>!bb.names[n]);if(lost.length)F.push(kind+': players gone after the update: '+lost.slice(0,8).join(', '));
+ for(const k of Object.keys(a)){if(k==='names'||k==='at')continue;if(JSON.stringify(a[k])!==JSON.stringify(bb[k]))F.push(kind+': '+k+' changed on update: '+String(JSON.stringify(a[k])).slice(0,160)+' -> '+String(JSON.stringify(bb[k])).slice(0,160))}
+ const lost=Object.keys(a.names).filter(n=>!bb.names[n]);if(lost.length){F.push(kind+': players gone after the update: '+lost.slice(0,8).map(n=>{const at=Object.keys(a.at).filter(k=>a.at[k]===n);return n+' ['+at.map(k=>k+' is now '+bb.at[k]).join(', ')+']'}).join(', '));try{fs.writeFileSync('/tmp/carry1_lost_'+Date.now()+'.json',JSON.stringify({slot,kind,lost,raw}))}catch(e){}}
  const dup=Object.keys(bb.names).filter(n=>bb.names[n]>(a.names[n]||1));if(dup.length)F.push(kind+': players duplicated by the update: '+dup.slice(0,8).join(', '));
  // the hub opens, the career keeps going, save + reopen gives the same career
  const r=await pg.evaluate(async(slot,DIG)=>{const W_=ms=>new Promise(r=>setTimeout(r,ms));const out={err:[]};try{hub()}catch(e){out.err.push('hub '+String(e).slice(0,120))}await W_(100);try{ovHide()}catch(e){}

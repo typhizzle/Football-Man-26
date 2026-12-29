@@ -74,7 +74,14 @@ function pkRen(){try{starDedup()}catch(e){}if(!S||!S.ro||S.pkr2)return;for(const
 // a brand-new roster never repeats a name that's already in the league (or twice on one team)
 function rosDedup(L){if(!S||!Array.isArray(L))return;const have=new Set();for(const k in S.ro){const R_=S.ro[k];if(R_!==L&&Array.isArray(R_))R_.forEach(x=>x&&have.add(x.n))}const star=n=>n==S.name||PKS.some(q=>q[2]==n)||QBB.some(b=>b[0]==n)||QBP.some(q=>q[0]==n);
  L.forEach(x=>{if(!x||x.npx!=null||x.pal||star(x.n)||x.n==S.name)return;let g=0;while(have.has(x.n)&&g++<20)x.n=uNm(Math.random);have.add(x.n)});try{starDedup()}catch(e){}}
+// ONE NEW NAME, ALWAYS THE SAME ONE (2026-12-29, carry1 "players gone after the update: CeeDee Grape"): a look-alike / same-name man used to
+// be renamed with Math.random, so until the save was written again he had a different name every time the career was opened, and his
+// high school / college record (kept under his id AND name) was dropped. Now the name comes from who he is, and his records go with him.
+window.nmSwap=function(x,avoid,salt){const old=x.n,r=rng((hsh('nmswap|'+old+'|'+(x.pid||[x.pos,x.age,x.ovr,x.num,x.cls].join(','))+'|'+(salt||'')+'|'+((S&&S.seed)||1)))>>>0);
+ const bad=new Set(avoid||[]);try{for(const k in S.ro){const L=S.ro[k];if(Array.isArray(L))L.forEach(y=>y&&y.n&&bad.add(y.n))}(S.retd||[]).forEach(y=>y&&y.n&&bad.add(y.n));(S.npx||[]).forEach(y=>y&&y.n&&bad.add(y.n));Object.values(S.seal||{}).forEach(o=>o&&o.n&&bad.add(o.n))}catch(e){}
+ let nm=old,k=0;do{nm=uNm(r)}while((nm===old||bad.has(nm))&&k++<300);if(bad.has(nm))return old;
+ x.n=nm;try{const id=x.pid;if(id!=null){if(S.pc&&S.pc.p&&S.pc.p[id]&&S.pc.p[id].n===old)S.pc.p[id].n=nm;if(S.seal&&S.seal[id]&&S.seal[id].n===old)S.seal[id].n=nm}}catch(e){}return nm};
 // a random name can come out exactly like a star's name: keep the real star, rename the look-alikes
 function starDedup(){if(!S||!S.ro)return;const exp={};PKS.forEach(q=>exp[q[2]]=[q[6]||POSL[q[1]],q[3]]);QBB.forEach(b=>exp[b[0]]=['QB',b[1]]);QBP.forEach(q=>exp[q[0]]=['QB',q[1]]);
  const by={},all=new Set();for(const k in S.ro){const L=S.ro[k];if(Array.isArray(L))L.forEach(x=>{if(!x)return;all.add(x.n);if(exp[x.n])(by[x.n]=by[x.n]||[]).push(x)})}
- for(const n in by){const A=by[n];if(A.length<2)continue;const e=exp[n],sc=x=>(x.pos==e[0]||String(e[0]).includes(x.pos)?100:0)-Math.abs((x.ovr||0)-e[1])+(x.qp?5:0);A.sort((a,b)=>sc(b)-sc(a));A.slice(1).forEach(x=>{if(x.n==S.name)return;let g=0,nm;do nm=uNm(Math.random);while((all.has(nm)||exp[nm])&&g++<30);x.n=nm;all.add(nm)})}}
+ for(const n in by){const A=by[n];if(A.length<2)continue;const e=exp[n],sc=x=>(x.pos==e[0]||String(e[0]).includes(x.pos)?100:0)-Math.abs((x.ovr||0)-e[1])+(x.qp?5:0);A.sort((a,b)=>sc(b)-sc(a));A.slice(1).forEach(x=>{if(x.n==S.name)return;all.add(nmSwap(x,[...all,...Object.keys(exp)],'star'))})}}
