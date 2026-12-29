@@ -1420,3 +1420,7 @@ r("ht=[.92,1,1.08][A.ht==null?1:A.ht],bd=[.9,1,1.15][A.bd==null?1:A.bd];G.scale"
 _a="...plAp(o.n,{sk:(o.ri*7)%6,hr:o.ri%6,hcl:'#1b1b1b',fh:o.ri%4}),ht:1,"
 assert h.count(_a)==2;h=h.replace(_a,_a.replace("ht:1,","...bodySc(o.n),ht:1,"))
 r("G.scale.set(s*[.9,1,1.15][A.bd],s*[.92,1,1.1][A.ht],s*[.9,1,1.15][A.bd]);G.ar=!!ar","G.scale.set(s*(A.bds||[.9,1,1.15][A.bd]),s*(A.hts||[.92,1,1.1][A.ht]),s*(A.bds||[.9,1,1.15][A.bd]));G.ar=!!ar")
+
+# a badly timed controller throw wobbles, and the receiver only turns back for an underthrown ball once he sees it (m215)
+r("P.bm.rotation.set(0,Math.atan2(-(a.lx-a.x0),a.ly-a.y0),performance.now()/50)}","P.bm.rotation.set(0,Math.atan2(-(a.lx-a.x0),a.ly-a.y0),performance.now()/50);if(window.ballFx)ballFx(P.bm,a)}")
+r("let tx,ty,sp=w.sp;if(a&&a.tgt===w){","let tx,ty,sp=w.sp;if(a&&a.tgt===w&&!(a.pmiss>.3&&a.t<a.T*(.3+.3*a.pmiss))){")

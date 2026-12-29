@@ -105,7 +105,7 @@ function qbBallG(P,a,c){const q=P.qb,m=q&&q.m,B=P.bm;if(!m||!m.ar)return false;c
  if(a){if(P.tw==null||m.twid!==P.tw||m.relT==null)return false;const u=P.t-P.tw;
   if(u<m.relT){if(!m.bv)return false;qbBallW(m,B.position);qbBallR(m,B);B.visible=!fp;return true}
   const f=Math.min(1,(u-m.relT)/Math.max(.05,a.T-m.relT)),d=(1-f)*(1-f);B.position.set(a.x0+(a.lx-a.x0)*f-26.5,1.6+.9*(1-f)*(1-f)+Math.sin(Math.PI*f)*Math.min(6,a.T*5),-(a.y0+(a.ly-a.y0)*f));
-  if(m.relP)B.position.add(QA.v.set(m.relP.x-(a.x0-26.5),m.relP.y-2.5,m.relP.z+a.y0).multiplyScalar(d));B.rotation.order='YXZ';B.rotation.set(0,Math.atan2(-(a.lx-a.x0),a.ly-a.y0),performance.now()/50);return true}
+  if(m.relP)B.position.add(QA.v.set(m.relP.x-(a.x0-26.5),m.relP.y-2.5,m.relP.z+a.y0).multiplyScalar(d));B.rotation.order='YXZ';B.rotation.set(0,Math.atan2(-(a.lx-a.x0),a.ly-a.y0),performance.now()/50);if(window.ballFx)ballFx(B,a);return true}
  if(c!==q||!m.bv)return false;qbBallW(m,B.position);qbBallR(m,B);
  if(P.t<.22&&!P.handed&&P.ol&&P.ol[2]){const C=P.ol[2],f=P.t/.22;B.position.lerp(QA.w.set(C.x-26.5,.2,-(C.y+.62)),1-qE(f));B.position.y+=Math.sin(Math.PI*f)*.45;B.rotation.set(0,0,P.t*30)}
  B.visible=!fp;return true}
