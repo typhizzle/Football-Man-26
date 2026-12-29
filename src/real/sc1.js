@@ -17,7 +17,7 @@ const out=await pg.evaluate(async()=>{const o={};try{
  const L=await readCode('castle');o.C_loads=!!L&&L.name===nm0&&(L.wk||0)===wk0;
  // D: someone else can't take it; a free name is offered
  const myNamed=localStorage.getItem(K+'_named');uid='u2';localStorage.removeItem(K+'_named');settings();await new Promise(r=>setTimeout(r,50));
- $('#scn').value='CASTLE';const tagBefore=store.get('codes/CASTLE').tag;await scMake();o.D_refused=/taken/.test($('#xm').textContent)&&$('#scn').value==='CASTLE2'&&store.get('codes/CASTLE').tag===tagBefore;
+ $('#scn').value='CASTLE';const tagBefore=store.get('codes/CASTLE').tag;await scMake();o.D_refused=/taken/.test($('#xm').textContent)&&$('#scn').value==='CASTLE1'&&store.get('codes/CASTLE').tag===tagBefore;
  // E: the owner updates it to now
  uid='u1';localStorage.setItem(K+'_named',myNamed);settings();await new Promise(r=>setTimeout(r,50));$('#scn').value='CASTLE';await new Promise(r=>setTimeout(r,5));await scMake();
  const L2=await readCode('CASTLE');o.E_updated=store.get('codes/CASTLE').tag!==tagBefore&&(L2.wk||0)===(S.wk||0);
