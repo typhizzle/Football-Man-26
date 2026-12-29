@@ -9,7 +9,7 @@ const r=await pg.evaluate(async(j)=>{const out={};try{
  const s=await readCode(j);S=s;SLOT=1;LASTJ='';await cloudInit();
  // grow the save well past one document, like a season of simulating does
  S.wk=15;S.bigPad=Array.from({length:4000},(_,i)=>({n:'pad'+i,h:[[2035,i%32,i*3,i%17,i*2,1]]}));save();try{zFlush()}catch(e){}
- const ts=S.ts;cloudQ();await new Promise(r=>setTimeout(r,2600));
+ const ts=S.ts;cloudQ();for(let i=0;i<50&&!store['data/users/tyler/slot1'];i++)await new Promise(r=>setTimeout(r,400));await new Promise(r=>setTimeout(r,600));   // wait for the upload itself (2026-12-29: a busy machine needs more than a fixed 2.6 s)
  const head=store['data/users/tyler/slot1'];out.A_uploaded=!!head;out.A_pieces=head&&head.n;out.A_noWarning=!S.cloudErr;
  out.A_biggestDocKB=Math.round(Math.max(...Object.values(store).map(o=>JSON.stringify(o).length))/1024);
  // the device copy disappears; the cloud must give back THIS save, not an old one
