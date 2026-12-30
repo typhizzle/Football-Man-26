@@ -194,6 +194,9 @@ const TESTS=[
  {f:'memo1.js', why:"THE MENU OPENS EACH CAREER ONCE (2026-12-29): the second menu draw is fast, copies are never shared, a save / a cloud write / a delete are seen at once", check:o=>/"ok":true/.test(o)?null:String(o).slice(-500)},
  {f:'puntcam1.js', why:"THE CAMERA FOLLOWS THE PUNT RETURNER (2026-12-29): on a phone he ran off the side of the screen", check:o=>/"ok":true/.test(o)?null:String(o).slice(-400)},
  {f:'two1.js', why:"TWO-POINT TRIES (2026-12-29): never in the stats, never cut off by halftime or the final whistle, the next drive is normal, kept in a mid-game save", check:o=>/"ok":true/.test(o)?null:String(o).slice(-500)},
+ {f:'newlife1.js', why:"EVERY STAR SURVIVES THE FIRST REOPEN (player lives, 2026-12-30): a made-up kid with a star's name was renamed and the real star was marked retired (16 stars in 27 new careers)", check:o=>/"ok":true/.test(o)?null:String(o).slice(-500)},
+ {f:'enroll1.js', why:"HIGH SCHOOL TO COLLEGE KEEPS EVERY PRO AND FREE AGENT (player lives, 2026-12-30): 80 to 109 were lost or replaced", check:o=>/"ok":true/.test(o)?null:String(o).slice(-500)},
+ {f:'roed1.js', why:"ROSTER EDITOR ON EVERY TEAM (2026-12-30): it crashed on all 136 college teams; saving nothing changes nothing; edits stick; Regenerate asks first; no undefined or second names in the leaders", check:o=>/"ok":true/.test(o)?null:String(o).slice(-500)},
  {f:'noprompt1.js', why:"NO BROWSER POP-UPS (2026-12-30): Claude pages block prompt(), so buying a pet and pricing a texted weed order did nothing there; both use the game's own text box now; Cancel and being broke cost nothing", check:o=>/"ok":true/.test(o)?null:String(o).slice(-500)},
  {f:'sellp1.js', why:"YOUR PRICE IS YOUR PRICE (2026-12-30): the price box and the Sprint button shared an id, so every street offer went out at $1; typed for real with Sprint on screen; the team editor's City box saves too", check:o=>/"ok":true/.test(o)?null:String(o).slice(-500)},
  {f:'colcash1.js', to:900000, why:"COLLEGE STARTING MONEY (Tyler 2026-12-13): a career that starts in college gets money by stars (QB 5k/9k/30k/125k/300k, RB 4k/8k/25k/65k/105k); high school still starts at $0; backing out pays nothing", check:o=>/COLCASH OK/.test(o)?null:'no COLCASH OK line'},
@@ -636,7 +639,7 @@ const TESTS=[
  // MOST IMPORTANT FIRST (Tyler 2026-12-13: "do the important stuff first ... player lives matter would probably be the most important"):
  // 1 player lives + saves, 2 every button works, 3 what this update changed, 4 multiplayer/RB, then everything else in its old order.
  const PRI=['carry1','uniq1','dup1','dup2','int1','seal1','seal2','sv1','kp1','cl1','cl2','bk1','slot1','plm1','plm2','pristine1','aw1','aw2',
-  'nmopen1','popown1','newp1','memo1','puntcam1','two1','sellp1','noprompt1','tap1','walkin1','spin1','sttap1','city1','sell1','cyhub1','colcash1','camo1','duo1','duo2','mpsame1','mplobby1','rbm1','rbmv2','rbreal1'];
+  'nmopen1','popown1','newp1','memo1','puntcam1','newlife1','enroll1','two1','sellp1','noprompt1','roed1','tap1','walkin1','spin1','sttap1','city1','sell1','cyhub1','colcash1','camo1','duo1','duo2','mpsame1','mplobby1','rbm1','rbmv2','rbreal1'];
  const pr=t=>{const i=PRI.indexOf(t.f.replace('.js',''));return i<0?999:i};
  const base=only.length?TESTS.filter(t=>only.some(o=>t.f.indexOf(o)>=0)):TESTS;
  const list=base.map((t,i)=>[t,i]).sort((a,b)=>(pr(a[0])-pr(b[0]))||(a[1]-b[1])).map(x=>x[0]);
