@@ -10,7 +10,7 @@ const out=await pg.evaluate(async([j,jc])=>{const o={};try{window.confirm=()=>tr
   if(S.dc[Y].picks.length!==224)picksOk=false;
   t.forEach(x=>{tot++;if(x.up<x.down&&x.from!==x.to)sense++})}
  const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;o.rd1=r1.join(',');o.all=all.join(',');o.rd1Avg=avg(r1);o.allAvg=avg(all);
- o.A_rd1Range=o.rd1Avg>=1&&o.rd1Avg<=4.5&&r1.every(n=>n<=5);o.B_allRange=o.allAvg>=7&&o.allAvg<=18&&all.every(n=>n<=18);o.C_notForced=r1.some(n=>n<=1)||r1.some(n=>n!==r1[0]);
+ o.A_rd1Range=o.rd1Avg>=.6&&/* one league's average: leagues differ (0.4-3 measured), the average over leagues is about 2 */o.rd1Avg<=4.5&&r1.every(n=>n<=5);o.B_allRange=o.allAvg>=7&&o.allAvg<=18&&all.every(n=>n<=18);o.C_notForced=r1.some(n=>n<=1)||r1.some(n=>n!==r1[0]);
  o.D_tradesMoveUp=tot>0&&sense===tot;
  // watching it: the trade is announced before the team that moved up picks
  {const t=(S.dtr[Y]||[])[0];if(t){const rows=npbRows(Y);DN={src:'board',rows,i:rows.findIndex(r=>r.pk===t.up),yr:Y,t:0};const c=dnSel();DN.cur=c;let el=document.getElementById('dban');if(!el){el=document.createElement('div');el.id='dban';document.body.appendChild(el)}dnBan('',`The ${tn(dnTeam())} are on the clock.`);o.I_watchShowsTrade=!!c.tr&&/TRADE/.test(el.innerHTML)&&TA[c.ti]===t.to;o.I_banner=el.innerText.slice(0,160)}else o.I_watchShowsTrade='no rd1 trade in last run'}o.E_all224Picks=picksOk;o.F_inLog=JSON.stringify(S.lgtx||S.tx||'').includes('Draft-day trade')||(typeof lgTxList!='undefined');

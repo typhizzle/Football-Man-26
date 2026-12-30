@@ -17,7 +17,7 @@ window.dtWant=function(T,p){const G=lgGrp(p.pos);let w=(p.gr||p.ovr||60)+dtNeed(
 window.dtLg=function(ordR,j,rd,P,Y){try{const T=ordR[j];if(!T)return T;if(R()>DTP[rd-1]*3.2)return T;{const L0=(S.dtr||{})[Y]||[];if(L0.filter(x=>x.rd==rd).length>=(rd==1?5:4)||L0.length>=DTMAX)return T}   /* most picks: nobody calls */
  const top=P.filter(p=>!p.tk).sort((a,b)=>(b.gr||0)-(a.gr||0)).slice(0,6);if(!top.length)return T;const mine=Math.max(...top.map(p=>dtWant(T,p)));let best=null,gain=0,bk=-1;
  for(let k=j+1;k<Math.min(ordR.length,j+12);k++){const U=ordR[k];if(!U||U===T)continue;const w=Math.max(...top.map(p=>dtWant(U,p)));const g=w-mine-(k-j)*.45;if(g>gain){gain=g;best=U;bk=k}}
- if(!best||gain<DTG||R()>DTA)return T;   /* a real reason, and the team on the clock still has to say yes */
+ if(!best||gain<DTG||R()>(rd==1?.9:DTA))return T;   /* round 1: a willing team nearly always gets its deal (Tyler: 2 or 3 in the first round; it averaged under 2) */   /* a real reason, and the team on the clock still has to say yes */
  ordR[j]=best;ordR[bk]=T;const no=(rd-1)*ordR.length+j+1,no2=(rd-1)*ordR.length+bk+1;S.dc=S.dc||{};(S.dtr=S.dtr||{})[Y]=(S.dtr[Y]||[]);const dd=`Draft-day trade: ${best.code} move up from pick ${no2} to pick ${no}; ${T.code} get pick ${no2} and a round ${Math.min(7,rd+1)} pick`;S.dtr[Y].push({rd,from:T.code,to:best.code,up:no,down:no2,extra:Math.min(7,rd+1),d:dd});
  try{lgTx({t:'trade',n:'Pick '+no,pos:'',ovr:0,age:0,from:T.code,to:best.code,d:dd,big:rd==1})}catch(e){}return best}catch(e){return ordR[j]}};
 // the college -> pro draft (your draft): same idea, any pick, any round

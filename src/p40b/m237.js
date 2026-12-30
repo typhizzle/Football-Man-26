@@ -47,7 +47,8 @@ window.pbBuild44=function(){const V=pbS();if(V.r44)return V;const pool=pbPool(),
 window.pbRep44=function(){const V=pbBuild44();if(V.rep44)return V;const F=pbFinalists();if(!F.length)return V;const R=V.r44,rec=S.pbr[V.y];const taken=new Set();['LFC','RFC'].forEach(cf=>PB44.forEach(([G])=>(R[cf][G]||[]).forEach(c=>taken.add(c.n))));
  ['LFC','RFC'].forEach(cf=>PB44.forEach(([G])=>{const L=R[cf][G]||[];L.filter(c=>c.orig&&F.includes(c.tm)&&!c.ub).forEach(c=>{c.ub=1;
    const alt=(R[cf]['_'+G]||[]).find(z=>!F.includes(z.tm)&&!taken.has(z.n));if(!alt)return;taken.add(alt.n);const r={...alt,rank:c.rank,rep:1,for:c.n};delete r.orig;L.push(r);rec.rep.push(alt.n);rec.rank[alt.n]=cf+' '+G+' replacement for '+c.n;if(!(S.pbh[V.y]||[]).includes(alt.n))S.pbh[V.y].push(alt.n)})}));
- const before=new Set();for(const yy in S.pbr)if(+yy<V.y)(S.pbr[yy].orig||[]).concat(S.pbr[yy].rep||[]).forEach(n=>before.add(n));if(rec.tracked)rec.rep.forEach(n=>{if(!before.has(n)&&!rec.first.includes(n))rec.first.push(n)});
+ const before=new Set();for(const yy in S.pbr)if(+yy<V.y)(S.pbr[yy].orig||[]).concat(S.pbr[yy].rep||[]).forEach(n=>before.add(n));for(const yy in (S.pbh||{}))if(+yy<V.y)(S.pbh[yy]||[]).forEach(n=>before.add(n));   /* a replacement's older selections count too: he was called a first-timer (2026-12-30) */
+ if(rec.tracked)rec.rep.forEach(n=>{if(!before.has(n)&&!rec.first.includes(n))rec.first.push(n)});
  V.rep44=1;return V};
 // the players who actually suit up (Ultra Bowl men sit; their replacements play), in vote order within each group
 window.pbPlay=function(cf,G){const V=pbS(),L=((V.r44||{})[cf]||{})[G]||[];return L.filter(c=>!c.ub).sort((a,b)=>a.rank-b.rank)};
