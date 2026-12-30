@@ -70,10 +70,10 @@ window.kpTrim=function(i){return kpAll().then(L=>{const w=L.filter(x=>String(x.i
 const kpLbl=id=>id.indexOf('top_')===0?'⭐ furthest you reached':id.indexOf('end_')===0?'end of season':id.indexOf('pre_')===0?'before a restore':id.indexOf('del_')===0?'recently deleted, moved here to make room':'checkpoint';
 (()=>{try{const _v=bkV;window.bkV=function(){const r=_v.apply(this,arguments);try{const host=ui.querySelector('.card:last-of-type')||ui.firstElementChild;
  kpAll().then(L=>{if(!L.length||!host||!host.isConnected)return;L.sort((a,b)=>(b.m&&b.m.p||0)-(a.m&&a.m.p||0));
-  const rows=L.filter(x=>x.m).map(x=>{const i=String(x.id).split('_')[1];return `<div class=row style="font-size:16px;gap:6px;align-items:flex-start"><span style="min-width:0"><b>Slot ${i}</b> <small>(${kpLbl(String(x.id))})</small><br>${esc(x.m.name)} · ${x.m.yr} · week ${x.m.wk}<br><small>kept ${new Date(x.t).toLocaleString()}</small></span><button class=g style="width:auto;flex:none" onclick="kpUse('${x.id}')">Restore</button></div>`}).join('');
+  const rows=L.filter(x=>x.m&&/^[a-z]+_\d/.test(String(x.id))).map(x=>{const i=String(x.id).split('_')[1];   /* 'trash' is the Recently deleted list, not a career */ return `<div class=row style="font-size:16px;gap:6px;align-items:flex-start"><span style="min-width:0"><b>Slot ${i}</b> <small>(${kpLbl(String(x.id))})</small><br>${esc(x.m.name)} · ${x.m.yr} · week ${x.m.wk}<br><small>kept ${new Date(x.t).toLocaleString()}</small></span><button class=g style="width:auto;flex:none" onclick="kpUse('${x.id}')">Restore</button></div>`}).join('');
   if(rows&&!ui.querySelector('[data-kpl]'))host.insertAdjacentHTML('afterend',`<div class=card data-kpl=1><b>Kept copies</b><br><small>The furthest point each career reached, every season end, and recent checkpoints.</small>${rows}</div>`)})}catch(e){}return r}}catch(e){}})();
 
-window.kpUse=async function(id){try{const x=await kpGet(id);if(!x||!x.m)return bkV();const i=+String(id).split('_')[1];
+window.kpUse=async function(id){try{const x=await kpGet(id);if(!x||!x.m||!/^[a-z]+_\d/.test(String(id)))return bkV();const i=+String(id).split('_')[1];
  if(!confirm('Restore slot '+i+' to '+x.m.name+', '+x.m.yr+' week '+x.m.wk+'? What is in the slot now is kept too.'))return;
  const k=K+'_'+i,cur=_kpGet.call(localStorage,k);if(cur){const cf=kpInfoV(cur);if(cf)await kpPut('pre_'+i+'_'+Date.now(),cur,cf)}
  const s=JSON.parse(dz(x.v));s.ts=Date.now();localStorage.setItem(k,ez(JSON.stringify(s)));
