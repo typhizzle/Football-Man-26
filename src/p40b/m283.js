@@ -224,7 +224,7 @@ HV.tick=function(L,dt){const H_=L.hv2;if(!H_)return;const p=L.p,lv=L.lv||0,top=L
  H_.labels.forEach(l=>{if(!l.m)return;let v=(l.n||0)===lv&&Math.hypot(l.x-p.x,l.z-p.z)<18;if(v){const lr=rmAt(l.n||0,l.x,l.z);v=lr?lr===myR:!inside}
   if(v&&Math.hypot(l.x-C.x,l.z-C.z)<2.6)v=false;l.m.visible=v});
  // where am I
- const rm=H_.rooms.find(r=>r.n===(L.onSt?L.onSt.n:lv)&&inR(p,r));const el=document.getElementById('hvloc');const txt=(L.onSt?'🪜 Stairs':rm?'📍 '+rm.name:inside?'📍 '+inside.name:'🌳 Outside')+(H_.blds.some(b=>b.top>0)?' · '+(lv===0?'Ground floor':'Floor '+(lv+1)):'');if(el&&el.textContent!==txt)el.textContent=txt};
+ const rm=H_.rooms.find(r=>r.n===(L.onSt?L.onSt.n:lv)&&inR(p,r));const el=document.getElementById('hvloc');const txt=(L.onSt?'🪜 Stairs':rm?'📍 '+rm.name:inside?'📍 '+inside.name:(window.cyInShop&&cyInShop(p))||'🌳 Outside')+(H_.blds.some(b=>b.top>0)?' · '+(lv===0?'Ground floor':'Floor '+(lv+1)):'');if(el&&el.textContent!==txt)el.textContent=txt};
 // the lift: pick a floor
 window.hvLift=function(o){const H_=LR&&LR.hv2;if(!H_)return;const L_=H_.lifts[o.lift];talk('mate','🛗 '+L_.name,'Which floor?','happy',L_.stops.map((s,i)=>[(i===o.stop?'• ':'')+s.name,`hvGo(${o.lift},${i})`]).concat([['Stay here','ovHide()']]))};
 window.hvGo=function(li,si){ovHide();const L=LR,H_=L&&L.hv2;if(!H_)return;const s=H_.lifts[li].stops[si];L.onSt=null;L.lv=s.n;L.p.x=s.x+(s.r==1?1.6:s.r==3?-1.6:0);L.p.z=s.z+(s.r==0||!s.r?1.8:s.r==2?-1.8:0);L.cpos=null;const h=$('#lrh');if(h)h.textContent='🛗 '+s.name+'.'};

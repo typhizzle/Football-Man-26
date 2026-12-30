@@ -25,7 +25,7 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  const tr=n=>CY.trait(n),pickN=f=>P1.find(n=>f(tr(n),n));const as=(n)=>{q.n=n;q.walked=0;q.tries=0;LR.cur=q};
  // E honest weed buyer at his price
  const hn=pickN(t=>t.weed&&!t.snitch&&CY.weedTop(t,3)>=8&&t.gMax>=3.5&&!t.gMin&&t.askNum);as(hn);CY.sellMenu();const menu=sh();o.weedFirst=/🌿 Weed/.test(menu)&&menu.indexOf('🌿 Weed')<Math.max(1,menu.search(/🫧|🎯|👕|💍|🚗/)>=0?menu.search(/🫧|🎯|👕|💍|🚗/):1e9);
- const top=CY.weedTop(tr(hn),3),px=Math.floor(top);CY.sellPick('w3');CY.sg=3.5;CY.sellPick('w3');document.getElementById('cysp').value=px;const cash0=S.cash,g0=c.wd[3];CY.sellOffer();
+ const top=CY.weedTop(tr(hn),3),px=Math.floor(top);CY.sellPick('w3');CY.sg=3.5;CY.sellPick('w3');document.getElementById('cyprc').value=px;const cash0=S.cash,g0=c.wd[3];CY.sellOffer();
  o.sold={cash:S.cash-cash0,want:Math.round(3.5*px),g:+(g0-c.wd[3]).toFixed(2),rec:S.cyWB&&S.cyWB[hn]&&S.cyWB[hn].n,inv2:!!c.inv2,txt:ov().slice(0,80)};
  o.askedNum=/your number/.test(ov())&&/Give my number/.test(ov());CY.giveNum(hn);ovHide();const ct=phEns().c.find(x=>x.id=='p:'+hn);o.inPhone=!!(ct&&ct.cyB&&S.cyWB[hn].ph);
  // he texts for more (forced 100% for the test) and you sell from the phone

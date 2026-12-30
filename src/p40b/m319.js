@@ -117,16 +117,16 @@ CY.sellMenu=function(){const q=LR&&LR.cur;if(!q||q.k!=='cyped')return;CY.sq=q;if
   R_.forEach(x=>{const sub=cat=='weed'?`${crStars(x.q)} · ${+x.have.toFixed(1)}g on you · going rate ${money(x.mk)}/g`:`store price ${money(x.mk)}${x.cnt>1?' · you have '+x.cnt:''}`;
    h+=`<div class=it><span><b>${ESC(x.n)}</b><br><small>${sub}</small></span><button onclick="CY.sellPick('${x.k}')">Sell</button></div>`})});
  CY.sheet('💰 Sell to '+ESC(q.n.split(' ')[0]),h+`<div class=note>You name the price. Lower than the going rate sells easier. Some people pay more.</div>`,{id:'sell'})};
-CY.sellPick=function(k){const x=CY.sellable().find(y=>y.k==k);if(!x)return CY.sellMenu();CY.sx=x;let h=`<div class=it><span><b>${ESC(x.n)}</b><br><small>${x.cat=='weed'?'going rate '+money(x.mk)+' a gram':'store price '+money(x.mk)}</small></span></div>`;
+CY.sellPick=function(k,keep){const x=CY.sellable().find(y=>y.k==k);if(!x)return CY.sellMenu();CY.sx=x;let h=`<div class=it><span><b>${ESC(x.n)}</b><br><small>${x.cat=='weed'?'going rate '+money(x.mk)+' a gram':'store price '+money(x.mk)}</small></span></div>`;
  if(x.cat=='weed'){const gs=[1,3.5,7,14,28].filter(g=>g<=x.have+1e-9);CY.sg=CY.sg&&gs.includes(CY.sg)?CY.sg:gs[Math.min(1,gs.length-1)];
-  h+=`<div class=note style="font-weight:900;font-size:15px;margin-top:8px;color:#fff">How much</div><div class=it style="flex-wrap:wrap;gap:6px">${gs.map(g=>`<button ${g==CY.sg?'class=dim':''} onclick="CY.sg=${g};CY.sellPick('${k}')">${g}g</button>`).join('')}</div>
-   <div class=note style="font-weight:900;font-size:15px;margin-top:8px;color:#fff">Your price per gram</div><div class=it><input id=cysp type=number min=1 step=1 value="${Math.max(1,Math.round(x.mk))}" style="width:110px;font-size:18px" oninput="CY.sellTot()"> <span id=cyst></span></div>`}
- else h+=`<div class=note style="font-weight:900;font-size:15px;margin-top:8px;color:#fff">Your price</div><div class=it><input id=cysp type=number min=1 step=1 value="${Math.max(1,Math.round(x.mk))}" style="width:140px;font-size:18px" oninput="CY.sellTot()"> <span id=cyst></span></div>`;
+  h+=`<div class=note style="font-weight:900;font-size:15px;margin-top:8px;color:#fff">How much</div><div class=it style="flex-wrap:wrap;gap:6px">${gs.map(g=>`<button ${g==CY.sg?'class=dim':''} onclick="CY.sg=${g};CY.sellPick('${k}',+(document.getElementById('cyprc')||{}).value||0)">${g}g</button>`).join('')}</div>
+   <div class=note style="font-weight:900;font-size:15px;margin-top:8px;color:#fff">Your price per gram</div><div class=it><input id=cyprc type=number min=1 step=1 value="${keep>0?keep:Math.max(1,Math.round(x.mk))}" style="width:110px;font-size:18px" oninput="CY.sellTot()"> <span id=cyst></span></div>`}
+ else h+=`<div class=note style="font-weight:900;font-size:15px;margin-top:8px;color:#fff">Your price</div><div class=it><input id=cyprc type=number min=1 step=1 value="${Math.max(1,Math.round(x.mk))}" style="width:140px;font-size:18px" oninput="CY.sellTot()"> <span id=cyst></span></div>`;
  h+=`<div class=it><button onclick="CY.sellOffer()">🤝 Make the offer</button><button class=g onclick="CY.sellMenu()">⬅ Back</button></div>`;
  CY.sheet('💰 Sell to '+ESC(CY.sq.n.split(' ')[0]),h,{id:'sell'});CY.sellTot()};
-CY.sellTot=function(){const e=document.getElementById('cysp'),o=document.getElementById('cyst'),x=CY.sx;if(!e||!o||!x)return;const v=Math.max(0,+e.value||0);o.textContent=x.cat=='weed'?'= '+money(v*CY.sg)+' for '+CY.sg+'g':''};
+CY.sellTot=function(){const e=document.getElementById('cyprc'),o=document.getElementById('cyst'),x=CY.sx;if(!e||!o||!x)return;const v=Math.max(0,+e.value||0);o.textContent=x.cat=='weed'?'= '+money(v*CY.sg)+' for '+CY.sg+'g':''};
 CY.sellClose=function(){try{cyClose()}catch(e){try{const el=document.getElementById('cysh');if(el)el.remove()}catch(e2){}}};
-CY.sellOffer=function(px){const q=CY.sq,x=CY.sx;if(!q||!x)return;const e=document.getElementById('cysp');if(px==null)px=Math.max(1,Math.round(+(e&&e.value)||0));CY.sellClose();
+CY.sellOffer=function(px){const q=CY.sq,x=CY.sx;if(!q||!x)return;const e=document.getElementById('cyprc');if(px==null)px=Math.max(1,Math.round(+(e&&e.value)||0));CY.sellClose();
  const t=CY.trait(q.n),first=q.n.split(' ')[0],bk=[['⬅ Sell something else','ovHide();CY.sellMenu()'],['👋 See you','ovHide();CY.untalk()']];
  const bad=()=>{q.tries=(q.tries||0)+1;if(q.tries>=CY.SELLZ.tries){q.walked=1;return 1}return 0};
  if(x.cat=='weed'){const top=CY.weedTop(t,x.q),g=CY.sg||1;

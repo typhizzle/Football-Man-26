@@ -31,9 +31,9 @@ const _c0=CY.cam;
 CY.cam=function(L,dt){if(CY.shOpen&&!L.drive)return _c0.apply(this,arguments);if(CY.cpf){CY.cpf=0;CY.cp=null}
  const p=L.drive?L.drive.p:L.p,q=!L.drive&&CY.inShop?CY.inShop(p):null;if(q)return shop(L,dt,p,q);CY.shSd=0;
  const m=dims(L),yw=L.yaw||0,t=lean(push(L,{x:p.x+Math.sin(yw)*m.D,z:p.z+Math.cos(yw)*m.D},p),p),hd=Math.hypot(t.x-p.x,t.z-p.z),f=Math.min(1,hd/m.D);
- const ty=m.H+(1-f)*2.6;   // no room behind you: it goes up and looks down instead of into the back of your head
+ const ty=m.H+(1-f)*(L.drive?2.6:.7);   // no room behind you: it goes up a little and looks over your head (2026-12-30: it rose 2.6 and stared straight down at the sidewalk)
  const C=CY.cp||(CY.cp={x:t.x,y:ty,z:t.z}),_=go(C,t.x,ty,t.z,9,dt);push(L,C,p);
- const ah=Math.max(.7,m.ah*ss(.1,.75,f));cm.position.set(C.x,C.y,C.z);{   // it always looks the way you face: with no room behind you it tips down, it never spins over your head
+ const ah=Math.max(L.drive?.7:7.5,m.ah*ss(.1,.75,f));cm.position.set(C.x,C.y,C.z);{   // it always looks the way you face: with no room behind you it tips down, it never spins over your head
   const sx=-Math.sin(yw),sz=-Math.cos(yw),qx=p.x+sx*ah-C.x,qz=p.z+sz*ah-C.z,al=Math.max(1.6,qx*sx+qz*sz),la=(qx*-sz+qz*sx)*ss(.25,.8,f);cm.lookAt(C.x+sx*al-sz*la,m.ly,C.z+sz*al+sx*la)}fov(W<H?74:60)};
 // ---- inside a store: behind you, through the open doorway, then up over the shop floor. A pure follow: walking out retraces it backwards ----
 function shop(L,dt,p,q){const sd=q.sd,F=q.a-sd*(q.s.id=='cars'?.9:.75),dz=CY.door(q.s).z,d=(p.x-F)*sd,lane=Math.abs(p.z-dz)<1.35;
