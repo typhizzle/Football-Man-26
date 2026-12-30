@@ -173,7 +173,7 @@ CY.txtWeek=function(){const k=wkKey();if(S.cyTx===k)return;S.cyTx=k;const P=(S.p
 CY.ordSell=function(i){const c=S.ph.c[i];if(!c||!c.cyOrd)return;const cw=crEns(),L=[];for(let q=1;q<=5;q++)if((cw.wd[q]||0)+1e-9>=c.cyOrd.g)L.push(q);
  if(!L.length)return talk('mate',c.n,`I need ${c.cyOrd.g}g. Hit me when you have it.`,'sad',[['OK','ovHide();phThread('+i+')']]);
  talk('mate',c.n,`I need ${c.cyOrd.g}g. What you got?`,'smug',L.map(q=>[`${crName(q)} ${crStars(q)} (${+cw.wd[q].toFixed(1)}g)`,`CY.ordStrain(${i},${q})`]).concat([['Not now','ovHide();phThread('+i+')']]))};
-CY.ordStrain=function(i,q,px){const c=S.ph.c[i];if(!c||!c.cyOrd)return ovHide();const mk=Math.round(CRZ.psale[q]/CRZ.pG);if(px==null){const a=prompt('Your price per gram for '+crName(q)+' (going rate $'+mk+'):',String(mk));if(a==null)return ovHide();px=Math.max(1,Math.round(+a||0))}
+CY.ordStrain=function(i,q,px){const c=S.ph.c[i];if(!c||!c.cyOrd)return ovHide();const mk=Math.round(CRZ.psale[q]/CRZ.pG);if(px==null){CY.ordQ=[i,q];return askText('Your price per gram for '+crName(q)+' (going rate $'+mk+')',String(mk),'CY.ordPx')}
  const t=CY.trait(c.n),top=CY.weedTop(t,q),g=c.cyOrd.g,back='phThread('+i+')';
  if(!top)return talk('mate',c.n,CY.weedNo(t,q),'sad',[['OK','ovHide();'+back]]);
  if(px>top+1e-9){const cnt=Math.floor(top);return cnt>=1?talk('mate',c.n,`${money(px)} a gram? I'd do ${money(cnt)}.`,'smug',[[`Deal at ${money(cnt)}/g`,`ovHide();CY.ordStrain(${i},${q},${cnt})`],['No deal','ovHide();'+back]]):talk('mate',c.n,'Way too much.','angry',[['OK','ovHide();'+back]])}
@@ -294,3 +294,6 @@ CY.kill=function(k){const q=LR&&LR.cur,c=crEns(),w=CRZ.wp[k];if(!q||!w||!(c.wp||
  const B=[...root.querySelectorAll('button')];const blue=B.filter(b=>b.getAttribute('data-blue'));
  const at=blue.length?blue[blue.length-1]:(B.find(b=>/simUser\(\)/.test(b.getAttribute('onclick')||''))||B.find(b=>/^play\(\)/.test(b.getAttribute('onclick')||'')));if(!at)return r;
  const b=document.createElement('button');b.setAttribute('data-cyhub','1');b.setAttribute('data-blue','1');b.setAttribute('onclick',"CY.goTown('menu')");b.style.background='#2f6fd6';b.style.color='#fff';b.textContent='🏙️ Enter the street';at.insertAdjacentElement('afterend',b)}catch(e){}return r}})();
+
+// the price you typed for a texted order (the game's own text box: Claude pages block prompt())
+CY.ordPx=function(v){const o=CY.ordQ;CY.ordQ=null;if(!o)return;const n=Math.round(+String(v).replace(/[^0-9.]/g,'')||0);if(!(n>0))return CY.ordStrain(o[0],o[1]);CY.ordStrain(o[0],o[1],n)};

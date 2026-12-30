@@ -31,7 +31,7 @@ const r=await pg.evaluate(async()=>{const o={};const w=ms=>new Promise(r=>setTim
  // he texts for more (forced 100% for the test) and you sell from the phone
  const tx0=CY.SELLZ.txt;CY.SELLZ.txt=1;S.cyTx=null;CY.txtWeek();CY.SELLZ.txt=tx0;o.texted=!!(ct&&ct.cyOrd&&ct.un);
  if(ct&&ct.cyOrd){const i=S.ph.c.indexOf(ct);phThread(i);o.orderCard=/wants/.test(document.getElementById('ui').innerText);const og=ct.cyOrd.g;if(c.wd[3]<og)crAddG(3,og,0);const c5=S.cash,g5=c.wd[3];
-  window.prompt=()=>String(Math.floor(CY.weedTop(tr(hn),3)));CY.ordStrain(i,3);o.phoneSale=S.cash-c5==Math.round(og*Math.floor(CY.weedTop(tr(hn),3)))&&Math.abs(g5-c.wd[3]-og)<1e-6&&!ct.cyOrd;window.prompt=(a,d)=>d||'Buddy';ovHide();hub();cityWalk();await w(500)}
+  CY.ordStrain(i,3);document.getElementById('asktx').value=String(Math.floor(CY.weedTop(tr(hn),3)));[...document.querySelectorAll('#ov button')].find(b=>/^Save/.test(b.innerText)).click();o.phoneSale=S.cash-c5==Math.round(og*Math.floor(CY.weedTop(tr(hn),3)))&&Math.abs(g5-c.wd[3]-og)<1e-6&&!ct.cyOrd;window.prompt=(a,d)=>d||'Buddy';ovHide();hub();cityWalk();await w(500)}
  // buyer types + number-ask rate over the population
  const ty={};let askN=0,buyN=0;P1.concat(Array.from({length:5000},(_,i)=>'Ty Test'+i)).forEach(n=>{const t=tr(n);ty[t.type]=(ty[t.type]||0)+1;if(t.weed){buyN++;if(t.askNum)askN++}});o.types=ty;o.askRate=askN/buyN;
  const sx=P1.map(tr);const avg=a=>a.reduce((x,y)=>x+y,0)/Math.max(1,a.length);

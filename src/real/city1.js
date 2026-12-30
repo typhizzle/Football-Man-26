@@ -68,7 +68,7 @@ F('7_equip',r5.eq[0]=='gp_g_t1'&&r5.eq[1]=='ny_l1a'&&r5.eq[2]=='gp_a_b1'&&r5.war
 // back into the city (wardV left it)
 await pg.evaluate(async()=>{cityWalk();await new Promise(r=>setTimeout(r,900))});
 // 8: dog
-const r8=await pg.evaluate(()=>{const o={};const n0=(S.fam&&S.fam.dogs||[]).length,c0=S.cash;CY.pets();const bt=[...document.querySelectorAll('#cysh button')].find(b=>/petBuy\('Dachshund'/.test(b.getAttribute('onclick')||''));o.btn=!!bt;if(bt)bt.click();const D=S.fam.dogs;o.n=[n0,D.length];o.last=D[D.length-1];o.paid=c0-S.cash;return o}).catch(e=>({err:e.message}));
+const r8=await pg.evaluate(()=>{const o={};const n0=(S.fam&&S.fam.dogs||[]).length,c0=S.cash;CY.pets();const bt=[...document.querySelectorAll('#cysh button')].find(b=>/petBuy\('Dachshund'/.test(b.getAttribute('onclick')||''));o.btn=!!bt;if(bt)bt.click();const ab=document.getElementById('asktx');if(ab){ab.value='Buddy';[...document.querySelectorAll('#ov button')].find(b=>/^Save/.test(b.innerText)).click()}const D=S.fam.dogs;o.n=[n0,D.length];o.last=D[D.length-1];o.paid=c0-S.cash;return o}).catch(e=>({err:e.message}));
 F('8_pet_owned',r8.n&&r8.n[1]==r8.n[0]+1&&r8.last&&r8.last.own&&r8.last.b=='Dachshund'&&r8.paid>0,r8);
 // 9: car owned and drivable
 const r9=await pg.evaluate(async()=>{const o={};const c0=S.cash;CY.carBuy('hatch');o.paid=c0-S.cash;o.cars=(S.cars||[]).length;o.mine=!!CY.mine;
