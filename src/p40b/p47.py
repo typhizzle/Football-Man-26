@@ -1386,6 +1386,7 @@ r("aim:{R:[.155,-.11,-.42,.9,.15,3],L:[-.12,-.24,-.86,.35,-.2,-1.1],B:[.15,-.05,
 r("fpSet(FPA.ball,B,k,mir);FPA.ball.position.y+=bb}\nif(FPB&&FPB.visible)","fpSet(FPA.ball,B,k,mir);FPA.ball.position.y+=bb;FPA.ball.scale.setScalar(Math.min(1,Math.max(.4,-FPA.ball.position.z/.64)))}\nif(FPB&&FPB.visible)")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m336.js')+M('m337.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("(P.car||P.qb).x)-26.5:0)-fxs","(P.kret||P.car||P.qb).x)-26.5:0)-fxs")   # punts: follow the returner sideways (2026-12-29)
+r("fx=fxs*(.45+(1-CZ));","fx=fxs*Math.min(1.1,(window._krF=(window._krF||.45)+(((g.kk&&g.pl&&g.pl.kret)?.9:.45)-(window._krF||.45))*.07)+(1-CZ));")   # punt return on a phone: stay with a man near the sideline (2026-12-31)
 # ---- 2026-12-30 the team editor's City box shared an id with the jersey drawing ----
 r("S.T=all;S.ro={};all.forEach","S.T=all;S.ro={};for(const k in oldRo)if(k==='fa'||k.startsWith('p.'))S.ro[k]=oldRo[k];all.forEach")  # 2026-12-30 PLM: the free agents and the pro teams come along to the college world (the real free agents were marked retired; made-up pros became other people)
 r("<clipPath id=tc>","<clipPath id=tshc>")
