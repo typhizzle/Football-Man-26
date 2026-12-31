@@ -27,7 +27,7 @@ window.csGo=function(){const o={...CSOPT};start();if(o.lv=='hs'||!S||(S.stage||'
  for(let y=1;y<=4;y++){const r=csHSRolls(st),s=csSeason('hs',st,r.ch);(S.htm=S.htm||[])[S.hist.length]=S.T[0].n;S.hist.push({y,...s,sim:1});csMeAdd('hs',s);if(r.ch)S.aw.push('Year '+y+': State Champions');if(r.poy)S.aw.push('Year '+y+': State Player of the Year');if(r.nat)S.aw.push('Year '+y+': National HS Player of the Year')}
  S.yr=5;S.age=18;S.grd=S.grd||{};S.grd.hs=1;S.sum=null;S.po=null;S.ss=Z();S.gs=[];
  const all=csAllCols(),pick=o.col!='rand'&&all.find(x=>x.n===o.col)||all[Math.random()*all.length|0];
- if(o.lv=='col'){S.y0=2026-S.hist.length;S.commit=pick.n;enroll(pick.n);csSetOvr(tgt);try{const L=rost('h.0');if(L&&L[0]&&L[0].n===S.name)L[0].ovr=qo(S.q)}catch(e){}HM='🎓 You are a '+st+'★ freshman QB at '+pick.n+'. Your high school career is in the books. Week 1 is up.';save();return jersey(1)}
+ if(o.lv=='col'){S.y0=2026-S.hist.length;S.commit=pick.n;enroll(pick.n);csSetOvr(tgt);try{const L=rost('h.0');if(L&&L[0]&&L[0].n===S.name)L[0].ovr=qo(S.q)}catch(e){}HM='🎓 You are a '+st+'★ freshman '+((typeof rbCareer==='function'&&rbCareer())?'RB':'QB')+' at '+pick.n+'. Your high school career is in the books. Week 1 is up.';save();return jersey(1)}
  // the pros: high school + college, then the draft
  const ny=o.yrs=='rand'?(Math.random()<.5?3:4):+o.yrs;S.y0=2026-(S.hist.length+ny);S.commit=pick.n;enroll(pick.n);
  for(let c=1;c<=ny;c++){const r=csColRolls(st,pick.conf),s=csSeason('col',st,r.nc);S.htm[S.hist.length]=pick.n;S.hist.push({y:'C'+c,...s,sim:1});csMeAdd('col',s);if(r.heis)S.aw.push('College yr '+c+': Heisman Trophy');if(r.nc)S.aw.push('College yr '+c+': National Champions')}

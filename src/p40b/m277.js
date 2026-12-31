@@ -78,8 +78,8 @@ window.rbSimBox=rbSimBox;
 (()=>{const _s=simUser;simUser=function(){window._rbLast=null;const w0=S.wk||0;
  // a running back's simmed game: the team plays with its real QB; you start if you are as good as the other backs
  let swap=null;if(rbCareer()){try{const L=rost('h.0'),qb=rbTQ(L),qo_=qb.ovr||60,me=rbcOvr(S.q),st=!!S.instS||me>=(typeof rbRoomTop==='function'?rbRoomTop():50)-2;window._rbQ=S.q;window._rbStarter=st;
-  swap={q:S.q,sq:S.sq};window._rbSim=1;const k=st?qo_:qo_-12;S.q={acc:k,pow:k,awr:k,mob:k,sec:k,trk:k};S.sq=st?qo_-20:qo_}catch(e){swap=null}}
- let r;try{r=_s.apply(this,arguments)}finally{if(swap){S.q=swap.q;S.sq=swap.sq;window._rbQ=null;window._rbSim=0}}try{if(rbCareer()&&window._rbLast&&g&&g.s&&g.oi!=null&&(S.stage||'hs')==='hs')rbSimBox(w0,g.oi,g.s,window._rbLast)}catch(e){console.warn('rb sim box',e)}try{if(rbCareer()&&window._rbLast&&typeof HM==='string'){const s=window._rbLast;HM=HM.replace(/· \d+\/\d+, \d+ yds, \d+ TD, \d+ INT/,'· '+s.rc+' car, '+s.ry+' yds, '+(s.rtd)+' TD, '+s.rec+' rec, '+s.recy+' yds')}}catch(e){}return r};window.simUser=simUser})();
+  swap={q:S.q,sq:S.sq,S};window._rbHold=swap;window._rbSim=1;const k=st?qo_:qo_-12;S.q={acc:k,pow:k,awr:k,mob:k,sec:k,trk:k};S.sq=st?qo_-20:qo_}catch(e){swap=null}}
+ let r;try{r=_s.apply(this,arguments)}finally{if(swap){S.q=swap.q;S.sq=swap.sq;window._rbQ=null;window._rbSim=0;window._rbHold=null}}try{if(rbCareer()&&window._rbLast&&g&&g.s&&g.oi!=null&&(S.stage||'hs')==='hs')rbSimBox(w0,g.oi,g.s,window._rbLast)}catch(e){console.warn('rb sim box',e)}try{if(rbCareer()&&window._rbLast&&typeof HM==='string'){const s=window._rbLast;HM=HM.replace(/· \d+\/\d+, \d+ yds, \d+ TD, \d+ INT/,'· '+s.rc+' car, '+s.ry+' yds, '+(s.rtd)+' TD, '+s.rec+' rec, '+s.recy+' yds')}}catch(e){}return r};window.simUser=simUser})();
 // hub: your attribute names follow your position
 (()=>{const _h=hub;hub=function(){try{rbAN()}catch(e){}return _h.apply(this,arguments)};window.hub=hub})();
 // ---------------- box scores: you on the rushing and receiving lines, your QB on the passing line ----------------

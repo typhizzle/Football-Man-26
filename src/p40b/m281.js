@@ -23,10 +23,10 @@ const RBC=()=>{try{return typeof rbCareer==='function'&&rbCareer()}catch(e){retu
 (()=>{const _m=gpMVP;gpMVP=function(){let L=_m.apply(this,arguments);try{if(RBC()&&S.stage==='pro'){const s=S.ss||{},y=(s.ry||0)+(s.recy||0),td=(s.rtd||0)+(s.rectd||0),W=(S.T[0]||{}).w||0;
   L=L.concat([{n:S.name,tm:tAb(S.T[0]),ovr:qo(S.q),y,td,int:0,g:s.g||0,me:1,rb:1,mv:y/14+td*5+W*3-12}]).sort((a,b)=>b.mv-a.mv).slice(0,5)}}catch(e){}return L};window.gpMVP=gpMVP})();
 // --- simmed pro games: the team plays with its real QB (same as college/HS sims in m277); the result line shows your RB line
-(()=>{const _p=psim;psim=function(){if(!RBC())return _p.apply(this,arguments);window._rbLast=null;let swap=null;
+(()=>{const _p=psim;psim=function(){if(!RBC()||window._rbHold)return _p.apply(this,arguments);/* already lent out by simUser: a second swap would remember the borrowed ratings as his own */window._rbLast=null;let swap=null;
  try{const L=rost('h.0'),qb=rbTQ(L),qo_=qb.ovr||60,me=rbcOvr(S.q),st=!!S.instS||me>=(typeof rbRoomTop==='function'?rbRoomTop():50)-2;window._rbQ=S.q;window._rbStarter=st;
-  swap={q:S.q,sq:S.sq};window._rbSim=1;const k=st?qo_:qo_-12;S.q={acc:k,pow:k,awr:k,mob:k,sec:k,trk:k};S.sq=st?qo_-20:qo_}catch(e){swap=null}
- let r;try{r=_p.apply(this,arguments)}finally{if(swap){S.q=swap.q;S.sq=swap.sq;window._rbQ=null;window._rbSim=0}}
+  swap={q:S.q,sq:S.sq,S};window._rbHold=swap;window._rbSim=1;const k=st?qo_:qo_-12;S.q={acc:k,pow:k,awr:k,mob:k,sec:k,trk:k};S.sq=st?qo_-20:qo_}catch(e){swap=null}
+ let r;try{r=_p.apply(this,arguments)}finally{if(swap){S.q=swap.q;S.sq=swap.sq;window._rbQ=null;window._rbSim=0;window._rbHold=null}}
  try{if(window._rbLast&&typeof HM==='string'){const s=window._rbLast;HM=HM.replace(/· \d+\/\d+, \d+ yds, \d+ TD, \d+ INT/,'· '+s.rc+' car, '+s.ry+' yds, '+s.rtd+' TD, '+s.rec+' rec, '+s.recy+' yds')}}catch(e){}return r};window.psim=psim})();
 // --- energy (Tyler's RB spec, kept simple): every carry or catch tires you a little, more on a long run; you get it back while
 //     the clock runs and you are not carrying (the other team's drives, timeouts, between quarters). Tired = up to 12% slower.
