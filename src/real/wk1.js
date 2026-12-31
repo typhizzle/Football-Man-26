@@ -27,6 +27,6 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  // D: first-person: before the snap the right stick looks around (right = right)
  CAMI=1;g.ph='pre';g.stage='line';g.tk=1;ovHide();const ly0=LY;PAD.axes=[0,0,.9,0];ctlStep();ctlStep();PAD.axes=[0,0,0,0];ctlStep();o.D_qbLooks=LY>ly0;CAMI=0;
  // E: B leaves a walk
- lroom();await sl(300);ctlStep();press(1);await sl(300);o.E_bLeaves=!(document.getElementById('lrw').style.display==='block')||!!ctlRoot();
+ lroom();await sl(300);ctlStep();press(1);for(let i=0;i<50&&document.getElementById('lrw').style.display==='block';i++)await sl(100);o.E_bLeaves=!(document.getElementById('lrw').style.display==='block')||!!ctlRoot();
 }catch(e){o.err=e.message+' | '+(e.stack||'').split('\n').slice(1,3).join(' ')}return o},j);
 out.pageErrors=errs.filter(e=>!/ERR_FAILED/.test(e)).slice(0,3);console.log(JSON.stringify(out,null,1));await b.close()})();

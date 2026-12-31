@@ -5,7 +5,7 @@ const H=require('/home/claude/real/h.js');
 (async()=>{const {b,pg,errs}=await H.open({w:390,h:844});const F=[],R={};const w=ms=>new Promise(r=>setTimeout(r,ms));
 const cdp=await pg.target().createCDPSession();await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
 const T=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts.map(p=>({x:p.x,y:p.y,id:p.id,radiusX:6,radiusY:6,force:1}))});
-const start=pos=>pg.evaluate(pos=>{localStorage.clear();window.alert=()=>{};window.confirm=()=>true;SLOT=4;S=null;newC();posPick(pos);csGo();try{if(LR)lrExit()}catch(e){}startGame(1,'reg');
+const start=pos=>pg.evaluate(pos=>{localStorage.clear();window.alert=()=>{};window.confirm=()=>true;SLOT=4;S=null;newC();posPick(pos);csGo();try{if(LR)lrExit()}catch(e){}g=undefined;startGame(1,'reg');if(!g){const B=[...document.querySelectorAll('#ov button')][0];if(B)B.click()}   // rival week: the coach's speech comes first
  if(!window.__in){const U=upd,P=preTick;window.__in=1;window.__go=0;upd=function(){if(window.__go)return U.apply(this,arguments)};preTick=function(){if(window.__go)return P.apply(this,arguments)};
   window.__adv=ms=>{for(let t=0;t<ms;t+=16){if(!g||g.paused)return;window.__go=1;try{preTick(.016);inp=(kb.x||kb.y)?kb:joy||{x:0,y:0};if(g.ph=='live')upd(.016)}catch(e){}finally{window.__go=0}}}}
  },pos);
