@@ -1386,6 +1386,7 @@ r("aim:{R:[.155,-.11,-.42,.9,.15,3],L:[-.12,-.24,-.86,.35,-.2,-1.1],B:[.15,-.05,
 r("fpSet(FPA.ball,B,k,mir);FPA.ball.position.y+=bb}\nif(FPB&&FPB.visible)","fpSet(FPA.ball,B,k,mir);FPA.ball.position.y+=bb;FPA.ball.scale.setScalar(Math.min(1,Math.max(.4,-FPA.ball.position.z/.64)))}\nif(FPB&&FPB.visible)")
 r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m336.js')+M('m337.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("(P.car||P.qb).x)-26.5:0)-fxs","(P.kret||P.car||P.qb).x)-26.5:0)-fxs")   # punts: follow the returner sideways (2026-12-29)
+r("  if(r.at==='lost'||r.at==='away'||(typeof pcAway=='function'&&pcAway(s,n)))return;\n","  if(r.at==='lost'||r.at==='away'||(typeof pcAway=='function'&&pcAway(s,n)))return;\n  try{if(DUPM[n]&&!r.h)return}catch(e){}\n")   # an old second name (DUPM) is not a man who retired (2026-12-31)
 r("fx=fxs*(.45+(1-CZ));","fx=fxs*Math.min(1.1,(window._krF=(window._krF||.45)+(((g.kk&&g.pl&&g.pl.kret)?.9:.45)-(window._krF||.45))*.07)+(1-CZ));")   # punt return on a phone: stay with a man near the sideline (2026-12-31)
 # ---- 2026-12-30 the team editor's City box shared an id with the jersey drawing ----
 r("S.T=all;S.ro={};all.forEach","S.T=all;S.ro={};for(const k in oldRo)if(k==='fa'||k.startsWith('p.'))S.ro[k]=oldRo[k];all.forEach")  # 2026-12-30 PLM: the free agents and the pro teams come along to the college world (the real free agents were marked retired; made-up pros became other people)
@@ -1397,7 +1398,7 @@ r("function two(){g.two=true;","function two(){g.two=true;g.cr=false;")
 r("S.gsave={oi:g.oi,kind:g.kind,","S.gsave={two:g.two&&!g.ot?1:0,oi:g.oi,kind:g.kind,")
 r("function resumeG(){const s=S.gsave;if(!s)return;startGame(s.oi,s.kind);Object.assign(g,{","function resumeG(){const s=S.gsave;if(!s)return;startGame(s.oi,s.kind);Object.assign(g,{two:!!s.two,")
 # ---- 2026-12-28 real players look like themselves (m338) ----
-r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m338.js')+M('m339.js')+M('m340.js')+M('m341.js')+M('m342.js')+M('m343.js')+M('m344.js')+M('m345.js')+M('m346.js')+M('m347.js')+M('m348.js')+M('m349.js')+M('m350.js')+M('m351.js')+M('m352.js')+M('m353.js')+M('m354.js')+M('m355.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m338.js')+M('m339.js')+M('m340.js')+M('m341.js')+M('m342.js')+M('m343.js')+M('m344.js')+M('m345.js')+M('m346.js')+M('m347.js')+M('m348.js')+M('m349.js')+M('m350.js')+M('m351.js')+M('m352.js')+M('m353.js')+M('m354.js')+M('m355.js')+M('m356.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("if(H==5){bx(.7,.2,.7,hc,0,2.72,0,G);bx(.7,.16,.16,hc,0,2.6,-.3,G)}}","if(H==5){bx(.7,.2,.7,hc,0,2.72,0,G);bx(.7,.16,.16,hc,0,2.6,-.3,G)}if(H>=6)brdHair(G,A,0)}")
 r("bx(.06,.3,.06,0x888888,0,2.33,-.42,G)}\nif(lb&&lb.num!==''","bx(.06,.3,.06,0x888888,0,2.33,-.42,G);if(A.hr>=6)brdHair(G,A,1)}if(ap)lookX(G,A,nh);\nif(lb&&lb.num!==''")
 r("{sk:(i*5)%6,hr:i%5,hcl:'#1b1b1b',fh:i%3,ht:1,bd:2},1);m.position.set(C.x-6.5","{...slLook({n:x.n,pos:x.pos}),ht:1,bd:2},1);m.position.set(C.x-6.5")

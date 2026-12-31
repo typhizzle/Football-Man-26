@@ -10,7 +10,7 @@ const RBC=[0,1,3,4,5];
 const isRB=()=>{try{return !!(window.rbCareer&&rbCareer())}catch(e){return false}};
 const lab=()=>{try{const e=$('#camb');if(e&&!(g&&g.watch))e.textContent='🎥 '+(CAMI===0?'Behind the play':CN4[CAMI])}catch(e){}};
 // remember only a choice made on our own offense (not the watch-drive sideline views, not mid-kick)
-try{const _c=camb;camb=function(){const r=_c.apply(this,arguments);try{if(isRB()&&g&&!g.watch&&!g.kk&&RBC.includes(CAMI)&&S){S.rbCam=CAMI}}catch(e){}return r};window.camb=camb}catch(e){}
+try{const _c=camb;camb=function(){let r=_c.apply(this,arguments);try{if(isRB()&&g&&!g.watch&&!RBC.includes(CAMI))r=_c.apply(this,arguments)/* between plays the button could land on the QB's Flick view, and the next snap threw the pick away */;if(isRB()&&g&&!g.watch&&!g.kk&&RBC.includes(CAMI)&&S){S.rbCam=CAMI}}catch(e){}return r};window.camb=camb}catch(e){}
 const put=()=>{try{if(isRB()&&S&&S.rbCam!=null&&RBC.includes(S.rbCam)&&g&&!g.watch&&!g.kk&&CAMI!==S.rbCam){CAMI=S.rbCam;lab()}}catch(e){}};
 try{const _s=setup;setup=function(){const r=_s.apply(this,arguments);put();return r};window.setup=setup}catch(e){}
 try{const _w=wFin;wFin=function(){const r=_w.apply(this,arguments);put();return r};window.wFin=wFin}catch(e){}
