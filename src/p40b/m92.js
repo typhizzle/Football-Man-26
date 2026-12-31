@@ -1,11 +1,13 @@
 // ===================== 🧓 retired means retired · 👯 one player, one name =====================
 // stars who retired (S.alum / S.rets / S.svRet / S.retd) can never be put back on a roster by the old star-fixers; any already back are re-retired
-const RETN=()=>{const s=new Set([].concat(S.rets||[],(S.alum||[]).map(a=>a&&a.n),S.svRet||[],(S.retd||[]).map(a=>a&&a.n)).filter(Boolean));return s};
+// (2026-12-31) S.alum also holds high school kids (cm = their college) and S.retd also holds college kids who moved on (moved:1): a kid who shares a
+// star's name is not the star, and a star was sent into retirement for it. Careers started from now on (S.rn2) look at real pro retirements only.
+const RETN=()=>{const n2=S.rn2,s=new Set([].concat(S.rets||[],(S.alum||[]).map(a=>a&&!(n2&&a.cm)&&a.n),S.svRet||[],(S.retd||[]).map(a=>a&&!(n2&&a.restored)&&a.n)).filter(Boolean));return s};
 (()=>{const isStar=n=>PKS.some(q=>q[2]==n)||QBB.some(b=>b[0]==n)||QBP.some(q=>q[0]==n);
  const _p=pkIns;pkIns=function(){const G=RETN(),sv=[];PKS.forEach(q=>{if(G.has(q[2])){sv.push([q,q[0]]);q[0]=-99}});try{return _p.apply(this,arguments)}finally{sv.forEach(([q,v])=>q[0]=v)}};
  const _q=qbbEns;qbbEns=function(){const G=RETN(),sv=[];QBB.forEach(b=>{if(G.has(b[0])){sv.push([b,b[3]]);b[3]=-99}});try{return _q.apply(this,arguments)}finally{sv.forEach(([b,v])=>b[3]=v)}};
  // saves where a retired star came back: send him back into retirement (his career stays in history)
- window.retBackFix=function(){try{if(!S||!S.ro||S.rbf1)return;const G=RETN(),back=[];for(const k in S.ro){const L=S.ro[k];if(!Array.isArray(L)||k=='fa')continue;L.slice().forEach(x=>{if(!x||x.n==S.name||!G.has(x.n)||!isStar(x.n))return;if((S.retOk||[]).includes(x.n))return;
+ window.retBackFix=function(){try{if(!S||!S.ro||S.rbf1)return;S.rn2=1;const G=RETN(),back=[];for(const k in S.ro){const L=S.ro[k];if(!Array.isArray(L)||k=='fa')continue;L.slice().forEach(x=>{if(!x||x.n==S.name||!G.has(x.n)||!isStar(x.n))return;if((S.retOk||[]).includes(x.n))return;
    const T={L,code:''};try{if(typeof lgRemove=='function')lgRemove(T,x);else{const i=L.indexOf(x);if(i>=25)L.splice(i,1)}}catch(e){}back.push(x.n);(S.svRet=S.svRet||[]).includes(x.n)||S.svRet.push(x.n)})}
   S.rbf1=1;if(back.length)S.rbMsg='🧓 Retired players who had come back by mistake are retired again: '+back.join(', ')+'.'}catch(e){}};
  const _h=hub;hub=function(){try{retBackFix();if(S&&S.rbMsg){HM=(HM?HM+' ':'')+S.rbMsg;S.rbMsg=''}}catch(e){}return _h.apply(this,arguments)}})();
