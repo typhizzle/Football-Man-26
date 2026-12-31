@@ -1,0 +1,10 @@
+// CLOSE THE GAME AT ANY MOMENT (player lives, 2026-12-31): after a simmed game, a week, a page visit or a season change, what is stored on the
+// device is exactly the career in memory, key by key. Anything that differs would be lost (or wrong) if the player closed the game right then.
+const H=require('./h.js');(async()=>{const {b,pg,errs}=await H.open({file:process.env.F,w:390,h:844});
+const o=await pg.evaluate(async()=>{window.confirm=()=>true;window.alert=()=>{};const F={};let n=0;const w=ms=>new Promise(r=>setTimeout(r,ms));
+ const skip=new Set(['ts','v',/* caches, one-time markers and the last message: rebuilt or redone on the next open */'bxv','bxv2','rsA','looks','fmsg','ugl','qbg','fam']);
+ const cmp=async(k)=>{await w(60);n++;const m0=mig;let z,S0=S;mig=x=>x;try{z=load(6)}finally{mig=m0;S=S0}if(!z){F[k+' nothing stored']=1;return}const A=JSON.parse(JSON.stringify(S));
+  for(const q of new Set([...Object.keys(A),...Object.keys(z)])){if(skip.has(q))continue;const a=JSON.stringify(A[q]),c=JSON.stringify(z[q]);if(a!==c){const id=q;if(!F[id]){let i=0;while(a&&c&&a[i]===c[i])i++;F[id]=k+' | memory '+String(a).slice(Math.max(0,i-40),i+50)+' | stored '+String(c).slice(Math.max(0,i-40),i+50)}}}};
+ for(const pos of ['QB','RB'])for(const lv of ['hs','col','pro']){SLOT=6;S=null;newC();if(pos==='RB')posPick('RB');start();if(lv!=='hs'){jumpCol();enroll(colPick()[0].n)}if(lv==='pro'){S.cdone=1;declare();if(S.stage!=='pro')draftStart();if(S.stage!=='pro')proStart(1)}ovHide();hub();save();await cmp(pos+' '+lv+' start');
+  for(let i=0;i<3;i++){const e=(S.stage||'hs')==='hs'?evt():S.stage==='col'?cevt():pevt();if(e.t==='bye'){lv==='pro'?pWeek(null):lv==='col'?cWeek(null):play();save();continue}simUser();await cmp(pos+' '+lv+' sim '+i);ovHide();hub();await cmp(pos+' '+lv+' hub '+i)}}
+ return{F,n}});o.errs=errs.filter(e=>!/ERR_F|Failed to load/.test(e)).slice(0,3);o.ok=!Object.keys(o.F).length&&!o.errs.length&&o.n>=30;console.log(JSON.stringify(o,null,1));await b.close();process.exitCode=o.ok?0:1})();

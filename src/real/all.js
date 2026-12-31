@@ -197,6 +197,7 @@ const TESTS=[
  {f:'newlife1.js', why:"EVERY STAR SURVIVES THE FIRST REOPEN (player lives, 2026-12-30): a made-up kid with a star's name was renamed and the real star was marked retired (16 stars in 27 new careers)", check:o=>/"ok":true/.test(o)?null:String(o).slice(-500)},
  {f:'enroll1.js', why:"HIGH SCHOOL TO COLLEGE KEEPS EVERY PRO AND FREE AGENT (player lives, 2026-12-30): 80 to 109 were lost or replaced", check:o=>/"ok":true/.test(o)?null:String(o).slice(-500)},
  {f:'roed1.js', why:"ROSTER EDITOR ON EVERY TEAM (2026-12-30): it crashed on all 136 college teams; saving nothing changes nothing; edits stick; Regenerate asks first; no undefined or second names in the leaders", check:o=>/"ok":true/.test(o)?null:String(o).slice(-500)},
+ {f:'closed1.js', why:"CLOSE THE GAME AT ANY MOMENT (player lives, 2026-12-31): after every simmed game and every visit home, QB and RB, HS, college and pro, the career stored on the device equals the one in memory key by key", check:o=>/"ok": true/.test(o)?null:String(o).slice(-900)},
  {f:'rbsv1.js', why:"SIMMED RB GAMES (player lives, 2026-12-31): the sim lends out a QB's ratings and the career was saved in the middle; closing after a sim brought the RB back as a flat-rated QB. The device copy after every sim (HS, college, pro) must hold his own ratings", check:o=>/"ok":true/.test(o)?null:String(o).slice(-900)},
  {f:'mvw1.js', why:"A FINISHED GAME BELONGS TO WHO PLAYED IT (player lives, 2026-12-30): Eric Rodney's 9 games went to Mason Reindeer when he was cut; no finished game may change after any week, movers keep every yard on the season line, also without a team", check:o=>/"ok":true/.test(o)?null:String(o).slice(-900)},
  {f:'noprompt1.js', why:"NO BROWSER POP-UPS (2026-12-30): Claude pages block prompt(), so buying a pet and pricing a texted weed order did nothing there; both use the game's own text box now; Cancel and being broke cost nothing", check:o=>/"ok":true/.test(o)?null:String(o).slice(-500)},
@@ -641,7 +642,7 @@ const TESTS=[
  // MOST IMPORTANT FIRST (Tyler 2026-12-13: "do the important stuff first ... player lives matter would probably be the most important"):
  // 1 player lives + saves, 2 every button works, 3 what this update changed, 4 multiplayer/RB, then everything else in its old order.
  const PRI=['carry1','uniq1','dup1','dup2','int1','seal1','seal2','sv1','kp1','cl1','cl2','bk1','slot1','plm1','plm2','pristine1','aw1','aw2',
-  'nmopen1','popown1','newp1','memo1','puntcam1','newlife1','enroll1','mvw1','rbsv1','two1','sellp1','noprompt1','roed1','tap1','walkin1','spin1','sttap1','city1','sell1','cyhub1','colcash1','camo1','duo1','duo2','mpsame1','mplobby1','rbm1','rbmv2','rbreal1'];
+  'nmopen1','popown1','newp1','memo1','puntcam1','newlife1','enroll1','mvw1','rbsv1','closed1','two1','sellp1','noprompt1','roed1','tap1','walkin1','spin1','sttap1','city1','sell1','cyhub1','colcash1','camo1','duo1','duo2','mpsame1','mplobby1','rbm1','rbmv2','rbreal1'];
  const pr=t=>{const i=PRI.indexOf(t.f.replace('.js',''));return i<0?999:i};
  const base=only.length?TESTS.filter(t=>only.some(o=>t.f.indexOf(o)>=0)):TESTS;
  const list=base.map((t,i)=>[t,i]).sort((a,b)=>(pr(a[0])-pr(b[0]))||(a[1]-b[1])).map(x=>x[0]);
