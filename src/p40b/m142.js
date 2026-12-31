@@ -78,7 +78,7 @@ window.pcGradIdx=function(){const R_=pcS();if(R_._gi&&R_._gi.n===R_.g.length)ret
  try{if(!t||!L||S.stage!='col')return r;const G=pcGradIdx()[t.n];if(!G||!G.length)return r;if(L.pcG===G.length)return r;
   const yr=yrN(),R_=pcS();
   G.forEach(([id,cm,gy,pos,num,ovr])=>{const e=R_.p[id];if(!e)return;const yrs=yr-gy;if(yrs<1||yrs>4)return;
-   if(L.some(x=>x&&(x.pid===id)))return;
+   for(const k in S.ro){const Q=/^h\.\d+$/.test(k)&&S.ro[k];if(Array.isArray(Q)&&Q.some(x=>x&&(x.pid===id||(Q!==L&&x.al&&x.n===e.n))))return}   // he is at another school already: never a second copy of him
    const same=L.findIndex(x=>x&&x.al&&x.n===e.n&&!x.pid);if(same>0){L[same].pid=id;return}
    let k=-1,lo=1e9;L.forEach((x,j)=>{if(j>0&&x&&x.pos==pos&&x.npx==null&&!x.al&&!x.pid&&x.yq==null&&!x.qs&&x.ovr<lo){lo=x.ovr;k=j}});
    if(k<0)L.forEach((x,j)=>{if(j>0&&x&&x.pos==pos&&x.npx==null&&!x.al&&x.yq==null&&!x.qs&&!(R_.p[x.pid]&&R_.p[x.pid].r.length)&&x.ovr<lo){lo=x.ovr;k=j}});

@@ -46,11 +46,11 @@ function jr(){const v=(id,d)=>{const e=$(id);return e?e.value:d},J=S.jy||{},A=S.
 try{GOAT.split(';').forEach(x=>NRES.add(x.split('|')[0]))}catch(e){}
 // ===================== roster fixes for takeover saves =====================
 try{const b=QBB.find(x=>x[0]=='Jacque Hilton');if(b){b[3]=16;b[1]=73}}catch(e){}
-function rosFix1(){try{if(!S||S.stage!='pro'||!S.ro||S.rfx1)return;S.rfx1=1;const yr=yrN(),gen=(x)=>{x.n=uNm(Math.random);delete x.npx;x.h=[];x.cs={};x.tm=[];x.ny=0;x.aw={};x.age=x.age||24};
+function rosFix1(){try{if(!S||S.stage!='pro'||!S.ro||S.rfx1)return;S.rfx1=1;const yr=yrN(),gen=(x)=>{x.n=uNm(Math.random);delete x.npx;delete x.pid;x.h=[];x.cs={};x.tm=[];x.ny=0;x.aw={};x.age=x.age||24};
  // the class that was drafted the moment a takeover began goes back to college until Draft week
  if(S.tk&&!S.tkPend&&S.npb&&S.npb[yr]&&S.npx){S.npx.forEach(p=>{if(!p.pro||p.pro.yr!=yr)return;for(const k in S.ro){const L=S.ro[k];if(Array.isArray(L))L.forEach(x=>{if(x&&x.npx===p.id)gen(x)})}p.pro=null;p.ins=0});delete S.npb[yr];S.tkPend=1;S.npdk=1}
  // Jacque Hilton is the Philadelphia backup (76, big arm)
- const phi=S.T.findIndex(t=>pIdx(t)==16);if(phi>=0){let src=null;for(const k in S.ro){const L=S.ro[k];if(Array.isArray(L)){const i=L.findIndex(x=>x&&x.n=='Jacque Hilton');if(i>=0)src={L,i}}}const P=rost('h.'+phi);if(src&&!(src.L===P&&src.i==23)){const hj=src.L[src.i],cur=P[23];P[23]=hj;src.L[src.i]=cur;if(cur&&src.L!==P){}else if(cur)gen(cur)}if(P[23]&&P[23].n=='Jacque Hilton'){P[23].ovr=73;P[23].pw=99}}
+ const phi=S.T.findIndex(t=>pIdx(t)==16);if(phi>=0){let src=null;for(const k in S.ro){const L=S.ro[k];if(Array.isArray(L)){const i=L.findIndex(x=>x&&x.n=='Jacque Hilton');if(i>=0)src={L,i}}}const P=rost('h.'+phi);if(src&&!(src.L===P&&src.i==23)){const hj=src.L[src.i],cur=P[23];P[23]=hj;src.L[src.i]=cur;}if(P[23]&&P[23].n=='Jacque Hilton'){P[23].ovr=73;P[23].pw=99}}
  save()}catch(e){console.warn('rosFix1',e)}}
 (()=>{const _h=hub;hub=function(){try{rosFix1()}catch(e){}return _h.apply(this,arguments)}})();
 // bye week: your agent checks in with a tip (better agents give more useful tips)

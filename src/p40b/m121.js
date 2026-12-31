@@ -46,6 +46,8 @@ window.pidOf=function(s,x,claimed){try{
   const o=s.seal[k];
   return o&&o.n===x.n&&(o.p||'')===pos&&o.fy===fy&&!(claimed&&claimed.has(k));
  });
+ // (2026-12-31) a record whose owner is alive on a roster is his: a new man who happens to get the same name and position is somebody else
+ if(fit.length===1)for(const k in s.ro||{}){const L=s.ro[k];if(Array.isArray(L)&&L.some(y=>y&&y!==x&&y.pid===fit[0])){fit.length=0;break}}
  if(fit.length===1){x.pid=fit[0];claimed&&claimed.add(fit[0]);return fit[0]}
  const id='p'+(s.pidN=(s.pidN||0)+1);
  x.pid=id;claimed&&claimed.add(id);return id;

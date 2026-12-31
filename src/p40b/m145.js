@@ -20,6 +20,7 @@ window.pcEnt=function(id){const R_=S&&S.pc;return R_&&R_.p&&R_.p[id]||null};
 window.pcLeagueNames=function(){const n=new Set();try{
  if(S.stage=='col'){(S.pro||[]).forEach((t,i)=>{try{rost('p.'+i)}catch(e){}});for(const k in S.ro)if(k[0]=='p'){const L=S.ro[k];if(Array.isArray(L))L.forEach(x=>x&&x.n&&n.add(x.n))}}
  else if(S.stage=='pro'){S.T.forEach((t,i)=>{const L=S.ro['h.'+i];if(Array.isArray(L))L.forEach(x=>x&&x.n&&n.add(x.n))})}
+ (S.npx||[]).forEach(p=>p&&p.n&&n.add(p.n));   // a named prospect comes in through his own draft, never a namesake of his
  ((S.ro&&S.ro.fa)||[]).forEach(x=>x&&x.n&&n.add(x.n));(S.retd||[]).forEach(x=>x&&x.n&&n.add(x.n))}catch(e){}return n};
 // a college man whose name a pro already has is not put on a draft board: the league's duplicate-name
 // clean-up would remove one of them (EVERY PLAYER'S LIFE MATTERS). His college record stays.

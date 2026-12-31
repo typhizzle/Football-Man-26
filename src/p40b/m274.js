@@ -25,6 +25,7 @@ window.plDupFix=function(s){const out=[];try{if(!s||!s.ro)return out;const So=S;
   const fixList=[];
   if(star){// one true copy of a real player
    let keep=C.find(isMe);
+   if(!keep)keep=C.find(c=>c.x.npx!=null);   // the prospect himself is the true one (2026-12-31)
    if(!keep&&s.plSlot)keep=C.find(c=>s.plSlot[c.key+'#'+c.i]===n);   // the slot he was in at the last save
    if(!keep&&s.mv&&s.mv[n]){const pi=s.mv[n][0];keep=C.find(c=>/^h\.\d+$/.test(c.key)&&s.T&&s.T[+c.key.slice(2)]&&pIdx(s.T[+c.key.slice(2)])===pi)}
    if(!keep)keep=C.filter(c=>c.key!=='fa').sort((a,b)=>rows(b.x)-rows(a.x))[0]||C.sort((a,b)=>rows(b.x)-rows(a.x))[0];
