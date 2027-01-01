@@ -49,6 +49,8 @@ const DIG=`(()=>{const nm=[];const walk=(o,d)=>{if(!o||d>3)return;if(Array.isArr
   team:S.T&&S.T[0]&&S.T[0].n,teams:(S.T||[]).map(t=>t.n).join('|'),rec:JSON.stringify(S.T&&S.T[0]&&[S.T[0].w,S.T[0].l]),pop:S.pop,trust:S.trust,
   npx:JSON.stringify((S.npx||[]).map(p=>p.n)),names:cnt,at,own:JSON.stringify(S.own||[])}})()`;
 const A={};for(const [slot] of PLAN){A[slot]=await pg.evaluate((slot,DIG)=>{S=null;SLOT=slot;S=load(slot);if(!S)return null;return eval(DIG)},slot,DIG)}
+// 2027-01-01 Tyler renamed one man: "Femmifer Allen is now Fin Willie" / "Fim*". He must come back as the same man with the new name; nothing else may differ.
+for(const k in A)if(A[k])A[k]=JSON.parse(JSON.stringify(A[k]).split('Femmifer'+' Allen').join('Fim Willie'));
 const raw=await pg.evaluate(()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);o[k]=localStorage.getItem(k)}return o});
 // the update: the same phone opens the new build
 const e0=errs.length;await pg.goto('file://'+NEW);await w(1800);await prep();await STEPDEF();

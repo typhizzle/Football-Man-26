@@ -3,7 +3,7 @@
 // all those at? ... You can give Femmifer Allen a +1 on your own, as well as No Pix. I also told you to lower Drako ... Joseph Shiesty +1."
 // The Nov 15 list was only built into new save files. Now every rating update is applied to every existing save as well, once per
 // save and per change (marked in the save, so it never repeats), and new saves get it from the start.
-window.RUPD4=[['Femmifer Allen',1],['No Pix',1],['DaSettlement Won',1]];   // DaSettlement Won: Tyler 2026-11-16 "Mr. Settlement one should be +1"
+window.RUPD4=[['Fim Willie',1],['No Pix',1],['DaSettlement Won',1]];   // DaSettlement Won: Tyler 2026-11-16 "Mr. Settlement one should be +1"
 try{RUPD4.forEach(([n,d])=>{if(!RUPD3||RUPD3.L.some(x=>x[0]===n))return;let o=null,pos='';const q=PKS.find(x=>x[2]===n);if(q){o=q[3];q[3]+=d;pos=POSL[q[1]]||''}else{const p=QBP.find(x=>x[0]===n);if(p){o=p[1];p[1]+=d;pos='QB'}else{const b_=QBB.find(x=>x[0]===n);if(b_){o=b_[1];b_[1]+=d;pos='QB'}}}
  if(o!=null){RUPD3.L.push([n,pos,o,o+d]);RUPD3D.push([n,d])}});if(RUPD3)RUPD3.d='Nov 16, 2026'}catch(e){}
 window.RUPDALL=function(){return (RUPD3D||[]).concat(RUPD4.filter(e=>!(RUPD3D||[]).some(x=>x[0]===e[0])))};

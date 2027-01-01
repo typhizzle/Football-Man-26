@@ -6,7 +6,7 @@
 const C={K:'#17110e',B:'#3b2416',D:'#2b1b12',L:'#8b5a2b',Y:'#d0a65a',R:'#a8501f'},T={
 'Gene Smothers':[4,1,3,'K'],'Jarsh Fallon':[1,1,3,'#5a3620'],'Mallet Williams':[4,1,5,'K'],'Drako September':[0,1,0,'#5a3825'],'Lamarcus Action':[5,6,5,'K'],'Eric Rodney':[1,1,3,'#5a4a3c'],'DaSettlement Won':[4,6,5,'K'],'Joseph Shiesty':[0,1,0,'L'],
 'Coleridge Loud':[4,1,5,'K'],'DJ Scones':[0,1,0,'#5a3825'],'Charvarious McWharton':[4,6,5,'K'],'Franklin Lawford':[0,4,0,'Y'],'Ricky MaClones':[3,2,1,'B'],'No Pix':[0,3,0,'#dcae4c',{eb:1,e:'#3d7fd9'}],'Kirko Chainz':[0,1,0,'B'],'Just Chillin':[0,5,0,'L'],
-'Jay-Jay Pain':[4,1,3,'K'],'Jack Mascott':[3,1,3,'K'],'Jay Copyright':[4,6,0,'K'],'Jake Mobile':[0,5,0,'#6b4423'],'Femmifer Allen':[4,1,5,'K'],'Jack Goff':[0,1,1,'L'],'Jort Valentine':[3,1,3,'K'],'Kyle Kerr':[3,1,5,'K'],
+'Jay-Jay Pain':[4,1,3,'K'],'Jack Mascott':[3,1,3,'K'],'Jay Copyright':[4,6,0,'K'],'Jake Mobile':[0,5,0,'#6b4423'],'Fim Willie':[4,1,5,'K'],'Jack Goff':[0,1,1,'L'],'Jort Valentine':[3,1,3,'K'],'Kyle Kerr':[3,1,5,'K'],
 'Miguel Penits II':[4,6,5,'K'],'Skylar Shook':[0,1,0,'B'],'Bacon Maple':[0,1,3,'B'],'Bruce Old':[4,1,2,'K'],'Eddie Pretty':[0,1,0,'L'],'Ham Luther':[0,1,1,'#a0643a'],'Jake Efficiency':[4,1,3,'K'],'Matty Gafford':[0,1,1,'B'],
 'Ferb Nandolorean':[1,1,0,'D'],'Famous Dubstin':[5,1,5,'K'],'David Pov':[1,1,5,'K'],'Hadouken Sandler':[4,1,4,'K'],'Clyde Gabriella':[2,1,0,'K'],'Markie Goata':[2,1,0,'K'],'Mac Dadderson':[0,1,0,'L'],'Todd Simperson':[0,1,0,'B'],
 'Uncle Rico':[0,4,2,'#5a3825',{hb:'#b01e28'}],'Dustin Plane':[4,1,5,'K'],'JJ Crablegs':[5,1,5,'K'],'Number Nine':[0,1,0,'L'],'Snitchell Biscuit':[0,1,0,'B'],'Jacque Hilton III':[4,1,5,'K'],'Jacque Hilton':[4,1,5,'K'],'Antonio Ricard':[4,6,5,'K'],

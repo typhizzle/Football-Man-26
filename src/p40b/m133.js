@@ -10,7 +10,7 @@ window.pwLv=function(){const st=(S&&S.stage)||'pro';return st==='hs'?.85:st==='c
 // his exact numbers for the men he named (power, yards). Matched by name only to SET a rating; a name
 // shared by two men in a save is skipped.
 window.PWNAMES={'Jacque Hilton III':[99,85],'Jarsh Fallon':[98,83],'Ricky MaClones':[97,81],'Jort Valentine':[97,81],'Antonio Ricard':[97,81],
- 'Femmifer Allen':[96,80],'Drako September':[96,80],'Just Chillin':[96,79],'Miguel Penits II':[96,78],'Bacon Maple':[96,77],'Mallet Williams':[96,77],
+ 'Fim Willie':[96,80],'Drako September':[96,80],'Just Chillin':[96,79],'Miguel Penits II':[96,78],'Bacon Maple':[96,77],'Mallet Williams':[96,77],
  'Matty Gafford':[95,76],'Franklin Lawford':[94,75],'Coleridge Loud':[92,72],'Eric Rodney':[92,72],'Charvarious McWharton':[90,71],'Kyler Kerr':[90,71],
  'Lamarcus Action':[88,66],'Jack Mascott':[88,67],'Dustin Planes':[81,58],'Jay-Jay Pain':[82,59],'Tooth Nah':[72,54]};
 // your own arm: the table, then the level you play at. thrR is a CONST in the base game, so it is

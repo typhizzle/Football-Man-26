@@ -1,4 +1,4 @@
-// EXACT OVERALLS (Tyler 2026-11-16): Lamarcus Action 94, Femmifer Allen 89, Jay Copyright 89 in every save; the ratings-update card
+// EXACT OVERALLS (Tyler 2026-11-16): Lamarcus Action 94, Fim Willie 89, Jay Copyright 89 in every save; the ratings-update card
 // (with its arrows) is unchanged; their other ratings untouched.
 const H=require('/home/claude/real/h.js'),fs=require('fs'),path=require('path');
 const dir='/home/claude/specs/cloud-2026-11-16c-flat';const docs={};for(const f of fs.readdirSync(dir)){const d=JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'));docs[f.replace('.json','').replace(/@/g,'~')]=d.data||d}

@@ -1,7 +1,7 @@
 // ===== 🎯 EXACT OVERALLS (Tyler 2026-11-16) =====
 // "Could you make LaMarcus Action a 94 overall? ... Femmifer Allen an 89 overall ... Jay Copyright an 89 overall, keeping the same
 // rating adjustments." Set once in every save (and for new worlds); the ▲▼ ratings-update card stays exactly as it was.
-window.OVSET=[['Lamarcus Action',94],['Femmifer Allen',89],['Jay Copyright',89]];
+window.OVSET=[['Lamarcus Action',94],['Fim Willie',89],['Jay Copyright',89]];
 try{OVSET.forEach(([n,v])=>{[typeof QBP!='undefined'?QBP:[],typeof QBB!='undefined'?QBB:[]].forEach(T=>T.forEach(r=>{if(r[0]===n&&typeof r[1]==='number')r[1]=v}))})}catch(e){}
 window.ovSetApply=function(s){try{if(!s||!s.ro)return 0;s.ovSetA=s.ovSetA||{};let n=0;OVSET.forEach(([nm,v])=>{const key=nm+'|'+v;if(s.ovSetA[key])return;
   for(const k in s.ro){const L=s.ro[k];if(!Array.isArray(L))continue;L.forEach(x=>{if(x&&x.n===nm&&x.n!==s.name&&typeof x.ovr==='number'){x.ovr=v;if(x.pk!=null)x.pk=Math.max(x.pk,v);n++}})}
@@ -24,7 +24,7 @@ window.OPPX=.3;
 // Cam Newton: Heisman + national title (Auburn 2010, his 4th college season); Johnny Manziel: Heisman (2012, 2nd season, redshirt
 // freshman); Robert Griffin III: Heisman (2011, 4th season). Added once to those careers' trophy cases (saves already made too).
 window.FACAW={'Cameron Nugent':['College yr 4: Heisman Trophy','College yr 4: National Champions'],'Johnny Football':['College yr 2: Heisman Trophy'],'Rob Griffith III':['College yr 4: Heisman Trophy'],
- 'Lamarcus Action':['College yr 2: Heisman Trophy'],'Femmifer Allen':['College yr 2: Heisman Trophy']};   // 2026-11-17: Lamar Jackson (Louisville 2016, his 2nd season), Caleb Williams (USC 2022, his 2nd season)
+ 'Lamarcus Action':['College yr 2: Heisman Trophy'],'Fim Willie':['College yr 2: Heisman Trophy']};   // 2026-11-17: Lamar Jackson (Louisville 2016, his 2nd season), Caleb Williams (USC 2022, his 2nd season)
 window.faCol=function(s){try{s=s||S;if(!s||!s.tk||s.facaw===s.tk)return 0;const A=FACAW[s.tk];if(!A){s.facaw=s.tk;return 0}s.aw=s.aw||[];let n=0;A.forEach(a=>{if(!s.aw.includes(a)){s.aw.push(a);n++}});s.facaw=s.tk;return n}catch(e){return 0}};
 (()=>{try{const _m=mig;mig=function(s){const r=_m.apply(this,arguments);try{if(r)faCol(r)}catch(e){}return r}}catch(e){}})();
 (()=>{try{const _h=hub;hub=function(){try{if(S&&faCol(S))save()}catch(e){}return _h.apply(this,arguments)}}catch(e){}})();

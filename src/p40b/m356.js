@@ -48,5 +48,5 @@
 // A MADE-UP PLAYER NEVER GETS A REAL PLAYER'S NAME (new careers). The name maker could hand a high school kid the exact name of a pro star; when
 // the kid graduated the star was taken for the retired man and removed from the pros. Existing careers keep the names they have.
 (()=>{try{let B=null,at=-1;const names=()=>{if(B&&at===NRES.size)return B;at=NRES.size;B=new Set(NRES);const add=(L,i)=>{try{L.forEach(q=>q&&q[i]&&B.add(q[i]))}catch(e){}};
-  add(QBP,0);add(QBB,0);add(PKS,2);try{add(QBX,0)}catch(e){}try{Object.keys(DUPM).forEach(n=>B.add(n))}catch(e){}try{Object.keys(laStars()).forEach(n=>B.add(n))}catch(e){}return B};
+  add(QBP,0);add(QBB,0);add(PKS,2);try{add(QBX,0)}catch(e){}try{Object.keys(DUPM).forEach(n=>B.add(n))}catch(e){}B.add('Femmifer'+' Allen');try{Object.keys(laStars()).forEach(n=>B.add(n))}catch(e){}return B};
  const _n=nmOK;nmOK=function(f,l,s){let n=_n.apply(this,arguments);try{if(s!==' '||(S&&S.rbf1&&!S.rn2))return n;const N=names();if(!N.has(n))return n;let j=NL.indexOf(l),k=0;do{j=(j+1)%NL.length;n=_n(f,NL[j],s)}while(N.has(n)&&k++<NL.length)}catch(e){}return n}}catch(e){console.log('m356 nmOK',e)}})();
