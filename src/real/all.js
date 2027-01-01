@@ -246,6 +246,7 @@ const TESTS=[
  {f:'rbblk1.js', why:'RB AFTER THE THROW + CAMERA STAYS (Tyler 2026-12-05 "camera switches after every play, also you can\'t move once the pass has been made should be able to block"): every RB camera (first-person included) stays across plays via real camera taps; held stick keeps the back moving after a throw to someone else; running into a defender is a block (BLOCK!/SHED).'},
  {f:'sub1.js', why:'SUB-OUT RULES EXACT (Tyler 2026-12-05): up 35 from 5:00 left in the 3rd, 31 with 10:00 left, 28 with 5:00, 20 with 4:00, 17 with 2:30; down 35 in the 2nd half; each at the moment, 1 s before, 1 point short; QB and RB; an RB never hears "quarterback".'},
  {f:'num1.js', why:'ONE NUMBER PER TEAM (2026-12-05: Jarsh Fallon and Makai Neal both wore 17 on the Chills): no two players on a team share a number; you and the cover athlete keep yours; stays fixed after reload', check:o=>/PASS num1/.test(o)?null:String(o).slice(-800)},
+ {f:'tone1.js', to:200000, why:"EXACT SKIN TONES (Tyler 2027-01-01: make sure skin colors are exact): every named player has his own tone, his 3D model and his talking portrait match it, his edits win, taking over a star gives you his tone, an older career played as a star draws right without changing the save", check:o=>{const d=J(o);return d.pass?null:JSON.stringify(d).slice(0,600)}},
  {f:'look1.js', to:200000, why:"REAL PLAYERS LOOK LIKE THEMSELVES (Tyler 2026-12-28: Jah Sawyer was white and not wearing 0): every star has his look, taking over an RB gives you his look and number, old careers fixed once, no teammate touched", check:o=>/PASS look1/.test(o)?null:String(o).slice(-600)},
  {f:'attr1.js', to:200000, why:"REAL PLAYERS' ATTRIBUTES (Tyler 2026-12-28 attribute check): every star has his own ratings, his overall never moves, the ratings reach the field", check:o=>/PASS attr1/.test(o)?null:String(o).slice(-600)},
  {f:'slbig1.js', to:300000, why:"SLINGSHOT BALL STAYS SMALL (Tyler 2026-12-28: 'you pull the ball back and it gets big on slingshot throw'): in every camera the dragged ball, the target ring and the ball in your hands keep their size", check:o=>/PASS slbig1/.test(o)?null:String(o).slice(-600)},
@@ -659,7 +660,7 @@ const TESTS=[
    out=execFileSync('node',[path+t.f],{encoding:'utf8',timeout:t.to||600000,maxBuffer:64*1024*1024,env:{...process.env,...(t.env||{})}});
   }catch(e){
    out=(e.stdout||'')+(e.stderr||'');
-   err='harness crashed'+(e.signal?' ('+e.signal+')':'')+': '+(String(e.stderr||'').split('\n').filter(l=>/Error|error/.test(l)&&!/agent-proxy/.test(l))[0]||String(e.message).split('\n')[0]).slice(0,300);
+   err='harness crashed'+(e.signal?' ('+e.signal+')':'')+': '+(String(e.stderr||'').split('\n').filter(l=>/Error|error/.test(l)&&!/agent-proxy/.test(l))[0]||String(e.message).split('\n')[0]).slice(0,300)+' | exit '+e.status+' | '+String(e.stderr||'').split('\n').filter(l=>l.trim()&&!/agent-proxy|connect_rej|If a host|Use the Read/.test(l)).slice(-6).join(' / ').slice(0,500);
   }
   // a test with no check of its own passes when it prints its PASS line (2026-12-06: these were all reported as 'check threw')
   if(!err){try{err=typeof t.check==='function'?t.check(out):(/^PASS /m.test(out)?null:((out.match(/^FAIL .*$/m)||['no PASS line'])[0]+' '+out.slice(-300).replace(/\s+/g,' ')))}catch(e){err='check threw: '+e.message}}

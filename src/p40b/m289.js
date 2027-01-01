@@ -12,7 +12,7 @@ const SIGN=window.HVSIGN=function(text,w,h,x,y,z,ry,bg,fg){try{posterM(w,h,(t,W_
 // fitness room downstairs; a real staircase up to your floor: a corridor of rooms, the shared bathroom, a floor kitchen. Your room: two beds,
 // two desks, your roommate. ===============
 function dorm(C){const x=X(),BR=0x8d4a3a,IN=0xeee6d6,TR=0xf1eadb,LIN=0xa1998a,TILE=0xcfc6b5,CPT=0x5c6b8a,VNL=0xb0895c,BATH=0xdfe6e9,K=HV.cur();
- x.site(170,140,0x6fbf5a,0,-15);x.street(16,{nb:[[-42,-10,22,16,0xa1574a,0x4e342e],[42,-10,22,16,0x9c6b5a,0x4e342e]]});
+ x.site(170,140,0x4a7a34,0,-15);x.street(16,{nb:[[-42,-10,22,16,0xa1574a,0x4e342e],[42,-10,22,16,0x9c6b5a,0x4e342e]]});
  x.site(4,15.5,0xbdbdbd,-10,7.75,x.G_PATH);x.site(60,4,0xcfc8b8,0,-30,x.G_PATH);
  const b=HV.bld('Residence hall',-15,-16,15,0,1);
  const g=[R_('lob',b,-15,-10,-5,0,TILE,'Lobby',{doors:[['s','double',-10]]}),R_('lng',b,-5,-10,15,0,CPT,'Lounge'),R_('st0',b,-15,-16,-5,-10,LIN,'Stairwell'),
@@ -61,7 +61,7 @@ HVP.dorm=dorm;
 // corridor; an entry hall leading to a separate living room with a dining area and a separate kitchen; a hall to two bedrooms (one set up as a
 // gaming + guest room) and two bathrooms. Windows on three sides. ===============
 function apt(C){const x=X(),EX=0xcfd8dc,IN=0xf2efe9,TR=0xffffff,WOOD=0xb0835a,TILE=0xe0e0e0,CPT=0x8d99ae,BATH=0xd7e4ea,LIN=0xbcaaa4;
- x.site(170,140,0x6fbf5a,0,-15);x.street(14,{nb:[[-40,-12,20,18,0xb0bec5,0x455a64],[40,-12,20,18,0xd7ccc8,0x455a64]]});x.city(0,-12,80,{k:40,h:30,hv:60});
+ x.site(170,140,0x4a7a34,0,-15);x.street(14,{nb:[[-40,-12,20,18,0xb0bec5,0x455a64],[40,-12,20,18,0xd7ccc8,0x455a64]]});x.city(0,-12,80,{k:40,h:30,hv:60});
  x.site(4,13.5,0xbdbdbd,-12,6.75,x.G_PATH);
  const b=HV.bld('Your apartment building',-18,-18,18,0,1);
  // ground floor: lobby, mail, lift, stairs, bike room

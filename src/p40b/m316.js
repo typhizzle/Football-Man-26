@@ -113,7 +113,7 @@ const LM=k=>new T3.MeshLambertMaterial({color:k});
 const PS=()=>window.HVS||.9;
 // ---- the big pieces ----
 function ground(){
- B(420,.1,340,0x6fbf4e,-30,-.06,-80);                                   // grass everywhere
+ B(420,.1,340,0x45742f,-30,-.06,-80);                                   // grass everywhere
  CY.strip(CY.Z_N+70,CY.Z_F-70,2,-RW,RW,.02,LM(0x46474d));               // the road: one continuous ribbon, both bends included
  const YL=new T3.MeshBasicMaterial({color:0xffc400}),WL=new T3.MeshBasicMaterial({color:0xf2f2f2});
  CY.strip(CY.Z_N+70,CY.Z_F-70,2,-.36,-.16,.045,YL);CY.strip(CY.Z_N+70,CY.Z_F-70,2,.16,.36,.045,YL);   // double yellow

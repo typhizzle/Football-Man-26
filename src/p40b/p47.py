@@ -1359,7 +1359,7 @@ r("if(nr!==L.near){L.near=nr;const a=$('#lra');if(a)a.innerHTML=nr?`<button oncl
 r("if(A.fh==3)bx(.62,.3,.12,hc,0,2.13,-.26,G)","if(A.fh==3)bx(.64,.3,.12,hc,0,2.13,-.26,G)")
 # Tyler 2026-12-13: "this update can be 0.0.4.0000 since its a big update" (city street)
 # Tyler 2026-12-28: "Next update is V 0.0.5.0000", then "The next updates can be .0001 and so forth"
-h=h.replace("0.0.3.0003","0.0.5.0001")
+h=h.replace("0.0.3.0003","0.0.5.0002")
 # City pet store (Tyler 2026-12-12): a dog you bought (d.own) lives at YOUR place, not only at your parents'
 _n=h.count("if(!atParents&&!S.dogMine)return;")+h.count("if(!o.atParents&&!S.dogMine)return;");assert _n>=1,_n
 h=h.replace("if(!atParents&&!S.dogMine)return;","if(!atParents&&!S.dogMine&&!d.own)return;").replace("if(!o.atParents&&!S.dogMine)return;","if(!o.atParents&&!S.dogMine&&!d.own)return;")
@@ -1398,7 +1398,7 @@ r("function two(){g.two=true;","function two(){g.two=true;g.cr=false;")
 r("S.gsave={oi:g.oi,kind:g.kind,","S.gsave={two:g.two&&!g.ot?1:0,oi:g.oi,kind:g.kind,")
 r("function resumeG(){const s=S.gsave;if(!s)return;startGame(s.oi,s.kind);Object.assign(g,{","function resumeG(){const s=S.gsave;if(!s)return;startGame(s.oi,s.kind);Object.assign(g,{two:!!s.two,")
 # ---- 2026-12-28 real players look like themselves (m338) ----
-r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m338.js')+M('m339.js')+M('m340.js')+M('m341.js')+M('m342.js')+M('m343.js')+M('m344.js')+M('m345.js')+M('m346.js')+M('m347.js')+M('m348.js')+M('m349.js')+M('m350.js')+M('m351.js')+M('m352.js')+M('m353.js')+M('m354.js')+M('m355.js')+M('m356.js')+M('m357.js')+M('m358.js')+M('m359.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m338.js')+M('m339.js')+M('m340.js')+M('m341.js')+M('m342.js')+M('m343.js')+M('m344.js')+M('m345.js')+M('m346.js')+M('m347.js')+M('m348.js')+M('m349.js')+M('m350.js')+M('m351.js')+M('m352.js')+M('m353.js')+M('m354.js')+M('m355.js')+M('m356.js')+M('m357.js')+M('m358.js')+M('m359.js')+M('m360.js')+M('m361.js')+M('m362.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("if(H==5){bx(.7,.2,.7,hc,0,2.72,0,G);bx(.7,.16,.16,hc,0,2.6,-.3,G)}}","if(H==5){bx(.7,.2,.7,hc,0,2.72,0,G);bx(.7,.16,.16,hc,0,2.6,-.3,G)}if(H>=6)brdHair(G,A,0)}")
 r("bx(.06,.3,.06,0x888888,0,2.33,-.42,G)}\nif(lb&&lb.num!==''","bx(.06,.3,.06,0x888888,0,2.33,-.42,G);if(A.hr>=6)brdHair(G,A,1)}if(ap)lookX(G,A,nh);\nif(lb&&lb.num!==''")
 r("{sk:(i*5)%6,hr:i%5,hcl:'#1b1b1b',fh:i%3,ht:1,bd:2},1);m.position.set(C.x-6.5","{...slLook({n:x.n,pos:x.pos}),ht:1,bd:2},1);m.position.set(C.x-6.5")
@@ -1437,3 +1437,14 @@ r("G.scale.set(s*[.9,1,1.15][A.bd],s*[.92,1,1.1][A.ht],s*[.9,1,1.15][A.bd]);G.ar
 # a badly timed controller throw wobbles, and the receiver only turns back for an underthrown ball once he sees it (m215)
 r("P.bm.rotation.set(0,Math.atan2(-(a.lx-a.x0),a.ly-a.y0),performance.now()/50)}","P.bm.rotation.set(0,Math.atan2(-(a.lx-a.x0),a.ly-a.y0),performance.now()/50);if(window.ballFx)ballFx(P.bm,a)}")
 r("let tx,ty,sp=w.sp;if(a&&a.tgt===w){","let tx,ty,sp=w.sp;if(a&&a.tgt===w&&!(a.pmiss>.3&&a.t<a.T*(.3+.3*a.pmiss))){")
+# 2027-01-01 m361: exact skin tones (skOf = the tone a look really draws with)
+r("if(ap)sk=SK[ap.sk];","if(ap)sk=skOf(ap);")
+r("sk=typeof A.sk=='string'?A.sk:SK[A.sk==null?1:A.sk%SK.length]","sk=typeof A.sk=='string'?A.sk:skOf(A)")
+r("else if(M=='lock'){cm.fov=por?62:46;cm.position.set(0,por?4.6:3.6,por?15:11.5);cm.lookAt(0,por?2.1:2.6,0);","else if(M=='lock'){if(window.lockCam)lockCam(t,por);")
+# 2027-01-01: lineman names piled on top of each other; where two would touch, the lineman shows his number
+r("(S.ntag==='off'?[]:[...P.ol,...P.wr,P.qb,...P.def]).forEach(o=>{","const tgB=[],tgW=s=>{const k=fs_+s;return TGW[k]||(TGW[k]=cx.measureText(s).width)};(S.ntag==='off'?[]:[P.qb,...P.wr,...P.def.filter(o=>!P.dl.includes(o)),...P.ol,...P.dl]).forEach(o=>{")
+r("o.nm.slice(0,13)+' ':'')+o.num));cx.strokeText(t,p[0],p[1]);","o.nm.slice(0,13)+' ':'')+o.num));{const hit=w=>tgB.some(b=>Math.abs(b[1]-p[1])<fs_&&Math.abs(b[0]-p[0])<(b[2]+w)/2+2);let w=t?tgW(t):0;if(w&&t!==String(o.num)&&(P.ol.includes(o)||P.dl.includes(o))&&(hit(w)||(P.ol.includes(o)?P.ol:P.dl).some(q=>{if(q===o)return false;const z=pj(q.x,q.y,3.3);return Math.abs(z[1]-p[1])<fs_&&Math.abs(z[0]-p[0])<w+2}))){t=String(o.num);w=tgW(t)}if(w)tgB.push([p[0],p[1],w])}cx.strokeText(t,p[0],p[1]);")
+r("const p=pj(o.x,o.y,3.3),t=S.ntag==='num'","let p=pj(o.x,o.y,3.3),t=S.ntag==='num'")
+r("function mkLite(j,ap,s,P)","const TGW={};function mkLite(j,ap,s,P)")
+r("if(ap)lookX(G,A,nh);","if(ap)lookX(G,A,nh);if(window.mk27)mk27(G,ap,j,sk,nh,ar,tc,pc,hel,!nh||!!(lb&&lb.num!==''&&lb.num!=null));")
+r("function mkLite(","function skOf(a){const x=a&&window.skOfX?skOfX(a):null;return x!=null?x:SK[a&&a.sk!=null?a.sk%SK.length:1]}\nfunction mkLite(")

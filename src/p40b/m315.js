@@ -22,7 +22,7 @@ const COL=(x,z,h,c,y0)=>{y0=y0||0;h-=y0;return HV.site(x,z,0).cyl(.55,.6,h,c,0,y
 //  outside — a stone terrace, the pool and loungers, an outdoor lounge and grill, gardens, a guest house (living room, bedroom, bath). ===============
 function mansion(C){const x=X(),LIME=0xe9dfcc,IN=0xf6f1e7,TR=0xffffff,SL=0x455a64,MARB=0xf1ede6,OAK=0xa47148,DKW=0x4e342e,CPT=0xbcae9c,BATH=0xe9eef0,
   GOLD=0xc9a227,STN=0xd8cfc0,NAVY=0x1a237e,BURG=0x6d1b2b;
- x.site(330,250,0x66bb6a,0,-30);x.street(66,{});
+ x.site(330,250,0x4a7a34,0,-30);x.street(66,{});
  // the drive: from the gate round the fountain to the portico; a forecourt for the cars
  x.site(8,40,0xd7ccc8,0,44,x.G_PATH);x.site(40,16,0xd7ccc8,0,14,x.G_PATH);x.site(4,6,0xece5d8,0,2.6,x.G_PATH);
  HF.fountain(0,30,{});[[-10,30],[10,30]].forEach(([p,q])=>HF.bush(p,q));

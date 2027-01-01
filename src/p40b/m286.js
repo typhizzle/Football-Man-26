@@ -1,7 +1,7 @@
 // ===== 🏠 HOUSES v2 — plans: Mom & Dad's house (parents / garage) =====
 (()=>{
 const ST=HV.ST,W=HV.wall,RM=HV.room,ACT=HV.act;
-const WOOD=0xb08050,TILE=0xdfe3e6,CARPET=0x9fa8da,BATH=0xcfd8dc,CONC=0x9a9a9a,GRASS=0x6fbf5a,ASPH=0x3d3d42,SIDE=0xc8c3b8;
+const WOOD=0xb08050,TILE=0xdfe3e6,CARPET=0x9fa8da,BATH=0xcfd8dc,CONC=0x9a9a9a,GRASS=0x4a7a34,ASPH=0x3d3d42,SIDE=0xc8c3b8;
 // ground layers stand well apart (tops: grass .02, road .05, drive / path .08, sidewalk .11) so nothing flickers far away
 const G0=0,G_ROAD=.03,G_PATH=.06,G_WALK=.09;
 const site=(w,d,c,x,z,y)=>HV.site(x||0,z||0,0).b(w,.04,d,c,0,y==null?G0:y,0);

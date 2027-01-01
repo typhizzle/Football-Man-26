@@ -16,7 +16,7 @@ try{const _s=setup;setup=function(){const r=_s.apply(this,arguments);put();retur
 try{const _w=wFin;wFin=function(){const r=_w.apply(this,arguments);put();return r};window.wFin=wFin}catch(e){}
 try{const _p=pre;pre=function(){const r=_p.apply(this,arguments);put();return r};window.pre=pre}catch(e){}
 // gloves on both hands for a back
-try{const _b=fpBuild;fpBuild=function(j){const r=_b.apply(this,arguments);try{if(isRB()&&FPA&&FPA.R){const sk=SK[S.ap?S.ap.sk:1],lefty=S.hand=='Left',c1=j.c1,c2=j.c2||'#ffffff';const o=FPA.R;const n=fpHand(c1,c2,sk,0x1b1b1b,lefty);n.position.copy(o.position);n.rotation.copy(o.rotation);FPA.remove(o);FPA.R=n;FPA.add(n);FPA.A=[FPA.Lh,FPA.R]}}catch(e){}return r};window.fpBuild=fpBuild}catch(e){}
+try{const _b=fpBuild;fpBuild=function(j){const r=_b.apply(this,arguments);try{if(isRB()&&FPA&&FPA.R){const sk=skOf(S.ap),lefty=S.hand=='Left',c1=j.c1,c2=j.c2||'#ffffff';const o=FPA.R;const n=fpHand(c1,c2,sk,0x1b1b1b,lefty);n.position.copy(o.position);n.rotation.copy(o.rotation);FPA.remove(o);FPA.R=n;FPA.add(n);FPA.A=[FPA.Lh,FPA.R]}}catch(e){}return r};window.fpBuild=fpBuild}catch(e){}
 // nobody drawn inside your head in first person
 const NEAR=1.7;let hid=[];
 const unhide=()=>{if(!hid.length)return;hid.forEach(o=>{try{if(o.__fpH){o.__fpH=0;o.visible=true}}catch(e){}});hid=[]};

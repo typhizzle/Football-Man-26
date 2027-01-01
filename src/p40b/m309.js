@@ -10,7 +10,7 @@ const TC=()=>{try{return HF.tc()[0]}catch(e){return 0x1565c0}};
 // bedrooms (each laid out differently, one with the gaming setup), the main suite with a walk-in closet and its own bathroom, a second
 // bathroom. Out back: a stone patio, outdoor sofas, the grill, a big fenced lawn with trees and flower beds. ===============
 function house2(C){const x=X(),EX=0xf5f0e6,IN=0xf3ede2,TR=0xffffff,WOOD=0xa8794e,TILE=0xdedbd3,CPT=0x9fa8b5,BATH=0xdfe7ec,CON=0x9e9e9e,RF=0x37474f,SH=0x263238;
- x.site(200,170,0x6fbf5a,0,-20);x.street(26,{nb:[[-58,-10,26,22,0xd7ccc8,0x4e342e],[66,-10,26,22,0xcfd8dc,0x37474f]]});
+ x.site(200,170,0x4a7a34,0,-20);x.street(26,{nb:[[-58,-10,26,22,0xd7ccc8,0x4e342e],[66,-10,26,22,0xcfd8dc,0x37474f]]});
  x.site(12,22.5,0xbdbdbd,24,12.25,x.G_PATH);x.site(3,20.4,0xcfc8b8,0,13.3,x.G_PATH);
  const b=HV.bld('Your family house',-18,-22,30,0,1);
  const g=[R_('foy',b,-4,-10,4,0,0xe8e4dc,'Foyer',{doors:[['s','double',0,3]]}),R_('liv',b,-18,-12,-4,0,WOOD,'Living room'),R_('din',b,4,-10,18,0,WOOD,'Formal dining room'),

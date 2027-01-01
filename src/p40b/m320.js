@@ -25,7 +25,7 @@ const COL=(x,z,h,c,y0)=>{y0=y0||0;h-=y0;return HV.site(x,z,0).cyl(.6,.66,h,c,0,y
 
 function estate(C){const x=X(),STONE=0xefe6d6,IN=0xf7f3ea,TR=0xffffff,SL=0x37474f,MARB=0xf3efe8,OAK=0xa47148,DKW=0x3e2723,CPT=0xc8bba8,BATH=0xe9eef0,
   GOLD=0xd4af37,TER=0xd8cfc0,NAVY=0x1a237e,BURG=0x6d1b2b,ASPH=0x616161,WALLC=0xd7ccc8,TILE=0x80deea;
- x.site(420,300,0x5fb563,0,10);x.street(150,{});
+ x.site(420,300,0x4a7a34,0,10);x.street(150,{});
  // ---------- the private road, the gate, the walls ----------
  x.site(10,108,ASPH,0,96,x.G_ROAD);                                   // private road from the gate to the forecourt
  x.site(70,20,0xd7ccc8,0,18,x.G_PATH);x.site(5,8,0xece5d8,0,4.2,x.G_WALK);   // the forecourt and the front steps

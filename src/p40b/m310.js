@@ -12,7 +12,7 @@ const GATE=window.HVGATE=function(x,z,w,c){const P=HV.site(x,z,0);[-1,1].forEach
 // a gaming room and a private gym off the main hall. Upstairs: the gallery, the main suite (walk-in closet, a spa bathroom), three more
 // bedrooms, a lounge and a laundry. Out back: a terrace, the pool, loungers and an outdoor lounge. ===============
 function lux(C){const x=X(),EX=0xf5f5f2,EX2=0x37474f,IN=0xf7f6f2,TR=0xffffff,OAK=0xc19a6b,STN=0xe6e1d8,DK=0x263238,CPT=0xa9a39a,BATH=0xe8ecee,CON=0x9e9e9e;
- x.site(240,200,0x66bb6a,0,-30);x.street(44,{nb:[[-80,-10,30,24,0xeeeeee,0x37474f],[86,-10,30,24,0xd7ccc8,0x37474f]]});
+ x.site(240,200,0x4a7a34,0,-30);x.street(44,{nb:[[-80,-10,30,24,0xeeeeee,0x37474f],[86,-10,30,24,0xd7ccc8,0x37474f]]});
  x.site(10,30,0xbdbdbd,30,28,x.G_PATH);x.site(4,26,0xd7ccc8,0,13.2,x.G_PATH);x.site(40,4,0xbdbdbd,10,41.2,x.G_PATH);
  const b=HV.bld('Your villa',-24,-26,36,0,1);const G={s:'glass'};
  const g=[R_('foy',b,-5,-10,5,0,STN,'Entrance foyer',{doors:[['s','double',0,3.4]],win:G}),R_('liv',b,-24,-16,-5,0,OAK,'Living room',{win:{s:'glass',w:'glass'}}),

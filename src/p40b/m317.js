@@ -68,7 +68,7 @@ const SPOT=[['lfa','Left forearm',1],['rfa','Right forearm',1],['lh','Left hand'
 CY.TAT=TAT;CY.SPOT=SPOT;
 function tatDraw(m,list,cas){if(!m||!m.A||m.camo)return;if(Array.isArray(m.__tat))m.__tat.forEach(o=>{try{o.parent&&o.parent.remove(o)}catch(e){}});m.__tat=[];if(!list||!list.length)return;
  const add=(w,h,d,c,x,y,z,p)=>{const o=bx(w,h,d,c,x,y,z,p);if(o)m.__tat.push(o);return o};
- const sk=(()=>{try{return SK[(AP()||{}).sk]||0xd9a066}catch(e){return 0xd9a066}})();
+ const sk=(()=>{try{return skOf(AP())||0xd9a066}catch(e){return 0xd9a066}})();
  const arms=list.some(t=>t.s=='lfa'||t.s=='rfa');if(arms&&cas)m.A.forEach(a=>add(.275,.46,.315,sk,0,-.53,0,a));   // short sleeves so the ink shows
  list.forEach(t=>{const D=TAT.find(q=>q[0]==t.d);if(!D)return;const[c1,c2]=D[3];
   const fa=i=>{const a=m.A[i],sx=i?1:-1;if(!a)return;if(!cas)return;

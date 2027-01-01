@@ -790,6 +790,12 @@ Tyler: balancing is for SIMULATED seasons only; games he plays keep what happene
 - **Tests must open the build under test.** h.js used to fall back to /mnt/user-data/outputs/football-man.html when a test did not pass `file`, so 152 of 224 tests ran on an older copy. h.js now uses `process.env.F` first; dup1 reads F too. When a fix "does nothing" in a test, check which file it opened.
 - camload, camload2 and cam1 need the private copy (CAMFIX): run them with F=/mnt/user-data/outputs/football-man.html after mkout.sh.
 - Two runners with the same PKPAT kill each other's Chrome ("harness crashed"/"Target closed"). Give each its own Chrome copy, and never put the PKPAT text in the shell command line itself.
+### '27 graphics (2027-01-01, V 0.0.5.0002, not released yet)
+- m360 = field, turf, stadium (st27: hs bleachers + trees / college bowl / pro upper deck; near sideline stays low for the TV camera at x 60-72), game light (fldLight), scoreboard. Painted things: depthWrite off + renderOrder, or they flicker.
+- m361 = exact skin tones. ap.sk stays one of the old six; ap.skx = the exact color and only counts while sk is still its matching shade. Draw with skOf(ap), never SK[ap.sk]. New named player: add him to a tone line in G. Test tone1.
+- m362 = mk27 (model details), the locker room behind career screens (lockP), lockCam (player stands in the .sp space), hd27 header panel. Nothing in these three files is saved.
+- Lineman names fall back to numbers when they would touch (p47.py, TGW/tgB). Grass outdoors: 0x4a7a34 or darker, the walk scenes light ground at about 1.4x.
+
 - Live since 2027-01-01: V 0.0.5.0001, build rj11 ('27 title and menu, cover vote OPEN with no end date yet, Fim Willie, JaQuon Barker, Christopher McCunningham, all player-lives fixes of 12-29..12-31). m358 RL = the list of renames; add a row there (flag, old, new, short old, short new, jersey old, jersey new) and the same pair in carry1/rs1/fim1.
 - 2026-12-29 to 2027-01-01: V 0.0.5.0000, build rh28 (saves off Claude, joint save, controller throws, counterpart looks/attributes, city flicker/camera, house doors). Tyler: next updates are V 0.0.5.0001, .0002 and so on (p47.py line ~1361). DEFENSIVE END MODE IS ON HOLD (Tyler 2026-12-29) - do not start it until he says.
 - all.js with PKPAT: never put the chrome path in the wrapping command line, the cleanup pkill -f kills that shell; use s28.sh style scripts.

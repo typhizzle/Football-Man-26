@@ -16,7 +16,7 @@ const R_=(k,b,x0,z0,x1,z1,c,name,ex)=>({k,b,x0,z0,x1,z1,c,name,...(ex||{})});
 const TC=()=>{try{return HF.tc()[0]}catch(e){return 0x1565c0}};
 const UMB=(x,z,c)=>HV.site(x,z,0).cyl(.06,.06,2.6,0xeeeeee,0,1.4,0,6).cyl(1.6,.1,.5,c,0,2.7,0,10).col(.2,.2,0,0);
 
-function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x5cb85c,EX=0xfaf7f0,IN=0xfbfaf6,TR=0xffffff,TEAK=0xa47148,TILE=0xe8e2d6,CPT=0xd6cfc0,
+function island(C){const x=X(),WATER=0x1fa2d8,SAND=0xf3e0ac,GRASS=0x4c8038,EX=0xfaf7f0,IN=0xfbfaf6,TR=0xffffff,TEAK=0xa47148,TILE=0xe8e2d6,CPT=0xd6cfc0,
   BATH=0xe3eef0,DK=0x4e6b7a,THATCH=0xc8a165,ROAD=0x9e9e9e,DECK=0x9c7a56,ROCK=0x7d6e63;
  // the ocean all around, the beaches, the island's grass, a shallow lagoon tint along the shore
  HV.site(0,0,0).b(1400,.04,1400,WATER,0,-.08,0);HV.site(0,-6,0).b(370,.04,300,0x4fc3f7,0,-.05,0);

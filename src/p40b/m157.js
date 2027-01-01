@@ -84,7 +84,7 @@ window.wooScene=function(){if(!LR||!LR.O)return;const bed=LR.O.find(o=>o.k=='hbe
   P.push(bxm(.28,.42,1.1,skin,x,1.2,bz+.72));                               // legs (under the blanket)
   P.push(bxm(.66,.12,.13,skin,-side*.04,1.61,bz-(her?.75:.38)));           // arm lying over the other's back
   return P};
- const ap=S.ap||{},meSk=SK[ap.sk!=null?ap.sk:1]||0xc68642,gfSk=SK[(S.gf&&S.gf.sk!=null)?S.gf.sk:2]||0xd9a066;
+ const ap=S.ap||{},meSk=skOf(ap)||0xc68642,gfSk=SK[(S.gf&&S.gf.sk!=null)?S.gf.sk:2]||0xd9a066;
  const A=person(-1,meSk,0),B=person(1,gfSk,1);
  A.push(...hairOn(-.19,-1,ap.hr!=null?ap.hr:1,hexC(ap.hcl||'#1b1b1b'),0));B.push(...hairOn(.19,1,(S.gf&&S.gf.hr!=null)?S.gf.hr:4,hexC((S.gf&&S.gf.hc)||'#5a3825'),1));
  try{[[S.name,-.3],[(S.gf&&S.gf.n)||'',.3]].forEach(([n,x])=>{const t=lbl(String(n).split(' ')[0]);t.position.set(x,2.05,bz-1.15);t.scale.set(1.3,.33,1);G.add(t)})}catch(e){}

@@ -31,7 +31,7 @@ function fpHand(c1,c2,sk,glove,lefty){const H=new T3.Group(),hc=glove||sk;bx(.17
 const th=bx(.045,.045,.11,hc,lefty?-.1:.1,.015,-.05,H);th.rotation.y=lefty?-.5:.5;bx(.15,.14,.06,glove?c2:0xf2f2f2,0,-.02,.1,H);bx(.13,.12,.42,sk,0,-.03,.34,H);bx(.2,.19,.34,c1,0,-.03,.7,H);bx(.205,.05,.345,c2,0,.07,.7,H);
 H.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});mrg(H);H.scale.setScalar(.72);return H}
 function fpBall(){const B=new T3.Group();bx(.17,.17,.28,0x7a3f17,0,0,0,B);bx(.12,.12,.06,0x6b3512,0,0,-.17,B);bx(.12,.12,.06,0x6b3512,0,0,.17,B);bx(.03,.012,.15,0xffffff,0,.09,0,B);[-.05,-.017,.017,.05].forEach(z=>bx(.06,.012,.014,0xffffff,0,.09,z,B));[-.12,.12].forEach(z=>bx(.175,.02,.02,0xf2f2f2,0,0,z,B));B.traverse(o=>{if(o.isMesh)o.castShadow=false});mrg(B);B.scale.setScalar(.8);return B}
-function fpBuild(j){if(!FPA){FPA=new T3.Group();cm.add(FPA);if(!cm.parent)scn.add(cm)}dsp(FPA);clr(FPA);const sk=SK[S.ap?S.ap.sk:1],lefty=S.hand=='Left',c1=j.c1,c2=j.c2||'#ffffff';
+function fpBuild(j){if(!FPA){FPA=new T3.Group();cm.add(FPA);if(!cm.parent)scn.add(cm)}dsp(FPA);clr(FPA);const sk=skOf(S.ap),lefty=S.hand=='Left',c1=j.c1,c2=j.c2||'#ffffff';
 FPA.R=fpHand(c1,c2,sk,null,lefty);FPA.Lh=fpHand(c1,c2,sk,0x1b1b1b,!lefty);FPA.add(FPA.R,FPA.Lh);FPA.ball=fpBall();FPA.add(FPA.ball);FPA.A=[FPA.Lh,FPA.R];FPA.visible=false;FPA.st={};
 // your own chest and legs, so looking down feels like standing in the pocket
 if(FPB&&FPB.parent)FPB.parent.remove(FPB);FPB=new T3.Group();const pc=j.pc||'#f2f2f2';bx(.8,.8,.5,c1,0,1.5,0,FPB);bx(1.12,.3,.6,c1,0,1.8,0,FPB);bx(1.14,.06,.62,0xffffff,0,1.96,0,FPB);if(j.d==1)bx(.22,.82,.52,c2,0,1.5,0,FPB);

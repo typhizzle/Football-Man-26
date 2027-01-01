@@ -14,7 +14,7 @@ const BOARDS=(n,x,z,r,k)=>{const P=HV.pen(n,x,z,r||0);const C_=[0x29b6f6,0xffca2
 // sand and the ocean. ===============
 function beach(C){const x=X(),EX=0xfafafa,IN=0xfbfaf7,TR=0xffffff,OAK=0xd7b98e,TILE=0xe8e4dc,CPT=0xd9d4c7,BATH=0xe6f0f2,DK=0x5d7a8a,SAND=0xf0dca8,DECK=0xb08d6a;
  const WATER=0x2b9fd8;
- x.site(240,118,0x7cb342,0,9);x.street(46,{nb:[[-70,-6,24,22,0xfff3e0,0x5d7a8a],[70,-6,24,22,0xe0f7fa,0x5d7a8a]]});
+ x.site(240,118,0x4a7a34,0,9);x.street(46,{nb:[[-70,-6,24,22,0xfff3e0,0x5d7a8a],[70,-6,24,22,0xe0f7fa,0x5d7a8a]]});
  x.site(240,64,SAND,0,-82);HV.site(0,-330,0).b(900,.04,440,WATER,0,-.06,0);HV.site(0,-114.6,0).b(240,.05,1.2,0xffffff,0,-.02,0);   // sand, the ocean, the foam line
  x.site(6,28,0xd7ccc8,17,32,x.G_PATH);x.site(4,24,0xd7ccc8,0,14,x.G_PATH);
  const b=HV.bld('Your beach house',-22,-26,22,0,1);const G={n:'glass'};

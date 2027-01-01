@@ -9,7 +9,7 @@
 const ST=HV.ST,W=HV.wall,RM=HV.room;
 const BRICK=0x9c5b47,IN=0xefe6d8,TR=0xf4f1ea,WOOD=0xa47148,TILE=0xd9d4cc,CARPET=0x7d8a99,BATH=0xd5dde2,RUB=0x37474f;
 function studio(C){const X=window.HVX,E={ext:1,trim:TR};
- X.site(150,130,0x6fbf5a,0,-15);X.street(12,{nb:[[-34,-8,18,16,0xb0a090],[34,-8,18,16,0x8d9db0,0x37474f]]});X.city(0,-10,72,{k:40,h:26,hv:60});
+ X.site(150,130,0x4a7a34,0,-15);X.street(12,{nb:[[-34,-8,18,16,0xb0a090],[34,-8,18,16,0x8d9db0,0x37474f]]});X.city(0,-10,72,{k:40,h:26,hv:60});
  X.site(3,12,0xbdbdbd,-9,6,X.G_PATH);
  // ---- the building ----
  const b=HV.bld('Your apartment building',-12,-16,12,0,0);

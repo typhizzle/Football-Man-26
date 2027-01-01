@@ -13,7 +13,7 @@ window.HVSHELL=shell;
 // behind floor-to-ceiling glass, a hallway to the guest bedroom and its bathroom, and on the other side the bedroom with a walk-in closet and
 // its own bathroom. ===============
 function condo(C){const x=X(),EX=0x9fb3c2,IN=0xf4f2ee,TR=0xffffff,MAR=0xe8e4dc,WOOD=0xa47551,TILE=0xd6d6d6,CPT=0x8e9aaf,BATH=0xdfe7ec,DK=0x263238,FL=6;
- x.site(190,150,0x6fbf5a,0,-15);x.street(16,{nb:[[-46,-14,24,24,0xb0bec5,0x37474f],[46,-14,24,24,0xa1887f,0x37474f]]});x.city(0,-12,84,{k:48,h:46,hv:90});
+ x.site(190,150,0x4a7a34,0,-15);x.street(16,{nb:[[-46,-14,24,24,0xb0bec5,0x37474f],[46,-14,24,24,0xa1887f,0x37474f]]});x.city(0,-12,84,{k:48,h:46,hv:90});
  x.site(6,15.5,0xd6d6d6,0,7.75,x.G_PATH);
  const b=HV.bld('Condo tower',-21,-24,21,0,FL);
  // street level
@@ -65,7 +65,7 @@ HVP.condo=condo;
 // attached garage. Inside: an entry hall, the living room, a hallway running the length of the house to three bedrooms and two bathrooms, a
 // kitchen with an island opening to the dining room, a sliding door out to the back patio with the grill and the outdoor seating. ===============
 function house1(C){const x=X(),EX=0xdcc9a6,IN=0xf3ede2,TR=0xffffff,WOOD=0xb08458,TILE=0xd9d4cb,CPT=0x9fa8b5,BATH=0xdfe7ec,CON=0x9e9e9e,RF=0x5d4037;
- x.site(170,150,0x6fbf5a,0,-15);x.street(22,{nb:[[-46,-8,22,18,0xc5b39a,0x4e342e],[54,-8,22,18,0xb0bec5,0x37474f]]});
+ x.site(170,150,0x4a7a34,0,-15);x.street(22,{nb:[[-46,-8,22,18,0xc5b39a,0x4e342e],[54,-8,22,18,0xb0bec5,0x37474f]]});
  x.site(6,20.5,0xbdbdbd,20,10.25,x.G_PATH);x.site(2.4,16.75,0xcfc8b8,-1,11.85,x.G_PATH);
  const b=HV.bld('Your house',-16,-20,24,0,0);
  const g=[R_('liv',b,-16,-11,-4,0,WOOD,'Living room'),R_('ent',b,-4,-7,2,0,WOOD,'Entry',{doors:[['s','door',-1,2]]}),R_('b2',b,2,-7,9,0,CPT,'Bedroom 2'),R_('b3',b,9,-7,16,0,CPT,'Bedroom 3'),
@@ -109,7 +109,7 @@ HVP.house1=house1;
 // three bedrooms, the main bedroom with its own bathroom, and a second bathroom. A second flight climbs to a glass stair house and the
 // rooftop deck: an outdoor sofa, a table, a grill, loungers, and the whole neighbourhood around you. ===============
 function town(C){const x=X(),EX=0x37474f,EX2=0xd7ccc8,IN=0xf4f1ec,TR=0xeceff1,WOOD=0xb08458,TILE=0xd9d9d9,CPT=0x9aa5b1,BATH=0xdfe7ec,CON=0x9e9e9e,DK=0x212121,DECK=0x8d6e63;
- x.site(170,150,0x6fbf5a,0,-15);x.street(16,{});x.city(0,-20,90,{k:30,h:22,hv:30});
+ x.site(170,150,0x4a7a34,0,-15);x.street(16,{});x.city(0,-20,90,{k:30,h:22,hv:30});
  x.site(5.4,14.5,0xbdbdbd,-3.5,7.25,x.G_PATH);x.site(2.2,14.5,0xcfc8b8,2.3,7.25,x.G_PATH);
  // the row: neighbouring townhouses on both sides (their own homes, walled off)
  [[-14.45,0x8d6e63],[-28.6,0x546e7a],[14.45,0xa1887f],[28.6,0x455a64]].forEach(([cx,c],i)=>{const P=HV.site(cx,-17,0);P.col(13.9,34,0,0).b(13.9,2*ST+.6,34,c,0,ST+.3,0).b(13.9,.5,34.4,DK,0,2*ST+.85,0);
