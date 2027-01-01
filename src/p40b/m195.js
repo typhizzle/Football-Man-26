@@ -4,7 +4,7 @@
 // WHAT HAPPENED: a roster is a list where the spot IS the job (0 QB, 1 RB, 2-4 WR, 5 TE, 6-10 line, 11-14 DL, 15-17 LB, 18-21 DB, 22 K,
 // 23-24 backup QBs, then the bench). Taking over Jacque Hilton III left two "Jacque Hilton III" on the Eagles, and the duplicate
 // cleaner (roGhosts) cut the "empty" one out of the list three times. Everyone behind him slid up a spot: Godfrey (TE) landed in the
-// RB spot, Jaquan Barker (RB) fell to spot 22, the line and defense all shifted.
+// RB spot, JaQuon Barker (RB) fell to spot 22, the line and defense all shifted.
 // NOW: (1) nothing is ever cut out of the starting spots; you are never treated as a duplicate of yourself.
 //      (2) any roster whose starting spots don't match their positions is put back in order: each spot gets the player of that
 //          position (the one already there if he fits, else the best of that position on the roster), backups behind them.

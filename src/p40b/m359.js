@@ -11,10 +11,10 @@
  const PUB={kty:'RSA',e:'AQAB',n:'r3yP5FRCiJwvT5uCVHweV5oURymhruieSe5ZTA2j5ghPlyZOXb93TvZRpCZQx1fNBUV151dPmnXPRPaMO99cjaksxcEMK8n6qlAdZB7JN80T-vZLEzkc3zYRCV0OrXpGbSIIrX9wDhtUxBG6fCnxtsibz86VOh_qMlHTeQcaNneFQVJT6O3X4YoLgR4CHDs_ZBx1Ec3RWzsBil1c5CKsynzNd2H2GqDVnEG0m9Rz1ant8P70T6RTKQEAeBmtXve0L10Ek9fDKXVudYS7NQwhSkMaDTO_nBSmFZCWKe7K_ln6xJAgH5qXEeuDUoL0qHCXqCJ2M4sb64RogVAp14KR8Q'};
  window.CVP='CV27-B';window.CVSITE='https://typhizzle.github.io/Football-Man-26/';
  const L=[['Jarsh Fallon','Jarsh Fallon','QB','Buffalo Chills',17,'#00338d','#c60c30',2],['Jah Sawyer','Jah Sawyer','RB','Detroit Gears',0,'#0076b6','#b0b7bc',0],
-  ['Jake Smothers-Ninja','James Smothers-Ninja','WR','Seattle Evergreens',11,'#002244','#69be28',1],['Christopher McCunningham','Christopher McCunngingham','RB','San Francisco Gold Rush',23,'#aa0000','#b3995d',1],
+  ['James Smothers-Ninja','James Smothers-Ninja','WR','Seattle Evergreens',11,'#002244','#69be28',1],['Christopher McCunningham','Christopher McCunningham','RB','San Francisco Gold Rush',23,'#aa0000','#b3995d',1],
   ['Joe Shiesty','Joseph Shiesty','QB','Cincinnati Stripes',9,'#fb4f14','#000000',2],['Fim Willie','Fim Willie','QB','Chicago Icemen',18,'#0b162a','#c83803',0],
   ['Eddie Pretty','Eddie Pretty','QB','San Francisco Gold Rush',13,'#aa0000','#b3995d',1],['Jack Mascott','Jack Mascott','QB','Dallas Cattle Boys',4,'#003594','#869397',3],
-  ['Ferb Nandalorean','Ferb Nandolorean','QB','Las Vegas Gamblers',15,'#000000','#a5acaf',0],['JaQuon Barker','Jaquan Barker','RB','Philadelphia Founders',26,'#004c54','#a5acaf',3]];
+  ['Ferb Nandolorean','Ferb Nandolorean','QB','Las Vegas Gamblers',15,'#000000','#a5acaf',0],['JaQuon Barker','JaQuon Barker','RB','Philadelphia Founders',26,'#004c54','#a5acaf',3]];
  window.CVL=L.map(a=>({n:a[0],g:a[1],pos:a[2],tm:a[3],num:a[4],c1:a[5],c2:a[6],d:a[7]}));
  const KY='fm_cv27',got=()=>{try{return JSON.parse(localStorage.getItem(KY)||'null')}catch(e){return null}},put=o=>{try{localStorage.setItem(KY,JSON.stringify(o));return 1}catch(e){return 0}};
  window.cvMine=got;const nap=ms=>new Promise(r=>setTimeout(r,ms));

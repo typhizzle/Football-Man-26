@@ -31,7 +31,7 @@ const PKC={
  'Lavante Snaggems':['WR',22,1,'2 yrs/$44M'],
  'Ned Brothers':['LB',21,3,'3 yrs/$63M extension'],
  'Jordan Cattle':['TE',19.1,4,'4 yrs/$76.4M extension'],
- 'Christopher McCunngingham':['RB',19,2,'2 yrs/$38M extension'],
+ 'Christopher McCunningham':['RB',19,2,'2 yrs/$38M extension'],
  'Gettin-It Running-Man':['RB',15,3,'3 yrs, up to $45M'],
  'Hooper Bol':['WR',15,2,'3 yrs/$45M'],
  'Daryl Henny':['RB',15,2,'2 yrs/$30M extension'],

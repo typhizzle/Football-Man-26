@@ -57,8 +57,8 @@ const LGH0=`1966|GB|KC|35-10|Bart Starr|Bart Starr||
 2020|TB|KC|31-9|Tim Brody|Eric Rodney|Daryl Henny|Eric Darnold
 2021|LAG|CIN|23-20|Cooper Cupp|Eric Rodney|Cooper Cupp|Teej Waddle
 2022|KC|PHI|38-35|Ricky MaClones|Ricky MaClones|Jacob Jackson|Nate Bosen
-2023|KC|SF|25-22 OT|Ricky MaClones|Lamarcus Action|Christopher McCunngingham|Meters Ferret
-2024|PHI|KC|40-22|Jay-Jay Pain|Jarsh Fallon|Jaquan Barker|Matthew Curtain
+2023|KC|SF|25-22 OT|Ricky MaClones|Lamarcus Action|Christopher McCunningham|Meters Ferret
+2024|PHI|KC|40-22|Jay-Jay Pain|Jarsh Fallon|JaQuon Barker|Matthew Curtain
 2025|SEA|BOS|29-13|Kevin Sprinter|Matty Gafford|Jake Smothers-Ninja|Meters Ferret`.split('\n').map(l=>{const a=l.split('|');return{yr:+a[0],w:a[1],l:a[2],sc:a[3],sbm:a[4],mvp:a[5],opoy:a[6],dpoy:a[7]}});
 const PDT=PD.split(';').flatMap(s=>s.split(':')[1].split(',').map(x=>x.split('|')));
 function lhTeam(code){const m=String(code||'').split('@'),i=TA.indexOf(m[0]);if(i<0)return esc(code||'');let city=PDT[i][0],nick=PDT[i][1];

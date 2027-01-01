@@ -5,7 +5,7 @@ const dir='/home/claude/specs/simmons-cloud-2026-11-15b';const docs={};for(const
 (async()=>{const {b,pg,errs}=await H.open({});
 const out=await pg.evaluate(async(docs)=>{const o={};try{window.confirm=()=>true;window.alert=m=>{window._al=m};
  const d={doc:k=>({get:async()=>{const id=k.split('/').pop();return {exists:id in docs,data:docs[id]}}})};const s=await cdGet2(d,'x/slot4');s.ro=await cdGet2(d,'x/ro4');const raw=JSON.stringify(s);
- const ren=n=>n==='Femmifer'+' Allen'?'Fim Willie':n;   /* 2027-01-01: the one rename Tyler asked for; anybody else missing still fails */
+ const ren=n=>n==='Femmifer'+' Allen'?'Fim Willie':n==='Jaquan'+' Barker'?'JaQuon Barker':n==='Christopher McCunn'+'gingham'?'Christopher McCunningham':n;   /* 2027-01-01: the three renames Tyler asked for; anybody else missing still fails */
  const pre={};for(const k in s.ro)pre[k]=(s.ro[k]||[]).filter(x=>x&&!x.pnt).map(x=>ren(x.n)).sort().join('|');   /* 2026-12-18: count punters the same way on both sides (a newer save already has them) */
  S=mig(JSON.parse(raw));SLOT=4;LASTJ='';hub();
  const isSim=S.name==='Simothy Simmons';   /* 2026-12-18: his save is not on this machine; a practice takeover career stands in. The Simmons-only roster fix is checked when his save is here */

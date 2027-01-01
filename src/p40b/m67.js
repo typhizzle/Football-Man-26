@@ -1,7 +1,7 @@
 // ===================== 🏈 BATCH 2 (Oct 30): more stars, real looks, coaches, QB styles, team ratings, names =====================
 // [team index, roster slot, name, ovr, age (real, Oct 2026), jersey]
 const PKS3=[
- [16,2,'Lavante Smothers',89,27,6],[16,4,'Michael Apple',74,22,9],[16,1,'Jaquan Barker',93,29,26],[16,12,'Jadeveon Carton',95,25,98],
+ [16,2,'Lavante Smothers',89,27,6],[16,4,'Michael Apple',74,22,9],[16,1,'JaQuon Barker',93,29,26],[16,12,'Jadeveon Carton',95,25,98],
  [8,4,"Tankin O'dell",81,27,3],[8,20,'Pitre Dish',87,27,5],[8,5,'Dolph Shula',83,30,86],[8,14,'Danny Hunter-Gatherer',93,32,55],[8,19,'Camaro Lasso',86,22,8],
  [17,1,'Jamonte Williard',91,26,33],[17,22,'Brandick Drake',99,31,17],[11,22,'Camerick Big',99,23,39],[7,3,'Ty Huggle',89,27,5],
  [13,2,'Jaden Penguins',88,27,17],[13,3,'Cort Cutler',87,31,14],[13,1,'EJ Dobber',84,27,27],[13,15,'Nicholas Banner',93,26,15],[13,5,'Everett Erving',80,32,1]];
@@ -12,7 +12,7 @@ Object.assign(PKC,{
  'Jadeveon Carton':['DT',38,6,'4 yrs/$152M extension · highest-paid DT'],
  'Ty Huggle':['WR',28.75,3,'4 yrs/$115M'],'Jaden Penguins':['WR',28.25,3,'3 yrs/$84.75M (traded to Denver)'],
  'Nicholas Banner':['EDGE',30,4,'4 yrs, up to $120M'],'Lavante Smothers':['WR',25,3,'3 yrs/$75M extension'],'Cort Cutler':['WR',23,4,'4 yrs/$92M extension'],
- 'Jaquan Barker':['RB',20.6,2,'2 yrs/$41.2M extension'],'Danny Hunter-Gatherer':['EDGE',40.1,2,'1 yr/$40.1M extension (through 2027)'],
+ 'JaQuon Barker':['RB',20.6,2,'2 yrs/$41.2M extension'],'Danny Hunter-Gatherer':['EDGE',40.1,2,'1 yr/$40.1M extension (through 2027)'],
  'Pitre Dish':['S',13,3,'3 yrs/$39M extension'],'Dolph Shula':['TE',12,1,'3 yrs/$36M'],'Everett Erving':['TE',11.5,1,'2 yrs/$23M'],
  'EJ Dobber':['RB',9.5,2,'2 yrs/~$19M'],'Jamonte Williard':['RB',8,3,'3 yrs/$24M'],'Brandick Drake':['K',7,4,'4 yrs/$28M · top-paid kicker'],
  'Michael Apple':['WR',4.1,4,'Rookie deal (#20 pick, est.)'],'Camaro Lasso':['CB',2.15,2,'Rookie deal (2nd round)'],"Tankin O'dell":['WR',1.4,1,'Last year of his rookie deal (est.)'],
@@ -21,13 +21,13 @@ Object.assign(PKC,{
 // ---------- how real players look: skin (0 light … 6 dark), hair color, hair style, beard ----------
 const PLK={};
 (()=>{const B='#17110e',BR='#3b2416',LB='#8b5a2b',BL='#e8cf86',DB='#c9a14a',add=(s,h,st,bd,names)=>names.split('|').forEach(n=>PLK[n]={s,h,st,bd:bd?1:0});
- add(0,BR,'short',0,'Joseph Shiesty|Just Chillin|Drako September|Eddie Pretty|DJ Scones|Kirko Chainz|Skylar Shook|Number Nine|Snitchell Biscuit|Mac Dadderson|Todd Simperson|Hooper Dalean|Slingshot Elm|Taylor Wardawg|Christopher McCunngingham');
+ add(0,BR,'short',0,'Joseph Shiesty|Just Chillin|Drako September|Eddie Pretty|DJ Scones|Kirko Chainz|Skylar Shook|Number Nine|Snitchell Biscuit|Mac Dadderson|Todd Simperson|Hooper Dalean|Slingshot Elm|Taylor Wardawg|Christopher McCunningham');
  add(0,LB,'short',0,'Jack Goff');add(0,BR,'short',1,'Bacon Maple|Jort Valentine|Ham Luther|Tractor Swift|Hooper Bol|Gunter Henny|Houston Godfrey|Nate Bosen|Joseph Bosen|Dolph Shula|Teej Waddle');
  add(0,BL,'long',0,'Franklin Lawford');add(0,DB,'long',0,'Eddie Bowser');add(0,BR,'long',0,'Jake Mobile');add(0,BR,'long',1,'Uncle Rico|Cameron Skat|Jordan Cattle');add(0,'#7a3a1a','long',1,'Mac-Daddy Kelly');add(0,BR,'short',0,'Brandick Drake');
  add(1,B,'short',0,'Ferb Nandolorean');add(2,B,'curly',1,'Luka Okudah');add(2,B,'long',0,'Toot McVillain');add(2,B,'short',0,'Markie Goata|Clyde Gabriella');
  add(3,B,'short',0,'Kyle Kerr|Ned Brothers');add(4,B,'curly',0,'Jay Copyright|Fim Willie|Osmell Wrectomm Jr.');
  add(4,B,'short',1,'Jay-Jay Pain|Jack Mascott|DaSettlement Won|Gene Smothers|Jake Efficiency|Meters Ferret|Tractor Swift_');
- add(4,B,'short',0,'Coleridge Loud|Charvarious McWharton|Mallet Williams|Bruce Old|Dustin Plane|JJ Crablegs|Famous Dubstin|Hadouken Sandler|Jacque Hilton|Shamar Catch|Tay Johnson|Jacob Jackson|BB Deer|Michael Parkins|Doobie Emmanuel|Dijon Mustardson|Will Sackerson Jr.|Quinton Truckems|Kareem Jabarter|JD Less|JA Blue|Daniel Hate|Racer Noodle|Zavier Pennies|Tiktok Guy|Barbell Geese|Carmel Grape|Gamble Bentley|Phony Caller|Manny Escort|Blake Ups|Drake Ups|Esteban Shovel|Tradonte Shovel|Berry Flooring|Jake Flossing-Liar|Russell Westbrook|Daddy Wildes|Darryn Plum|Walker Old|DaBron Eight-Chains|Vin Maller|Matthew Curtain|Darryl Bee|Lavante Smothers|Jaquan Barker|Jadeveon Carton|Michael Apple|Pitre Dish|Jamonte Williard|Camerick Big|Jaden Penguins|Cort Cutler|EJ Dobber|Nicholas Banner|Everett Erving|Camaro Lasso|Danny Hunter-Gatherer|Axel Jean|Jordan Give-Itt|Peter Lincoln|Marco Harris|Kyle Chriss');
+ add(4,B,'short',0,'Coleridge Loud|Charvarious McWharton|Mallet Williams|Bruce Old|Dustin Plane|JJ Crablegs|Famous Dubstin|Hadouken Sandler|Jacque Hilton|Shamar Catch|Tay Johnson|Jacob Jackson|BB Deer|Michael Parkins|Doobie Emmanuel|Dijon Mustardson|Will Sackerson Jr.|Quinton Truckems|Kareem Jabarter|JD Less|JA Blue|Daniel Hate|Racer Noodle|Zavier Pennies|Tiktok Guy|Barbell Geese|Carmel Grape|Gamble Bentley|Phony Caller|Manny Escort|Blake Ups|Drake Ups|Esteban Shovel|Tradonte Shovel|Berry Flooring|Jake Flossing-Liar|Russell Westbrook|Daddy Wildes|Darryn Plum|Walker Old|DaBron Eight-Chains|Vin Maller|Matthew Curtain|Darryl Bee|Lavante Smothers|JaQuon Barker|Jadeveon Carton|Michael Apple|Pitre Dish|Jamonte Williard|Camerick Big|Jaden Penguins|Cort Cutler|EJ Dobber|Nicholas Banner|Everett Erving|Camaro Lasso|Danny Hunter-Gatherer|Axel Jean|Jordan Give-Itt|Peter Lincoln|Marco Harris|Kyle Chriss');
  add(4,B,'braids',0,'Miguel Penits II|Jah Sawyer|Kevin Sprinter|Lavante Snaggems|Saucer Garden|Nigel Ballins|Jameson Potts|Tractor Huntley|NFL Youngboy|Bravebeyond Denderson|Sacramento Blue|Byron Dillems|Bubba Wifey|Mordecai Neighbors|Ty Huggle|'+"Tankin O'dell");
  add(0,BR,'short',0,'Darnold Mansion|Archer Manling|Ruger Nash|Watchu BiSayin|DJ Suspense|Charles Beckham|Ham Leaver|Juan MaDeer');add(4,B,'short',0,'Delonte Less|Wun-in-da Chamba|Kashon Tripdub|Bruce Undertree|Marshawn Redd');add(4,B,'braids',0,'Jeremy Smothers|Kiwi Langfield|Femmifer Coleman');add(2,B,'long',0,'Jordan Tua');
  add(3,BR,'curly',0,'Ricky MaClones');add(1,'#5a3620','short',1,'Jarsh Fallon');add(5,B,'braids',0,'Lamarcus Action');add(0,'#dcae4c','spiky',0,'No Pix');add(0,BR,'short',0,'Matty Gafford');add(1,BR,'short',1,'Eric Rodney');add(4,'#2a1a12','curly',0,'Jake Smothers-Ninja');

@@ -1,7 +1,7 @@
 // ===== 🏅 AWARD BALLOTS SHOW EVERY FINALIST'S SEASON =====
 // Tyler, 2026-11-14 (screenshot of the awards ballot): "Doesn't show all stats. Should be easy fix."
 // Finalists picked on rating alone (Shamar Catch, Rico Worthy, Nuka Biten, Dijon Mustardson, Christopher
-// McCunngingham) carried the line "99 OVR" instead of a season. The line is now his real season: the
+// McCunningham) carried the line "99 OVR" instead of a season. The line is now his real season: the
 // season row if it is filed, else the season so far added up from the box scores (m116), else games played.
 window.awFind=function(n){try{for(let i=0;i<S.T.length;i++){const L=rost('h.'+i)||[];const x=L.find(y=>y&&y.n===n);if(x)return {x,i}}}catch(e){}return null};
 window.awSzLine=function(z,pos){if(!z)return '';const g=SG(pos),P=[];const f=v=>(v|0).toLocaleString();

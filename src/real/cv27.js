@@ -2,7 +2,7 @@
 // once or a save steps on another, nothing anywhere shows who is winning, and a claude.ai copy sends people to the same ballot on the website.
 // Uses a pretend online store (same rules as the real one: one value per name, last write wins) and a throwaway key pair for the seal check.
 const H=require('/home/claude/real/h.js'),fs=require('fs');(async()=>{const {b,pg,errs}=await H.open({w:390,h:844});const F=[];const w=ms=>new Promise(r=>setTimeout(r,ms));
-const ORD=['Jarsh Fallon','Jah Sawyer','Jake Smothers-Ninja','Christopher McCunningham','Joe Shiesty','Fim Willie','Eddie Pretty','Jack Mascott','Ferb Nandalorean','JaQuon Barker'];
+const ORD=['Jarsh Fallon','Jah Sawyer','James Smothers-Ninja','Christopher McCunningham','Joe Shiesty','Fim Willie','Eddie Pretty','Jack Mascott','Ferb Nandolorean','JaQuon Barker'];
 await pg.evaluate(()=>{window.DBX={};const f0=window.fetch;window.fetch=async(u,o)=>{u=String(u);if(!u.includes('textdb.dev'))return f0(u,o);const k=decodeURIComponent(u.split('footballman26-')[1]);await new Promise(r=>setTimeout(r,15+Math.random()*60));if(window.DOWN)return new Response('',{status:503});if(o&&o.method==='POST'){DBX[k]=o.body;return new Response('ok')}return k in DBX?new Response(DBX[k]):new Response('',{status:404})};localStorage.removeItem('fm_cv27');MENU0=1;menu();menuMain()});
 const T=s=>pg.evaluate(s);const shot=n=>process.env.OUT?pg.screenshot({path:process.env.OUT+'/cv_'+n+'.png'}):0;await w(1200);await shot('menu');
 let r=await T(()=>[...document.querySelectorAll('.cvote .n')].length);if(r!==10)F.push('menu card shows '+r);

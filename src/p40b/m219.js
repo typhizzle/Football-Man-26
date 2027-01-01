@@ -2,7 +2,7 @@
 // Tyler: "If the made-up players are just sharing the names and nothing else, then I would just change their names to one of the
 // auto-generated last and first names I gave you ... if they're directly identical [to the stars I gave you], change their names."
 // Made-up players who carry the exact name of one of Tyler's stars but play a different position (a college left tackle named
-// Christopher McCunngingham while the real one is a pro running back) get a new random name from Tyler's first/last name lists,
+// Christopher McCunningham while the real one is a pro running back) get a new random name from Tyler's first/last name lists,
 // once per save. Everything they did stays theirs (their seasons are on their own record and move with them; their sealed history
 // and card follow by their id). The real stars, a star's own younger self (same position; WR and TE count as the same) and your
 // own player are never touched. The name is never one of Tyler's stars and never a name already in that save.

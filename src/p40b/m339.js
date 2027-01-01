@@ -3,10 +3,10 @@
 // Before: only QBs had a shape; everyone else's speed/hands/tackling came from his overall, and any RB you took over got the creator's build.
 (()=>{
 // RB: speed, acceleration, agility, strength, carrying, vision, catching, elusiveness, trucking, stiff arm
-const RB={'Christopher McCunngingham':[90,93,95,74,92,97,95,93,78,82],'Jah Sawyer':[97,96,95,70,93,93,90,95,74,78],'Kevin Sprinter':[94,94,94,76,90,88,78,95,82,82],'Tay Johnson':[95,94,88,82,90,93,78,86,86,88],'Daryl Henny':[92,88,80,94,91,94,64,78,98,99],
+const RB={'Christopher McCunningham':[90,93,95,74,92,97,95,93,78,82],'Jah Sawyer':[97,96,95,70,93,93,90,95,74,78],'Kevin Sprinter':[94,94,94,76,90,88,78,95,82,82],'Tay Johnson':[95,94,88,82,90,93,78,86,86,88],'Daryl Henny':[92,88,80,94,91,94,64,78,98,99],
  'Axel Jean':[91,93,92,83,90,91,82,94,92,86],'Dijon Mustardson':[93,95,96,78,91,95,90,97,83,84],'Jameson Potts':[94,94,92,70,90,92,80,91,72,76],'Quinton Truckems':[91,90,84,86,90,86,72,80,90,88],'Bravebeyond Denderson':[95,94,90,70,94,84,86,88,68,72],
  'Daniel Hate':[96,95,92,74,90,88,84,92,76,78],'Byron Dillems':[86,88,90,78,92,95,80,87,82,80],'Phony Caller':[93,91,87,74,90,86,78,84,74,78],'Jake Flossing-Liar':[90,89,86,76,82,80,60,83,76,78],'Bubba Wifey':[91,89,84,76,88,86,78,81,78,80],
- 'Cameron Skat':[84,86,85,84,88,87,82,85,92,88],'DaBron Eight-Chains':[98,96,93,62,88,90,89,92,60,66],'Jaquan Barker':[94,93,92,84,93,93,84,90,84,86],'Jamonte Williard':[88,88,86,84,88,86,76,84,89,87],'EJ Dobber':[91,90,88,78,89,88,74,86,80,82],'Jaden Wardell':[88,90,88,84,88,88,82,88,88,84],
+ 'Cameron Skat':[84,86,85,84,88,87,82,85,92,88],'DaBron Eight-Chains':[98,96,93,62,88,90,89,92,60,66],'JaQuon Barker':[94,93,92,84,93,93,84,90,84,86],'Jamonte Williard':[88,88,86,84,88,86,76,84,89,87],'EJ Dobber':[91,90,88,78,89,88,74,86,80,82],'Jaden Wardell':[88,90,88,84,88,88,82,88,88,84],
  'Joshua Jackrabbit':[88,90,88,87,91,92,80,88,93,90],'Raymond Monster':[95,94,87,74,84,86,76,84,78,80],'Kerry Hunter':[84,86,84,82,94,90,78,82,90,86],'Kiwi Langfield':[91,91,90,78,88,88,78,89,84,82],'Jade Ball':[89,89,84,86,87,85,76,82,89,87]};
 // WR / TE: speed, hands, after the catch, route running
 const RC={'James Smothers-Ninja':[90,98,90,98],'Shamar Catch':[95,95,94,96],'Nuka Biten':[89,98,91,95],'Jacob Jackson':[93,97,90,99],'Hooper Bol':[86,92,82,94],'Lavante Snaggems':[88,95,84,98],'Jordan Give-Itt':[90,96,82,88],'NFL Youngboy':[90,96,82,88],'BB Deer':[91,94,92,96],
