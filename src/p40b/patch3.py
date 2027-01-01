@@ -111,6 +111,10 @@ h,_n2=re.subn(r"NF\[([^\[\]]+)\]\[0\]\+'\. '\+NL\[([^\[\]]+)\]",r"nmOK(NF[\1][0]
 assert _n1>=29 and _n2==1,(_n1,_n2)
 assert not re.search(r"NF\[[^\[\]]+\]\+' '\+NL\[",h)
 h=h.replace('<script>\n',"<script>\nfunction nmOK(f,l,s){const B=nmOK.b||(nmOK.b=new Set(['Pete Man'+'ling','P. Man'+'ling','Archer Man'+'ling','Eli Man'+'ning','E. Man'+'ning','Jake Smothers'+'-Ninja','Luka Oku'+'dah']));let n=f+s+l;if(!B.has(n))return n;let j=NL.indexOf(l),k=0;do{j=(j+1)%NL.length;n=f+s+NL[j]}while(B.has(n)&&k++<NL.length);return n}\n",1)
+# FOOTBALL MAN '27 (Tyler 2027-01-01): the name on the title screens and the browser tab
+_t='<span class=t2>MAN</span>';assert h.count(_t)==2;h=h.replace(_t,"<span class=t2>MAN <b class=t27>'27</b></span>")
+assert h.count('<title>Football Man</title>')==1;h=h.replace('<title>Football Man</title>',"<title>Football Man '27</title>")
+h=h.replace('.ttl.sm{margin-top:1vh}',".ttl.sm{margin-top:1vh}.ttl .t27{font-weight:400;color:#ffd23b;text-shadow:0 3px 0 #b5671a}",1);assert '.t27{' in h
 open(P,'w').write(h)
 m=re.search(r'<script>\n(.*)</script>',h,re.S);open(os.environ.get('OUTJS','/home/claude/game.js'),'w').write(m.group(1))
 # A syntax error here ships a game that does not start at all, so the build refuses to
