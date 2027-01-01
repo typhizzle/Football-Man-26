@@ -1,0 +1,9 @@
+// COUNT THE COVER VOTE. Tyler only (2027-01-01: "keep these votes tallied for me, but don't show anyone who's winning").
+// node cvtally.js <private key json file> [box name, default CV27-B]   The key is NOT in this repo (it is public): it is in Tyler's private claude.ai
+// copy, document fm27/votekey, field jwk. Save it outside the repo. Never post or commit the count.
+const fs=require('fs'),c=require('crypto'),cp=require('child_process');const key=c.createPrivateKey({key:JSON.parse(fs.readFileSync(process.argv[2],'utf8')),format:'jwk'}),P=process.argv[3]||'CV27-B';
+const N=['Jarsh Fallon','Jah Sawyer','Jake Smothers-Ninja','Christopher McCunningham','Joe Shiesty','Fim Willie','Eddie Pretty','Jack Mascott','Ferb Nandalorean','JaQuon Barker'];
+const get=k=>{for(let i=0;i<5;i++){const r=cp.spawnSync('curl',['-sS','-m','20','-w','\n%{http_code}','https://textdb.dev/api/data/footballman26-'+k],{encoding:'utf8'});const o=r.stdout||'',j=o.lastIndexOf('\n'),s=o.slice(j+1);if(s==='200')return o.slice(0,j);if(s==='404')return ''}return null};
+const seen=new Map(),bad=[],down=[];for(let b=0;b<32;b++)for(const x of ['','_2']){const t=get(P+b+x);if(t===null){down.push(b+x);continue}for(const l of t.split('\n')){const j=l.indexOf(':');if(j<1||l.startsWith('FMCV27'))continue;const d=l.slice(0,j);if(seen.has(d))continue;
+ try{const v=JSON.parse(c.privateDecrypt({key,oaepHash:'sha256',padding:c.constants.RSA_PKCS1_OAEP_PADDING},Buffer.from(l.slice(j+1),'base64')).toString());if(v.v!==27||!N[v.c])throw 0;seen.set(d,v.c)}catch(e){bad.push(d)}}}
+const T=N.map((n,i)=>[n,[...seen.values()].filter(v=>v===i).length]).sort((a,b)=>b[1]-a[1]);T.forEach(x=>console.log(String(x[1]).padStart(5),x[0]));console.log('total',seen.size,'| unreadable',bad.length,'| boxes not answering',down.join()||'none');
