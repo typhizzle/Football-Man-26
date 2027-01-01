@@ -7,7 +7,7 @@ const r=await pg.evaluate(async(j)=>{const o={lv:{}};try{window.confirm=()=>true
  const seed=s=>{let a=s>>>0;Math.random=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
  startGame0(1,'reg');ovHide();const passes=[];for(const c in PB)PB[c].forEach((p,i)=>{if(p[1]=='pass')passes.push([c,i])});
  for(const lv of DIFFORD){S.diff=lv;let n=0,cmp=0,int=0,sep=0,sn=0;
-  for(let k=0;k<400;k++){seed(5000+k);g.ph='pre';g.y=30;g.dn=1;g.tg=10;g.two=false;setup(0);const pp=passes[k%passes.length];snap(pp[0],pp[1]);const P=g.pl;if(!P||g.ph!=='live')continue;inp.x=inp.y=0;
+  for(let k=0;k<1200;k++){seed(5000+k);g.ph='pre';g.y=30;g.dn=1;g.tg=10;g.two=false;setup(0);const pp=passes[k%passes.length];snap(pp[0],pp[1]);const P=g.pl;if(!P||g.ph!=='live')continue;inp.x=inp.y=0;
    const T=1.4+(k%4)*.4;while(g.ph==='live'&&P.t<T&&!P.air&&P.car===P.qb)step(1);if(g.ph!=='live'||P.air||P.car!==P.qb)continue;
    const C=P.wr.filter(w=>w&&!w.hold&&!w.out&&w.y>g.los+2);if(!C.length)continue;const sp=w=>Math.min(...P.def.map(d=>Math.hypot(d.x-w.x,d.y-w.y)));const w=C[k%C.length];sep+=sp(w);sn++;
    ctlThrow(P.wr.indexOf(w)>=0?(ctlRecv().indexOf(w)>=0?ctlRecv().indexOf(w):0):0);if(!P.air)continue;n++;let res='inc';
