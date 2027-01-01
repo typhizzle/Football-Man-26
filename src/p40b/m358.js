@@ -17,6 +17,9 @@
  const _l=rsLoad;rsLoad=function(){const r=_l.apply(this,arguments);try{if(S&&fimFix({ro:S.ro},1))save()}catch(e){}return r};window.rsLoad=rsLoad;
  const _q=rsApplyQ;rsApplyQ=function(){const r=_q.apply(this,arguments);try{if(S)fimFix({ro:S.ro},1)}catch(e){}return r};window.rsApplyQ=rsApplyQ;
  const _w=rsWorkGet;window.rsWorkGet=rsWorkGet=function(){const r=_w.apply(this,arguments);try{if(r)fimFix(r,1)}catch(e){}return r};
+ // the "never go backwards" guard (m140) knows a career by its player's name: a career played AS one of them is still the same career
+ const key=o=>{if(o&&typeof o.key==='string')for(const r of RL)if(o.key.indexOf(r[1]+'|')===0)o.key=r[2]+o.key.slice(r[1].length);return o};
+ const _ki=kpInfo;window.kpInfo=function(){return key(_ki.apply(this,arguments))};const _kh=kpHw;window.kpHw=function(){return key(_kh.apply(this,arguments))};
  // new careers never need it
  const _s=save;save=function(){try{if(S)for(const r of RL)if(!S[r[0]])S[r[0]]=1}catch(e){}return _s.apply(this,arguments)};window.save=save;
 }catch(e){console.log('m358',e)}})();
