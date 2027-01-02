@@ -36,5 +36,8 @@ window.seasonRestart=async function(){try{const i=SLOT;const c=await seasonCopy(
 // ---- a pro career with no team rosters is never opened (it would build brand-new ones) ----
 window.roMissing=function(s){try{if(!s||!(s.stage==='pro'||s.stage==='col'))return false;const n=Object.keys(s.ro||{}).filter(k=>/^h\.\d+$/.test(k)).length;return n===0&&((s.tx&&s.tx.length>20)||(s.hist&&s.hist.length>2)||s.stage==="pro")}catch(e){return false}};
 // mig() quietly builds brand-new rosters for a save that has none: mark such a save before it can
-(()=>{try{const _m=mig;mig=function(s){const miss=roMissing(s);const r=_m.apply(this,arguments);try{if(miss&&r)r._noro=1}catch(e){}return r}}catch(e){}})();
+// (2027-01-02) the mark could get stored in a save whose rosters are fine, and then that career never opened again. It is taken off only when the men on
+// the rosters are this career's own: same id and same name as in the career's seal (freshly made-up rosters have neither). Anything else stays guarded.
+window.roReal=function(s){try{const se=s.seal||{};let n=0,ok=0,t=0;for(const k in s.ro||{})if(/^h\.\d+$/.test(k)&&Array.isArray(s.ro[k])&&s.ro[k].length>20){t++;s.ro[k].forEach(x=>{if(!x||!x.n)return;n++;const e=x.pid&&se[x.pid];if(e&&e.n===x.n)ok++})}return t>=Math.max(20,(s.T||[]).length*.9)&&n>400&&ok/n>.8}catch(e){return false}};
+(()=>{try{const _m=mig;mig=function(s){const miss=roMissing(s),real=!!(s&&s._noro)&&roReal(s);const r=_m.apply(this,arguments);try{if(miss&&r)r._noro=1;else if(r&&r._noro&&real)delete r._noro}catch(e){}return r}}catch(e){}})();
 (()=>{try{const _h=hub;hub=function(){try{if(S&&S._noro){const nm=S.name;S=null;g=null;HM='⚠️ '+nm+'\'s team rosters didn\'t load, so the career wasn\'t opened (opening it would have made new rosters). Nothing was changed. Try again from the menu, or open it on the device you last played on.';return menuMain()}}catch(e){}return _h.apply(this,arguments)}}catch(e){}})();
