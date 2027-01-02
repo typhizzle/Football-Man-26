@@ -1,0 +1,14 @@
+// Hairstyle pictures in the look menu (m369): one picture per style, all drawn and different, a real tap wears it and it saves, colors follow your look.
+const H=require('./h.js');(async()=>{const {b,pg,errs}=await H.open({w:420,h:860});const w=ms=>new Promise(r=>setTimeout(r,ms));const o={};
+await pg.evaluate(()=>{window.confirm=()=>true;window.alert=()=>{};S=null;SLOT=3;newC();csGo();try{if(LR)lrExit()}catch(e){}ovHide();lockR&&0}).catch(()=>{});
+await pg.evaluate(()=>{const f=['locker','lock','jEdit','jersey'].find(k=>typeof window[k]==='function');let d=document.querySelector('#ah');if(!d){const u=typeof ui!=='undefined'?ui:document.body;const e=document.createElement('div');e.className='panel';e.style.cssText='position:fixed;inset:20px 10px;overflow:auto;z-index:99999;background:#222b38;padding:10px;color:#fff';e.id='hpT';e.innerHTML=APH();document.body.appendChild(e)}});
+const done=async()=>{for(let i=0;i<120;i++){if(await pg.evaluate(()=>{const g=document.querySelector('#ah_g');return !!(g&&g.dataset.done)}))return true;await w(500)}return false};
+o.drawn=await done();
+const sig=()=>pg.evaluate(()=>[...document.querySelectorAll('#ah_g button canvas')].map(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let h=0,n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]>20)n++;h=(h*31+d[i]+d[i+1]*3+d[i+2]*7)>>>0}return [h,n]}));
+const a=await sig();o.count=a.length;o.blank=a.filter(x=>x[1]<800).length;o.distinct=new Set(a.map(x=>x[0])).size;o.names=await pg.evaluate(()=>[...document.querySelectorAll('#ah_g span')].every(s=>s.textContent.trim()));
+if(process.env.OUT)await pg.evaluate(()=>document.querySelector('#ah_n').scrollIntoView());if(process.env.OUT)await pg.screenshot({path:process.env.OUT});
+const pt=await pg.evaluate(()=>{const b=document.querySelectorAll('#ah_g button')[32];b.scrollIntoView({block:'center'});const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]});await pg.mouse.click(pt[0],pt[1]);await w(200);o.worn=await pg.evaluate(()=>S.ap.hr);o.on=await pg.evaluate(()=>document.querySelectorAll('#ah_g button.on').length===1&&document.querySelector('#ah_n').textContent);
+await pg.evaluate(()=>{document.querySelector('#ah_g').dataset.done='';document.querySelector('#ac').value='#ff0000';jr()});await w(700);o.redrawn=await done();const c=await sig();o.recolored=c.filter((x,i)=>x[0]!==a[i][0]).length;
+o.kept=await pg.evaluate(async()=>{save();await new Promise(q=>setTimeout(q,500));const e=document.querySelector('#hpT');if(e)e.remove();load(3);return S.ap.hr===32&&S.ap.hcl==='#ff0000'});
+o.errs=errs.filter(e=>!/ERR_|Failed to load/.test(e)).slice(0,3);
+o.pass=o.drawn&&o.count===50&&!o.blank&&o.distinct===50&&o.names&&o.worn===32&&!!o.on&&o.redrawn&&o.recolored>=49&&o.kept&&!o.errs.length;console.log(JSON.stringify(o));await b.close()})()
