@@ -30,6 +30,14 @@
    nw.forEach(x=>{const ids=Object.keys(S.seal).filter(id=>{const e=S.seal[id];return e&&e.n===x.n&&e.p===x.pos&&!held.has(id)});if(!ids.length)return;
     const id=ids.sort((p,q)=>(S.seal[q].hL||[]).length-(S.seal[p].hL||[]).length)[0],e=S.seal[id],H=(e.hL||[]).map(z=>JSON.parse(z));held.add(id);x.pid=id;
     if(H.length){x.h=H;x.ny=H.length;x.tm=(e.tm||[]).slice();const g=SG(x.pos);x.cs={};if(g)H.forEach(h=>{if(h.length>2)csAdd(x,g,h.slice(2))})}})}}catch(e){console.warn('m370 sv',e)}return r};
+ // THE RODNEY STORY COSTS NOBODY HIS CAREER (Coleridge Dawson in an 'existing RB' save). rdRelease wrote Mason Reindeer over the backup quarterback, who
+ // was gone from the league. The backup now stays on the bench. If Reindeer already plays somewhere else, the two teams swap the two backups instead
+ // of a second Reindeer being made.
+ const _rr=rdRelease;rdRelease=window.rdRelease=function(n,code,next){let T=null,was=null;try{T=rdTeam(code);if(T&&T.L.some(x=>x&&x.n===n)){const L=T.L;
+   if(next&&!L.some(x=>x&&x.n===next)){let at=null;for(const k in S.ro){if(k===T.key||!Array.isArray(S.ro[k])||!/^(h|p)\.\d+$|^fa$/.test(k))continue;const i=S.ro[k].findIndex(x=>x&&x.n===next&&x.pos==='QB');if(i>=0){at=[S.ro[k],i,k];break}}
+    if(at){let j=[24,23,25].find(k=>L[k]&&L[k].pos==='QB'&&L[k].n!==n&&L[k].n!==S.name);if(at[2]==='fa'){const r=at[0].splice(at[1],1)[0];let z=25;while(L[z])z++;while(L.length<z)L.push(null);L[z]=r}else if(j!=null)[L[j],at[0][at[1]]]=[at[0][at[1]],L[j]]}}
+   was=L.slice()}}catch(e){console.warn('m370 rr',e)}const r=_rr.apply(this,arguments);
+  try{if(was){const L=T.L,FA=S.ro.fa||[];was.forEach(o=>{if(!o||L.includes(o)||FA.includes(o)||o.n===n)return;let z=25;while(L[z])z++;while(L.length<z)L.push(null);L[z]=o})}}catch(e){console.warn('m370 rr2',e)}return r};
 }catch(e){console.warn('m370',e)}})();
 // the graphics card answers 'any errors?' slowly for every new kind of surface; players never need the answer (half a second on the first new screen)
 try{rd.debug.checkShaderErrors=false}catch(e){}
