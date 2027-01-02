@@ -658,6 +658,8 @@ const TESTS=[
   check:o=>{const d=J(o);return d&&d.pass?null:'flicker: '+JSON.stringify(d).slice(0,300)}},
  {f:'flick27.js',  id:'star3', env:{PART:'star',K:'3',M:'4'}, why:'no person in the game has two surfaces fighting for the same spot (flicker): star',
   check:o=>{const d=J(o);return d&&d.pass?null:'flicker: '+JSON.stringify(d).slice(0,300)}},
+ {f:'keep27.js',  why:'a player model is built once and reused, looks identical, and menus open fast',
+  check:o=>{const d=J(o);return d&&d.pass?null:'kept models: '+JSON.stringify(d).slice(0,300)}},
  {f:'seen1.js',  why:'every player on the field is drawn where he is, in every camera, and nothing has a broken position',
   check:o=>{const d=J(o);return d&&d.pass?null:'missing people: '+JSON.stringify(d).slice(0,300)}},
  {f:'hairpick1.js',  why:'every hairstyle has its own picture in the look menu and a tap wears it',
