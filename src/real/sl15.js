@@ -14,8 +14,8 @@ ok(A2.same,'existing saves changed by a reload');ok(A2.n===8,'careers loading af
 // B: the "save never goes backwards" guard covers slots 10-15 (it used to read only one digit)
 const B=await pg.evaluate(()=>{const r={};for(const i of [1,9,10,12,15])r[i]=kpSlotOf(K+'_'+i);r.x16=kpSlotOf(K+'_16');r.b=kpSlotOf(K+'_12_b');r.hw=kpSlotOf(K+'_hw12');return r});
 ok(B[1]===1&&B[9]===9&&B[10]===10&&B[12]===12&&B[15]===15&&!B.x16&&!B.b&&!B.hw,'kpSlotOf '+JSON.stringify(B));
-const B2=await pg.evaluate(async j=>{const s=mig(JSON.parse(j));s.name='Fourteen';s.wk=9;SLOT=14;S=s;save();zFlush();await kpFlush();const older=JSON.parse(JSON.stringify(s));older.wk=3;localStorage.setItem(K+'_14',ez(JSON.stringify(older)));await kpFlush();await new Promise(r=>setTimeout(r,300));
- const top=await kpGet('top_14');return {warn:!!KPWARN[14],top:!!(top&&top.m&&top.m.p===s.hist.length*100+9),hw:kpHw(14)&&kpHw(14).p}},sj);
+const B2=await pg.evaluate(async j=>{const s=mig(JSON.parse(j));s.name='Fourteen';s.wk=9;SLOT=14;S=s;save();zFlush();await kpFlush();const older=JSON.parse(JSON.stringify(s));older.wk=3;localStorage.setItem(K+'_14',ez(JSON.stringify(older)));const warn=!!KPWARN[14];/* read at once: the open career's own autosave may put the newest copy back a moment later, which rightly clears it */await kpFlush();await new Promise(r=>setTimeout(r,300));
+ const top=await kpGet('top_14');return {warn,top:!!(top&&top.m&&top.m.p===s.hist.length*100+9),hw:kpHw(14)&&kpHw(14).p}},sj);
 ok(B2.warn&&B2.top,'slot 14 going backwards was not caught '+JSON.stringify(B2));
 // C: a slot still loading from the cloud, or whose cloud copy failed, is never folded into "new career" and never picked for a new career
 const C=await pg.evaluate(()=>{localStorage.removeItem(K+'_14');S=null;CLST[12]='loading';CLFAIL[13]={name:'Cloud Guy',stage:'pro',py:3,why:'test'};menuMain();const t=ui.innerText;

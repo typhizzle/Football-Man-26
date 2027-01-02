@@ -865,4 +865,9 @@ Tyler: balancing is for SIMULATED seasons only; games he plays keep what happene
 - lgPlace: free agents under 31 rated 74+ sign somewhere before the pool is cut to 200. Gate: idkeep1.js (fails on rj11).
 - window.SIDE27 is on while slBuild runs, so sideline people are light models (GM() is false while LR is still set at game start). Gate: lite1.js. Speed checks must start the game with startGame, not startGame0.
 - A play-through that never yields to the browser grows to 6 GB and the tab is killed (looks like a freeze). Use a short await in every step; with it memory stays under about 1.2 GB for 12 seasons.
-
+- **Level of detail (m365 `LOD27`)**: everybody is a light model unless close to the camera (levels near/lo/far, `LVD`), swapped in onBeforeRender. `window.NOLOD=1` turns it off: picture-compare tests must set it. lite1 keeps the limits.
+- **Hairstyle pictures (m369)** are drawn only when in view, one per frame, and stop when the picker leaves the page (hairpick1).
+- **The main page must be styled before it is painted** (m362 MutationObserver -> dress27), never on the next frame: anything that moves buttons after they appear sends a quick tap to the wrong one (hubjump1).
+- **Loading sign**: a button counts as slow only after two slow taps in a row (m293); a tap's sign waits for the lift that is still queued behind a slow frame (m326, spin1).
+- **rdRelease / rookie takeovers never delete the man who is pushed out** (m370, rodney1, idkeep1). White away jerseys keep their smaller numbers (`j.aw`, pace1).
+- Save-guard tests must read KPWARN right after the write: the open career's autosave rightly puts the newest copy back a moment later.

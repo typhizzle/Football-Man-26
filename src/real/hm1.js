@@ -13,7 +13,8 @@ const r=await pg.evaluate(async(j)=>{const out={};try{const s=await readCode(j);
  // G: the coin toss uses the same jerseys (Tyler 2026-11-15 screenshot: captains in colour vs colour)
  {const vc=m=>{const set=new Set();m.traverse(x=>{if(x.geometry&&x.geometry.attributes&&x.geometry.attributes.color){const ca=x.geometry.attributes.color,c=ca.normalized?Array.from(ca.array,v=>v/255):ca.array;for(let i=0;i<c.length;i+=3)set.add([c[i],c[i+1],c[i+2]].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join(''))}});return set};
   let awayOk=null,homeOk=null;for(let o=1;o<12&&(awayOk===null||homeOk===null);o++){if(o===dal)continue;startGame0(o,'reg');const home=g.home===0;tossBuild();const kids=TSG.children.filter(c=>c.type==='Group');
-   const mine=kids.filter(c=>c.position.x<-1),theirs=kids.filter(c=>c.position.x>1);const has=(L,h)=>L.some(m=>vc(m).has(h));
+   const mine=kids.filter(c=>c.position.x<-1),theirs=kids.filter(c=>c.position.x>1);const wh=m=>{let w=0,n=0;m.traverse(x=>{const ca=x.geometry&&x.geometry.attributes&&x.geometry.attributes.color;if(!ca)return;const a=ca.normalized?Array.from(ca.array,v=>v/255):ca.array;for(let i=0;i<a.length;i+=3){n++;if([a[i],a[i+1],a[i+2]].every(v=>Math.round(v*255)===0xf4))w++}});return w/n};const WH=[];const has=(L,h)=>{const r=Math.max(...L.map(wh));WH.push(+r.toFixed(3));return r>.07};out.WH=WH;   // a white jersey, not a bit of white trim
+  
    if(!home&&awayOk===null)awayOk=has(mine,'f4f4f4')&&!has(theirs,'f4f4f4');if(home&&homeOk===null)homeOk=has(theirs,'f4f4f4')&&!has(mine,'f4f4f4');tossClear()}
   out.G_tossAwayWhite=awayOk;out.G_tossHomeColours=homeOk}
  // playoffs: the better seed is home

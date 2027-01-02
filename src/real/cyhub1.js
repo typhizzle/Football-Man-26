@@ -6,7 +6,7 @@ for(const lv of ['hs','col','pro']){
   const B=[...ui.querySelectorAll('button')].filter(b=>b.offsetParent);const lab=B.map(b=>b.textContent.trim());const i=lab.indexOf('🏙️ Enter the street');
   const blue=B.filter(b=>b.getAttribute('data-blue')).map(b=>b.textContent.trim());
   const ok={n:lab.filter(x=>x=='🏙️ Enter the street').length,lastBlue:blue[blue.length-1]=='🏙️ Enter the street',blue,afterHome:i>0&&/Walk around home/.test(lab[i-1]),stage:S.stage};
-  hub();hub();ok.nAgain=[...ui.querySelectorAll('button')].filter(b=>b.textContent.trim()=='🏙️ Enter the street').length;
+  hub();hub();await new Promise(r=>requestAnimationFrame(r));/* where it is on the first picture a person sees */ok.nAgain=[...ui.querySelectorAll('button')].filter(b=>b.textContent.trim()=='🏙️ Enter the street').length;
   const el=[...ui.querySelectorAll('button')].find(b=>b.textContent.trim()=='🏙️ Enter the street');const bb=el?el.getBoundingClientRect():null;ok.box=bb?[bb.x+bb.width/2,bb.y+bb.height/2]:null;return ok},lv);
  if(r.box){await pg.mouse.click(r.box[0],r.box[1]);await new Promise(x=>setTimeout(x,1200));
   const o=await pg.evaluate(()=>{const ov=document.getElementById('ov');const t=ov&&ov.style.display!='none'?ov.innerText.replace(/\s+/g,' '):'';return {city:!!(typeof LR!='undefined'&&LR&&LR.city),ov:t.slice(0,200)}});

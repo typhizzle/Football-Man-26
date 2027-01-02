@@ -34,6 +34,8 @@
   const cy=small?H*.5:top+h/2,cx_=small?W*.2:W/2;cm.setViewOffset(W,H,Math.round(W/2-cx_),Math.round(H/2-cy),W,H)};
  window.dress27=function(s){const box=s.parentElement;if(!box||box.parentElement!==ui)return;box.classList.add('hub27');let n=s.nextElementSibling,k=0;const E=[];while(n&&!n.classList.contains('card')&&n.tagName!=='BUTTON'&&k++<6){E.push(n);n=n.nextElementSibling}
   if(!E.length||E[0].tagName!=='H2')return;E.forEach((e,i)=>{e.classList.add('hd27');if(!i)e.classList.add('hd27a');if(i===E.length-1)e.classList.add('hd27z')});try{const c=DJ().c1;box.style.setProperty('--tm',lum(c)<.1?'#8d99a8':c)}catch(e){}};
+ // (2027-01-02) dressed before it is ever painted: it used to happen on the next drawn frame, so the whole page dropped 11-37 px under your finger and a quick tap hit the button above
+ try{new MutationObserver(()=>{try{const s=ui.querySelector('.sp');if(s&&!s.d27&&M==='lock'){s.d27=1;dress27(s)}}catch(e){}}).observe(ui,{childList:true})}catch(e){}
  const st=document.createElement('style');st.textContent=`.card{background:rgba(10,15,23,.9);border:2px solid #05080d;border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 0 rgba(0,0,0,.35)}button{border-radius:8px}.row button,.tabs button{border-radius:7px}input,select{border-radius:7px}
  #ui .hd27{margin:0!important;padding:3px 14px!important;background:rgba(10,15,23,.94)!important;border-left:6px solid var(--tm,#ffe93b);display:block!important;width:auto!important;text-shadow:none}#ui .hd27 small{font-size:18px;line-height:1.25;color:#d5dee7}
  #ui h2.hd27a{padding-top:11px!important;border-radius:10px 10px 0 0;font-size:15px}#ui .hd27z{padding-bottom:10px!important;border-radius:0 0 10px 10px;margin-bottom:10px!important}#ui .hd27a.hd27z{border-radius:10px}
