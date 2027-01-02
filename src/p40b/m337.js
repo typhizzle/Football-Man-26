@@ -20,6 +20,8 @@ function push(L,c,p){for(let k=0;k<2;k++)for(const b of blocks(L)){const x0=b[0]
 // lean round a tree or a post (it slides past, never through the leaves)
 const LAMPS=[];for(let z=30;z>-200;z-=16)LAMPS.push(z);
 function lean(c,p){(CY.trees||[]).forEach(t=>{const dz=Math.abs(c.z-t[1]);if(dz<4.6)one(c,p,t[0],2.15,1-ss(1.9,4.6,dz))});
+ // a tree standing between the camera and you (walking along the curb): step sideways just enough to see past its leaves
+ const vx=c.x-p.x,vz=c.z-p.z,l2=vx*vx+vz*vz;if(l2>4){let mv=0;const l=Math.sqrt(l2),nx=vz/l,nz=-vx/l;(CY.trees||[]).forEach(t=>{const wx=t[0]-p.x,wz=t[1]-p.z,k=(wx*vx+wz*vz)/l2;if(k<=.08||k>=1.1)return;const d=wx*nx+wz*nz,R=1.75;if(Math.abs(d)>=R)return;const q=-(d>=0?1:-1)*(R-Math.abs(d))/Math.max(.22,k)*ss(.08,.24,k)*(1-ss(.95,1.1,k));if(Math.abs(q)>Math.abs(mv))mv=q});mv=Math.max(-5,Math.min(5,mv));c.x+=nx*mv;c.z+=nz*mv}
  const lx=CY.RW+1.2;if(Math.abs(Math.abs(c.x)-lx)<1)LAMPS.forEach(z=>{const dz=Math.abs(c.z-z);if(dz<3)one(c,p,c.x<0?-lx:lx,1,1-ss(.8,3,dz))});return c}
 function one(c,p,x,R,w){const s=p.x<x?-1:1,d=(c.x-x)*s;if(d<R)c.x+=s*(R-d)*w}
 const free=(L,p,yw,D)=>{const c=push(L,{x:p.x+Math.sin(yw)*D,z:p.z+Math.cos(yw)*D},p);return Math.hypot(c.x-p.x,c.z-p.z)};

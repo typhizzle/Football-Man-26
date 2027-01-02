@@ -638,6 +638,8 @@ const TESTS=[
 
  {f:'hair1.js',  why:'the 8 new hairstyles can be picked, are kept and each look different',
   check:o=>{const d=J(o);return d&&d.pass?null:'hairstyles: '+JSON.stringify(d).slice(0,200)}},
+ {f:'cyview1.js',  why:'no tree hides you on the street, and the clock does not cover the stats',
+  check:o=>{const d=J(o);return d&&d.pass?null:'street view: '+JSON.stringify(d).slice(0,300)}},
  {f:'seen1.js',  why:'every player on the field is drawn where he is, in every camera, and nothing has a broken position',
   check:o=>{const d=J(o);return d&&d.pass?null:'missing people: '+JSON.stringify(d).slice(0,300)}},
  {f:'hairpick1.js',  why:'every hairstyle has its own picture in the look menu and a tap wears it',
