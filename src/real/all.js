@@ -636,6 +636,8 @@ const TESTS=[
    if(!/ERRS: \[\]/.test(o))return 'errors reported';
    return null}},
 
+ {f:'hair1.js',  why:'the 8 new hairstyles can be picked, are kept and each look different',
+  check:o=>{const d=J(o);return d&&d.pass?null:'hairstyles: '+JSON.stringify(d).slice(0,200)}},
  {f:'npx2.js',  why:'draft classes group, order and stay stable',
   check:o=>{const d=J(o);
    if(d&&d.stable===false)return 'draft class is NOT stable';

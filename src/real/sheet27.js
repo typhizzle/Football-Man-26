@@ -1,6 +1,6 @@
 // labelled sheet of new models, one clean photo each. N=names MODE=face|body|low COLS OUT
 const H=require('/home/claude/real/h.js'),fs=require('fs');(async()=>{const {b,pg,errs}=await H.open({w:800,h:600});
-const r=await pg.evaluate((src,mode,names,cols,HEL,YAW)=>{try{if(src)(0,eval)(src)}catch(e){return {e:'src '+e.message}}
+if(process.env.SOFT)await pg.evaluate(()=>{window.F27R=1});const r=await pg.evaluate((src,mode,names,cols,HEL,YAW)=>{try{if(src)(0,eval)(src)}catch(e){return {e:'src '+e.message}}
  const W=300,HH=mode==='body'?520:360,rows=Math.ceil(names.length/cols),cv=document.createElement('canvas');cv.width=W*cols;cv.height=(HH+40)*rows;const t=cv.getContext('2d');t.fillStyle='#232a33';t.fillRect(0,0,cv.width,cv.height);
  const r=new T3.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W*2,HH*2);r.setPixelRatio(1);const miss=[];
  names.forEach((nm,i)=>{const q=CVL.find(x=>x.g===nm)||(typeof PKS!=='undefined'&&PKS.find&&PKS.find(x=>x&&x.n===nm))||{},ap=slLook({n:nm,pos:q.pos||'QB'});ap.fn=nm;const sc=new T3.Scene();sc.background=new T3.Color('#4b5665');sc.add(new T3.HemisphereLight(0xffffff,0x9a8f86,.62));const k=new T3.DirectionalLight(0xfff3e2,.5);k.position.set(-3,4,-7);sc.add(k);const f=new T3.DirectionalLight(0xbfd4ff,.16);f.position.set(5,2,-3);sc.add(f);

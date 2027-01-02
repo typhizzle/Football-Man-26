@@ -1454,3 +1454,7 @@ r("function mk3(j,s,sk,lb,ap,nh,ar){","function mk3(j,s,sk,lb,ap,nh,ar){if(windo
 r("function mkLite(j,ap,s,P){","function mkLite(j,ap,s,P){if(window.mkLiteN){const r=mkLiteN(j,ap,s,P);if(r)return r}")
 r("function femM(j,s,ap,opt){","function femM(j,s,ap,opt){if(window.femN){const r=femN(j,s,ap,opt);if(r)return r}")
 r("AP=()=>S?S.ap","AP=()=>S?(window.apN&&apN(S),S.ap)")
+# the 8 new hairstyles in the look menu and the player editor (Tyler: "You could add more hairstyles to this update too")
+NH="'Long braids + headband','Waves','Curly fade','Short curls','Cornrows','High top fade','Man bun','Mullet','Twists'"
+r("'Long hair','Swept','Long braids','Long braids + headband']","'Long hair','Swept','Long braids',"+NH+"]")
+r("'Long / locs','Swept','Long braids','Long braids + headband']","'Long / locs','Swept','Long braids',"+NH+"]")
