@@ -17,7 +17,8 @@ await new Promise(r=>setTimeout(r,900));const mid=await pg.screenshot({clip:{x:1
 await new Promise(r=>setTimeout(r,2600));
 R.after=await pg.evaluate(()=>{const e=document.getElementById('tapw');return e?e.classList.contains('go'):null});
 // fast button
-await touch('touchStart',95,630);await new Promise(r=>setTimeout(r,60));await touch('touchEnd',95,630);await new Promise(r=>setTimeout(r,700));
+await touch('touchStart',95,630);await new Promise(r=>setTimeout(r,60));await touch('touchEnd',95,630);for(let i=0;i<12;i++){await new Promise(r=>setTimeout(r,200));if(!await pg.evaluate(()=>{const e=document.getElementById('tapw');return !!(e&&e.classList.contains('go'))}))break}   // gone once two frames are drawn; a busy test machine draws slowly
+
 R.fastAfter=await pg.evaluate(()=>{const e=document.getElementById('tapw');return e?e.classList.contains('go'):null});
 // walk stick held 1.5 s in the street
 await pg.evaluate(async()=>{cityWalk();await new Promise(r=>setTimeout(r,2000))});

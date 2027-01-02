@@ -2,8 +2,12 @@
 const H=require('./h.js');(async()=>{const {b,pg,errs}=await H.open({w:420,h:860});const w=ms=>new Promise(r=>setTimeout(r,ms));const o={};
 await pg.evaluate(()=>{window.confirm=()=>true;window.alert=()=>{};S=null;SLOT=3;newC();csGo();try{if(LR)lrExit()}catch(e){}ovHide();lockR&&0}).catch(()=>{});
 await pg.evaluate(()=>{const f=['locker','lock','jEdit','jersey'].find(k=>typeof window[k]==='function');let d=document.querySelector('#ah');if(!d){const u=typeof ui!=='undefined'?ui:document.body;const e=document.createElement('div');e.className='panel';e.style.cssText='position:fixed;inset:20px 10px;overflow:auto;z-index:99999;background:#222b38;padding:10px;color:#fff';e.id='hpT';e.innerHTML=APH();document.body.appendChild(e)}});
-const done=async()=>{for(let i=0;i<120;i++){if(await pg.evaluate(()=>{const g=document.querySelector('#ah_g');return !!(g&&g.dataset.done)}))return true;await w(500)}return false};
-o.drawn=await done();
+const idle=async()=>{for(let i=0;i<120;i++){if(await pg.evaluate(()=>{const g=document.querySelector('#ah_g');return !!(g&&g.dataset.done&&!g._run)}))return true;await w(250)}return false};
+// pictures are drawn when they come into view: the first look draws only what you see, scrolling draws the rest
+const done=async()=>{for(let i=0;i<4;i++)if(await pass())return true;return false};   // a busy machine may need a second scroll through
+const pass=async()=>{if(!await idle())return false;if(o.first==null)o.first=await pg.evaluate(()=>[...document.querySelectorAll('#ah_g button')].filter(b=>b._d).length);await pg.evaluate(()=>{document.querySelector('#ah_g').scrollTop=0});await w(250);if(!await idle())return false;for(let k=0;k<30;k++){const e=await pg.evaluate(()=>{const g=document.querySelector('#ah_g'),y=g.scrollTop;g.scrollTop=y+180;return g.scrollTop===y});await w(250);if(!await idle())return false;if(e)break}
+ await pg.evaluate(()=>{document.querySelector('#ah_g').scrollTop=0});await w(300);if(!await idle())return false;return pg.evaluate(()=>[...document.querySelectorAll('#ah_g button')].every(b=>b._d))};
+await pg.evaluate(()=>document.querySelector('#ah_g').scrollIntoView({block:'center'}));o.drawn=await done();
 const sig=()=>pg.evaluate(()=>[...document.querySelectorAll('#ah_g button canvas')].map(c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let h=0,n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]>20)n++;h=(h*31+d[i]+d[i+1]*3+d[i+2]*7)>>>0}return [h,n]}));
 const a=await sig();o.count=a.length;o.blank=a.filter(x=>x[1]<800).length;o.distinct=new Set(a.map(x=>x[0])).size;o.names=await pg.evaluate(()=>[...document.querySelectorAll('#ah_g span')].every(s=>s.textContent.trim()));
 if(process.env.OUT)await pg.evaluate(()=>document.querySelector('#ah_n').scrollIntoView());if(process.env.OUT)await pg.screenshot({path:process.env.OUT});
@@ -11,4 +15,6 @@ const pt=await pg.evaluate(()=>{const b=document.querySelectorAll('#ah_g button'
 await pg.evaluate(()=>{document.querySelector('#ah_g').dataset.done='';document.querySelector('#ac').value='#ff0000';jr()});await w(700);o.redrawn=await done();const c=await sig();o.recolored=c.filter((x,i)=>x[0]!==a[i][0]).length;
 o.kept=await pg.evaluate(async()=>{save();await new Promise(q=>setTimeout(q,500));const e=document.querySelector('#hpT');if(e)e.remove();load(3);return S.ap.hr===32&&S.ap.hcl==='#ff0000'});
 o.errs=errs.filter(e=>!/ERR_|Failed to load/.test(e)).slice(0,3);
-o.pass=o.drawn&&o.count===50&&!o.blank&&o.distinct===50&&o.names&&o.worn===32&&!!o.on&&o.redrawn&&o.recolored>=49&&o.kept&&!o.errs.length;console.log(JSON.stringify(o));await b.close()})()
+// leaving: nothing is drawn once the picker is gone
+o.stops=await pg.evaluate(async()=>{const z=ms=>new Promise(r=>setTimeout(r,ms));const e=document.createElement('div');e.style.cssText='position:fixed;inset:0;overflow:auto;z-index:99999;background:#223';e.innerHTML=APH();document.body.appendChild(e);document.querySelector('#ac').value='#00ff00';await z(160);const g=e.querySelector('#ah_g');e.remove();await z(400);const n=[...g.children].filter(b=>b._d).length;await z(900);return [...g.children].filter(b=>b._d).length===n});
+o.pass=o.stops&&o.first<40&&o.drawn&&o.count===50&&!o.blank&&o.distinct===50&&o.names&&o.worn===32&&!!o.on&&o.redrawn&&o.recolored>=49&&o.kept&&!o.errs.length;console.log(JSON.stringify(o));await b.close()})()

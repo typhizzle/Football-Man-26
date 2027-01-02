@@ -41,7 +41,7 @@ const after2=f=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(f
 window.TAPW={on(){const e=el();e.classList.remove('go');void e.offsetWidth;e.classList.add('go');arm=1;clearTimeout(safety);safety=setTimeout(off,20000)},off};
 const tappable=t=>t&&t.closest&&t.closest('button,a,select,label,[onclick],.btn');   // not the walk/field screens: a held thumb there is moving, not loading
 // 2026-12-28: never inside a game, and never just because a finger is resting on a button (holding SPRINT used to bring it up)
-addEventListener('pointerdown',e=>{const t=tappable(e.target);if(!t)return;try{if(window.inGameNow&&inGameNow()&&!tapLeaves(t.getAttribute&&t.getAttribute('onclick')))return;TAPW.on();const n=++held;setTimeout(()=>{if(arm&&held===n&&!lifted)off()},420)}catch(_){}lifted=0},true);
+addEventListener('pointerdown',e=>{const t=tappable(e.target);if(!t)return;try{if(window.inGameNow&&inGameNow()&&!tapLeaves(t.getAttribute&&t.getAttribute('onclick')))return;TAPW.on();const n=++held;setTimeout(()=>requestAnimationFrame(()=>setTimeout(()=>{if(arm&&held===n&&!lifted)off()},90)),420)/* while a slow frame is being drawn the lift is still waiting in line: let it in before calling this a held finger */}catch(_){}lifted=0},true);
 addEventListener('pointerup',()=>{lifted=1},true);
 // work done for this tap runs on pointerup / click; once two frames have been drawn after it, the sign goes
 addEventListener('click',()=>{if(arm)after2(()=>{if(arm)off()})},true);   // the click's own work runs right after this, so these frames come after it

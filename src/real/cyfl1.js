@@ -1,7 +1,7 @@
 // CITY FLICKER (Tyler 2026-12-28: "there's some z fighting in the city"). Same camera, same frame, drawn with a different near plane: the picture
 // may only change where two surfaces fight for the same depth. Real street/store/building views, day light, everything frozen.
 const H=require('./h.js');(async()=>{const {b,pg,errs}=await H.open({file:process.env.F,w:390,h:700});
-const r=await pg.evaluate(async(only)=>{window.confirm=()=>true;window.alert=()=>{};S=null;SLOT=9;newC();document.getElementById('nm').value='Flick Tester';csGo();await new Promise(r=>setTimeout(r,1200));S.cash=5e5;S.age=25;cityWalk();await new Promise(r=>setTimeout(r,2500));const L=LR,_lt=lrTick;window.lrTick=lrTick=()=>{};
+const r=await pg.evaluate(async(only)=>{window.NOLOD=1;/* people keep one level of detail, or a body swap between two pictures looks like flicker */window.confirm=()=>true;window.alert=()=>{};S=null;SLOT=9;newC();document.getElementById('nm').value='Flick Tester';csGo();await new Promise(r=>setTimeout(r,1200));S.cash=5e5;S.age=25;cityWalk();await new Promise(r=>setTimeout(r,2500));const L=LR,_lt=lrTick;window.lrTick=lrTick=()=>{};
  const V=[];const A=(n,x,z,yaw)=>V.push([n,x,z,yaw]);
  for(let z=20;z>-195;z-=24){for(const sx of [-1,1]){A('st'+sx+' '+z+' N',sx*8.6,z,0);A('st'+sx+' '+z+' out',sx*8.6,z,sx*Math.PI/2);A('st'+sx+' '+z+' in',sx*8.6,z,-sx*Math.PI/2)}A('st '+z+' S',0,z,Math.PI)}
  for(const id in CY.shopSpots){const t=CY.shopSpots[id].talk;A('shop '+id,t.x,t.z,0)}
