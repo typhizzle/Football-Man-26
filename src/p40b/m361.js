@@ -5,18 +5,32 @@
 // travels next to it as ap.skx. An edit in the player editor or the look menu always wins.
 (()=>{try{
  const TN=['#f4d3bd','#eac3a0','#dcae86','#cc9a6e','#bd875a','#a9744a','#94613c','#7f5031','#693f27','#55321f','#432718'],near=[0,1,1,2,2,3,3,4,4,5,5];
- const G=["Skylar Shook|No Pix|Eddie Pretty|Ham Luther|DJ Scones|David Miller|Andrew Dawson|Mason Reindeer|Mac Dadderson|Snitchell Biscuit|Nate Bosen|Number Nine|DJ Suspense|Andrew Messmaker|Slingshot Elm|Garrett Brickwall|Dolph Shula|Hooper Dalean",
+ // half shades (11 = between 0 and 1, 12 = between 1 and 2 ...)
+ for(let i=0;i<10;i++){const a=parseInt(TN[i].slice(1),16),b=parseInt(TN[i+1].slice(1),16);TN.push('#'+[16,8,0].map(q=>Math.round(((a>>q&255)+(b>>q&255))/2).toString(16).padStart(2,'0')).join(''));near.push(near[i])}
+ const G=["Skylar Shook|No Pix|Eddie Pretty|Ham Luther|DJ Scones|David Miller|Andrew Dawson|Mason Reindeer|Mac Dadderson|Snitchell Biscuit|Nate Bosen|Number Nine|DJ Suspense|Andrew Messmaker|Slingshot Elm|Garrett Brickwall|Dolph Shula",
 "Jarsh Fallon|Drako September|Eric Rodney|Joseph Shiesty|Franklin Lawford|Kirko Chainz|Just Chillin|Jake Mobile|Jack Goff|Bacon Maple|Matty Gafford|Todd Simperson|Uncle Rico|John Flack|Chase Leenum|Andrew Keys|Christopher McCunningham|Cameron Skat|Hooper Bol|Tractor Swift|Eddie Bowser|Jordan Cattle|Gunter Henny|Houston Godfrey|Taylor Wardawg|Marcus Endzone|Troy McKnight|Mac-Daddy Kelly|Joseph Bosen|Teej Waddle|Jaxon Saw|Joey Tune|Brandick Drake|Camerick Big|Johnny Football|Rylan Tannen|Taylen Hills|Mike Coral|Jake Portals|Nick Parkerman|Archer Manny|Tim Brody|Ruger Nash|Jarvis Hooters|Charles Beckham|Ham Leaver|Juan MaDeer",
 "Ferb Nandolorean|David Pov|James Garo|Watchu BiSayin|Dill Rolley",
 "Clyde Gabriella|Markie Goata|Toot McVillain",
-"Ricky MaClones|Nuka Biten|Kellen Kapper|James Smothers-Ninja|Coleridge Loud|Byron Dillems|Christopher Gonzalez|Jordan Tua|Kyler Hambleton|Manny Escort|Ned Brothers|Tooth Nah",
-"Jack Mascott|Jort Valentine|Kyle Kerr|Miguel Pittboy|Krispo Wave|Tristan Whirley|Darnold Mansion|Jay Copyright|Fim Willie|Vito Ve|Apollo St. Gold|Dijon Mustardson|Blake Paris|Cam Haywire|Darryn Plum|Delonte Less|Femmifer Coleman|Jaden Wardell|Jesse Baits III|Mason Latimer|Michael Apple|Phony Caller|Walker Old",
-"Gene Smothers|Miguel Penits II|Jake Efficiency|Jah Sawyer|Kyle Chriss|Peter Lincoln|KJ Ham|Barbell Geese|Jalon Rammer|Pitre Dish|Antonio Windfield Jr.|Rob Griffith III|Wun-in-da Chamba|JaQuon Barker|Jay-Jay Pain|Bruce Old|Dustin Plane|Michael Parkins|Eric Darnold|Drake Ups|Ben Epstein|Blake Ups|Bravebeyond Denderson|Brett Waggoner|Bruce Undertree|Darius Guard|Darryl Bee|Devin Turner-Robertson|Everett Erving|JD Less|Kenny Fallon|Nicholas Banner|Osmell Wrectomm Jr.|Tankin O'dell|Tay Johnson|Tiktok Guy",
-"Lamarcus Action|DaSettlement Won|Charvarious McWharton|Antonio Ricard|Axel Jean|Jameson Potts|Quinton Truckems|Jamonte Williard|Joshua Jackrabbit|Jacob Jackson|Lavante Snaggems|Jordan Give-Itt|NFL Youngboy|BB Deer|Mordecai Neighbors|Jaden Penguins|Daejon Love|Meters Ferret|Jadeveon Carton|Camaro Lasso|Russell Westbrook|Cameron Nugent|Kiwi Langfield|Kashon Tripdub|Marshawn Redd|Racer Noodle|Ty Huggle|Bubba Wifey|Clay Roses|Cort Cutler|DaBron Eight-Chains|Daddy Wildes|Daniel Hate|EJ Dobber|Esteban Shovel|Gamble Bentley|Gavin Whistle|Hadouken Sandler|Jacque Hilton III|Jacque Hilton|Jeremy Smothers|Kareem Jabarter|Shamar Catch|Taco Charles|Vin Maller",
+"Ricky MaClones|Nuka Biten|Kellen Kapper|James Smothers-Ninja|Coleridge Loud|Byron Dillems|Christopher Gonzalez|Jordan Tua|Tooth Nah",
+"Jack Mascott|Jort Valentine|Kyle Kerr|Miguel Pittboy|Krispo Wave|Tristan Whirley|Darnold Mansion|Fim Willie|Vito Ve|Dijon Mustardson|Blake Paris|Darryn Plum|Delonte Less|Femmifer Coleman|Jaden Wardell|Jesse Baits III|Mason Latimer|Walker Old",
+"Gene Smothers|Jake Efficiency|Jah Sawyer|Kyle Chriss|Peter Lincoln|KJ Ham|Barbell Geese|Pitre Dish|Antonio Windfield Jr.|Rob Griffith III|Wun-in-da Chamba|Jay-Jay Pain|Bruce Old|Dustin Plane|Eric Darnold|Drake Ups|Brett Waggoner|Bruce Undertree|Darius Guard|Darryl Bee|Devin Turner-Robertson|Everett Erving|JD Less|Nicholas Banner|Tankin O'dell|Tay Johnson",
+"Lamarcus Action|DaSettlement Won|Charvarious McWharton|Antonio Ricard|Axel Jean|Jameson Potts|Quinton Truckems|Jamonte Williard|Joshua Jackrabbit|Jacob Jackson|Lavante Snaggems|Jordan Give-Itt|NFL Youngboy|BB Deer|Mordecai Neighbors|Jaden Penguins|Daejon Love|Meters Ferret|Jadeveon Carton|Camaro Lasso|Russell Westbrook|Cameron Nugent|Kiwi Langfield|Kashon Tripdub|Marshawn Redd|Racer Noodle|Ty Huggle|Clay Roses|Daddy Wildes|Daniel Hate|EJ Dobber|Esteban Shovel|Hadouken Sandler|Jacque Hilton III|Jacque Hilton|Jeremy Smothers|Kareem Jabarter|Shamar Catch|Taco Charles|Vin Maller",
 "Famous Dubstin|JJ Crablegs|Kevin Sprinter|Daryl Henny|Nigel Ballins|Tractor Huntley|Lavante Smothers|Will Sackerson Jr.|Chris Bones|Trentin Wilford|Raymond Monster|Marco Harris|Saucer Garden|JA Blue|DK Midcalf|Zavier Pennies|Doobie Emmanuel|Berry Flooring|Carmel Grape|Danny Hunter-Gatherer|Darwin Games|Derek Black|Jade Ball|Jake Flossing-Liar|Jalen Ross|Kerry Hunter|Matthew Curtain|Patterson King|Rohan Steele|Sacramento Blue|Tradonte Shovel|Lav Shen|Desmond Mills",
-"Mallet Williams|Tyron Hills"];
+"Mallet Williams|Tyron Hills",
+ "",   // 10 = the darkest shade, nobody uses it; keep this line or every half shade below shifts by one
+ // half shades
+"Hooper Dalean",
+"",
+"",
+"Kyler Hambleton|Ned Brothers|Manny Escort",
+"Michael Apple|Phony Caller|Apollo St. Gold|Cam Haywire",
+"Jay Copyright|JaQuon Barker|Tiktok Guy|Osmell Wrectomm Jr.|Bravebeyond Denderson|Jalon Rammer|Michael Parkins|Kenny Fallon|Ben Epstein",
+"DaBron Eight-Chains|Gavin Whistle|Bubba Wifey|Cort Cutler|Miguel Penits II|Blake Ups|Gamble Bentley",
+"",
+"",
+""];
  const OLD={};Object.keys(PLK).forEach(n=>{OLD[n]=[0,1,2,3,4,5,5][PLK[n].s]});
- const X={};G.forEach((l,i)=>l.split('|').forEach(n=>{X[n]=i}));window.SKTONE=X;window.SKTN=TN;window.SKNEAR=near;
+ const X={};G.forEach((l,i)=>l&&l.split('|').forEach(n=>{X[n]=i}));window.SKTONE=X;window.SKTN=TN;window.SKNEAR=near;
  // what every model draws with. skx only counts while sk is still its matching old shade, so any later change of skin wins by itself.
  window.skOfX=function(a){if(!a)return null;let h=a.skx;if(!h&&typeof S!=='undefined'&&S&&a===S.ap&&S.tk&&X[S.tk]!=null&&a.sk===OLD[S.tk])return parseInt(TN[X[S.tk]].slice(1),16);   // playing as a star in an older career: drawn right, nothing saved
   if(!h)return null;const i=TN.indexOf(h);return i>=0&&a.sk===near[i]?parseInt(h.slice(1),16):null};
