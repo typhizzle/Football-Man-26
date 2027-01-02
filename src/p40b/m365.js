@@ -566,7 +566,10 @@
 // ---- the game's builders hand over here. Any trouble: the old model is drawn instead, never a crash ----
  const safe=f=>function(){if(window.OLD27)return null;try{return f.apply(this,arguments)}catch(e){console.warn('m365 model',e);return null}};
  const anon=(sk,lb)=>{const r=rnd(hsh((lb?lb.nm+'|'+lb.num:'')+'|'+(typeof sk==='object'&&sk?JSON.stringify(sk):sk)));return{_c:sk==null||sk===0?0xc68642:sk,_s:1,hr:[1,1,1,5,2,6,0][r()*7|0],fh:[0,0,0,1,2,3,5][r()*7|0],hcl:col(sk)[0]<.72?'#17110e':['#2b1b12','#5a3825','#3b2414','#8a5a2b'][r()*4|0],ht:1,bd:1}};
- const GM=()=>{try{return !!(g&&!LR)&&!window.HI27}catch(e){return false}};
+ const GM=()=>{try{return !!(g&&(!LR||window.SIDE27))&&!window.HI27}catch(e){return false}};
+ // the two sidelines go up while a game is still starting (the locker room is not closed yet): they are game people, never the close-up models (2027-01-02: 79 of them
+ // at 11,000 shapes each made every game start slow and every frame 3 times longer)
+ try{const _sb=slBuild;slBuild=window.slBuild=function(){const o=window.SIDE27;window.SIDE27=1;try{return _sb.apply(this,arguments)}finally{window.SIDE27=o}}}catch(e){console.warn(e)}
  window.mk3N=safe((j,s,sk,lb,ap,nh,ar)=>{if(!ap&&sk&&typeof sk==='object'&&!Array.isArray(sk)&&sk.sk!=null){ap=sk;sk=0}
   if(ap&&(ap.fem||(ap.fem==null&&ap.hr==4&&ap.ht===0&&ap.fh!=3)))return null;
   const num=!!(lb&&lb.num!==''&&lb.num!=null),A=ap?{...ap}:anon(sk,lb),n=ap&&ap[FN];if(ap&&ap[FN])A[FN]=ap[FN];if(A.hr==null)A.hr=1;if(typeof A.sk==='string')A._c=A.sk;

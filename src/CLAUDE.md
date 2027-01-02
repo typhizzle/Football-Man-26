@@ -857,3 +857,12 @@ Tyler: balancing is for SIMULATED seasons only; games he plays keep what happene
 - m367.js: `LG27(T,size)` returns a cached canvas logo for any team {n,c1,c2}. 32 pro icons by nickname, college icons by word match (`KEY`), everyone else a shaped letter mark. Used on helmets (`lgFor`), midfield, locker room, walls, HLOGO.
 - m368.js: lowers sharpness one step at a time when frames stay slow; never below 1x.
 - m366.js (career repair) is NOT registered: needs Tyler's OK first.
+
+## Player lives through the offseason (m370, 2027-01-02)
+- Nobody with an id is ever renamed: lgDedup and rost's same-team check only rename a brand-new man who has no id yet. Two men may share a name; tell them apart by pid.
+- npxIns (star rookie joins his pro team) moves the man he replaces to the bench; it used to overwrite him. svFix/qbbEns then rebuilt named QBs as strangers.
+- qbbEns never builds a named QB who already has a sealed record; svFix gives a rebuilt star his old id and seasons.
+- lgPlace: free agents under 31 rated 74+ sign somewhere before the pool is cut to 200. Gate: idkeep1.js (fails on rj11).
+- window.SIDE27 is on while slBuild runs, so sideline people are light models (GM() is false while LR is still set at game start). Gate: lite1.js. Speed checks must start the game with startGame, not startGame0.
+- A play-through that never yields to the browser grows to 6 GB and the tab is killed (looks like a freeze). Use a short await in every step; with it memory stays under about 1.2 GB for 12 seasons.
+

@@ -95,6 +95,7 @@ function lgFill(){const TT=lgTeams(),FA=lgFA(),Y=yrN();
   while(T.L.filter(Boolean).length>LGMAX){const b=T.L.filter((x,k)=>x&&k>=25&&!lgMe(T,k,x)).sort((a,c)=>lgVal(a)-lgVal(c))[0];if(!b)break;lgToFA(T,b,'rel');S.tx[0].d='Released (final cuts)'}
   {const cap=lgCap();let g=0;while(lgPay(T.L)>cap*1.04&&g++<12){const c=T.L.filter((x,k)=>x&&!lgMe(T,k,x)&&x.ct&&k!=0&&!(LGSL[lgGrp(x.pos)]||[]).slice(0,2).includes(k)).sort((a,b)=>(b.ct.sal-lgMkt(b))-(a.ct.sal-lgMkt(a)))[0];if(!c||c.ct.sal<2)break;lgToFA(T,c,'rel');S.tx[0].d='Released to get under the cap ($'+c.ct.sal+'M/yr)'}}
   lgDepth(T)});
+ if(window.lgPlace)lgPlace(TT,FA);   // good young players sign somewhere first (m370)
  // free agents nobody wants for a while retire (they stay in the history)
  S.retd=S.retd||[];FA.slice().forEach(p=>{if(p.n==S.name)return;const a=p.age||26,yrs=Y-(p.fa||Y);if(a>=34||(a>=31&&lgVal(p)<62)||yrs>=2||(FA.length>160&&lgVal(p)<58)){FA.splice(FA.indexOf(p),1);S.retd.push({n:p.n,pos:p.pos,ovr:p.ovr,age:a,last:p.prev||'',y:Y});(S.svRet=S.svRet||[]).push(p.n);lgTx({t:'retire',n:p.n,pos:p.pos,ovr:p.ovr,age:a,from:p.prev||'FA',to:'Retired',d:'Retired as an unsigned free agent',big:lgBig(p)})}});
  // the pool stays a real market, not a warehouse: past 200, the least wanted call it a career

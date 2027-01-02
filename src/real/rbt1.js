@@ -1,7 +1,7 @@
 // RB sweep 2026-12-05: the coach's call card sat on top of the coin toss screen. It must be hidden during the toss and back for the first snap.
 const H=require('./h.js');(async()=>{const {b,pg,errs}=await H.open({file:process.env.F,w:390,h:844});const F=[];const ok=(c,m)=>{if(!c)F.push(m)};
 await pg.evaluate(()=>{localStorage.clear();window.alert=()=>{};SLOT=4;S=null;newC();posPick('RB');csGo();try{jsave(1)}catch(e){}try{if(LR)lrExit()}catch(e){}hub();let e=evt();if(e.t=='bye'){play();e=evt()}startGame(e.o,e.t);if(typeof g=='undefined'||!g||!g.st){try{ovHide()}catch(x){}startGame(e.o,e.t)}});
-await new Promise(r=>setTimeout(r,1500));
+for(let i=0;i<40&&!(await pg.evaluate(()=>typeof TST!=='undefined'&&!!TST));i++)await new Promise(r=>setTimeout(r,250));await new Promise(r=>setTimeout(r,300));
 const A=await pg.evaluate(()=>{const rc=document.querySelector('.rbcall');return {toss:typeof TST!=='undefined'&&!!TST,shown:!!(rc&&rc.offsetParent!==null&&getComputedStyle(rc).display!='none')}});
 ok(A.toss,'coin toss did not start '+JSON.stringify(A));ok(!A.shown,'coach call card visible during the coin toss');
 // finish the toss like a player: tap whatever button shows (toss, receive/defer, kickoff, game-night intro), waiting through the coin flip
