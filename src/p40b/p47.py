@@ -1455,6 +1455,8 @@ r("function mkLite(j,ap,s,P){","function mkLite(j,ap,s,P){if(window.mkLiteN){con
 r("function femM(j,s,ap,opt){","function femM(j,s,ap,opt){if(window.femN){const r=femN(j,s,ap,opt);if(r)return r}")
 r("AP=()=>S?S.ap","AP=()=>S?(window.apN&&apN(S),S.ap)")
 # the 8 new hairstyles in the look menu and the player editor (Tyler: "You could add more hairstyles to this update too")
-NH="'Long braids + headband','Waves','Curly fade','Short curls','Cornrows','High top fade','Man bun','Mullet','Twists'"
+NH="'Long braids + headband','Waves','Curly fade','Short curls','Cornrows','High top fade','Man bun','Mullet','Twists','Buzz cut','Crew cut','Ivy League','Caesar cut','French crop','Taper fade','Low fade','High fade','Bald fade','Flat top','Side part','Middle part','Comb over','Slick back','Pompadour','Quiff','Undercut','Faux hawk','Frohawk','Mini afro','Big afro','Short dreads','High top dreads','Dreads tied up','Long twists','Box braids','Ponytail','Top knot','Hockey flow','Surfer hair','Bowl cut','Spiky hair','Curly mullet','Balding'"
+r("${ops(['Slim','Average','Heavy'],a.bd)}</select></label>`}","${ops(['Slim','Average','Heavy'],a.bd)}</select></label>`+(window.cfH?cfH(a):'')}")
+r("<select id=ah onchange=jr()>${ops(['Bald','Buzz cut',","<select id=ah onchange=jr()>${ops(['Bald','Short hair',")
 r("'Long hair','Swept','Long braids','Long braids + headband']","'Long hair','Swept','Long braids',"+NH+"]")
 r("'Long / locs','Swept','Long braids','Long braids + headband']","'Long / locs','Swept','Long braids',"+NH+"]")
