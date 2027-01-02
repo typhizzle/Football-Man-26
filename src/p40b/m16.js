@@ -111,7 +111,7 @@ function qbBallG(P,a,c){const q=P.qb,m=q&&q.m,B=P.bm;if(!m||!m.ar)return false;c
  B.visible=!fp;return true}
 // ---- title screen: Jarsh runs through the full motion; the style rotates (over the top, sidearm, pump fake then throw) ----
 let CVS=null;const CVB=[0,0,-46];
-function cvSeq(){const K=QKF,tail=[[K.po,2.75],[K.po,3.15],[K.rc,3.6],[K.rdy,4.15],[K.rdy,5.4]];return[
+function cvSeq(){const K={};for(const n in QKF){const k=[...QKF[n]];if(k[15]<-.5&&k[16]>1.6){k[16]=1.36;k[17]+=.06}K[n]=k}/* on the cover his free hand stays below the chin, or it hides his face from this camera */const tail=[[K.po,2.75],[K.po,3.15],[K.rc,3.6],[K.rdy,4.15],[K.rdy,5.4]];return[
  {rel:2.19,s:[[K.rdy,0],[K.rdy,1.2],[K.lf,1.55],[K.ld,1.85],[K.ld,2.0],[K.st,2.1],[K.rl,2.19],[K.fn,2.45],...tail]},
  {rel:2.13,s:[[K.rdy,0],[K.rdy,1.2],[K.sw,1.5],[K.sl,1.8],[K.sl,1.95],[K.ss,2.04],[K.sr,2.13],[K.sf,2.4],...tail]},
  {rel:2.19,s:[[K.rdy,0],[K.rdy,.85],[K.lf,1.1],[K.ld,1.35],[K.pf,1.55],[K.ld,1.8],[K.ld,2.0],[K.st,2.1],[K.rl,2.19],[K.fn,2.45],...tail]}]}
