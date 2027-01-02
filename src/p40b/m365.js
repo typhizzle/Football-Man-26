@@ -34,12 +34,86 @@
   'Fim Willie':{w:.97,h:1.03,j:.82,es:1,bt:1.15,nw:1.1,nl:1.05,lp:1.15,sm:.4,hs:'taper',hv:.9,bl:.12,bd:.8},
   'Eddie Pretty':{w:1,h:.98,j:.86,ec:'#7d9a63',bt:.9,nw:.92,lp:.85,sm:.55,hs:'swept',hv:.75},
   'Jack Mascott':{w:1.02,h:1.03,j:.88,es:.95,eh:.9,bt:1.05,nw:1.18,lp:1.1,sm:.85,mw:1.15,hs:'shaved',bl:.14,bd:.85,nk:1.1},
-  'Ricky MaClones':{w:1,h:1.02,j:.84,ec:'#4b3a24',es:.95,bt:1,nl:1.05,nw:1.1,lp:1,sm:.3,hs:'taper',hv:1.25,bl:0,bd:.25},
   'Ferb Nandolorean':{w:.98,h:1.05,j:.86,ec:'#5b4630',es:.92,bt:1,nl:1.1,lp:.9,sm:.9,mw:1.1,hs:'taper',hv:1.05,hd:'#a5794a'},
-  'JaQuon Barker':{w:1.02,h:1,j:.86,es:.94,eh:.95,ex:1.04,bt:.95,nw:1.18,nl:.95,lp:1.1,sm:.6,mw:1.08,hs:'waves',hv:.5,hl:.01,bl:.2,bd:.8,cy:.1,mus:1.22,leg:1.12,nk:1.25}
+  'JaQuon Barker':{w:1.02,h:1,j:.86,es:.94,eh:.95,ex:1.04,bt:.95,nw:1.18,nl:.95,lp:1.1,sm:.6,mw:1.08,hs:'waves',hv:.5,hl:.01,bl:.2,bd:.8,cy:.1,mus:1.22,leg:1.12,nk:1.25},
+  'Gene Smothers':{w:.97,j:.84,hs:'waves',hv:.6,bd:.6,bl:.05,nw:1.1,lp:1.15},
+  'Drako September':{w:.97,h:1.05,j:.82,hs:'swept',hv:.85,ec:'#5f86a5',bt:.95,nl:1.05,lp:.85},
+  'Lamarcus Action':{w:1,h:1.02,j:.88,hs:'corn',bl:.05,bd:.55,nw:1.25,lp:1.3,es:1.08,sm:.1,ba:-.1,nk:1.15},
+  'Eric Rodney':{w:1,h:1.03,j:.86,hs:'short',hv:.8,bd:.75,bl:.2,bc:'#5a4838',ec:'#7d9a63',sm:.8,eh:.8},
+  'DaSettlement Won':{w:.96,h:1.04,j:.82,hs:'short',hv:.7,bd:.8,bl:.15,nw:1.15,lp:1.15,sm:.05},
+  'Coleridge Loud':{w:.96,h:1.03,j:.78,hs:'locs',ln:.1,bl:0,bd:.55,nw:1.12,lp:1.25,es:1.02,eh:.85,sm:.1},
+  'DJ Scones':{w:.95,h:1.06,j:.82,hs:'short',hv:.95,ec:'#6b5138',bt:1.25,ba:.15,nl:1.15,lp:.85,sm:.05,hl:-.01},
+  'Franklin Lawford':{w:.94,h:1.07,j:.8,hs:'long',ec:'#5f8aa8',bt:.85,nl:1.15,lp:.9,sm:.15},
+  'Ricky MaClones':{w:1,h:1.03,j:.84,hs:'taper',hv:1.45,hd:'#8a6847',bl:0,bd:.3,ec:'#4b3a24',es:.94,eh:.88,nw:1.15,lp:1,sm:.15},
+  'No Pix':{w:.99,h:1.01,j:.86,hs:'swept',hv:.8,ec:'#6c8fa8',bt:1.1},
+  'Kirko Chainz':{w:.97,h:1.04,j:.84,hs:'part',hv:.75,ec:'#5f8aa8',eh:.85,sm:.5,lp:.75},
+  'Just Chillin':{w:.98,h:1.05,j:.86,hs:'swept',hv:1,ec:'#5d9ac4',bt:.95,lp:.85,sm:.4},
+  'Jay-Jay Pain':{w:1,h:1,j:.9,hs:'waves',hv:.55,bd:.75,bl:.1,nw:1.15,lp:1.1,sm:.15,nk:1.2},
+  'Jay Copyright':{w:.91,h:1.04,j:.78,hs:'curls',hv:1.5,bd:.45,bl:0,nw:1.05,lp:1.05,sm:.75,bt:.9},
+  'Jake Mobile':{w:.96,h:1.02,j:.84,hs:'mullet',hv:.9,ec:'#5f8aa8',sm:.5},
+  'Jack Goff':{w:.97,h:1.06,j:.82,hs:'swept',hv:.8,ec:'#7a8f9c',eh:.82,nl:1.1,sm:.85,mw:1.1},
+  'Jort Valentine':{w:.94,h:1.04,j:.82,hs:'taper',hv:.7,bd:.4,bl:0,nw:1.1,lp:1.15,sm:.3},
+  'Kyle Kerr':{w:1,h:1,j:.88,hs:'curls',hv:1,bd:.6,bl:0,nw:1.1,lp:1.1,eh:.85,sm:0,bt:1.15},
+  'Miguel Penits II':{w:.96,h:1.04,j:.84,hs:'waves',hv:.6,bd:.6,bl:.08,nw:1.12,lp:1.1,sm:.2,ec:'#4a3018'},
+  'Bacon Maple':{w:1.01,h:1,j:.88,hs:'short',hv:.75,bd:.8,bl:.1,ec:'#6c8fa8',bt:1.2,ba:.15,eh:.82,sm:0},
+  'Bruce Old':{w:.95,h:1.02,j:.78,hs:'curls',hv:1.2,bd:.45,bl:0,nw:1.15,lp:1.25,sm:.95,mw:1.1,es:1.02},
+  'Ham Luther':{w:1,h:1.02,j:.86,hs:'short',hv:.8,bd:.7,bl:.08,bc:'#a5623a',ec:'#5f8aa8',bt:.9},
+  'Jake Efficiency':{w:.98,h:1.03,j:.84,hs:'curls',hv:.7,bd:.95,bl:.75,nw:1.15,lp:1.1,sm:.1},
+  'Matty Gafford':{w:1.03,h:1.02,j:.92,hs:'short',hv:.9,ec:'#5f8aa8',eh:.82,sm:.3},
+  'Famous Dubstin':{w:1,h:1.03,j:.86,hs:'waves',hv:.5,bd:.35,bl:0,nw:1.2,lp:1.25,sm:.3},
+  'Mac Dadderson':{w:.97,h:1.01,j:.84,hs:'crop',hv:.8,ec:'#6c8fa8',bt:.8,eh:.85,sm:.35},
+  'Dustin Plane':{w:.95,h:1.03,j:.8,hs:'locs',ln:.1,hd:'#7a5230',bd:.4,bl:0,nw:1.2,lp:1.25,eh:.85,sm:.1},
+  'Kevin Sprinter':{w:1.02,h:.99,j:.86,hs:'waves',hv:.5,bd:.35,bl:0,nw:1.25,lp:1.15,mus:1.15},
+  'Daryl Henny':{w:1.02,h:1.02,j:.86,hs:'locs',ln:.4,hd:'#6b4428',bd:.7,bl:.1,nw:1.2,lp:1.05,sm:.9,mw:1.1,mus:1.22,leg:1.12},
+  'Axel Jean':{w:1.05,h:.97,j:.9,hs:'locs',ln:.25,hd:'#8a5a30',bd:.4,bl:0,nw:1.25,lp:1.2,eh:.85,sm:0,mus:1.25,leg:1.12},
+  'Dijon Mustardson':{w:.98,h:1.02,j:.84,hs:'waves',hv:.6,bd:.35,bl:0,nw:1.15,lp:1.25,sm:.25,mus:1.15},
+  'Quinton Truckems':{w:1,h:1,j:.84,hs:'locs',ln:.32,hd:'#d8b25c',nw:1.2,lp:1.25,sm:.1,mus:1.18,leg:1.1},
+  'Cameron Skat':{w:1.05,h:.98,j:.92,hs:'mullet',hv:.8,bd:.6,ec:'#6c8fa8',sm:.5,mus:1.18,leg:1.12},
+  'Nuka Biten':{w:.98,h:1.03,j:.84,hs:'swept',hv:1.25,bd:.7,bl:.05,nw:1.1,lp:1,sm:.2,ec:'#4a2c17'},
+  'Hooper Bol':{w:.96,h:1.02,j:.84,hs:'short',hv:.75,bd:.55,bl:.08,bc:'#9a7046',ec:'#5f8aa8',sm:.35},
+  'Lavante Snaggems':{w:.97,h:1.03,j:.84,hs:'locs',ln:.12,bd:.5,bl:.05,nw:1.1,lp:1.1,sm:.3},
+  'BB Deer':{w:1,h:1.04,j:.82,hs:'locs',ln:.5,hd:'#5a3622',bd:.45,bl:0,nw:1.2,lp:1.15,sm:1,mw:1.2,bt:1},
+  'Doobie Emmanuel':{w:1,h:1.02,j:.86,hs:'locs',ln:.18,bd:.7,bl:.08,nw:1.2,lp:1.2,sm:.3},
+  'Marco Harris':{w:1,h:1.03,j:.82,hs:'locs',ln:.42,nw:1.3,lp:1.45,sm:0,es:1},
+  'Tractor Huntley':{w:.98,h:1.02,j:.8,hs:'locs',ln:.2,nw:1.25,lp:1.15,sm:1,mw:1.25,es:.95},
+  'JA Blue':{w:1.02,h:1.01,j:.86,hs:'twists',hv:1,bd:.3,bl:0,nw:1.3,lp:1.15,sm:.9,mw:1.1,mus:1.18},
+  'Racer Noodle':{w:.98,h:1.03,j:.86,hs:'corn',hd:'#b08d57',bd:.7,bl:.12,nw:1.25,lp:1.1,sm:.5},
+  'Drake Ups':{w:.96,h:1.04,j:.82,hs:'taper',hv:1.3,nw:1.15,lp:1.05,sm:.6,bt:1.1},
+  'DK Midcalf':{w:1.02,h:1.02,j:.86,hs:'taper',hv:.8,nw:1.25,lp:1.15,sm:0,mus:1.24,nk:1.25},
+  'Apollo St. Gold':{w:1,h:1,j:.9,hs:'waves',hv:.6,bd:.55,bl:.05,ec:'#7a5230',nw:1.15,lp:1,sm:0,ba:.25,bt:1,mus:1.15},
+  'Ty Huggle':{w:.98,h:1.01,j:.86,hs:'taper',hv:1.1,hd:'#a98352',nw:1.3,lp:1.2,sm:0,mus:1.1},
+  'Tractor Swift':{w:1,h:1.05,j:.88,hs:'buzz',hv:.9,bd:.72,bl:.22,bc:'#5a3a24',ec:'#6c8fa8',bt:1.15,sm:.95,mw:1.12,mus:1.15},
+  'Eddie Bowser':{w:1,h:1.02,j:.88,hs:'short',hv:.8,ec:'#6c8fa8',sm:.3,mus:1.12},
+  'Jordan Cattle':{w:1,h:1.05,j:.88,hs:'long',bd:.5,bl:.1,bc:'#a8693a',ec:'#5f8aa8',sm:1,mw:1.15,mus:1.15},
+  'Houston Godfrey':{w:1.02,h:1.02,j:.88,hs:'short',hv:.8,bd:.6,bl:.08,ec:'#6c8fa8',sm:.6},
+  'Meters Ferret':{w:1,h:1.04,j:.84,hs:'taper',hv:.45,bd:.7,bl:.08,nw:1.25,lp:1.1,sm:1,mw:1.15,mus:1.25,nk:1.25},
+  'Will Sackerson Jr.':{w:1,h:1.02,j:.84,hs:'locs',ln:.06,bd:.6,bl:.15,nw:1.25,lp:1.15,sm:0,mus:1.2},
+  'Mac-Daddy Kelly':{w:.97,h:1.03,j:.82,hs:'swept',hv:.8,bd:.8,bl:.5,bc:'#b0542a',ec:'#5f8aa8',sm:.8,mus:1.08},
+  'Nate Bosen':{w:1.04,h:1.01,j:.92,hs:'crop',hv:.8,bd:.75,bl:.18,ec:'#6b5138',sm:1,mw:1.2,mus:1.2,nk:1.3},
+  'Joseph Bosen':{w:1,h:1.04,j:.88,hs:'swept',hv:1,ec:'#5f8aa8',sm:0,bt:.95,mus:1.18,nk:1.2},
+  'Michael Parkins':{w:1.02,h:1.01,j:.88,hs:'locs',ln:.14,bd:.7,bl:.15,nw:1.2,lp:1.1,sm:.1,mus:1.18},
+  'Teej Waddle':{w:1,h:1.04,j:.88,hs:'short',hv:.8,bd:.5,bl:.02,ec:'#5f8aa8',bt:1.1,eh:.82,sm:0,mus:1.24,nk:1.25},
+  'Vito Ve':{w:1.12,h:1,j:.96,hs:'curls',hv:1,bd:.65,bl:.12,nw:1.3,lp:1.05,sm:1,mw:1.15,mus:1.25,leg:1.12,nk:1.35},
+  'Chris Bones':{w:1.08,h:1,j:.92,hs:'waves',hv:.6,bd:.75,bl:.12,nw:1.3,lp:1.15,sm:.3,mus:1.25,nk:1.35},
+  'Saucer Garden':{w:.9,h:1.05,j:.76,hs:'locs',ln:.04,hv:1,nw:1.15,lp:1.2,sm:.5,mus:.92},
+  'Hooper Dalean':{w:1,h:1.02,j:.86,hs:'taper',hv:1.7,ec:'#6b5138',bt:1.25,ba:.2,eh:.85,sm:0},
+  'Jalon Rammer':{w:.98,h:1.03,j:.84,hs:'taper',hv:.4,bd:.6,bl:0,nw:1.2,lp:1.15,sm:.7},
+  'Trentin Wilford':{w:1.1,h:1,j:.94,hs:'waves',hv:.7,bd:.55,bl:.05,nw:1.3,lp:1.15,sm:.05,mus:1.25,leg:1.12,nk:1.4},
+  'Johnny Football':{w:.96,h:1.03,j:.82,hs:'taper',hv:.9,ec:'#7d8a63',bt:1.1,nl:1.1,sm:.35},
+  'Rylan Tannen':{w:.99,h:1.03,j:.88,hs:'short',hv:.75,ec:'#5f8aa8',eh:.82,sm:0},
+  'Kellen Kapper':{w:.95,h:1.04,j:.8,hs:'afro',hv:1.3,bd:.7,bl:.1,nw:1.1,lp:1.05,sm:.8,ec:'#6b4a28'},
+  'Rob Griffith III':{w:.96,h:1.05,j:.82,hs:'corn',bd:.45,bl:0,nw:1.15,lp:1.15,sm:.2},
+  'James Garo':{w:1,h:1.03,j:.88,hs:'swept',hv:1,ec:'#5b4630',bt:1.35,eh:.82,nl:1.05,sm:.9,mw:1.12},
+  'Archer Manny':{w:.97,h:1.05,j:.84,hs:'swept',hv:.8,ec:'#5f8aa8',sm:.4},
+  'Tim Brody':{w:.98,h:1.06,j:.88,hs:'part',hv:.95,ec:'#5f8aa8',eh:.82,nl:1.05,lp:.85,sm:.35},
+  'Raymond Monster':{w:1.04,h:1.01,j:.9,hs:'shaved',bd:.8,bl:.15,nw:1.25,lp:1.1,sm:.9,mw:1.12,mus:1.24,nk:1.35},
+  'Brandick Drake':{w:.97,h:1.04,j:.84,hs:'swept',hv:.95,ec:'#7fb0cc',bt:.85,sm:.7},
+  'Zavier Pennies':{w:.92,h:1.03,j:.78,hs:'locs',ln:.06,nw:1.2,lp:1.2,sm:.9,mw:1.1,mus:.9},
+  'Jaden Penguins':{w:.94,h:1.03,j:.8,hs:'locs',ln:.12,bd:.65,bl:.12,nw:1.2,lp:1.15,sm:0,mus:.95},
+  'Kyle Chriss':{w:1,h:1.05,j:.86,hs:'waves',hv:.5,bd:.75,bl:.12,nw:1.2,lp:1.1,sm:.3,mus:1.15}
  };
  window.F65=F;
- const face=(n,A)=>{const k=n&&F[n],r=rnd(hsh(n||[A.sk,A.hr,A.hcl,A.fh].join())),v=(c,s)=>c+(r()+r()-1)*s,sq=col(typeof skOf==='function'?(A._c!=null?A._c:skOf(A)):0xc68642),dk=sq[0]*.3+sq[1]*.59+sq[2]*.11<.5;return Object.assign({},D,{w:v(1,.06),h:v(1,.05),j:v(.84,.1),es:v(1,.1),ex:v(1,.08),et:v(0,.06),bt:v(1.05,.3),ba:v(0,.2),nw:v(dk?1.1:.94,.14),nl:v(1,.15),eh:v(.95,.12),mw:v(1,.14),lp:v(dk?1.15:.86,.16),sm:r()*.6,hv:v(.95,.25),hl:v(0,.015),bl:r()*.45,bd:v(.8,.25),mus:v(1,.1),leg:v(1,.07),nk:v(1,.1),ec:dk||r()<.45?'#4a2c17':['#4f8fc4','#6c8fa8','#7d9a63','#7a5230'][r()*4|0]},k||{})};
+ const face=(n,A)=>{const k=n&&F[n],r=rnd(hsh(n||[A.sk,A.hr,A.hcl,A.fh].join())),v=(c,s)=>c+(r()+r()-1)*s,sq=col(typeof skOf==='function'?(A._c!=null?A._c:skOf(A)):0xc68642),dk=sq[0]*.3+sq[1]*.59+sq[2]*.11<.5,mid=sq[0]*.3+sq[1]*.59+sq[2]*.11<.6;return Object.assign({},D,{w:v(1,.06),h:v(1,.05),j:v(.84,.1),es:v(1,.1),ex:v(1,.08),et:v(0,.06),bt:v(1.05,.3),ba:v(0,.2),nw:v(dk?1.1:.94,.14),nl:v(1,.15),eh:v(.95,.12),mw:v(1,.14),lp:v(dk?1.15:.86,.16),sm:r()*.6,hv:v(.95,.25),hl:v(0,.015),bl:r()*.45,bd:v(.8,.25),mus:v(1,.1),leg:v(1,.07),nk:v(1,.1),ec:r()<.45||mid?'#4a2c17':['#4f8fc4','#6c8fa8','#7d9a63','#7a5230'][r()*4|0]},k||{})};
  const HY=2.365,HW=.535,HH=.63,HD=.53;
  // ---- painted face ----
  const TC={},TK=[];
@@ -61,7 +135,7 @@
   // eyebrows: thick toward the nose, thin at the end
   [-1,1].forEach(s=>{const c=.121*f.ex,y=.072+.012*f.es,th=.026*f.bt,a=f.ba*.05,x0=c-.066,x1=c+.07;t.fillStyle=bwc;P2([[s*x0,y-a*.9-th*.5],[s*(x0+.003),y-a*.9+th*.5],[s*(c+.02),y+.014+a*.5+th*.5,s*x1,y-.008+a],[s*(c+.02),y+.008+a*.5-th*.3,s*x0,y-a*.9-th*.5]]);t.fill()});
   // facial hair
-  {const fh=A.fh||0,MY=-.19,m2=.17*f.mw/2,d=cl(f.bd,0,1),c=blend(sk,fhc,.4+.58*d),al=.55+.45*d;
+  {const fh=A.fh||0,MY=-.19,m2=.17*f.mw/2,d=cl(f.bd,0,1),c=fh===1?blend(sk,fhc,.36):blend(sk,fhc,.4+.58*d),al=.55+.45*d;
    const mus=(w,ends)=>{t.fillStyle=css(c,al);const th=.016+.016*d;P2([[0,MY+.034],[-w*.5,MY+.036,-w,MY+(ends?-.004:.016)],[-w-.012,MY+(ends?-.004:.018)],[-w*.75,MY+.036+th*1.5,-.012,MY+.036+th],[0,MY+.03+th],[.012,MY+.036+th],[w*.75,MY+.036+th*1.5,w+.012,MY+(ends?-.004:.018)],[w,MY+(ends?-.004:.016)],[w*.5,MY+.036,0,MY+.034]]);t.fill()};
    const conn=()=>{t.strokeStyle=css(c,al);t.lineWidth=(.012+.008*d)*S;[-1,1].forEach(s=>{P2([[s*(m2+.01),MY],[s*(m2+.016),MY-.045,s*.055,MY-.078]],0);t.stroke()})};
    const chin=w=>{t.fillStyle=css(c,al);P2([[-w,MY-.072],[0,MY-.05,w,MY-.072],[w*1.02,MY-.14],[0,MY-.16,-w*1.02,MY-.14]]);t.fill();rr(0,MY-.043,.035,.022,.008);t.fill()};
@@ -75,7 +149,7 @@
  const plane=(w,h,T)=>{const m=new T3.Mesh(new T3.PlaneGeometry(w,h),new T3.MeshLambertMaterial({map:T,transparent:true,alphaTest:.06,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.k27=1;return m};
  // ---- hair ----
  const HSN={1:'short',2:'afro',3:'mohawk',4:'long',5:'swept',6:'locs',7:'locs',8:'waves',9:'taper',10:'curls',11:'corn',12:'hightop',13:'bun',14:'mullet',15:'twists'};window.HSN65=HSN;
- const hair=(P,f,A,hi,hel,key)=>{const H=A.hr;if(!H&&f.hs!=='shaved')return;const hc=col(A.hcl||'#2b1b12'),h2=f.hd?col(f.hd):null,R=rnd(hsh(key+'h')),st=!H?'shaved':(H<=3||H===5)&&f.hs?f.hs:H===4&&f.hs==='long'?'long':HSN[H]||'short';
+ const hair=(P,f,A,hi,hel,key)=>{const H=A.hr,LK=window.LOOKT;if(!H&&f.hs!=='shaved')return;const nat=c=>{c=col(c);const l=c[0]*.3+c[1]*.59+c[2]*.11;return c.map((v,i)=>mix(v,l,.18)*(l>.2?.9:1))},hc=nat(A.hcl||'#2b1b12'),h2=f.hd?nat(f.hd):null,R=rnd(hsh(key+'h')),st=!H?'shaved':f.hs&&(!LK||!LK[f.nm]||LK[f.nm][1]===H)?f.hs:H===4&&f.hs==='long'?'long':HSN[H]||'short';
   const W=HW*f.w,hh=HH*f.h,top=HY+hh/2,hw=W/2,hd=HD/2,T=k=>shade(hc,k*(.96+R()*.08)),V=f.hv,hlY=HY+.185+f.hl,sk=f._sk,kk=hi?2:1;
   if(hel){if(st==='locs'||st==='long')locs(.1);else if(st==='mullet')B(P,0,HY-.24,hd+.03,W*.8,.2,.08,T(.95),{r:.03});return}
   // painted-on base: same rounded shape as the skull, so a fade never looks like a lid. e how far out, lo bottom of the sides, fd how faded
@@ -88,12 +162,12 @@
   // a fringe: thin overlapping strands over the hairline
   const fringe=(n,len,th,o)=>{o=o||{};const w=(W+.012)/n;for(let i=0;i<n;i++){const u=i/(n-1)*2-1,l=len*(.85+R()*.3)*(1-(o.arc||0)*(1-u*u));B(P,u*(W+.012-w)/2+(o.dx||0),top+.012-l/2,-hd-.008-R()*.006,w*1.18,l,th,h2&&R()<.5?blend(h2,hc,.2):T(1.03),{r:.014,k:kk,g:.04,rot:[o.lean||0,0,(o.tilt||0)+(R()-.5)*.08]})}};
   const sides=(y,t,c)=>{[-1,1].forEach(q=>B(P,q*(hw+t*.35),(y+top)/2,.045,t,top-y,HD-.1,c||T(.96),{r:.02,g:.08,k:kk}));B(P,0,(y-.05+top)/2,hd+t*.35,W-.01,top-y+.05,t,c||T(.92),{r:.02,g:.08,k:kk})};
-  function locs(yt){const ln=f.ln||.3,n=hi?7:5,w=(HD+.02)/n;const one=(x,z,l)=>{const a=R()*.05;let y=HY+(yt==null?.2:yt);const c=T(1);const seg=hi?3:2;for(let q=0;q<seg;q++){const L=(y-(HY-.06)+l)/(seg-q)*1;B(P,x+(R()-.5)*.012,y-L/2,z+(R()-.5)*.01,w*(.88-.08*q),L+.014,w*(.88-.08*q),shade(c,1-.05*q),{r:.02,k:kk});y-=L;if(y<HY-l-.05)break}};
+  function locs(yt){const ln=f.ln||.3,n=hi?7:5,w=(HD+.02)/n;const one=(x,z,l)=>{const a=R()*.05;let y=HY+(yt==null?.2:yt);const c=T(1);const seg=hi?3:2;for(let q=0;q<seg;q++){const L=(y-(HY-.06)+l)/(seg-q)*1;B(P,x+(R()-.5)*.012,y-L/2,z+(R()-.5)*.01,w*(.88-.08*q),L+.014,w*(.88-.08*q),h2&&q?blend(shade(c,1),h2,q/(seg-1)):shade(c,1-.05*q),{r:.02,k:kk});y-=L;if(y<HY-l-.05)break}};
    [-1,1].forEach(s=>{for(let i=1;i<n;i++)one(s*(hw+.035),-hd-.01+w*(i+.5),ln*(.75+R()*.35)+(i<2?-.1:0))});for(let i=0;i<n+1;i++)one(-hw+(W)/(n)*i,hd+.03,ln*(.9+R()*.3))}
-  const balls=(n,rows,sz,lift,o)=>{o=o||{};const w=(W+.02)/n;for(let L=0;L<rows;L++)for(let i=0;i<n;i++)for(let k=0;k<n;k++){const u=(i+.5)/n*2-1,v=(k+.5)/n*2-1;if(L&&Math.hypot(u,v)>1.05-.2*L)continue;const q=w*sz*(.85+R()*.35);B(P,u*(hw+.01-w*.1)+(R()-.5)*.016,top+.012+lift*V*(1-.35*(u*u+v*v)/2)+L*.055*V+(R()-.5)*.016,v*(hd+.01-w*.1)+(R()-.5)*.016,q,q*(o.tall||1),q,T(1.03),{r:q*.3,k:kk,g:.06,rot:[(R()-.5)*.9,R()*1.2,(R()-.5)*.9]})}};
+  const balls=(n,rows,sz,lift,o)=>{o=o||{};const w=(W+.02)/n;for(let L=0;L<rows;L++)for(let i=0;i<n;i++)for(let k=0;k<n;k++){const u=(i+.5)/n*2-1,v=(k+.5)/n*2-1;if(L&&Math.hypot(u,v)>1.05-.2*L)continue;const q=w*sz*(.85+R()*.35);B(P,u*(hw+.01-w*.1)+(R()-.5)*.016,top+.012+lift*V*(1-.35*(u*u+v*v)/2)+L*.05*Math.min(V,1.15)+(R()-.5)*.016,v*(hd+.01-w*.1)+(R()-.5)*.016,q,q*(o.tall||1),q,h2&&R()<(L?.9:.55)?shade(h2,.94+R()*.12):T(1.03),{r:q*.3,k:kk,g:.06,rot:[(R()-.5)*.9,R()*1.2,(R()-.5)*.9]})}};
   if(st==='shaved')base(.002,HY-.02,.96,blend(hc,sk,.93));else if(st==='waves')base(.004+.008*V,HY-.03,.3+.35*(1-V),blend(hc,sk,.08+.18*(1-V)));
   else if(st==='buzz')base(.01+.006*V,HY-.05,.15);
-  else if(st==='corn'){base(.006,HY-.06,.35,blend(hc,sk,.22));const n=hi?7:5;for(let i=0;i<n;i++){const u=i/(n-1)*2-1,x=u*(hw-.03);for(let k=0;k<(hi?6:3);k++){const m=hi?6:3,z=-hd+.02+(HD-.04)*(k+.5)/m;B(P,x,top+.012-.012*u*u,z,W/n*.66,.036,(HD)/m*1.05,T(1),{r:.016,k:kk})}B(P,x,top-.05,-hd-.008,W/n*.62,.1,.03,T(1),{r:.013,k:kk});B(P,x*.96,HY-.0,hd+.018,W/n*.62,.5,.036,T(.95),{r:.016,k:kk})}}
+  else if(st==='corn'){base(.006,HY-.06,.35,blend(hc,sk,.22));const n=hi?7:5;for(let i=0;i<n;i++){const u=i/(n-1)*2-1,x=u*(hw-.03);for(let k=0;k<(hi?6:3);k++){const m=hi?6:3,z=-hd+.02+(HD-.04)*(k+.5)/m;B(P,x,top+.012-.012*u*u,z,W/n*.66,.036,(HD)/m*1.05,h2&&k<m/2?T(1).map((v,i)=>mix(v,h2[i],.7)):T(1),{r:.016,k:kk})}B(P,x,top-.05,-hd-.008,W/n*.62,.1,.03,T(1),{r:.013,k:kk});B(P,x*.96,HY-.0,hd+.018,W/n*.62,.5,.036,T(.95),{r:.016,k:kk})}}
   else if(st==='short'){base(.014,HY-.06,.18);tiles(5,4,(u,v)=>(.05+.025*R()+(v<0?.018:0))*V);fringe(6,.115*V+.03,.03,{tilt:.05})}
   else if(st==='crop'){base(.01,HY-.05,.45);tiles(5,4,(u,v)=>(.05+.02*R()+.03*(v<-.3))*V);fringe(6,.1,.03,{tilt:.1,arc:.25})}
   else if(st==='swept'){base(.014,HY-.07,.2);tiles(5,4,(u,v)=>(.07+.05*(1-(v+1)/2)+.02*R()+.02*(u+1)/2)*V,{rot:(u,v)=>[.14,0,-.08]});fringe(6,.085,.034,{tilt:-.22,lean:-.25})}
@@ -103,7 +177,7 @@
   else if(st==='hightop'){base(.01,HY-.05,.5);B(P,0,top+.09*V,0,W*.98,.2*V+.03,HD*.98,T(1),{r:.045,tx:1.05,tz:1.04,g:.1,k:hi?3:2});}
   else if(st==='taper'){base(.012,HY-.03,.5);balls(hi?7:5,hi?2:1,1.35,.012,{});if(hi)for(let i=0;i<7;i++)B(P,((i+.5)/7*2-1)*(hw-.02),top-.018-R()*.02,-hd-.012,W/7*1.05,.07+R()*.02,.05,T(1.02),{r:.02,k:2,rot:[R()*.5,0,(R()-.5)*.9]});else fringe(5,.07,.04,{})}
   else if(st==='twists'){base(.012,HY-.02,.55);balls(hi?6:4,1,1.05,.03,{tall:1.7})}
-  else if(st==='curls'){base(.022,HY-.04,.1);const n=hi?7:5;balls(n,hi?3:2,1.45,.02,{});for(let r2=0;r2<(hi?3:2);r2++)for(let i=0;i<n;i++){const q=W/n*(1.25+R()*.3),y=top-.045-r2*(hi?.075:.11),o=()=>({r:q*.3,k:kk,rot:[R()*.8,R()*.8,R()*.8]});if(!(r2>0&&i<1))[-1,1].forEach(e=>B(P,e*(hw+.014),y,-hd+HD/n*(i+.5),q*.8,q,q,T(1),o()));B(P,-W/2+W/n*(i+.5),y-.03,hd+.014,q,q,q*.8,T(.95),o());if(!r2)B(P,-W/2+W/n*(i+.5),top-.03,-hd-.014,q,q*.9,q*.7,T(1.02),o())}}
+  else if(st==='curls'){base(.022,HY-.04,.1);const n=hi?7:5;balls(n,hi?3:2,1.45+.25*Math.max(0,V-1),.02,{});for(let r2=0;r2<(hi?3:2);r2++)for(let i=0;i<n;i++){const q=W/n*(1.25+R()*.3),y=top-.045-r2*(hi?.075:.11),o=()=>({r:q*.3,k:kk,rot:[R()*.8,R()*.8,R()*.8]});if(!(r2>0&&i<1))[-1,1].forEach(e=>B(P,e*(hw+.014),y,-hd+HD/n*(i+.5),q*.8,q,q,T(1),o()));B(P,-W/2+W/n*(i+.5),y-.03,hd+.014,q,q,q*.8,T(.95),o());if(!r2)B(P,-W/2+W/n*(i+.5),top-.03,-hd-.014,q,q*.9,q*.7,T(1.02),o())}}
   else if(st==='afro'){const RX=hw+.09*V,RY=.17*V;base(.03,HY-.07,0);const n=hi?7:5;for(let i=0;i<n;i++)for(let k=0;k<n;k++){const u=(i+.5)/n*2-1,v=(k+.5)/n*2-1,d=(u*u+v*v)/2,q=RX*2/n*1.35;if(d>.86)continue;B(P,u*RX,top+RY*(1-.75*d)-.05,v*(hd+.09*V),q,q*1.2+.05,q,T(1.03),{r:q*.28,k:kk,rot:[R()*.4,R(),R()*.4]})}
    for(let r2=0;r2<(hi?4:2);r2++)for(let i=0;i<n;i++){const q=RX*2/n*1.25,y=top+.01-r2*(hi?.075:.14),o={r:.035,k:kk,rot:[R()*.4,0,R()*.4]};[-1,1].forEach(e=>B(P,e*(hw+.05*V),y,((i+.7)/n*2-1)*(hd+.03)+.02,.12,q,q,T(.98),o));B(P,((i+.5)/n*2-1)*RX*.93,y,hd+.05*V,q,q,.12,T(.94),o)}}
   else if(st==='locs'){base(.03,HY-.05,0);tiles(hi?6:4,hi?5:3,()=>.045+.02*R());locs()}
@@ -114,11 +188,11 @@
   if(fh===2)return 0;if(fh===4||fh===5){if(f.bl>.12){const l=.1*f.bl;B(P,0,bot+.02-l/2,-HD/2+.018,.1,.05+l,.05,c,{r:.018,tx:1.2,k:hi?2:1,g:.06})}return 0}
   const st=fh===1,c2=f._bc=st?blend(sk,hc,.3):c,T=st?.002:.002+.016*f.bl,L=st?0:.13*f.bl,yc=HY-.085-f.cy,hj=HY-.07-bot,at=y=>mix(jw,W,cl((y-bot)/hj,0,1)),y0=bot-L-T,w0=at(bot)+T*2;
   B(P,0,(y0+yc)/2,-.04-T,w0,yc-y0,HD-.08+T*2,c2,{r:.058,flat:1,tx:(W+T*2)/w0,ct:st||d<.5?blend(c2,sk,.55):null,g:.06,k:hi?4:2});
-  if(f.cy<.05)[-1,1].forEach(s=>B(P,s*(W/2-.004),HY-.03,-.085,.012+T*2,.13,.08,blend(c2,sk,st?.6:.1),{r:.005,ct:blend(c2,sk,st?.8:.35),g:0}));return T};
+  if(f.cy<.05)[-1,1].forEach(s=>B(P,s*(W/2-.004),HY-.03,-.085,.012+T*2,.13,.08,blend(c2,sk,st?.6:.1),{r:.005,ct:blend(c2,sk,st?.8:.35),g:0}));return 2*T};
 
  const FN=window.FN65=Symbol('fn'),CG={},lumC=c=>{c=col(c);return c[0]*.3+c[1]*.59+c[2]*.11};
  // o: {n name, hi, helmet, sleeve, glove, shoe, sock}
- window.blk27=function(j,s,ap,lb,o){o=o||{};const G=new T3.Group(),A=ap||{sk:2,hr:1,fh:0,hcl:'#2b1b12'},hi=!!o.hi,lo=!hi&&!!o.lo,uni=o.civ?0:1,nm=o.n||A[FN],f=face(nm,A),sk=col(A._c!=null?A._c:typeof skOf==='function'?skOf(A):0xc68642),key=[nm||'',A._c,A._s,A.sk,A.skx,A.hr,A.hcl,A.fh,A.hb].join('~'),hel=!!o.helmet,NP=()=>{const p=Part();p.k=hi?3:1;p.lo=lo;return p};f._sk=sk;
+ window.blk27=function(j,s,ap,lb,o){o=o||{};const G=new T3.Group(),A=ap||{sk:2,hr:1,fh:0,hcl:'#2b1b12'},hi=!!o.hi,lo=!hi&&!!o.lo,uni=o.civ?0:1,nm=o.n||A[FN],f=Object.assign(face(nm,A),{nm}),sk=col(A._c!=null?A._c:typeof skOf==='function'?skOf(A):0xc68642),key=[nm||'',A._c,A._s,A.sk,A.skx,A.hr,A.hcl,A.fh,A.hb].join('~'),hel=!!o.helmet,NP=()=>{const p=Part();p.k=hi?3:1;p.lo=lo;return p};f._sk=sk;
   const c1=col(j.c1).map(v=>.035+v*.965),c2=col(j.c2||'#fff'),pc=col(j.pc||0xf3f2ef),mu=cl(f.mus,.85,1.25),lg=cl(f.leg,.9,1.12),black=[.09,.09,.1];
   const T=NP();
   // hips, belt, torso, pads, collar, neck
