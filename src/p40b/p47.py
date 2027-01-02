@@ -1398,7 +1398,7 @@ r("function two(){g.two=true;","function two(){g.two=true;g.cr=false;")
 r("S.gsave={oi:g.oi,kind:g.kind,","S.gsave={two:g.two&&!g.ot?1:0,oi:g.oi,kind:g.kind,")
 r("function resumeG(){const s=S.gsave;if(!s)return;startGame(s.oi,s.kind);Object.assign(g,{","function resumeG(){const s=S.gsave;if(!s)return;startGame(s.oi,s.kind);Object.assign(g,{two:!!s.two,")
 # ---- 2026-12-28 real players look like themselves (m338) ----
-r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m338.js')+M('m339.js')+M('m340.js')+M('m341.js')+M('m342.js')+M('m343.js')+M('m344.js')+M('m345.js')+M('m346.js')+M('m347.js')+M('m348.js')+M('m349.js')+M('m350.js')+M('m351.js')+M('m352.js')+M('m353.js')+M('m354.js')+M('m355.js')+M('m356.js')+M('m357.js')+M('m358.js')+M('m359.js')+M('m360.js')+M('m361.js')+M('m362.js')+M('m363.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
+r("addEventListener('resize',resize);addEventListener('orientationchange'", M('m338.js')+M('m339.js')+M('m340.js')+M('m341.js')+M('m342.js')+M('m343.js')+M('m344.js')+M('m345.js')+M('m346.js')+M('m347.js')+M('m348.js')+M('m349.js')+M('m350.js')+M('m351.js')+M('m352.js')+M('m353.js')+M('m354.js')+M('m355.js')+M('m356.js')+M('m357.js')+M('m358.js')+M('m359.js')+M('m360.js')+M('m361.js')+M('m362.js')+M('m363.js')+M('m365.js')+"addEventListener('resize',resize);addEventListener('orientationchange'")
 r("if(H==5){bx(.7,.2,.7,hc,0,2.72,0,G);bx(.7,.16,.16,hc,0,2.6,-.3,G)}}","if(H==5){bx(.7,.2,.7,hc,0,2.72,0,G);bx(.7,.16,.16,hc,0,2.6,-.3,G)}if(H>=6)brdHair(G,A,0)}")
 r("bx(.06,.3,.06,0x888888,0,2.33,-.42,G)}\nif(lb&&lb.num!==''","bx(.06,.3,.06,0x888888,0,2.33,-.42,G);if(A.hr>=6)brdHair(G,A,1)}if(ap)lookX(G,A,nh);\nif(lb&&lb.num!==''")
 r("{sk:(i*5)%6,hr:i%5,hcl:'#1b1b1b',fh:i%3,ht:1,bd:2},1);m.position.set(C.x-6.5","{...slLook({n:x.n,pos:x.pos}),ht:1,bd:2},1);m.position.set(C.x-6.5")
@@ -1448,3 +1448,9 @@ r("const p=pj(o.x,o.y,3.3),t=S.ntag==='num'","let p=pj(o.x,o.y,3.3),t=S.ntag==='
 r("function mkLite(j,ap,s,P)","const TGW={};function mkLite(j,ap,s,P)")
 r("if(ap)lookX(G,A,nh);","if(ap)lookX(G,A,nh);if(window.mk27)mk27(G,ap,j,sk,nh,ar,tc,pc,hel,!nh||!!(lb&&lb.num!==''&&lb.num!=null));")
 r("function mkLite(","function skOf(a){const x=a&&window.skOfX?skOfX(a):null;return x!=null?x:SK[a&&a.sk!=null?a.sk%SK.length:1]}\nfunction mkLite(")
+
+# ---- 2027-01-02 block players '27 (m365): the three person builders hand over to the new models ----
+r("function mk3(j,s,sk,lb,ap,nh,ar){","function mk3(j,s,sk,lb,ap,nh,ar){if(window.mk3N){const r=mk3N(j,s,sk,lb,ap,nh,ar);if(r)return r}")
+r("function mkLite(j,ap,s,P){","function mkLite(j,ap,s,P){if(window.mkLiteN){const r=mkLiteN(j,ap,s,P);if(r)return r}")
+r("function femM(j,s,ap,opt){","function femM(j,s,ap,opt){if(window.femN){const r=femN(j,s,ap,opt);if(r)return r}")
+r("AP=()=>S?S.ap","AP=()=>S?(window.apN&&apN(S),S.ap)")
