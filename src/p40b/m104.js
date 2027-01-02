@@ -51,7 +51,7 @@ try{SHOP.push(['ft_hw','foot','🎃 Halloween cleats (endorsement exclusive)',0,
  hatOn=function(m,k){
   const B=(w,h,d,c,x,y,z)=>bx(w,h,d,c,x,y,z,m);
   try{
-   if(k=='wh_band'){if(m.v27)B(.745,.085,.745,0xd93b3b,0,2.575,0);else B(.92,.16,.92,0xd93b3b,0,2.74,0);return}
+   if(k=='wh_band'){if(m.v27)B(.615,.08,.61,0xd93b3b,0,2.575,0);else B(.92,.16,.92,0xd93b3b,0,2.74,0);return}
    if(k=='wh_cow'){
     B(1.45,.06,1.25,0x6b4a2a,0,2.70,0);          // brim
     B(.80,.34,.80,0x6b4a2a,0,2.88,0);            // crown

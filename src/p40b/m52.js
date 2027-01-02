@@ -54,7 +54,7 @@ function celFans(){if(!S.cfan){const r=rng((S.seed||1)*97+11);S.cfan=CELB.filter
 const myFans=()=>{try{return fans(S.pop||40)}catch(e){return 0}};
 function celCanCome(o){return celFans().includes(o.id)&&myFans()>=CEL_NEED[o.tier]}
 // 3D celebrity
-function celM(o){if(o.fem)return celF(o);const m=mk3({c1:o.c1,c2:o.c2,d:o.fem?0:1,pc:o.pc,nc:'#ffffff'},1.2,0,o.acc.includes('num7')?{nm:'',num:'7'}:null,{sk:o.sk,hr:o.hr,hcl:o.hcl,fh:o.fem?0:o.fh,ht:o.ht,bd:o.bd,fem:0},1);
+function celM(o){if(o.fem)return celF(o);const m=mk3({c1:o.c1,c2:o.c2,d:o.fem?0:1,pc:o.pc,nc:'#ffffff',ss:o.acc.includes('bare')?1:0},1.2,0,o.acc.includes('num7')?{nm:'',num:'7'}:null,{sk:o.sk,hr:o.hr,hcl:o.hcl,fh:o.fem?0:o.fh,ht:o.ht,bd:o.bd,fem:0},1);
  const A=o.acc,g=0xd4af37;
  if(A.includes('chain')){bx(.5,.06,.06,g,0,1.82,-.27,m);bx(.14,.16,.06,g,0,1.68,-.28,m)}
  if(A.includes('glasses')){[-.15,.15].forEach(x=>{bx(.22,.17,.03,0x444444,x,2.41,-.34,m);bx(.16,.11,.035,0xcfe8ff,x,2.41,-.345,m)});bx(.1,.03,.03,0x444444,0,2.43,-.345,m)}
@@ -70,7 +70,7 @@ function celM(o){if(o.fem)return celF(o);const m=mk3({c1:o.c1,c2:o.c2,d:o.fem?0:
  if(A.includes('tats')){bx(.05,.05,.03,0x222222,-.2,2.28,-.325,m);bx(.05,.05,.03,0x222222,.18,2.48,-.325,m);bx(.04,.1,.03,0x222222,.22,2.25,-.325,m)}
  if(A.includes('glove')){const a=m.A&&m.A[1];if(a)bx(.28,.22,.32,0xffffff,0,-.86,0,a)}
  const skc=SK[o.sk]||0xd9a066,opt=k=>{const x=A.find(s=>s.indexOf(k+':')==0);return x?hexC(x.split(':')[1]):null};
- if(A.includes('bare'))(m.A||[]).forEach(a=>bx(.28,.8,.32,skc,0,-.4,0,a));
+ if(A.includes('bare')&&!m.v27)(m.A||[]).forEach(a=>bx(.28,.8,.32,skc,0,-.4,0,a));
  if(A.includes('gloves'))(m.A||[]).forEach(a=>{bx(.3,.5,.34,0xf2eee8,0,-.62,0,a);[-.75,-.55,-.4].forEach(y=>bx(.07,.07,.35,0xcfe8ff,0,y,0,a))});
  if(A.includes('choker'))bx(.26,.07,.26,0xe6e6e6,0,2.02,0,m);
  if(A.includes('chainbig')){bx(.52,.05,.06,0xe0e0e0,0,1.84,-.27,m);bx(.38,.22,.05,0xf2f2f2,0,1.58,-.28,m)}
