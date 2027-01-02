@@ -31,3 +31,5 @@
     const id=ids.sort((p,q)=>(S.seal[q].hL||[]).length-(S.seal[p].hL||[]).length)[0],e=S.seal[id],H=(e.hL||[]).map(z=>JSON.parse(z));held.add(id);x.pid=id;
     if(H.length){x.h=H;x.ny=H.length;x.tm=(e.tm||[]).slice();const g=SG(x.pos);x.cs={};if(g)H.forEach(h=>{if(h.length>2)csAdd(x,g,h.slice(2))})}})}}catch(e){console.warn('m370 sv',e)}return r};
 }catch(e){console.warn('m370',e)}})();
+// the graphics card answers 'any errors?' slowly for every new kind of surface; players never need the answer (half a second on the first new screen)
+try{rd.debug.checkShaderErrors=false}catch(e){}

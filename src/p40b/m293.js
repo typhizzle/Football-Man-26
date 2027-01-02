@@ -32,7 +32,8 @@ const SLOW=new Set(('load play simUser cont skipW seasonRestart start csStart cs
  'ivSim ivStart cmSim cmStart cmNext pbSimTo pztSim lgWeek rsLoad crJStart crSleepWk crYear crSurrender crGo gradEnd retireNow resume resumeG '+
  'trashRec lostSave impS colNext pNext nextYr hvWalk gbEnd bwNext lrExit hmExit fwExit pzExit evExit rsExit cmExit injRest seasonRestart fin').split(' '));
 const LK='fm_taptime';let TT={};try{localStorage.removeItem('fm_slowtaps');TT=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){}
-const timed=(k,ms)=>{try{ms=Math.round(ms);const o=TT[k];TT[k]=ms;if(o==null?ms>250||SLOW.has(k):(o>250)!==(ms>250)||(o>700)!==(ms>700))localStorage.setItem(LK,JSON.stringify(TT))}catch(e){}};
+const ONCE={};/* a button is only called slow after two slow taps in a row: the first draw of new models is a one-time wait (2027-01-02) */
+const timed=(k,ms)=>{try{ms=Math.round(ms);if(!SLOW.has(k)){const was=ONCE[k];ONCE[k]=ms;if(ms>700&&!(was>700)&&!(TT[k]>700))return}const o=TT[k];TT[k]=ms;if(o==null?ms>250||SLOW.has(k):(o>250)!==(ms>250)||(o>700)!==(ms>700))localStorage.setItem(LK,JSON.stringify(TT))}catch(e){}};
 // a tap known to load shows the circle unless it was quick last time; any other tap only if it was really slow last time
 const wants=k=>SLOW.has(k)?!(TT[k]<=250):TT[k]>700;
 const NOPE=/focus\(|\.click\(|\.select\(|clipboard|execCommand|share\(|Fullscreen|showPicker|prompt\(|navigator\.|download|getUserMedia/i;

@@ -11,7 +11,7 @@ if(standX>1e8&&/s\*\(43\+k\*3\)/.test(buildField.toString()))standX=41.5;   /* t
  o.info={mine:mine.length,theirs:theirs.length,standX:+standX.toFixed(1),maxBench:Math.max(...pl.map(c=>Math.abs(c.position.x))).toFixed(1)};
  o.A_full=mine.length===Math.min(40,slRoster(g.m).length)&&theirs.length===Math.min(40,slRoster(g.o).length)&&mine.length>=30;
  const col=c=>{let hit=null;c.traverse(m=>{if(!hit&&m.material&&m.material.color)hit=1});return hit};
- o.A_ownJersey=/\[\[g\.mj,-1,g\.m\],\[g\.oj,1,g\.o\]\]/.test(slBuild.toString());const myR=slRoster(g.m).map(x=>String(x.n).split(' ').lnPop().toUpperCase().slice(0,12)),thR=slRoster(g.o).map(x=>String(x.n).split(' ').lnPop().toUpperCase().slice(0,12));o.info.rosters=[myR.length,thR.length,myR.slice(0,4).join(',')];o.A_realRoster=myR.length>=30&&thR.length>=30;   // each side is built only from its own jersey
+ o.A_ownJersey=/\[\[g\.mj,-1,g\.m\],\[g\.oj,1,g\.o\]\]/.test((slBuild.of||slBuild).toString());const myR=slRoster(g.m).map(x=>String(x.n).split(' ').lnPop().toUpperCase().slice(0,12)),thR=slRoster(g.o).map(x=>String(x.n).split(' ').lnPop().toUpperCase().slice(0,12));o.info.rosters=[myR.length,thR.length,myR.slice(0,4).join(',')];o.A_realRoster=myR.length>=30&&thR.length>=30;   // each side is built only from its own jersey
  o.A_notInStands=standX<100&&pl.every(c=>Math.abs(c.position.x)<standX-2)&&standX>40;
  const ch=CHR.children;o.B_cheerBehind=ch.length>0&&ch.every(c=>{const ax=Math.abs(c.position.x);return ax>Math.max(...pl.map(p=>Math.abs(p.position.x)))&&ax<standX})&&ch.filter(c=>c.position.x<0).length===ch.filter(c=>c.position.x>0).length;
  // walking: hold the stick toward the stands, then toward the field

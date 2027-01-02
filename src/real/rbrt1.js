@@ -23,7 +23,7 @@ for(let k=0;k<8&&!got;k++){
  const box=await pg.evaluate(()=>[W*.18,H*.82]);await pg.mouse.move(box[0],box[1]);await pg.mouse.down();await pg.mouse.move(box[0]+side*60,box[1]-8,{steps:5});{const t0=await pg.evaluate(()=>g.pl.t);for(let i=0;i<60;i++){await w(60);const t=await pg.evaluate(()=>g.ph==='live'?g.pl.t:99);if(t-t0>.8)break}}
  const mid=await pg.evaluate(()=>({x:g.pl.rb.x,y:g.pl.rb.y,uc:!!g.pl.rb.uc,car:g.pl.car===g.pl.qb}));
  await pg.mouse.move(box[0]+side*10,box[1]-60,{steps:5});
- const r=await pg.evaluate(async()=>{const W_=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<60;i++){await W_(60);const P=g.pl;if(g.ph!=='live')return {end:1};if(!P.passed&&!P.cfp&&P.t>.9)rbCall();const A=P.air;if(A&&A.tgt===P.rb){const rb=P.rb;return {lx:A.lx,ly:A.ly,rx:rb.x,ry:rb.y,T:A.T,t:A.t}}}return {none:1}});
+ const r=await pg.evaluate(async()=>{const W_=ms=>new Promise(r=>setTimeout(r,ms));const T0=g.pl.t||0;for(let i=0;i<400&&(g.pl.t||0)-T0<4.5;i++){/* seconds of game time, a busy machine runs slower */await W_(60);const P=g.pl;if(g.ph!=='live')return {end:1};if(!P.passed&&!P.cfp&&P.t>.9)rbCall();const A=P.air;if(A&&A.tgt===P.rb){const rb=P.rb;return {lx:A.lx,ly:A.ly,rx:rb.x,ry:rb.y,T:A.T,t:A.t}}}return {none:1}});
  await pg.mouse.up();trace.push({st,mid,r});
  if(!mid.car)continue;   // play broke before the route (sack / flag): try again
  ok(mid.uc,'the stick did not take over your route '+JSON.stringify(mid));ok((mid.x-st.x)*side>1.2,'your route did not go where you pushed the stick '+JSON.stringify([st,mid,side]));

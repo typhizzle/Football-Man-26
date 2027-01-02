@@ -19,8 +19,8 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;wi
  o.C_cpu=SDT===1;
  // D: away whites: smaller numbers so the white shows; home unchanged
  let away=null,home=null;for(let oi=1;oi<=12;oi++){startGame0(oi,'reg');if(hmHome()&&home==null)home=oi;if(!hmHome()&&away==null)away=oi}
- const numW=(oi,mine)=>{startGame0(oi,'reg');ovHide();setup(0);const P=g.pl;const x=P.ol[0];sy(x,g.mj,0);let w=[];x.m.traverse(m=>{if(m.geometry&&m.geometry.type==='PlaneGeometry'&&m.material&&m.material.map)w.push(+m.geometry.parameters.width.toFixed(2))});return w};
+ const numW=(oi,mine)=>{startGame0(oi,'reg');ovHide();setup(0);const P=g.pl;const x=P.ol[0];sy(x,g.mj,0);let w=[];x.m.traverse(m=>{if(m.numW){w.push(...m.numW);return}if(m.geometry&&m.geometry.type==='PlaneGeometry'&&m.material&&m.material.map)w.push(+m.geometry.parameters.width.toFixed(2))});return w};
  o.D_awayW=numW(away).join(',');o.D_homeW=numW(home).join(',');o.D_awayWhite=(()=>{startGame0(away,'reg');return g.mj.c1==='#f4f4f4'&&g.mj.aw===1})();
- o.D_awaySmall=/0\.56/.test(o.D_awayW)&&!/(^|,)1(,|$)/.test(o.D_awayW);o.D_homeSame=/(^|,)1(,|$)/.test(o.D_homeW);
+ {const NW=oi=>{numW(oi);let r=[];g.pl.ol[0].m.traverse(m=>{if(m.numW)r=m.numW});return r},A=NW(away),H_=NW(home);o.D_awaySmall=A.length>=2&&A[0]<H_[0]*.8&&A[1]<H_[1]*.9;o.D_homeSame=H_[0]>=.7;}   // the '27 uniforms: front and back number width on the model itself
 }catch(e){o.err=e.message+' | '+(e.stack||'').split('\n')[1]}return o},j);
 out.pageErrors=errs.filter(e=>!/ERR_FAILED/.test(e)).slice(0,3);console.log(JSON.stringify(out,null,1));await b.close()})();
