@@ -7,7 +7,7 @@
  const col=c=>{if(Array.isArray(c))return c;C3.set(c==null?0xffffff:c);return [C3.r,C3.g,C3.b]},shade=(c,k)=>col(c).map(v=>cl(v*k,0,1)),blend=(a,b,t)=>{a=col(a);b=col(b);return a.map((v,i)=>mix(v,b[i],t))};
  const css=(c,o)=>'rgba('+col(c).map(v=>Math.round(cl(v,0,1)*255)).join()+','+(o==null?1:o)+')';
  const hsh=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0},rnd=s=>()=>{s=Math.imul(s^s>>>15,1|s);s^=s+Math.imul(s^s>>>7,61|s);return((s^s>>>14)>>>0)/4294967296};
- const MAT=new T3.MeshLambertMaterial({vertexColors:true}),MATS=new T3.MeshPhongMaterial({vertexColors:true,shininess:70,specular:0x262626});
+ const MAT=new T3.MeshLambertMaterial({vertexColors:true}),MATS=new T3.MeshPhongMaterial({vertexColors:true,shininess:70,specular:0x181818});
  const Part=()=>({p:[],n:[],c:[]}),E0=new T3.Euler(),M0=new T3.Matrix4(),V0=new T3.Vector3();
  const AX=[[2,1,0,1],[2,1,0,-1],[0,2,1,1],[0,2,1,-1],[0,1,2,1],[0,1,2,-1]];
  // plain box for tiny pieces on far-away players: 12 triangles, same shape and shift
@@ -410,12 +410,14 @@
   if(f.cy<.05)[-1,1].forEach(s=>B(P,s*(W/2-.004),HY-.03,-.085,.012+T*2,.13,.08,blend(c2,sk,st?.6:.1),{r:.005,ct:blend(c2,sk,st?.8:.35),g:0}));return 2*T};
 
  const FN=window.FN65=Symbol('fn'),CG={},lumC=c=>{c=col(c);return c[0]*.3+c[1]*.59+c[2]*.11};
+ // the team this jersey belongs to (for the helmet logo): this game's teams first, then by colors
+ const lgFor=j=>{try{if(!window.LG27)return null;let T=j.lt||null;const hx=c=>new T3.Color(c||'#fff').getHexString(),G_=typeof g!=='undefined'?g:null,me=typeof S!=='undefined'&&S?S:null;if(!T&&G_&&G_.mj===j&&G_.m)T=G_.m;if(!T&&G_&&G_.oj===j&&G_.o)T=G_.o;if(!T){const a=hx(j.c1),b=hx(j.c2),L_=me&&me.T||[];T=L_.find(t=>{const c=hx(t.c1),d=hx(t.c2);return a===c&&b===d||a===d&&b===c})||(a==='00338d'&&b==='c60c30'?{n:'Chills',c1:'#00338d',c2:'#c60c30'}:null)}return T?LG27(T,128):null}catch(e){return null}};
  // football helmet: rounded shell with a real face opening, center stripe, curved facemask, chin strap. a half width, b half depth, yb back bottom, yj jaw flap, yo brow, yt top
  const tube=(Q,P,w,c)=>{for(let i=0;i<P.length-1;i++){const [a,b]=[P[i],P[i+1]],dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],h=Math.hypot(dx,dz),L=Math.hypot(h,dy);B(Q,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,w,w,L+w*.5,c,{r:w*.45,g:0,k:1,rot:[Math.atan2(-dy,dz),Math.asin(cl(dx/L,-1,1)),0]})}};
  const helmet=(Q,o)=>{const {a,b,zc,yb,yj,yo,yt,c,c2,c3,mk,hi}=o,E=.5,sg=v=>v<0?-1:1,pw=v=>sg(v)*Math.pow(Math.abs(v),E),pt=(t,s,y,k)=>[a*s*(k||1)*pw(Math.sin(t)),y,zc-b*s*(k||1)*pw(Math.cos(t))];
   const nb=hi?18:9,nf=hi?8:3,nu=hi?9:4,T0=.62,dome=t=>Math.pow(1-Math.pow(t,2.35),1/2.2);
   // columns: back part from one cheek round to the other, front part over the brow
-  const th=(i,e)=>e+(2*PI-2*e)*i/nb,low=[[yo,1,T0],[mix(yo,yj,.5),1.005,T0+.1],[mix(yo,yj,.82),.995,T0+.02],[yj,.95,T0+.06]];
+  const th=(i,e)=>e+(2*PI-2*e)*i/nb,low=[[yo,1,T0],[mix(yo,yj,.3),1.012,T0+.13],[mix(yo,yj,.58),1.012,T0+.1],[mix(yo,yj,.84),.995,T0-.06],[yj,.94,T0-.02]];
   const lift=(t,y)=>{const k=cl((Math.abs(Math.abs(t-PI)-0)-1.15)/.75,0,1);return y<yb?mix(yb,y,k):y};
   const col3=(y)=>1-.13*cl((yt-y)/(yt-yj),0,1);
   const grid=(rows,flip,cc)=>{const m=rows[0].length,N=rows.map(r=>r.map(()=>[0,0,0])),q=(i,j,k,l,u,v)=>{const A=rows[i][j],B_=rows[k][l],C=rows[u][v],x=B_[0]-A[0],y=B_[1]-A[1],z=B_[2]-A[2],X=C[0]-A[0],Y=C[1]-A[1],Z=C[2]-A[2],n=[y*Z-z*Y,z*X-x*Z,x*Y-y*X];[[i,j],[k,l],[u,v]].forEach(([e,f])=>{for(let d=0;d<3;d++)N[e][f][d]+=n[d]})},F=[];
@@ -425,14 +427,21 @@
   const sideRow=([y,s,e],k)=>{const r=[];for(let i=0;i<=nb;i++){const t=th(i,e);r.push(pt(t,s,lift(t,y),k))}return r},L=low.map(r=>sideRow(r));grid(L,true,c);
   const up=[];for(let j=0;j<=nu;j++){const t=j/nu,tt=1-Math.pow(1-t,1.25),y=mix(yo,yt,tt),s=j===nu?.0001:dome(tt),r=[];for(let i=0;i<=nb;i++)r.push(pt(th(i,T0),s,y));for(let i=1;i<=nf;i++)r.push(pt(-T0+2*T0*i/nf,s,y));up.push(r)}grid(up,false,c);
   // rim: turns the edge inward so the shell looks thick
-  const dk=c.map(v=>v*.42),In=low.map(r=>sideRow(r,.9));[0,nb].forEach(j=>grid([L.map(r=>r[j]),In.map(r=>r[j])],j===0,dk));grid([L[3],In[3]],true,dk);
+  const dk=c.map(v=>v*.42),In=low.map(r=>sideRow(r,.9));[0,nb].forEach(j=>grid([L.map(r=>r[j]),In.map(r=>r[j])],j===0,dk));grid([L[4],In[4]],true,dk);
   {const r=[],q=[];for(let i=0;i<=nf;i++){r.push(pt(T0-2*T0*i/nf,1,yo));q.push(pt(T0-2*T0*i/nf,.9,yo))}grid([r,q],false,dk)}
   // stripe from the brow over the top to the back: white edges, team color middle
   const W0=a*.2,lane=(x0,x1,up_,cc)=>{const r0=[],r1=[],put=(y,z,d)=>{const ny=cl((y-yo)/(yt-yo),0,1);y+=up_*ny;z+=d*up_*(1-ny*.7);r0.push([x0,y,z]);r1.push([x1,y,z])},Y=t=>1-Math.pow(1-t,1.25);
    for(let i=0;i<=nu;i++){const t=Y(i/nu);put(mix(yo,yt,t)+(i?0:.004),zc-b*(i===nu?0:dome(t)),i===nu?0:-1)}for(let i=nu-1;i>=0;i--){const t=Y(i/nu);put(mix(yo,yt,t),zc+b*dome(t),1)}put(mix(yo,yb,.75),zc+b*1.003,1);grid([r0,r1],true,cc)};
   if(c3)lane(-W0*1.0,W0*1.0,.006,c3);lane(-W0*(c3?.62:.8),W0*(c3?.62:.8),.01,c2);
+  // team logo on both sides, bent to the shell
+  if(o.lg&&!o.far){const t=new T3.CanvasTexture(o.lg),mt=new T3.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),p=[],uv=[],ix=[],R=a*(hi?.44:.47),yc=yo-.015,nn=hi?6:3;[-1,1].forEach(q=>{const k0=p.length/3;for(let i=0;i<=nn;i++)for(let k=0;k<=nn;k++){const u=k/nn,v=i/nn,y=yc+(v-.5)*2*R,z=zc+.045+(u-.5)*2*R,sc_=y>yo?dome((y-yo)/(yt-yo)):1.012,x=a*sc_*Math.pow(Math.max(0,1-Math.pow(Math.abs((z-zc)/(b*sc_)),4)),.25)+.012;p.push(q*x,y,z);uv.push(q>0?1-u:u,v)}for(let i=0;i<nn;i++)for(let k=0;k<nn;k++){const A=k0+i*(nn+1)+k,B_=A+1,C=A+nn+1,D=C+1;q>0?ix.push(A,C,B_,B_,C,D):ix.push(A,B_,C,B_,D,C)}});
+   const gg=new T3.BufferGeometry();gg.setAttribute('position',new T3.Float32BufferAttribute(p,3));gg.setAttribute('uv',new T3.Float32BufferAttribute(uv,2));gg.setIndex(ix);gg.userData.mg=1;const mm=new T3.Mesh(gg,o.lg._mt||(o.lg._mt=mt));mm.k27=1;mm.lg27=1;o.G.add(mm)}
+  // vents and front bumper
+  if(hi){[-1,1].forEach(q=>[.34,.6].forEach((t,i)=>B(Q,q*a*.42,mix(yo,yt,t),zc-b*dome(t)*(i?.9:.985),.085,.022,.03,[.06,.06,.07],{r:.008,g:0,rot:[i?.75:.3,q*-.18,0]})))}B(Q,0,yo+.03,zc-b-.004,a*.5,.05,.03,c3&&lumC(c3)<.3?c3:[.13,.13,.15],{r:.014,g:0});
+  // tinted visor (some players)
+  if(o.visor){const r=[],q=[],m=hi?8:4;for(let i=0;i<=m;i++){const t=T0+.06-2*(T0+.06)*i/m;r.push(pt(t,.985,yo-.005));q.push(pt(t,.975,mix(yo,yj,.43)))}grid([r,q],true,[.1,.13,.2]);}
   // ear hole and mask clips
-  [-1,1].forEach(q=>{const x=q*(a*.992);if(hi){B(Q,x,mix(yo,yj,.5),zc-.02,.016,.085,.085,[.08,.08,.09],{r:.007,g:0});B(Q,q*(a*.93),yo-.035,zc-b*.63,.05,.05,.06,mk.map(v=>v*.8),{r:.014,g:0})}else B(Q,x,mix(yo,yj,.5),zc-.02,.016,.08,.08,[.08,.08,.09],{r:.006,g:0})});
+  [-1,1].forEach(q=>{const x=q*(a*.992);if(hi){B(Q,x,mix(yo,yj,.72),zc-.06,.02,.07,.07,[.08,.08,.09],{r:.008,g:0});B(Q,q*(a*.93),yo-.035,zc-b*.63,.05,.05,.06,mk.map(v=>v*.8),{r:.014,g:0})}else B(Q,x,mix(yo,yj,.72),zc-.06,.02,.07,.07,[.08,.08,.09],{r:.006,g:0})});
   // facemask
   const zm=zc-b-.085,bar=(y,x1,w,dz)=>{const P=[],n=hi?8:4;for(let i=0;i<=n;i++){const u=-1+2*i/n;P.push([u*x1,y+u*u*.02,mix(zm+(dz||0),zc-b*.66,Math.pow(Math.abs(u),3))])}tube(Q,P,w,mk)},bw=hi?.03:.034;
   bar(mix(yo,yj,.56),a*.95,bw);bar(mix(yo,yj,.82),a*.94,bw);bar(yj-.03,a*.6,bw,.012);
@@ -459,7 +468,7 @@
   hair(TR,f,A,hi,hel,key);f._bt=beard(TH,f,A,hi)||0;
   const fp=plane(.6,.6,faceTex(f,A,sk,key,hi?512:lo?128:256,hel&&hsh(key)%5<2?1:0));fp.position.set(0,HY,-HD/2-.007-f._bt);fp.rotation.y=PI;G.add(fp);G.hd=fp;
   if(hel){const Q=hi?NP():T,h=col(j.hc||0xeeeeee),lm=lumC(h),far_=v=>Math.abs(lumC(v)-lm)>.2||Math.hypot(v[0]-h[0],v[1]-h[1],v[2]-h[2])>.45,wt=[.96,.96,.96],mk=far_(c2)?c2:far_(c1)?c1:[.6,.62,.66],st=far_(c2)?c2:far_(c1)?c1:[.5,.52,.56],ed=[wt,c1,[.1,.1,.11]].find(v=>far_(v)&&Math.hypot(v[0]-st[0],v[1]-st[1],v[2]-st[2])>.35)||null;
-   helmet(Q,{a:W/2+.07,b:HD/2+.085,zc:.022,yb:HY-.17,yj:HY-.235,yo:HY+.165,yt:HY+hh/2+.1,c:h,c2:st,c3:ed,mk,hi});if(hi){const m=mesh(Q,MATS);G.add(m);G.hel=m}}
+   helmet(Q,{a:W/2+.07,b:HD/2+.085,zc:.022,yb:HY-.225,yj:HY-.285,yo:HY+.15,yt:HY+hh/2+.12,c:h,c2:st,c3:ed,mk,hi,G,lg:lgFor(j),visor:!nm&&lb&&+lb.num>19&&hsh(String(lb.num)+(j.c1||''))%6===0});if(hi){const m=mesh(Q,MATS);G.add(m);G.hel=m}}
   G.add(mesh(T));if(own){const hm=mesh(TH);let rm=TR.p&&!TR.p.length?null:mesh(TR);const cov=()=>G.children.some(c=>c.msk),hide=m=>m&&Object.defineProperty(m,'visible',{configurable:true,get:()=>!cov(),set(){}});[hm,rm,fp].forEach(m=>{if(m){if(m!==fp)G.add(m);hide(m)}});
    G.hatHair=()=>{if(G._hh||!rm)return;G._hh=1;const P=NP(),st=window.HSN65[A.hr],big=['afro','loose','curls','taper','hightop','mohawk','bun','twists','swept','part','short','wavy','crop','mullet'];G.remove(rm);const a2={...A},f2={...f,hat:1,hv:Math.min(f.hv,.5),hd:f.hd};if(a2.hr){if(big.includes(st)||(f.hs&&big.includes(f.hs))){a2.hr=8;f2.hs=null}hair(P,f2,a2,hi,hel,key);rm=mesh(P);G.add(rm);hide(rm)}}}
   // arms

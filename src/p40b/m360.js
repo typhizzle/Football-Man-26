@@ -80,7 +80,7 @@
    // a white team's midfield logo had a white letter on a white circle
    const lum_=c=>{const q=rgb(c);return(q[0]*.3+q[1]*.59+q[2]*.11)/255};
    const ow=arguments[2];EZ.children.forEach(m=>{const t=m.geometry&&m.geometry.parameters;if(!t||t.width!==13||t.height!==13||!m.material.map)return;const c=m.material.map.image,x=c.getContext('2d'),nm=String(((ow?g&&g.o:g&&g.m)||{}).sh||((ow?g&&g.o:g&&g.m)||{n:'H'}).n.split(' ').pop()).toUpperCase(),lt=lum_(a)>.72;
-    x.clearRect(0,0,256,256);x.fillStyle=a;x.beginPath();x.arc(128,128,120,0,7);x.fill();x.lineWidth=12;x.strokeStyle=lt?'#1c2430':'#fff';x.stroke();x.fillStyle=lt?'#1c2430':'#fff';x.font='700 150px Impact,sans-serif';x.textAlign='center';x.fillText(nm[0],128,182);m.material.map.needsUpdate=true});
+    x.clearRect(0,0,256,256);x.fillStyle=a;x.beginPath();x.arc(128,128,120,0,7);x.fill();x.lineWidth=12;x.strokeStyle=lt?'#1c2430':'#fff';x.stroke();x.fillStyle=lt?'#1c2430':'#fff';x.font='700 150px Impact,sans-serif';x.textAlign='center';const T_=(ow?g&&g.o:g&&g.m)||null,lg=T_&&window.LG27&&LG27({n:T_.n,ab:T_.ab,c1:T_.c1,c2:T_.c2},512);if(lg){c.width=c.height=512;x.clearRect(0,0,512,512);x.drawImage(lg,0,0,512,512);m.material.map.dispose()}else x.fillText(nm[0],128,182);m.material.map.needsUpdate=true});
    const h=g&&g.sw!=null&&arguments[2]?b:a,o=h===a?b:a;st27(h,o,lvl())}catch(e){console.log('m360 ez',e)}return r};
  const _dr=draw;draw=function(){const r=_dr.apply(this,arguments);st27Board();return r};window.draw=draw;
 
