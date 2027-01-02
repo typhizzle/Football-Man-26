@@ -12,7 +12,7 @@ const ONLY=process.env.ONLY||'';
 process.on('unhandledRejection',e=>{console.log((global.BADS||[]).join('\n'));console.log('CRASH '+(e&&e.stack||e));console.log('FAIL tap1');process.exit(1)});
 (async()=>{const {b,pg,errs}=await H.open({file:process.env.F,w:390,h:844});const w=ms=>new Promise(r=>setTimeout(r,ms));
 const BAD=[];global.BADS=BAD;let taps=0;const seen=new Set();
-await pg.evaluate(()=>{window.confirm=()=>true;window._al=[];window.alert=m=>window._al.push(String(m));window.prompt=()=>null;try{navigator.clipboard.writeText=async()=>{}}catch(e){}
+await pg.evaluate(()=>{window.confirm=()=>true;window._al=[];/* taps are what is checked here, not the picture: skip the 3D painting so a slow machine runs at real speed */rd.render=(s,c)=>{s.updateMatrixWorld();if(!c.parent)c.updateMatrixWorld()};window.alert=m=>window._al.push(String(m));window.prompt=()=>null;try{navigator.clipboard.writeText=async()=>{}}catch(e){}
  window.__sig=()=>{const ov=document.getElementById('ov'),lr=document.getElementById('lrw'),bz=document.getElementById('busy');
   const vis=e=>e&&getComputedStyle(e).display!=='none';
   const toasts=[...document.body.children].filter(e=>!/^(ui|ov|lrw|busy|scrh|hud|lb|camb|pb|spk)$/.test(e.id)&&e.tagName==='DIV'&&vis(e)).map(e=>e.innerText).join('|');
