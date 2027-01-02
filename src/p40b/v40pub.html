@@ -1557,7 +1557,7 @@ const lx=m.rotation.x;[y,z]=[y*Math.cos(lx)-z*Math.sin(lx),y*Math.sin(lx)+z*Math
 const NIGHT=(()=>{const c=document.createElement('canvas');c.width=2;c.height=256;const t=c.getContext('2d'),gr=t.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#02040a');gr.addColorStop(.6,'#0b1730');gr.addColorStop(1,'#1d3a6b');t.fillStyle=gr;t.fillRect(0,0,2,256);return new T3.CanvasTexture(c)})();
 function coverP(){clr(LOK);clr(PL);const j={c1:'#00338d',c2:'#c60c30',d:1,hc:'#ffffff',nc:'#ffffff',pc:'#ffffff'},m=mk3(j,1.7,SK[0],{nm:'FALLON',num:17},{sk:0,hr:1,hcl:'#6b4a2b',fh:0,ht:2,bd:1});m.position.set(0,0,-46);PL.add(m);PL.cv=m;PL.cry=.35;
 PL.cb=bx(.24,.19,.4,0x8b4a1e,0,-1.02,0,m.A[1]);PL.fb=bx(.4,.32,.66,0x8b4a1e,0,0,0,PL);PL.fb.visible=false;
-const rim=new T3.PointLight(0x4fa8ff,1.6,22);rim.position.set(-3,5,-50.5);PL.add(rim);const rim2=new T3.PointLight(0xc60c30,1.1,18);rim2.position.set(3.5,3,-50);PL.add(rim2);const key=new T3.PointLight(0xffe2b8,.9,30);key.position.set(5,6,-38);PL.add(key);
+const rim=new T3.PointLight(0x4fa8ff,1.6,22);rim.position.set(-3,5,-50.5);PL.add(rim);const rim2=new T3.PointLight(0xffb46b,.35,18);rim2.position.set(3.5,3,-50);PL.add(rim2);const key=new T3.PointLight(0xffe2b8,.9,30);key.position.set(5,6,-38);PL.add(key);
 PL.bm=[];[[-6,-.32],[6,.32],[-12,-.5],[12,.5]].forEach(([x,r],i)=>{const b=new T3.Mesh(new T3.BoxGeometry(1.4,40,1.4),new T3.MeshBasicMaterial({color:i%2?0xffe9b0:0x9fd3ff,transparent:true,opacity:.07}));b.position.set(x,14,-62);b.rotation.z=r;PL.add(b);PL.bm.push(b)});
 PL.sp=[];for(let i=0;i<46;i++){const s=bx(.07,.07,.07,i%3?0xffe7a3:0xffffff,(R()-.5)*14,R()*9,-46+(R()-.5)*10,PL);s.castShadow=false;s.v=.4+R()*.8;PL.sp.push(s)}
 PL.cvm=PL.cvm||'att'}
