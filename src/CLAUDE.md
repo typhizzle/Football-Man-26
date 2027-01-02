@@ -851,7 +851,7 @@ Tyler: balancing is for SIMULATED seasons only; games he plays keep what happene
 - m361 tones: 0-10 are the natural shades, 11-20 the half shades (11 = between 0 and 1). G's lines match by position: line 10 must stay empty, or every half shade shifts (Hooper Dalean came out dark once). A skin change can flip the automatic eye color: set `ec` in m365's F. F keys use both ' and " quotes.
   - m365 speed (2027-01-02): every non-`hi` person is ONE SkinnedMesh (`rig(G)`, `G.rg`) whose bones are the old joints (G.A, a.F, G.L, l.S); animate those groups as before. Colors are normalized 8-bit (tests: use `a.normalized`). `BC` = 44-triangle soft block for `P.lo`; far people skip curls. `window.NORIG=1`/`NOBC=1` turn these off to compare.
 
-## '27 look pass (2027-01-02, not released yet)
+## '27 look pass (2027-01-02, goes out as V 0.0.6.0000, not released yet)
 - m365.js: block models, uniforms and `helmet()`. Hairstyles = `HSN` index -> style, menu names = `NH` in p47.py. 50 total (0 = Bald). The index is stored in saves: only append, never reorder.
 - `S.ap.cf` = your own face choices (s shape, e eyes, b brows, n nose, x expression, l beard size). 0 or missing = default, so old careers look the same. Lists in `CFO`.
 - m367.js: `LG27(T,size)` returns a cached canvas logo for any team {n,c1,c2}. 32 pro icons by nickname, college icons by word match (`KEY`), everyone else a shaped letter mark. Used on helmets (`lgFor`), midfield, locker room, walls, HLOGO.
