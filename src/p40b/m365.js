@@ -511,7 +511,7 @@
     if(window.F27R)B(TH,0,HY-.068,-HD/2-.01,.088*f.nw,.108*f.nl,.06,shade(sk,1.02),{r:.022,tx:.5,tz:.35,oz:.016,g:.06});else B(TH,0,HY-.082,-HD/2-.022,.096*f.nw,.088*f.nl,.075,shade(sk,1.05),{r:.018,tx:.74,tz:.72,oz:.01,g:.05});
   if(f.gls&&!hel&&!lo){const c=col(f.gls),z=-HD/2-.035;[-1,1].forEach(q=>{const x=q*.125*f.ex;[-1,1].forEach(e=>{B(TH,x,HY+.004+e*.066,z,.165,.02,.02,c,{r:.005,g:0});B(TH,x+e*.077,HY+.004,z,.02,.13,.02,c,{r:.005,g:0})});B(TH,q*(W/2+.008),HY+.03,-HD/4-.01,.016,.02,HD/2+.03,c,{r:.005,g:0});B(TH,q*(W/2+x*q+.075)/2,HY+.03,z,W/2-x*q-.07,.02,.02,c,{r:.005,g:0})});B(TH,0,HY+.03,z,.09,.02,.02,c,{r:.005,g:0})}
   hair(TR,f,A,hi,hel,key);f._bt=beard(TH,f,A,hi)||0;
-  const fp=plane(.6,.6,faceTex(f,A,sk,key,hi?512:lo?128:256,hel&&hsh(key)%5<2?1:0));fp.position.set(0,HY,-HD/2-.007-f._bt);fp.rotation.y=PI;G.add(fp);G.hd=fp;
+  const fp=plane(.6,.6,faceTex(f,A,sk,key,hi?512:lo?128:256,hel&&hsh(key)%5<2?1:0));fp.position.set(0,HY,-HD/2-.007-f._bt);fp.rotation.y=PI;G.add(fp);G.fp27=fp;
   if(hel){const Q=hi?NP():T,h=col(j.hc||0xeeeeee),lm=lumC(h),far_=v=>Math.abs(lumC(v)-lm)>.2||Math.hypot(v[0]-h[0],v[1]-h[1],v[2]-h[2])>.45,wt=[.96,.96,.96],mk=far_(c2)?c2:far_(c1)?c1:[.6,.62,.66],st=far_(c2)?c2:far_(c1)?c1:[.5,.52,.56],ed=[wt,c1,[.1,.1,.11]].find(v=>far_(v)&&Math.hypot(v[0]-st[0],v[1]-st[1],v[2]-st[2])>.35)||null;
    helmet(Q,{a:W/2+.07,b:HD/2+.085,zc:.022,yb:HY-.225,yj:HY-.285,yo:HY+.15,yt:HY+hh/2+.12,c:h,c2:st,c3:ed,mk,hi,G,lg:lgFor(j),visor:!nm&&lb&&+lb.num>19&&hsh(String(lb.num)+(j.c1||''))%6===0});if(hi){const m=mesh(Q,MATS);G.add(m);G.hel=m}}
   G.add(mesh(T));if(own){const hm=mesh(TH);let rm=TR.p&&!TR.p.length?null:mesh(TR);const cov=()=>G.children.some(c=>c.msk),hide=m=>m&&Object.defineProperty(m,'visible',{configurable:true,get:()=>!cov(),set(){}});[hm,rm,fp].forEach(m=>{if(m){if(m!==fp)G.add(m);hide(m)}});
@@ -541,7 +541,7 @@
   B(T,0,1.9,-.02,.24,.05,.22,acc,{r:.018,g:0});B(T,0,1.99,.01,.17,.2,.17,shade(sk,.88),{r:.045});
   {const yj=HY-.07,yb=HY-hh/2,yt=HY+hh/2;B(T,0,(yj+yt)/2,0,W,yt-yj,HD*.95,sk,{r:.06,g:0,flat:-1,k:hi?4:2});B(T,0,(yj+yb)/2,-HD*.03,W*f.j,yj-yb,HD*.89,sk,{r:.06,flat:1,tx:1/f.j,tz:1/.94,oz:HD*.03,g:.05,k:hi?4:2})}
   const gz=-HD*.475;B(T,0,HY-.066,gz-.008,.066,.08,.045,shade(sk,1.02),{r:.018,tx:.5,tz:.4,oz:.012,g:.05});
-  const fp=plane(.6,.6,faceTex(f,A,sk,key,hi?512:256,0));fp.position.set(0,HY,gz-.007);fp.rotation.y=PI;G.add(fp);G.hd=fp;
+  const fp=plane(.6,.6,faceTex(f,A,sk,key,hi?512:256,0));fp.position.set(0,HY,gz-.007);fp.rotation.y=PI;G.add(fp);G.fp27=fp;
   if(!o.noEar)[-1,1].forEach(q=>B(T,q*(W/2+.008),HY-.13,-.02,.03,.05,.03,'#d9b24a',{r:.012,g:0}));
   {const H=A.hr==null||A.hr>5?4:A.hr,y1=HY+hh/2,hw=W/2,zb=HD*.475,T2=k=>shade(hc,k*(.95+R()*.1)),cap=e=>{B(T,0,(HY+.17+y1+e)/2,.02,W+e*2,y1+e-HY-.17,HD*.95+e*2-.02,hc,{r:.07,g:.05,k:hi?4:2});B(T,0,HY+.03,.1,W+e*1.8,.42,HD*.72+e,shade(hc,.95),{r:.05,g:.08})};
    if(H===0)cap(.02);else{cap(.03);[-1,1].forEach(q=>B(T,q*W*.25,y1-.05,gz-.016,W*.54,.1,.04,T2(1.04),{r:.02,g:.04,rot:[0,0,q*-.3]}))}
