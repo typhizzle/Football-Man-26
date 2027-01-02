@@ -871,3 +871,5 @@ Tyler: balancing is for SIMULATED seasons only; games he plays keep what happene
 - **Loading sign**: a button counts as slow only after two slow taps in a row (m293); a tap's sign waits for the lift that is still queued behind a slow frame (m326, spin1).
 - **rdRelease / rookie takeovers never delete the man who is pushed out** (m370, rodney1, idkeep1). White away jerseys keep their smaller numbers (`j.aw`, pace1).
 - Save-guard tests must read KPWARN right after the write: the open career's autosave rightly puts the newest copy back a moment later.
+- **Extra seal records with a living man's name are usually NOT lost careers**: a career that starts in 2026 is first built as a 2022 league, so S.seal keeps a leftover copy under an older pid whose seasons end in 2021 (same seasons minus 4 years; QBs were re-rolled). Never "restore" stats from those.
+- ot3b needs up to 10 minutes alone (limit raised to 25).
