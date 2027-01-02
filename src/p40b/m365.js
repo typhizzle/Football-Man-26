@@ -13,7 +13,7 @@
  // plain box for tiny pieces on far-away players: 12 triangles, same shape and shift
  const BX=(pt,x,y,z,w,h,d,c,o)=>{const K=col(c),g=o.g==null?.13:o.g,R=o.rot?M0.makeRotationFromEuler(E0.set(o.rot[0],o.rot[1]||0,o.rot[2]||0)):null,t1=o.tx==null?1:o.tx,t2=o.tz==null?1:o.tz;for(const [a,b,e,s] of AX){if(o.no&&o.no(e,s))continue;const fl=(a===0&&b===1?1:a===2&&b===1?-1:-1)*s>0,n=[0,0,0];n[e]=s;const G=[[-1,-1],[1,-1],[-1,1],[1,1]].map(q=>{const p=[0,0,0];p[a]=q[0]*.5;p[b]=q[1]*.5;p[e]=s*.5;const t=p[1]+.5;p[0]=p[0]*w*mix(1,t1,t)+(o.ox||0)*t;p[1]*=h;p[2]=p[2]*d*mix(1,t2,t)+(o.oz||0)*t;let N=n;if(R){V0.set(p[0],p[1],p[2]).applyMatrix4(R);p[0]=V0.x;p[1]=V0.y;p[2]=V0.z;V0.set(n[0],n[1],n[2]).applyMatrix4(R);N=[V0.x,V0.y,V0.z]}return [p[0]+x,p[1]+y,p[2]+z,N[0],N[1],N[2],1-g*(1-t)]});for(const t of fl?[0,1,2,1,3,2]:[0,2,1,1,2,3]){const v=G[t],u=v[6];pt.p.push(v[0],v[1],v[2]);pt.n.push(v[3],v[4],v[5]);pt.c.push(cl(K[0]*u,0,1),cl(K[1]*u,0,1),cl(K[2]*u,0,1))}}};
  // one soft-edged block. o: r edge size, tx/tz width and depth at the top (1 = same as the bottom), ox/oz top shift, rot, g how much darker the bottom is, k edge steps
- const B=(pt,x,y,z,w,h,d,c,o)=>{o=o||{};if(pt.lo&&Math.min(w,h,d)<.075&&!o.keep)return BX(pt,x,y,z,w,h,d,c,o);const H=[w/2,h/2,d/2],r=Math.min(o.r==null?.03:o.r,H[0]*.98,H[1]*.98,H[2]*.98),k=o.k||pt.k||2,K=col(c),g=o.g==null?.13:o.g;
+ const B=(pt,x,y,z,w,h,d,c,o)=>{o=o||{};if(pt.lo&&!o.keep&&Math.min(w,h,d)<pt.lo)return BX(pt,x,y,z,w,h,d,c,o);const H=[w/2,h/2,d/2],r=Math.min(o.r==null?.03:o.r,H[0]*.98,H[1]*.98,H[2]*.98),k=pt.lo?1:o.k||pt.k||2,K=col(c),g=o.g==null?.13:o.g;
   const cs=H.map(q=>{const L=[];for(let i=0;i<=k;i++)L.push(-q+r*(1-Math.cos(i/k*PI/2)));for(let i=k;i>=0;i--)L.push(q-r*(1-Math.cos(i/k*PI/2)));return L});
   const R=o.rot?M0.makeRotationFromEuler(E0.set(o.rot[0],o.rot[1]||0,o.rot[2]||0)):null;
   const vt=p=>{const q=[0,1,2].map(i=>cl(p[i],-H[i]+r,H[i]-r));if(o.flat&&p[1]*o.flat>0)q[1]=p[1];const n=p.map((v,i)=>v-q[i]);let l=Math.hypot(n[0],n[1],n[2]);if(!l){l=1e9;n[1]=1e9}for(let i=0;i<3;i++){n[i]/=l;if(l<1e8)q[i]+=n[i]*r}const t=q[1]/h+.5,sx=mix(1,o.tx==null?1:o.tx,t),sz=mix(1,o.tz==null?1:o.tz,t);q[0]=q[0]*sx+(o.ox||0)*t;q[2]=q[2]*sz+(o.oz||0)*t;
@@ -32,26 +32,50 @@
   'Christopher McCunningham':{w:.98,h:1.02,j:.9,ec:'#6c8fa8',es:.9,eh:.82,ba:.25,bt:.9,nw:.95,lp:.85,sm:.3,hs:'crop',hv:.5,mus:1.16,leg:1.1,nk:1.15},
   'Joseph Shiesty':{w:.94,h:1.07,j:.8,ec:'#6f9dbb',es:.9,eh:.8,bt:.85,ba:.12,nw:.92,nl:1.15,lp:.95,sm:.1,mw:.92,hs:'swept',hv:.75},
   'Fim Willie':{w:.97,h:1.03,j:.82,es:1,bt:1.15,nw:1.1,nl:1.05,lp:1.15,sm:.4,hs:'taper',hv:.9,bl:.12,bd:.8},
-  'Eddie Pretty':{w:1,h:.98,j:.86,ec:'#7d9a63',bt:.9,nw:.92,lp:.85,sm:.55,hs:'swept',hv:.75},
+  'Eddie Pretty':{w:1.05,h:.96,j:.94,ec:'#7d9a63',bt:.9,nw:.92,lp:.85,sm:.55,hs:'short',hv:1.15,es:1.06},
   'Jack Mascott':{w:1.02,h:1.03,j:.88,es:.95,eh:.9,bt:1.05,nw:1.18,lp:1.1,sm:.85,mw:1.15,hs:'shaved',bl:.14,bd:.85,nk:1.1},
-  'Ferb Nandolorean':{w:.98,h:1.05,j:.86,ec:'#5b4630',es:.92,bt:1,nl:1.1,lp:.9,sm:.9,mw:1.1,hs:'taper',hv:1.05,hd:'#a5794a'},
+  'Ferb Nandolorean':{w:.98,h:1.05,j:.86,ec:'#5b4630',es:.92,bt:1,nl:1.1,lp:.9,sm:.9,mw:1.1,hs:'wavy',hv:.95},
   'JaQuon Barker':{w:1.02,h:1,j:.86,es:.94,eh:.95,ex:1.04,bt:.95,nw:1.18,nl:.95,lp:1.1,sm:.6,mw:1.08,hs:'waves',hv:.5,hl:.01,bl:.2,bd:.8,cy:.1,mus:1.22,leg:1.12,nk:1.25},
   'Gene Smothers':{w:.97,j:.84,hs:'waves',hv:.6,bd:.6,bl:.05,nw:1.1,lp:1.15},
-  'Drako September':{w:.97,h:1.05,j:.82,hs:'swept',hv:.85,ec:'#5f86a5',bt:.95,nl:1.05,lp:.85},
+  'Drako September':{w:.98,h:1.09,j:.84,hs:'wavy',hv:.9,ec:'#5f86a5',bt:1.15,nl:1.12,lp:.85,es:1.04},
   'Lamarcus Action':{w:1,h:1.02,j:.88,hs:'corn',bl:.05,bd:.55,nw:1.25,lp:1.3,es:1.08,sm:.1,ba:-.1,nk:1.15},
   'Eric Rodney':{w:1,h:1.03,j:.86,hs:'short',hv:.8,bd:.75,bl:.2,bc:'#5a4838',ec:'#7d9a63',sm:.8,eh:.8},
   'DaSettlement Won':{w:.96,h:1.04,j:.82,hs:'short',hv:.7,bd:.8,bl:.15,nw:1.15,lp:1.15,sm:.05},
   'Coleridge Loud':{w:.96,h:1.03,j:.78,hs:'locs',ln:.1,bl:0,bd:.55,nw:1.12,lp:1.25,es:1.02,eh:.85,sm:.1},
   'DJ Scones':{w:.95,h:1.06,j:.82,hs:'short',hv:.95,ec:'#6b5138',bt:1.25,ba:.15,nl:1.15,lp:.85,sm:.05,hl:-.01},
+  'Travis Scoot':{w:.95,h:1.04,j:.84,hs:'locs',ln:.06,bd:.5,bl:0,nw:1.15,lp:1.15,sm:.1},
+  'Drizzle':{w:1,h:1.02,j:.88,hs:'waves',hv:.9,bd:.9,bl:.12,bt:1.25,nw:1.1,lp:1.15,sm:.4},
+  'Kanye Westley':{w:1.03,h:.98,j:.94,hs:'waves',hv:.8,nw:1.15,lp:1.1,sm:0},
+  'Lil Wane':{w:.92,h:1,j:.82,hs:'locs',ln:.34,hv:1.05,nw:1.15,lp:1.15,sm:.3},
+  'Playboi Kartz':{w:.9,h:1.08,j:.78,hs:'locs',ln:.14,nw:1.1,lp:1.15,sm:0},
+  'Key Clock':{w:1.03,h:1,j:.94,hs:'locs',ln:.08,nw:1.2,lp:1.15,sm:0},
+  'Snoop Hogg':{w:.9,h:1.12,j:.78,hs:'locs',ln:.3,hv:.9,nw:1.1,nl:1.15,lp:1.05,sm:.2},
+  'Sauce Walker':{w:.97,h:1.03,j:.86,hs:'locs',ln:.2,nw:1.15,lp:1.1},
+  'Chief Beef':{w:.96,h:1.04,j:.84,hs:'locs',ln:.34,nw:1.15,lp:1.15,sm:0},
+  'Chamillionz':{w:1.05,h:1,j:.95,hs:'corn',nw:1.15,lp:1.1,sm:.3},
+  'Trippy Redd':{w:.95,h:1,j:.84,hs:'locs',ln:.1,nw:1.15,lp:1.15},
+  'Justin Beaver':{w:.94,h:1.02,j:.8,hs:'wavy',hv:1.1,es:1.04,sm:.4},
+  'M&Em':{w:.93,h:1.05,j:.82,hs:'crop',hv:.8,sm:0,ec:'#5f9ac4'},
+  'Jelly Bowl':{w:1.14,h:1.02,j:1.02,nk:1.3,bd:.95,bl:.4,sm:.6},
+  'LiAngelo Bawl':{w:1,h:1.03,j:.88,hs:'taper',hv:.9,bd:.4,bl:0,nw:1.1,sm:.2},
+  'Paul Hall':{w:1.04,h:1,j:.92,hs:'crop',hv:.8},
+  'Greed':{w:.96,h:1.08,j:.86,hs:'long',ln:.24,ba:.15,sm:.1},
+  'Kween':{w:.93,h:1.06,j:.82,hs:'swept',hv:.8,nl:1.1,mw:1.15},
+  'The Weakend':{w:.97,h:1.03,j:.86,hs:'afro',hv:.8,nw:1.1,lp:1.1},
+  'Black Eyed Beans':{w:1.02,h:1,j:.9,hs:'waves',hv:.8},
+  'Leonard Skynard':{w:.97,h:1.06,j:.86,hs:'long',ln:.34},
+  'Jake Pall':{w:1.05,h:1.03,j:.97,hs:'wavy',hv:.9,bt:.85,sm:.5,nw:1.1,mus:1.15},
+  'Jack Blackk':{w:1.1,h:1,j:.98,hs:'long',ln:.12,bt:1.35,ba:.35,sm:.8,mw:1.2,nk:1.2},
+  'Hiss':{w:.95,h:1.06,j:.86,hs:'long',ln:.4},
   'Franklin Lawford':{w:.94,h:1.07,j:.8,hs:'long',ec:'#5f8aa8',bt:.85,nl:1.15,lp:.9,sm:.15},
   'Ricky MaClones':{w:1,h:1.03,j:.84,hs:'taper',hv:1.45,hd:'#8a6847',bl:0,bd:.3,ec:'#4b3a24',es:.94,eh:.88,nw:1.15,lp:1,sm:.15},
   'No Pix':{w:.99,h:1.01,j:.86,hs:'swept',hv:.8,ec:'#6c8fa8',bt:1.1},
-  'Kirko Chainz':{w:.97,h:1.04,j:.84,hs:'part',hv:.75,ec:'#5f8aa8',eh:.85,sm:.5,lp:.75},
-  'Just Chillin':{w:.98,h:1.05,j:.86,hs:'swept',hv:1,ec:'#5d9ac4',bt:.95,lp:.85,sm:.4},
+  'Kirko Chainz':{w:.96,h:1.08,j:.88,hs:'part',hv:.75,ec:'#5f8aa8',eh:.85,sm:.5,lp:.75,bt:.8,nl:1.12},
+  'Just Chillin':{w:1,h:1.1,j:.93,hs:'wavy',hv:1.3,ec:'#5d9ac4',bt:1.15,lp:.85,sm:.4,eh:.86,nl:1.08},
   'Jay-Jay Pain':{w:1,h:1,j:.9,hs:'waves',hv:.55,bd:.75,bl:.1,nw:1.15,lp:1.1,sm:.15,nk:1.2},
   'Jay Copyright':{w:.91,h:1.04,j:.78,hs:'curls',hv:1.5,bd:.45,bl:0,nw:1.05,lp:1.05,sm:.75,bt:.9},
   'Jake Mobile':{w:.96,h:1.02,j:.84,hs:'mullet',hv:.9,ec:'#5f8aa8',sm:.5},
-  'Jack Goff':{w:.97,h:1.06,j:.82,hs:'swept',hv:.8,ec:'#7a8f9c',eh:.82,nl:1.1,sm:.85,mw:1.1},
+  'Jack Goff':{w:.94,h:1.08,j:.8,hs:'short',hv:1.1,ec:'#7a8f9c',eh:.82,nl:1.18,sm:.85,mw:1.1},
   'Jort Valentine':{w:.94,h:1.04,j:.82,hs:'taper',hv:.7,bd:.4,bl:0,nw:1.1,lp:1.15,sm:.3},
   'Kyle Kerr':{w:1,h:1,j:.88,hs:'curls',hv:1,bd:.6,bl:0,nw:1.1,lp:1.1,eh:.85,sm:0,bt:1.15},
   'Miguel Penits II':{w:.96,h:1.04,j:.84,hs:'waves',hv:.6,bd:.6,bl:.08,nw:1.12,lp:1.1,sm:.2,ec:'#4a3018'},
@@ -61,14 +85,14 @@
   'Jake Efficiency':{w:.98,h:1.03,j:.84,hs:'curls',hv:.7,bd:.95,bl:.75,nw:1.15,lp:1.1,sm:.1},
   'Matty Gafford':{w:1.03,h:1.02,j:.92,hs:'short',hv:.9,ec:'#5f8aa8',eh:.82,sm:.3},
   'Famous Dubstin':{w:1,h:1.03,j:.86,hs:'waves',hv:.5,bd:.35,bl:0,nw:1.2,lp:1.25,sm:.3},
-  'Mac Dadderson':{w:.97,h:1.01,j:.84,hs:'crop',hv:.8,ec:'#6c8fa8',bt:.8,eh:.85,sm:.35},
+  'Mac Dadderson':{w:1.06,h:.97,j:.95,hs:'crop',hv:.8,ec:'#6c8fa8',bt:.8,eh:.85,sm:.35},
   'Dustin Plane':{w:.95,h:1.03,j:.8,hs:'locs',ln:.1,hd:'#7a5230',bd:.4,bl:0,nw:1.2,lp:1.25,eh:.85,sm:.1},
   'Kevin Sprinter':{w:1.02,h:.99,j:.86,hs:'waves',hv:.5,bd:.35,bl:0,nw:1.25,lp:1.15,mus:1.15},
   'Daryl Henny':{w:1.02,h:1.02,j:.86,hs:'locs',ln:.4,hd:'#6b4428',bd:.7,bl:.1,nw:1.2,lp:1.05,sm:.9,mw:1.1,mus:1.22,leg:1.12},
   'Axel Jean':{w:1.05,h:.97,j:.9,hs:'locs',ln:.25,hd:'#8a5a30',bd:.4,bl:0,nw:1.25,lp:1.2,eh:.85,sm:0,mus:1.25,leg:1.12},
   'Quinton Truckems':{w:1,h:1,j:.84,hs:'locs',ln:.32,hd:'#d8b25c',nw:1.2,lp:1.25,sm:.1,mus:1.18,leg:1.1},
   'Cameron Skat':{w:1.05,h:.98,j:.92,hs:'mullet',hv:.8,bd:.6,ec:'#6c8fa8',sm:.5,mus:1.18,leg:1.12},
-  'Nuka Biten':{w:.98,h:1.03,j:.84,hs:'swept',hv:1.25,bd:.7,bl:.05,nw:1.1,lp:1,sm:.2,ec:'#4a2c17'},
+  'Nuka Biten':{w:.98,h:1.03,j:.84,hs:'wavy',hv:1.1,bd:.7,bl:.05,nw:1.1,lp:1,sm:.2,ec:'#4a2c17'},
   'Hooper Bol':{w:.96,h:1.02,j:.84,hs:'short',hv:.75,bd:.55,bl:.08,bc:'#9a7046',ec:'#5f8aa8',sm:.35},
   'Lavante Snaggems':{w:.97,h:1.03,j:.84,hs:'locs',ln:.12,bd:.5,bl:.05,nw:1.1,lp:1.1,sm:.3},
   'BB Deer':{w:1,h:1.04,j:.82,hs:'locs',ln:.5,hd:'#5a3622',bd:.45,bl:0,nw:1.2,lp:1.15,sm:1,mw:1.2,bt:1},
@@ -95,20 +119,20 @@
   'Jalon Rammer':{w:.98,h:1.03,j:.84,hs:'taper',hv:.4,bd:.6,bl:0,nw:1.2,lp:1.15,sm:.7},
   'Trentin Wilford':{w:1.1,h:1,j:.94,hs:'waves',hv:.7,bd:.55,bl:.05,nw:1.3,lp:1.15,sm:.05,mus:1.25,leg:1.12,nk:1.4},
   'Johnny Football':{w:.96,h:1.03,j:.82,hs:'taper',hv:.9,ec:'#7d8a63',bt:1.1,nl:1.1,sm:.35},
-  'Rylan Tannen':{w:.99,h:1.03,j:.88,hs:'short',hv:.75,ec:'#5f8aa8',eh:.82,sm:0},
+  'Rylan Tannen':{w:.96,h:1.07,j:.9,hs:'short',hv:.75,ec:'#5f8aa8',eh:.82,sm:0},
   'Kellen Kapper':{w:.95,h:1.04,j:.8,hs:'afro',hv:1.3,bd:.7,bl:.1,nw:1.1,lp:1.05,sm:.8,ec:'#6b4a28'},
   'Rob Griffith III':{w:.96,h:1.05,j:.82,hs:'corn',bd:.45,bl:0,nw:1.15,lp:1.15,sm:.2},
   'James Garo':{w:1,h:1.03,j:.88,hs:'swept',hv:1,ec:'#5b4630',bt:1.35,eh:.82,nl:1.05,sm:.9,mw:1.12},
-  'Archer Manny':{w:.97,h:1.05,j:.84,hs:'swept',hv:.8,ec:'#5f8aa8',sm:.4},
-  'Tim Brody':{w:.98,h:1.06,j:.88,hs:'part',hv:.95,ec:'#5f8aa8',eh:.82,nl:1.05,lp:.85,sm:.35},
+  'Archer Manny':{w:.95,h:1.1,j:.88,hs:'wavy',hv:1.1,ec:'#5f8aa8',sm:.4,bt:1.2,nl:1.15},
+  'Tim Brody':{w:.97,h:1.09,j:.95,hs:'part',hv:.95,ec:'#5f8aa8',eh:.82,nl:1.05,lp:.85,sm:.35},
   'Raymond Monster':{w:1.04,h:1.01,j:.9,hs:'shaved',bd:.8,bl:.15,nw:1.25,lp:1.1,sm:.9,mw:1.12,mus:1.24,nk:1.35},
-  'Brandick Drake':{w:.97,h:1.04,j:.84,hs:'swept',hv:.95,ec:'#7fb0cc',bt:.85,sm:.7},
+  'Brandick Drake':{w:.94,h:1.07,j:.84,hs:'part',hv:1.1,ec:'#7fb0cc',bt:.85,sm:.7},
   'Zavier Pennies':{w:.92,h:1.03,j:.78,hs:'locs',ln:.06,nw:1.2,lp:1.2,sm:.9,mw:1.1,mus:.9},
   'Jaden Penguins':{w:.94,h:1.03,j:.8,hs:'locs',ln:.12,bd:.65,bl:.12,nw:1.2,lp:1.15,sm:0,mus:.95},
   'Kyle Chriss':{w:1,h:1.05,j:.86,hs:'waves',hv:.5,bd:.75,bl:.12,nw:1.2,lp:1.1,sm:.3,mus:1.15},
   "Andrew Dawson":{w:.98,h:1.04,j:.86,hs:'swept',hv:.85,ec:'#5f8aa8',bt:.8,sm:.75},
   "Andrew Keys":{w:.99,h:1.03,j:.88,hs:'short',hv:.8,ec:'#6c8fa8',sm:.3},
-  "Andrew Messmaker":{w:.96,h:1.03,j:.84,hs:'swept',hv:.9,sm:.4},
+  "Andrew Messmaker":{w:1.03,h:1,j:.9,hs:'wavy',hv:1.15,sm:.4},
   "Antonio Windfield Jr.":{w:.95,h:1.02,j:.82,hs:'taper',hv:.6,bd:.45,bl:0,nw:1.15,lp:1.15,sm:.3,mus:.95},
   "Barbell Geese":{w:.98,h:1.02,j:.84,hs:'locs',ln:.14,hv:.9,nw:1.2,lp:1.2,sm:0,mus:1.15},
   "Ben Epstein":{w:1.1,h:1,j:.94,hs:'waves',hv:.7,bd:.95,bl:.4,nw:1.25,lp:1.2,sm:.1,mus:1.25,leg:1.12,nk:1.35},
@@ -121,14 +145,14 @@
   "Bubba Wifey":{w:.96,h:1.02,j:.82,hs:'taper',hv:.9,nw:1.15,lp:1.15,sm:.5},
   "Byron Dillems":{w:.98,h:1.03,j:.86,hs:'curls',hv:1,bd:.95,bl:.35,nw:1.15,lp:1.1,sm:.3,bt:1.15},
   "Cam Haywire":{w:1.08,h:1,j:.94,hs:'taper',hv:.9,bd:.95,bl:.5,nw:1.25,lp:1,sm:0,ba:.35,mus:1.25,nk:1.35},
-  "Camerick Big":{w:.95,h:1.02,j:.84,hs:'swept',hv:.9,ec:'#6c8fa8',sm:.5,mus:.9},
+  "Camerick Big":{w:.92,h:1,j:.82,hs:'part',hv:1.05,ec:'#6c8fa8',sm:.5,mus:.9,es:1.05},
   "Carmel Grape":{w:.95,h:1.02,j:.8,hs:'corn',nw:1.15,lp:1.15,sm:0},
   "Chase Leenum":{w:.98,h:1.03,j:.86,hs:'crop',hv:.7,ec:'#5f8aa8',sm:.8},
   "Christopher Gonzalez":{w:.96,h:1.03,j:.82,hs:'taper',hv:1.5,nw:1.15,lp:1.15,sm:.2,bt:1.1},
   "Clay Roses":{w:.93,h:1.02,j:.8,hs:'locs',ln:.14,nw:1.15,lp:1.1,sm:.95,mw:1.1,mus:.92},
   "Clyde Gabriella":{w:.95,h:1.02,j:.84,hs:'taper',hv:1,bd:.4,bl:0,nw:1.1,lp:1,sm:.1},
   "Cort Cutler":{w:.96,h:1.03,j:.82,hs:'waves',hv:.5,nw:1.15,lp:1.1,sm:1,mw:1.15},
-  "DJ Suspense":{w:.96,h:1.03,j:.84,hs:'swept',hv:.9,sm:.3},
+  "DJ Suspense":{w:1,h:1,j:.88,hs:'wavy',hv:1.05,sm:.3,bt:1.1},
   "DaBron Eight-Chains":{w:.95,h:1.03,j:.84,hs:'waves',hv:.9,nw:1.2,lp:1.3,sm:.1},
   "Daddy Wildes":{w:1,h:1.02,j:.86,hs:'taper',hv:.5,bd:.4,bl:0,nw:1.2,lp:1.15,sm:.1,mus:1.18},
   "Daniel Hate":{w:.99,h:1.03,j:.84,hs:'waves',hv:.5,bd:.55,bl:.05,nw:1.2,lp:1.2,sm:.5},
@@ -138,7 +162,7 @@
   "Darryn Plum":{w:.97,h:1.03,j:.84,hs:'waves',hv:.5,nw:1.1,lp:1.1,sm:.3,bt:1.1,mus:1.15},
   "Darwin Games":{w:.99,h:1.01,j:.86,hs:'corn',bd:.6,bl:.05,nw:1.25,lp:1.2,sm:0,mus:1.15},
   "David Miller":{w:1,h:1.02,j:.88,hs:'short',hv:.8,sm:.2,ec:'#5b4630'},
-  "David Pov":{w:1.01,h:1,j:.9,hs:'swept',hv:.8,sm:.5,ec:'#5b4630'},
+  "David Pov":{w:1.06,h:.95,j:.98,hs:'short',hv:.9,sm:.5,ec:'#5b4630',bt:1.25,nw:1.12},
   "Delonte Less":{w:.97,h:1.03,j:.84,hs:'afro',hv:1.15,bd:.6,bl:.08,nw:1.15,lp:1.15,sm:.3,gls:'#15171b'},
   "Derek Black":{w:1.08,h:1,j:.92,hs:'locs',ln:.2,bd:.6,bl:.1,nw:1.3,lp:1.2,sm:.1,mus:1.25,leg:1.12,nk:1.35},
   "Desmond Mills":{w:.95,h:1.03,j:.82,hs:'locs',ln:.12,bd:.45,bl:0,nw:1.2,lp:1.15,sm:.2},
@@ -151,7 +175,7 @@
   "Everett Erving":{w:.98,h:1.02,j:.86,hs:'taper',hv:.7,bd:.5,bl:0,nw:1.15,lp:1.15,sm:.2,mus:1.12},
   "Femmifer Coleman":{w:.94,h:1.02,j:.82,hs:'corn',nw:1.15,lp:1.1,sm:.85,mus:.92},
   "Gamble Bentley":{w:.97,h:1.03,j:.84,hs:'corn',bd:.55,bl:.08,nw:1.2,lp:1.15,sm:.1,eh:.85},
-  "Garrett Brickwall":{w:1.05,h:1.03,j:.92,hs:'swept',hv:.8,ec:'#5f8aa8',sm:.3,mus:1.25,nk:1.35},
+  "Garrett Brickwall":{w:1.05,h:1.03,j:.92,hs:'short',hv:1,ec:'#5f8aa8',sm:.3,mus:1.25,nk:1.35},
   "Gavin Whistle":{w:.96,h:1.03,j:.84,hs:'waves',hv:.6,nw:1.15,lp:1.2,sm:.2},
   "Gunter Henny":{w:1.01,h:1.02,j:.9,hs:'short',hv:.8,sm:.3,mus:1.12},
   "Hadouken Sandler":{w:.95,h:1.04,j:.82,hs:'locs',ln:.06,bd:.65,bl:.1,nw:1.15,lp:1.1,sm:.5},
@@ -166,7 +190,7 @@
   "Jalen Ross":{w:.93,h:1.03,j:.8,hs:'waves',hv:1,nw:1.2,lp:1.25,sm:0,mus:.9},
   "Jeremy Smothers":{w:.98,h:1.02,j:.84,hs:'locs',ln:.28,bd:.35,bl:0,nw:1.2,lp:1.2,sm:.2},
   "Jesse Baits III":{w:.99,h:1.03,j:.86,hs:'waves',hv:.5,bd:.9,bl:.25,nw:1.15,lp:1.1,sm:.8},
-  "Joey Tune":{w:1.06,h:1.02,j:.94,hs:'swept',hv:1,bd:.85,bl:.3,bc:'#8a4a28',ec:'#6c8fa8',sm:0,mus:1.25,nk:1.35},
+  "Joey Tune":{w:1.06,h:1.02,j:.94,hs:'wavy',hv:.9,bd:.85,bl:.3,bc:'#8a4a28',ec:'#6c8fa8',sm:0,mus:1.25,nk:1.35},
   "John Flack":{w:1,h:1.06,j:.88,hs:'swept',hv:.95,ec:'#5b4630',bt:1.4,eh:.8,nl:1.15,sm:1,mw:1.15},
   "Jordan Tua":{w:1,h:1.02,j:.86,hs:'afro',hv:.8,bd:.35,bl:0,nw:1.15,lp:1.1,sm:.2,bt:1.1},
   "KJ Ham":{w:.93,h:1.02,j:.8,hs:'twists',hv:.8,bd:.4,bl:0,nw:1.15,lp:1.15,sm:.4,mus:.88},
@@ -187,7 +211,7 @@
   "NFL Youngboy":{w:.97,h:1.02,j:.84,hs:'twists',hv:1,bd:.4,bl:0,nw:1.2,lp:1.15,sm:.1},
   "Ned Brothers":{w:.96,h:1.04,j:.84,hs:'bun',hv:1.2,bd:.75,bl:.2,nw:1.1,lp:1,bt:1.2,sm:0,mus:1.18},
   "Nicholas Banner":{w:.96,h:1.02,j:.82,hs:'locs',ln:.06,nw:1.2,lp:1.15,sm:.2,mus:1.12},
-  "Number Nine":{w:.94,h:1.03,j:.82,hs:'swept',hv:1.1,ec:'#5f8aa8',sm:.9,bt:.9},
+  "Number Nine":{w:.92,h:1.05,j:.78,hs:'wavy',hv:1.25,ec:'#5f8aa8',sm:.9,bt:.9,es:1.06},
   "Osmell Wrectomm Jr.":{w:.98,h:1.02,j:.88,hs:'taper',hv:.5,bc:'#17110e',bw:'#17110e',bd:.98,bl:.35,nw:1.15,lp:1.1,sm:.05,eh:.85},
   "Patterson King":{w:1,h:1.02,j:.86,hs:'waves',hv:.5,bd:.55,bl:.05,nw:1.25,lp:1.15,sm:0,es:1.1,mus:1.18},
   "Phony Caller":{w:.98,h:1.03,j:.84,hs:'waves',hv:.8,bd:.75,bl:.12,nw:1.2,lp:1.15,sm:0,ba:.1},
@@ -205,7 +229,7 @@
   "Taylen Hills":{w:.99,h:1.03,j:.88,hs:'swept',hv:.8,bd:.7,bl:.12,ec:'#6c8fa8',sm:.95,mus:1.15},
   "Taylor Wardawg":{w:1.01,h:1.02,j:.88,hs:'long',ln:.1,ec:'#5f8aa8',sm:.3,mus:1.12},
   "Tiktok Guy":{w:.97,h:1.03,j:.84,hs:'hightop',hv:.6,bd:.8,bl:.12,nw:1.2,lp:1.1,sm:1,mw:1.15},
-  "Todd Simperson":{w:.97,h:1.02,j:.84,hs:'swept',hv:.9,ec:'#6c8fa8',sm:.4},
+  "Todd Simperson":{w:1.02,h:.98,j:.9,hs:'wavy',hv:1.1,ec:'#6c8fa8',sm:.4,bt:1.1,nw:1.05},
   "Toot McVillain":{w:.95,h:1.03,j:.82,hs:'waves',hv:.9,bd:.4,bl:.02,nw:1.05,lp:1.05,sm:1,eh:.82,mw:1.1},
   "Tooth Nah":{w:1,h:1.01,j:.88,hs:'taper',hv:.9,bd:.4,bl:0,nw:1.15,lp:1.1,sm:.4,bt:1.15},
   "Tradonte Shovel":{w:.97,h:1.03,j:.84,hs:'locs',ln:.14,bd:.55,bl:.06,nw:1.2,lp:1.25,sm:0},
@@ -217,10 +241,10 @@
   "Uncle Rico":{w:.99,h:1.04,j:.88,hs:'mullet',hv:1,bd:1,ec:'#6b5a3a',bt:1.1,sm:.1,mw:1.1},
   "Vin Maller":{w:1,h:1.02,j:.88,hs:'waves',hv:.4,bd:.75,bl:.02,nw:1.25,lp:1.15,sm:.2,mus:1.15},
   "Walker Old":{w:1.02,h:1.03,j:.86,hs:'locs',ln:.3,hd:'#a5763f',bd:.5,bl:.05,nw:1.25,lp:1.15,sm:.1,mus:1.2},
-  "Watchu BiSayin":{w:.99,h:1.03,j:.86,hs:'swept',hv:1.3,bt:1.05,sm:0},
+  "Watchu BiSayin":{w:.94,h:1.04,j:.8,hs:'wavy',hv:1.6,bt:1.15,sm:0,es:1.02},
   "Mallet Williams":{w:.98,h:1.02,j:.84,hs:'twists',hv:.7,bd:.5,bl:0,nw:1.2,lp:1.2,sm:.3,mus:1.15},
   "Charvarious McWharton":{w:.97,h:1.02,j:.84,hs:'locs',ln:.04,bd:.5,bl:0,nw:1.2,lp:1.2,sm:.3},
-  "Skylar Shook":{w:.96,h:1.05,j:.84,hs:'swept',hv:.9,ec:'#6b5a3a',sm:.8},
+  "Skylar Shook":{w:.97,h:1.08,j:.9,hs:'short',hv:1.2,ec:'#6b5a3a',sm:.8,bt:1.15},
   "JJ Crablegs":{w:1.02,h:1.02,j:.88,hs:'waves',hv:.6,bd:.55,bl:.05,nw:1.25,lp:1.2,sm:1,mw:1.15,es:1.06,mus:1.1},
   "Antonio Ricard":{w:.99,h:1.03,j:.85,hs:'locs',ln:.06,bd:.35,bl:0,nw:1.25,lp:1.15,sm:1,mw:1.15,mus:1.15},
   "Jameson Potts":{w:.95,h:1.05,j:.82,hs:'locs',ln:.3,bd:.55,bl:.06,nw:1.15,lp:1.1,sm:.1},
@@ -238,20 +262,22 @@
   "Camaro Lasso":{w:.95,h:1.02,j:.82,hs:'twists',hv:.8,bd:.4,bl:0,nw:1.15,lp:1.15,sm:.2},
   "Tristan Whirley":{w:1.08,h:1,j:.93,hs:'taper',hv:.7,bd:.6,bl:.06,nw:1.25,lp:1.1,sm:.8,mus:1.25,leg:1.12,nk:1.35},
   "Russell Westbrook":{w:1.06,h:1,j:.93,hs:'waves',hv:.7,bd:.6,bl:.06,nw:1.3,lp:1.2,sm:.2,mus:1.25,leg:1.12,nk:1.35},
-  "Cameron Nugent":{w:.99,h:1.04,j:.87,hs:'locs',ln:.14,hv:1.1,bd:.7,bl:.08,nw:1.15,lp:1.1,sm:1,mw:1.25,mus:1.2},
-  "Jake Portals":{w:.96,h:1.03,j:.84,hs:'swept',hv:1,ec:'#6c8fa8',sm:.4},
+  "Cameron Nugent":{w:.97,h:1.06,j:.86,hs:'locs',ln:.3,hv:1.1,bg:.0,es:.97,eh:.95,bd:.62,bl:.04,nw:1.14,nl:1.05,lp:1.1,sm:1,mw:1.3,bt:.95,mus:1.22,nk:1.15},
+  "Pot McGee":{w:1.02,h:1.02,j:.92,hs:'swept',hv:1.15,hd:'#8a6238',ec:'#6c8fa8',es:.95,eh:.9,bt:1.1,ba:.15,nl:1.05,sm:.8,mw:1.1,bd:.45,bl:0,mus:1.2,nk:1.3},
+  "Jake Portals":{w:1,h:1.06,j:.93,hs:'part',hv:1.1,ec:'#6c8fa8',sm:.4},
   "Nick Parkerman":{w:.98,h:1.03,j:.87,hs:'short',hv:.8,ec:'#5b4630',sm:.3},
   "Kiwi Langfield":{w:.96,h:1.01,j:.83,hs:'locs',ln:.1,bd:.35,bl:0,nw:1.2,lp:1.15,sm:.2},
   "Wun-in-da Chamba":{w:.95,h:1.02,j:.83,hs:'locs',ln:.02,bd:.4,bl:0,nw:1.15,lp:1.1,sm:.8},
   "Kashon Tripdub":{w:.93,h:1.03,j:.81,hs:'taper',hv:1.2,nw:1.15,lp:1.15,sm:.2},
-  "Jarvis Hooters":{w:.97,h:1.03,j:.85,hs:'short',hv:.9,ec:'#5b4630',sm:.5},
-  "Charles Beckham":{w:.96,h:1.04,j:.85,hs:'crop',hv:.9,ec:'#5f8aa8',sm:.5},
+  "Jarvis Hooters":{w:1.04,h:1.02,j:.94,hs:'short',hv:.9,ec:'#5b4630',sm:.5,bt:1.1},
+  "Charles Beckham":{w:.93,h:1.06,j:.82,hs:'crop',hv:.9,ec:'#5f8aa8',sm:.5,bt:.85},
   "Ham Leaver":{w:.96,h:1.03,j:.84,hs:'mullet',hv:1,bd:.35,ec:'#6b5a3a',sm:.3},
   "Marshawn Redd":{w:.93,h:1.02,j:.81,hs:'twists',hv:.9,bd:.5,nw:1.15,lp:1.15,sm:.3,mus:.92},
   "Juan MaDeer":{w:.98,h:1.03,j:.87,hs:'swept',hv:1,ec:'#5f8aa8',sm:.6}
  };
  window.F65=F;
- const face=(n,A)=>{const k=n&&F[n],r=rnd(hsh(n||[A.sk,A.hr,A.hcl,A.fh].join())),v=(c,s)=>c+(r()+r()-1)*s,sq=col(typeof skOf==='function'?(A._c!=null?A._c:skOf(A)):0xc68642),dk=sq[0]*.3+sq[1]*.59+sq[2]*.11<.5,mid=sq[0]*.3+sq[1]*.59+sq[2]*.11<.6;return Object.assign({},D,{w:v(1,.06),h:v(1,.05),j:v(.84,.1),es:v(1,.1),ex:v(1,.08),et:v(0,.06),bt:v(1.05,.3),ba:v(0,.2),nw:v(dk?1.1:.94,.14),nl:v(1,.15),eh:v(.95,.12),mw:v(1,.14),lp:v(dk?1.15:.86,.16),sm:r()*.6,hv:v(.95,.25),hl:v(0,.015),bl:r()*.45,bd:v(.8,.25),mus:v(1,.1),leg:v(1,.07),nk:v(1,.1),ec:r()<.45||mid?'#4a2c17':['#4f8fc4','#6c8fa8','#7d9a63','#7a5230'][r()*4|0]},k||{})};
+ const CAR=k=>{const o={},X={w:[1,1.5],h:[1,1.5],j:[.86,1.5],es:[1,1.5],eh:[.97,1.3],nw:[1.08,1.5],nl:[1,1.5],lp:[1.05,1.4],mw:[1,1.3]};for(const q in X)if(k[q]!=null)o[q]=X[q][0]+(k[q]-X[q][0])*X[q][1];return o};
+ const face=(n,A)=>{const k=n&&F[n],r=rnd(hsh(n||[A.sk,A.hr,A.hcl,A.fh].join())),v=(c,s)=>c+(r()+r()-1)*s,sq=col(typeof skOf==='function'?(A._c!=null?A._c:skOf(A)):0xc68642),dk=sq[0]*.3+sq[1]*.59+sq[2]*.11<.5,mid=sq[0]*.3+sq[1]*.59+sq[2]*.11<.6;return Object.assign({},D,{w:v(1,.06),h:v(1,.05),j:v(.84,.1),es:v(1,.1),ex:v(1,.08),et:v(0,.06),bt:v(1.05,.3),ba:v(0,.2),nw:v(dk?1.1:.94,.14),nl:v(1,.15),eh:v(.95,.12),mw:v(1,.14),lp:v(dk?1.15:.86,.16),sm:r()*.6,hv:v(.95,.25),hl:v(0,.015),bl:r()*.45,bd:v(.8,.25),mus:v(1,.1),leg:v(1,.07),nk:v(1,.1),ec:r()<.45||mid?'#4a2c17':['#4f8fc4','#6c8fa8','#7d9a63','#7a5230'][r()*4|0]},k||{},k?CAR(k):{})};
  const HY=2.365,HW=.535,HH=.63,HD=.53;
  // ---- painted face ----
  const TC={},TK=[];
@@ -288,7 +314,7 @@
    const mus=(w,ends)=>{t.fillStyle=css(c,al);const th=.016+.016*d;P2([[0,MY+.034],[-w*.5,MY+.036,-w,MY+(ends?-.004:.016)],[-w-.012,MY+(ends?-.004:.018)],[-w*.75,MY+.036+th*1.5,-.012,MY+.036+th],[0,MY+.03+th],[.012,MY+.036+th],[w*.75,MY+.036+th*1.5,w+.012,MY+(ends?-.004:.018)],[w,MY+(ends?-.004:.016)],[w*.5,MY+.036,0,MY+.034]]);t.fill()};
    const conn=()=>{t.strokeStyle=css(c,al);t.lineWidth=(.012+.008*d)*S;[-1,1].forEach(s=>{P2([[s*(m2+.01),MY],[s*(m2+.016),MY-.045,s*.055,MY-.078]],0);t.stroke()})};
    const chin=w=>{t.fillStyle=css(c,al);P2([[-w,MY-.072],[0,MY-.05,w,MY-.072],[w*1.02,MY-.14],[0,MY-.16,-w*1.02,MY-.14]]);t.fill();rr(0,MY-.043,.035,.022,.008);t.fill()};
-   if(fh===2)mus(m2+.006,0);else if(fh===4)chin(.05);else if(fh===5){mus(m2+.006,1);conn();chin(.06)}
+   if(fh===2)mus(m2+.006,0);else if(fh===4)chin(.05);else if(fh===5){mus(m2+.006,d>.6?1:0);if(d>.6)conn();chin(.07)}
    else if(fh===3||fh===1){const st=fh===1||d<.5,yc=-.085-f.cy;   // the shell behind is beard colored all over: paint the skin back in above the cheek line and around the mouth
     t.save();t.filter='none';t.fillStyle=css(sk);P2([[-.212,yc+.03],[-.212,yc-.004],[-.15,yc-.012,-.118,yc-.055],[-.105,MY+.045,-m2-.02,MY+.03],[-m2-.012,MY+.01,-m2-.006,MY-.01],[-m2*.9,MY-.05,-.035,MY-.055],[0,MY-.046,.035,MY-.055],[m2*.9,MY-.05,m2+.006,MY-.01],[m2+.012,MY+.01,m2+.02,MY+.03],[.105,MY+.045,.118,yc-.055],[.15,yc-.012,.212,yc-.004],[.212,yc+.03]]);t.fill();t.restore();
     mus(m2+.014,1);if(d>.3&&fh===3){t.fillStyle=css(f._bc);rr(0,MY-.053,.032,.026,.008);t.fill()}}}
@@ -315,26 +341,42 @@
   const sides=(y,t,c)=>{[-1,1].forEach(q=>B(P,q*(hw+t*.35),(y+top)/2,.045,t,top-y,HD-.1,c||T(.96),{r:.02,g:.08,k:kk}));B(P,0,(y-.05+top)/2,hd+t*.35,W-.01,top-y+.05,t,c||T(.92),{r:.02,g:.08,k:kk})};
   function locs(yt){const ln=f.ln||.3,n=hi?7:5,w=(HD+.02)/n;const one=(x,z,l)=>{const a=R()*.05;let y=HY+(yt==null?.2:yt);const c=T(1);const seg=hi?3:2;for(let q=0;q<seg;q++){const L=(y-(HY-.06)+l)/(seg-q)*1;B(P,x+(R()-.5)*.012,y-L/2,z+(R()-.5)*.01,w*(.88-.08*q),L+.014,w*(.88-.08*q),h2&&q?blend(shade(c,1),h2,q/(seg-1)):shade(c,1-.05*q),{r:.02,k:kk});y-=L;if(y<HY-l-.05)break}};
    [-1,1].forEach(s=>{for(let i=1;i<n;i++)one(s*(hw+.035),-hd-.01+w*(i+.5),ln*(.75+R()*.35)+(i<2?-.1:0))});for(let i=0;i<n+1;i++)one(-hw+(W)/(n)*i,hd+.03,ln*(.9+R()*.3))}
-  const balls=(n,rows,sz,lift,o)=>{o=o||{};const w=(W+.02)/n;for(let L=0;L<rows;L++)for(let i=0;i<n;i++)for(let k=0;k<n;k++){const u=(i+.5)/n*2-1,v=(k+.5)/n*2-1;if(L&&Math.hypot(u,v)>1.05-.2*L)continue;const q=w*sz*(.85+R()*.35);B(P,u*(hw+.01-w*.1)+(R()-.5)*.016,top+.012+lift*V*(1-.35*(u*u+v*v)/2)+L*.05*Math.min(V,1.15)+(R()-.5)*.016,v*(hd+.01-w*.1)+(R()-.5)*.016,q,q*(o.tall||1),q,h2&&R()<(L?.9:.55)?shade(h2,.94+R()*.12):T(1.03),{r:q*.3,k:kk,g:.06,rot:[(R()-.5)*.9,R()*1.2,(R()-.5)*.9]})}};
+  const rope=(Q,w,c0,nt)=>{for(let i=1;i<Q.length;i++){const a=Q[i-1],b=Q[i],d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],L=Math.hypot(...d)||.001,u=i/(Q.length-1),q=w*(1-.16*u),tp=h2&&!nt&&Q.length>3?cl((i-2)/(Q.length-3),0,1):0;B(P,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,q,L+w*.34,q,tp>0?blend(c0,shade(h2,.92+R()*.16),tp>.9?1:.55):shade(c0,1.05-.09*u),{r:q*.34,k:hi?2:1,g:0,rot:[Math.atan2(d[2],d[1]),0,-Math.asin(cl(d[0]/L,-1,1))]})}};
+  const comb=(o)=>{const n=hi?8:5,w=W/n*1.22;for(let i=0;i<n;i++){const u=(i+.5)/n*2-1,x=u*(hw-.03)-(o.pt!=null?0:(o.sw||0)*.45),e=1-.55*u*u,h=(o.h+o.j*(R()-.5))*V*e,sx=o.sw||0,pt=o.pt!=null&&Math.abs(u-o.pt)<1/n?.35:1,dx=o.pt!=null?(u<o.pt?-1:1)*Math.abs(sx):sx;
+    const Q=[[x*.94,top-.05,hd+.012],[x,top+.012+h*.35*pt,hd-.07],[x+dx*.3,top+.014+h*.75*pt,0],[x+dx*.8,top+h*pt,-hd+.09]];
+    if(o.up)Q.push([x+dx,top+h*.6*pt-.03,-hd-.01],[x+dx*.55,hlY+.045+R()*.012,-hd-.016]);else Q.push([x+dx,top+h*.35-.012,-hd-.01],[x+dx*1.25,hlY+.03-(o.f||0)*(.55+R()*.75),-hd-.026]);
+    if(o.wv)for(let k=1;k<Q.length;k++){Q[k][0]=cl(Q[k][0]+(k%2?1:-1)*o.wv*(.4+R()*.8),-hw,hw);Q[k][1]+=(R()-.35)*o.wv*.8}
+    rope(Q,w*(.94+R()*.12)*(o.wv?1.06+R()*.1:1),T(.95+R()*.14))}};
+  const sheet=()=>{const ln=f.ln==null?.42:f.ln,n=hi?8:5,w=(HD+.02)/n*1.3,end=HY-.06-ln,y0=top+.008;
+   [-1,1].forEach(q=>{for(let i=hi?2:1;i<n;i++){const z=-hd+(HD)*(i+.5)/n,l=end+R()*.05+(i<4?.05:0),x=hw+.022;rope([[q*.015,y0+.014,z*.92],[q*(hw-.07),y0+.014,z],[q*x,top-.08,z],[q*(x+.012),HY+.08+(R()-.5)*.16,z+.006],[q*(x+.02+R()*.01),HY-.14+(R()-.5)*.14,z+(R()-.5)*.02],[q*(x+.012),l,z+(R()-.5)*.03]],w,T(.96+R()*.12))}});
+   for(let i=0;i<n;i++){const x=-hw+W*(i+.5)/n,l=end-.02+R()*.05;rope([[x*.9,y0+.012,hd-.07],[x,top-.08,hd+.018],[x,HY,hd+.03],[x,l,hd+.03]],W/n*1.25,T(.9+R()*.12))}
+   if(f.hat)return;const m=hi?8:5;for(let i=0;i<m;i++){const u=(i+.5)/m*2-1,x=u*(hw-.03);rope([[x*.9+(u<0?-.01:.01),y0+.016,.06],[x*.98,y0+.045*V,-hd+.07],[x*.98,top-.02,-hd-.01],[x*.96,hlY+.08,-hd-.016]],W/m*1.2,T(.98+R()*.12),1)}};
+  const puff=(ex,ey,cy,n,sz,y0,o)=>{o=o||{};const RX=hw+ex,RZ=hd+ex,RY=top+ey-cy,G5=2.399963;for(let i=0;i<n;i++){const t=1-(i+.5)/n*1.45,rr=Math.sqrt(Math.max(0,1-t*t)),a=i*G5,pw=.72,cx=Math.sign(Math.cos(a))*Math.pow(Math.abs(Math.cos(a)),pw),sz_=Math.sign(Math.sin(a))*Math.pow(Math.abs(Math.sin(a)),pw);
+    const x=cx*rr*RX,y=cy+t*RY,z=sz_*rr*RZ+.01;if(y<y0)continue;if(z<-hd+.14&&y<hlY+.09)continue;if(z<-hd+.3&&y<hlY-.06)continue;const q=sz*(.86+R()*.3);B(P,x+(R()-.5)*.015,y+(R()-.5)*.015,z+(R()-.5)*.015,q,q*(o.tall||1),q,h2&&R()<.5?shade(h2,.94+R()*.12):T(.98+.08*t),{r:q*.32,k:kk,g:.05,rot:[R()*.9,R()*1.4,R()*.9]})}};
+  const locs2=()=>{const ln=f.ln==null?.3:f.ln,n=hi?8:5,w=(HD+.04)/n*.86*cl(V,.85,1.15),y0=top+.02,end=HY-.06-ln,bg=f.bg||0,J=k=>(R()-.5)*k;
+   [-1,1].forEach(s=>{for(let i=0;i<n;i++){const z=-hd+.005+(HD+.01)*(i+.5)/n,l=end+(R()*.13)*(ln>0?1:.5)+(i<1?.06:0),x=hw+.03+R()*.014,sp=.02+R()*.035;const Q=[[s*.02,y0+.012,z*.9],[s*(hw-.07),y0+.024,z],[s*x,top-.07,z+J(.02)]];if(l<top-.14){const m=(top-.07+l)/2;Q.push([s*(x+sp*.35),top-.07-(top-.07-l)*.33,z+J(.02)],[s*(x+sp*.7),top-.07-(top-.07-l)*.66,z+J(.03)],[s*(x+sp*(ln>.2?.6:1.2)),l,z+J(.04)])}rope(Q,w*(.92+R()*.2),T(1))}});
+   for(let i=0;i<n;i++){const x=-hw+W*(i+.5)/n,l=end-.03+R()*.12;rope([[x*.8,y0+.012,.04],[x,y0+.02,hd-.06],[x,top-.08,hd+.03],[x+J(.02),top-.08-(top-.08-l)*.33,hd+.045],[x+J(.03),top-.08-(top-.08-l)*.66,hd+.05],[x*1.04+J(.03),l,hd+.045]],w*(.95+R()*.15),T(.94))}
+   if(f.hat)return;const m=hi?7:5;for(let i=0;i<m;i++){const u=(i+.5)/m*2-1,x=u*(hw-.01),q=bg*(Math.abs(u)>.35?1:.25)*(.7+R()*.5),l=hlY+.025-q;rope([[x*.55,y0+.02,-.02],[x*.92,y0+.022,-hd+.05],[x,top-.045,-hd-.022],[x*1.03+J(.02),l,-hd-.034]],W/m*.84,T(1.04),1)}};
+  const balls=(n,rows,sz,lift,o)=>{o=o||{};const w=(W+.02)/n;for(let L=0;L<rows;L++)for(let i=0;i<n;i++)for(let k=0;k<n;k++){const u=(i+.5)/n*2-1,v=(k+.5)/n*2-1;if(L&&Math.hypot(u,v)>1.05-.2*L)continue;const q=w*sz*(.85+R()*.35);B(P,u*(hw+.01-w*.1-(o.in||0))+(R()-.5)*.016,top+.012+lift*V*(1-.35*(u*u+v*v)/2)+L*.05*Math.min(V,1.15)+(R()-.5)*.016,v*(hd+.01-w*.1)+(R()-.5)*.016,q,q*(o.tall||1),q,h2&&R()<(L?.9:.55)?shade(h2,.94+R()*.12):T(1.03),{r:q*.3,k:kk,g:.06,rot:[(R()-.5)*.9,R()*1.2,(R()-.5)*.9]})}};
   if(st==='shaved')base(.002,HY-.02,.96,blend(hc,sk,.93));else if(st==='waves')base(.004+.008*V,HY-.03,.3+.35*(1-V),blend(hc,sk,.08+.18*(1-V)));
   else if(st==='buzz')base(.01+.006*V,HY-.05,.15);
   else if(st==='corn'){base(.006,HY-.06,.35,blend(hc,sk,.22));const n=hi?7:5;for(let i=0;i<n;i++){const u=i/(n-1)*2-1,x=u*(hw-.03);for(let k=0;k<(hi?6:3);k++){const m=hi?6:3,z=-hd+.02+(HD-.04)*(k+.5)/m;B(P,x,top+.012-.012*u*u,z,W/n*.66,.036,(HD)/m*1.05,h2&&k<m/2?T(1).map((v,i)=>mix(v,h2[i],.7)):T(1),{r:.016,k:kk})}B(P,x,top-.05,-hd-.008,W/n*.62,.1,.03,T(1),{r:.013,k:kk});B(P,x*.96,HY-.0,hd+.018,W/n*.62,.5,.036,T(.95),{r:.016,k:kk})}}
-  else if(st==='short'){base(.014,HY-.06,.18);tiles(5,4,(u,v)=>(.05+.025*R()+(v<0?.018:0))*V);fringe(6,.115*V+.03,.03,{tilt:.05})}
-  else if(st==='crop'){base(.01,HY-.05,.45);tiles(5,4,(u,v)=>(.05+.02*R()+.03*(v<-.3))*V);fringe(6,.1,.03,{tilt:.1,arc:.25})}
-  else if(st==='swept'){base(.014,HY-.07,.2);tiles(5,4,(u,v)=>(.07+.05*(1-(v+1)/2)+.02*R()+.02*(u+1)/2)*V,{rot:(u,v)=>[.14,0,-.08]});fringe(6,.085,.034,{tilt:-.22,lean:-.25})}
-  else if(st==='part'){base(.014,HY-.07,.16);tiles(5,4,(u,v,i)=>i===1?.03:(.07+.045*(1-(v+1)/2)+.02*R()+(i>1?.02:0))*V,{rot:(u)=>[.08,0,u>-.3?-.13:.12]});fringe(6,.09,.032,{tilt:-.18,lean:-.2})}
-  else if(st==='mullet'){base(.014,HY-.05,.2);tiles(5,4,(u,v)=>(.06+.03*R())*V);fringe(6,.11,.03,{});for(let i=0;i<4;i++)B(P,(-1.5+i)*W/4.2,HY-.17,hd+.03,W/4*1.05,.5+R()*.05,.07,T(.95),{r:.028,k:kk})}
+  else if(st==='short'){base(.012,HY-.06,.3);comb({h:.055,j:.03,sw:.014,f:-.03})}
+  else if(st==='crop'){base(.01,HY-.05,.4);comb({h:.035,j:.015,sw:.008,f:-.045})}
+  else if(st==='swept'){base(.012,HY-.07,.25);comb({h:.115,j:.03,sw:.055,up:1})}
+  else if(st==='part'){base(.012,HY-.07,.2);comb({h:.1,j:.02,sw:.05,pt:-.45,up:1})}
+  else if(st==='mullet'){base(.012,HY-.05,.2);comb({h:.07,j:.03,sw:.03,f:-.01});const n=hi?6:4;for(let i=0;i<n;i++){const x=(-.5+(i+.5)/n)*(W-.04);rope([[x,top-.1,hd+.016],[x,HY+.02,hd+.03],[x*1.02,HY-.18,hd+.045],[x*1.05,HY-.34-R()*.05,hd+.06]],W/n*1.15,T(.92+R()*.12))}}
   else if(st==='mohawk'){base(.006,HY-.04,.55);tiles(5,5,(u,v,i)=>i===2?(.16-.03*v+.02*R())*V:i===1||i===3?.02:0)}
   else if(st==='hightop'){base(.01,HY-.05,.5);B(P,0,top+.09*V,0,W*.98,.2*V+.03,HD*.98,T(1),{r:.045,tx:1.05,tz:1.04,g:.1,k:hi?3:2});}
-  else if(st==='taper'){base(.012,HY-.03,.5);balls(hi?7:5,hi?2:1,1.35,.012,{});if(hi)for(let i=0;i<7;i++)B(P,((i+.5)/7*2-1)*(hw-.02),top-.018-R()*.02,-hd-.012,W/7*1.05,.07+R()*.02,.05,T(1.02),{r:.02,k:2,rot:[R()*.5,0,(R()-.5)*.9]});else fringe(5,.07,.04,{})}
+  else if(st==='wavy'){base(.012,HY-.07,.25);comb({h:.085,j:.06,sw:.035,f:-.035+.1*Math.max(0,V-1),wv:.03})}
+  else if(st==='taper'){base(.012,HY-.03,.5);balls(hi?7:5,hi?2:1,1.35,.012,{in:V<1.15?.035:.015});if(hi)for(let i=0;i<7;i++)B(P,((i+.5)/7*2-1)*(hw-.02),top-.018-R()*.02,-hd-.012,W/7*1.05,.07+R()*.02,.05,T(1.02),{r:.02,k:2,rot:[R()*.5,0,(R()-.5)*.9]});else fringe(5,.07,.04,{})}
   else if(st==='twists'){base(.012,HY-.02,.55);balls(hi?6:4,1,1.05,.03,{tall:1.7})}
-  else if(st==='curls'){base(.022,HY-.04,.1);const n=hi?7:5;balls(n,hi?3:2,1.45+.25*Math.max(0,V-1),.02,{});for(let r2=0;r2<(hi?3:2);r2++)for(let i=0;i<n;i++){const q=W/n*(1.25+R()*.3),y=top-.045-r2*(hi?.075:.11),o=()=>({r:q*.3,k:kk,rot:[R()*.8,R()*.8,R()*.8]});if(!(r2>0&&i<1))[-1,1].forEach(e=>B(P,e*(hw+.014),y,-hd+HD/n*(i+.5),q*.8,q,q,T(1),o()));B(P,-W/2+W/n*(i+.5),y-.03,hd+.014,q,q,q*.8,T(.95),o());if(!r2)B(P,-W/2+W/n*(i+.5),top-.03,-hd-.014,q,q*.9,q*.7,T(1.02),o())}}
-  else if(st==='afro'){const RX=hw+.09*V,RY=.17*V;base(.03,HY-.07,0);const n=hi?7:5;for(let i=0;i<n;i++)for(let k=0;k<n;k++){const u=(i+.5)/n*2-1,v=(k+.5)/n*2-1,d=(u*u+v*v)/2,q=RX*2/n*1.35;if(d>.86)continue;B(P,u*RX,top+RY*(1-.75*d)-.05,v*(hd+.09*V),q,q*1.2+.05,q,T(1.03),{r:q*.28,k:kk,rot:[R()*.4,R(),R()*.4]})}
-   for(let r2=0;r2<(hi?4:2);r2++)for(let i=0;i<n;i++){const q=RX*2/n*1.25,y=top+.01-r2*(hi?.075:.14),o={r:.035,k:kk,rot:[R()*.4,0,R()*.4]};[-1,1].forEach(e=>B(P,e*(hw+.05*V),y,((i+.7)/n*2-1)*(hd+.03)+.02,.12,q,q,T(.98),o));B(P,((i+.5)/n*2-1)*RX*.93,y,hd+.05*V,q,q,.12,T(.94),o)}}
-  else if(st==='locs'){base(.03,HY-.05,0);tiles(hi?6:4,hi?5:3,()=>.045+.02*R());locs()}
-  else if(st==='bun'){base(.02,HY-.06,0);B(P,0,top+.03,hd-.02,.2,.19,.2,T(1.02),{r:.07,k:hi?3:2});B(P,0,top-.045,hd-.005,.13,.05,.13,shade(hc,.6),{r:.02})}
-  else if(st==='long'){base(.024,HY-.02,0);tiles(5,4,()=>.045+.02*R());fringe(6,.07,.03,{arc:.5});[-1,1].forEach(s=>{for(let i=0;i<3;i++)B(P,s*(hw+.022),HY-.06-R()*.04,-.1+i*.145,.06,.56,.155,T(.98),{r:.026,k:kk})});for(let i=0;i<4;i++)B(P,(-1.5+i)*W/4,HY-.1-R()*.04,hd+.028,W/4*1.1,.64,.07,T(.94),{r:.028,k:kk})}
-  if(A.hb){const c=col(A.hb),y=HY+.2,e=st==='locs'||st==='long'?.1:.07;B(P,0,y,0,W+e,.07,HD+e,c,{r:.02})}};
+  else if(st==='curls'){base(.012,HY-.05,.15);puff(.02+.018*V,.055+.05*V,top-.1,hi?110:42,hi?.1:.165,HY+.04)}
+  else if(st==='afro'){base(.012,HY-.06,0);puff(.02+.06*V,.03+.13*V,HY+.2,hi?150:54,hi?.118:.21,HY-.04)}
+  else if(st==='locs'){base(.008,HY-.05,0);locs2()}
+  else if(st==='bun'){base(.01,HY-.05,.3);const n=hi?8:5;for(let i=0;i<n;i++){const u=(i+.5)/n*2-1,x=u*(hw-.03);rope([[x,hlY+.04,-hd-.014],[x*.97,top+.008,-hd+.04],[x*.6,top+.025,0],[x*.25,top+.05,hd-.16]],W/n*1.1,T(.97+R()*.1),1)}for(let i=0;i<(hi?12:6);i++){const a=i*2.4,r=.05+.035*(i%3),t=.1+R()*.14*V;rope([[0,top+.05,hd-.15],[Math.cos(a)*r,top+.05+t*.7,hd-.15+Math.sin(a)*r],[Math.cos(a)*(r+.06),top+.04+t,hd-.15+Math.sin(a)*(r+.06)]],.07,T(1),1)}}
+  else if(st==='long'){base(.006,HY-.02,0);sheet()}
+  if(A.hb){const c=col(A.hb),y=HY+.2,e=st==='locs'?.155:st==='long'?.1:.07;B(P,0,y,0,W+e,.07,HD+e,c,{r:.02})}};
  const beard=(P,f,A,hi)=>{const fh=A.fh||0;if(!fh)return 0;const hc=f.bc?col(f.bc):shade(A.hcl||'#2b1b12',.95),sk=f._sk,W=HW*f.w,hh=HH*f.h,jw=W*f.j,bot=HY-hh/2,d=cl(f.bd,0,1),c=blend(sk,hc,.4+.58*d);
   if(fh===2)return 0;if(fh===4||fh===5){if(f.bl>.12){const l=.1*f.bl;B(P,0,bot+.02-l/2,-HD/2+.018,.1,.05+l,.05,c,{r:.018,tx:1.2,k:hi?2:1,g:.06})}return 0}
   const st=fh===1,c2=f._bc=st?blend(sk,hc,.3):c,T=st?.002:.002+.016*f.bl,L=st?0:.13*f.bl,yc=HY-.085-f.cy,hj=HY-.07-bot,at=y=>mix(jw,W,cl((y-bot)/hj,0,1)),y0=bot-L-T,w0=at(bot)+T*2;
@@ -343,13 +385,13 @@
 
  const FN=window.FN65=Symbol('fn'),CG={},lumC=c=>{c=col(c);return c[0]*.3+c[1]*.59+c[2]*.11};
  // o: {n name, hi, helmet, sleeve, glove, shoe, sock}
- window.blk27=function(j,s,ap,lb,o){o=o||{};const G=new T3.Group(),A=ap||{sk:2,hr:1,fh:0,hcl:'#2b1b12'},hi=!!o.hi,lo=!hi&&!!o.lo,uni=o.civ?0:1,nm=o.n||A[FN],f=Object.assign(face(nm,A),{nm}),sk=col(A._c!=null?A._c:typeof skOf==='function'?skOf(A):0xc68642),key=[nm||'',A._c,A._s,A.sk,A.skx,A.hr,A.hcl,A.fh,A.hb].join('~'),hel=!!o.helmet,NP=()=>{const p=Part();p.k=hi?3:1;p.lo=lo;return p};f._sk=sk;
+ window.blk27=function(j,s,ap,lb,o){o=o||{};const G=new T3.Group(),A=ap||{sk:2,hr:1,fh:0,hcl:'#2b1b12'},hi=!!o.hi,lo=!hi&&!!o.lo,uni=o.civ?0:1,nm=o.n||A[FN],f=Object.assign(face(nm,A),{nm}),sk=col(A._c!=null?A._c:typeof skOf==='function'?skOf(A):0xc68642),key=[nm||'',A._c,A._s,A.sk,A.skx,A.hr,A.hcl,A.fh,A.hb].join('~'),hel=!!o.helmet,NP=()=>{const p=Part();p.k=hi?3:1;p.lo=o.far?(uni?.17:.24):lo?.075:0;return p};f._sk=sk;
   const c1=col(j.c1).map(v=>.035+v*.965),c2=col(j.c2||'#fff'),pc=col(j.pc||0xf3f2ef),mu=cl(f.mus,.85,1.25),lg=cl(f.leg,.9,1.12),black=[.09,.09,.1];
-  const T=NP(),own=hi||o.civ,TH=own?NP():T,TR=own?NP():T;
+  const T=NP(),own=hi||(o.civ&&!o.far),TH=own?NP():T,TR=own?NP():T;
   // hips, belt, torso, pads, collar, neck
   B(T,0,1.055,0,.68,.17,.38,pc,{r:.05});B(T,0,1.148,0,.67,.05,.385,black,{r:.014,g:0});B(T,0,1.148,-.192,.08,.042,.02,[.78,.79,.81],{r:.008,g:0});
   B(T,0,1.5,0,.63,.68,.36,c1,{r:.05,tx:1.4,tz:1.16,g:.16});B(T,0,1.835,0,1,.25,.45,c1,{r:.085,g:.06,tx:.94,tz:.94});
-  [-1,1].forEach(q=>B(T,q*.33,1.935,0,.3,.085,.4,shade(c1,1.06),{r:.036,rot:[0,0,-q*.16],g:0}));
+  if(j.tk)[-1,1].forEach(q=>B(T,q*.41,1.87,0,.19,.2,.455,sk,{r:.06,g:.04,rot:[0,0,-q*.1]}));else [-1,1].forEach(q=>B(T,q*.33,1.935,0,.3,.085,.4,shade(c1,1.06),{r:.036,rot:[0,0,-q*.16],g:0}));
   if(j.d>1)B(T,0,1.335,0,.716,.085,.39,c2,{r:.03,g:0});if(j.d==1&&uni)B(T,0,1.5,0,.648,.62,.15,c2,{r:.01,tx:1.37,g:.1});
   if(!uni){if(j.d==1){const a=.045;B(T,0,1.66,-.2,.3,.6,.03,[.96,.96,.95],{r:.01,g:0,tx:1.15,rot:[a,0,0]});B(T,0,1.68,-.22,.085,.5,.025,c2,{r:.01,g:.1,tx:.75,rot:[a,0,0]});B(T,0,1.915,-.236,.1,.07,.03,shade(c2,.9),{r:.012,g:0,rot:[a,0,0]});[-1,1].forEach(q=>B(T,q*.165,1.69,-.218,.085,.52,.03,shade(c1,lumC(c1)<.12?1.9:.82),{r:.012,g:0,rot:[a,0,q*-.16]}));[1.36,1.25].forEach(y=>B(T,0,y,-.2,.03,.03,.014,shade(c1,lumC(c1)<.12?2.6:.6),{r:.006,g:0}))}else B(T,0,1.5,-.196,.02,.5,.014,shade(c1,lumC(c1)<.12?1.6:.86),{r:.005,g:0,rot:[.045,0,0]});
    if(A.chn)[[.17,1.73],[.14,1.8]].forEach(([w,y])=>[-1,1].forEach(q=>{const h=1.95-y;B(T,q*w/2,(1.95+y)/2,-.245,.03,Math.hypot(w,h),.022,'#e6eaf0',{r:.008,g:0,rot:[0,0,-q*Math.atan2(w,h)]})}))}
@@ -368,11 +410,12 @@
    const br=(x,y,z,w,hh2,d)=>B(Q,x,y,z,w,hh2,d,g,{r:.011,g:0,k:hi?2:1}),zm=zf-.09;[-.075,-.165,-.255].forEach((y,i)=>{const w=i===2?.34:.5;br(0,HY+y,zm,w,.024,.024);[-1,1].forEach(q=>{const x0=q*w/2,x1=q*(hw-.03),dx=x1-x0,dz=zf+.06-zm,L=Math.hypot(dx,dz);B(Q,(x0+x1)/2,HY+y,(zm+zf+.06)/2,.024,.024,L+.02,g,{r:.011,g:0,k:hi?2:1,rot:[0,Math.atan2(dx,dz),0]})})});[-1,1].forEach(q=>{br(q*.085,HY+.02,zm,.022,.57,.022);B(Q,q*.085,HY+.245+.02,zf-.04,.022,.022,.11,g,{r:.01,g:0,k:1})});br(0,HY-.255,zm,.19,.024,.024);
    B(Q,0,HY-hh/2-.01,zf+.03,.17,.07,.05,[.95,.95,.95],{r:.02});[-1,1].forEach(q=>B(Q,q*.19,HY-hh/2+.035,zf+.06,.26,.022,.016,[.9,.9,.9],{r:.006,rot:[0,q*-.35,q*.35],g:0,k:1}));if(hi){const m=mesh(Q,MATS);G.add(m);G.hel=m}}
   G.add(mesh(T));if(own){const hm=mesh(TH);let rm=TR.p&&!TR.p.length?null:mesh(TR);const cov=()=>G.children.some(c=>c.msk),hide=m=>m&&Object.defineProperty(m,'visible',{configurable:true,get:()=>!cov(),set(){}});[hm,rm,fp].forEach(m=>{if(m){if(m!==fp)G.add(m);hide(m)}});
-   G.hatHair=()=>{if(G._hh||!rm)return;G._hh=1;const P=NP(),st=window.HSN65[A.hr],big=['afro','curls','taper','hightop','mohawk','bun','twists','swept','part'];G.remove(rm);const a2={...A},f2={...f,hv:Math.min(f.hv,.5),hd:f.hd};if(a2.hr){if(big.includes(st)||(f.hs&&big.includes(f.hs))){a2.hr=8;f2.hs=null}hair(P,f2,a2,hi,hel,key);rm=mesh(P);G.add(rm);hide(rm)}}}
+   G.hatHair=()=>{if(G._hh||!rm)return;G._hh=1;const P=NP(),st=window.HSN65[A.hr],big=['afro','curls','taper','hightop','mohawk','bun','twists','swept','part','short','wavy','crop','mullet'];G.remove(rm);const a2={...A},f2={...f,hat:1,hv:Math.min(f.hv,.5),hd:f.hd};if(a2.hr){if(big.includes(st)||(f.hs&&big.includes(f.hs))){a2.hr=8;f2.hs=null}hair(P,f2,a2,hi,hel,key);rm=mesh(P);G.add(rm);hide(rm)}}}
   // arms
-  const gl=o.glove?col(o.glove):null,lng=!uni&&!(j.d==2)&&!o.short&&!j.ss;
+  const gl=o.glove?col(o.glove):null,lng=!uni&&!(j.d==2)&&!o.short&&!j.ss&&!j.tk;
   G.A=[-1,1].map(q=>{const a=new T3.Group();a.position.set(q*.64,1.85,0);const U=NP(),aw=.2*mu;
    if(lng){const w=.245*Math.min(mu,1.08);B(U,-q*.02,-.24,0,w,.58,w*1.15,c1,{r:.055,tx:1.1,tz:1.1,g:.1})}
+   else if(j.tk){B(U,-q*.03,-.03,0,.25,.3,.3,sk,{r:.08,g:.03});B(U,-q*.015,-.28,0,aw*1.05,.38,aw*1.18,sk,{r:.05,tx:1.08,g:.06})}
    else{B(U,-q*.02,-.055,0,.3*(uni?1:.94),.36,.36*(uni?1:.92),c1,{r:.06,tx:.93,tz:.96,g:.14});B(U,-q*.02,-.205,0,.308*(uni?1:.94),.042,.366*(uni?1:.92),c2,{r:.014,g:0});B(U,-q*.01,-.32,0,aw,.3,aw*1.12,sk,{r:.045,tx:1.06,g:.06})}a.add(mesh(U));
    const E=new T3.Group();E.position.set(0,-.46,0);a.add(E);a.F=E;const V=NP();if(lng){B(V,0,-.14,0,.205,.4,.225,shade(c1,.97),{r:.045,tx:1.2,tz:1.18,g:.08});if(j.d==1)B(V,0,-.335,0,.19,.03,.21,[.95,.95,.94],{r:.01,g:0})}else B(V,0,-.125,0,aw*.82,.35,aw*.9,sk,{r:.045,tx:1.2,tz:1.2,g:.06});
    if(uni)B(V,0,-.255,0,aw*.9,.06,aw*.98,c2,{r:.016,g:0});const k=gl||sk;B(V,0,-.37,-.004,.135,.15,.2,k,{r:.035,g:.08});B(V,-q*.012,-.375,-.118,.07,.11,.055,k,{r:.022,rot:[-.25,0,0]});if(hi){for(let i=0;i<4;i++)B(V,-q*.01,-.462,-.078+i*.05,.105,.085,.047,k,{r:.019,rot:[0,0,-q*.16]})}else B(V,-q*.01,-.455,-.004,.105,.08,.19,k,{r:.03});E.add(mesh(V));G.add(a);return a});
@@ -383,7 +426,7 @@
   if(lb&&lb.num!==''&&lb.num!=null){const nc=j.nc||'#fff',pp=(tx,w,h,y,bk)=>{const m=new T3.Mesh(new T3.PlaneGeometry(w,h),new T3.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));const e=bk?1:-1,a=.068;m.position.set(0,y,e*(.1905+(y-1.16)*.045+.012));if(!bk)m.rotation.set(0,PI,0);m.rotation.order='YXZ';m.rotation.x=a*.6;m.k27=1;G.add(m)},t=tex(String(lb.num),80,nc);
    pp(t,.44,.44,1.53,0);pp(t,.5,.5,1.44,1);const m=new T3.Mesh(new T3.PlaneGeometry(.8,.18),new T3.MeshBasicMaterial({map:texN(String(lb.nm||''),nc),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));m.position.set(0,1.79,.236);m.k27=1;G.add(m)}
   {const q=new T3.Mesh(CG[hi?24:12]||(CG[hi?24:12]=new T3.CircleGeometry(.7,hi?24:12)),SHM);q.rotation.x=-PI/2;q.position.y=.04;G.add(q)}
-  const bs=A.bds||[.93,1,1.1][A.bd==null?1:A.bd];G.rotation.order='YXZ';G.scale.set(s*bs,s*(A.hts||[.94,1,1.07][A.ht==null?1:A.ht]),s*bs);G.ar=true;G.v27=1;return G};
+  const bs=A.bds||[.93,1,1.1][A.bd==null?1:A.bd];G.rotation.order='YXZ';G.scale.set(s*bs,s*(A.hts||[.94,1,1.07][A.ht==null?1:A.ht]),s*bs);if(o.far&&!hel){let k=0;G.traverse(q=>{if(q.isMesh&&k++)q.castShadow=false})}G.ar=true;G.v27=1;return G};
 // ---- women: slimmer build, own faces ----
  window.femN=(j,s,ap,opt)=>{const o=opt||{},G=new T3.Group(),A={...(ap||{}),fh:0},hi=s>=1.5,bd=A.bd==null?1:A.bd,key=['F',A.sk,A.skx,A.hr,A.hcl,o.lip].join('~'),sk=col(typeof A.sk==='string'?A.sk:typeof skOf==='function'?skOf(A):0xc68642);
   const f=Object.assign(face(null,A),{w:.93,h:.97,j:.76,es:1.12,eh:1.1,bt:.6,ba:-.05,nw:.78,nl:.85,lp:1.25,mw:.88,fem:1,lc:o.lip||'#b8505c',nk:.78});f._sk=sk;
@@ -410,10 +453,11 @@
 // ---- the game's builders hand over here. Any trouble: the old model is drawn instead, never a crash ----
  const safe=f=>function(){if(window.OLD27)return null;try{return f.apply(this,arguments)}catch(e){console.warn('m365 model',e);return null}};
  const anon=(sk,lb)=>{const r=rnd(hsh((lb?lb.nm+'|'+lb.num:'')+'|'+(typeof sk==='object'&&sk?JSON.stringify(sk):sk)));return{_c:sk==null||sk===0?0xc68642:sk,_s:1,hr:[1,1,1,5,2,6,0][r()*7|0],fh:[0,0,0,1,2,3,5][r()*7|0],hcl:col(sk)[0]<.72?'#17110e':['#2b1b12','#5a3825','#3b2414','#8a5a2b'][r()*4|0],ht:1,bd:1}};
+ const GM=()=>{try{return !!(g&&!LR)&&!window.HI27}catch(e){return false}};
  window.mk3N=safe((j,s,sk,lb,ap,nh,ar)=>{if(!ap&&sk&&typeof sk==='object'&&!Array.isArray(sk)&&sk.sk!=null){ap=sk;sk=0}
   if(ap&&(ap.fem||(ap.fem==null&&ap.hr==4&&ap.ht===0&&ap.fh!=3)))return null;
   const num=!!(lb&&lb.num!==''&&lb.num!=null),A=ap?{...ap}:anon(sk,lb),n=ap&&ap[FN];if(ap&&ap[FN])A[FN]=ap[FN];if(A.hr==null)A.hr=1;if(typeof A.sk==='string')A._c=A.sk;
-  const S1=s==null?1:s,G=blk27(j,S1,A,lb,{n,helmet:!nh,civ:!!nh&&!num,hi:S1>=1.5||window.HI27,lo:S1<1.5&&!nh});G.ar=!!ar;G.scale.set(S1*(A.bds||[.93,1,1.1][A.bd==null?1:A.bd]),S1*(A.hts||[.92,1,1.1][A.ht==null?1:A.ht]),S1*(A.bds||[.93,1,1.1][A.bd==null?1:A.bd]));return G});
+  const S1=s==null?1:s,G=blk27(j,S1,A,lb,{n,helmet:!nh,civ:!!nh&&!num,hi:S1>=1.5||window.HI27,lo:S1<1.5&&(!nh||GM()),far:S1<1.5&&GM()});G.ar=!!ar;G.scale.set(S1*(A.bds||[.93,1,1.1][A.bd==null?1:A.bd]),S1*(A.hts||[.92,1,1.1][A.ht==null?1:A.ht]),S1*(A.bds||[.93,1,1.1][A.bd==null?1:A.bd]));return G});
  window.mkLiteN=safe((j,ap,s,P)=>{const A={...(ap||{})};if(A.hr==null)A.hr=1;if(typeof A.sk==='string')A._c=A.sk;const k=s||1.15;let G;
   if(A.hr===4&&A.ht===0){G=femN({...j,pc:j.pc},k,typeof A.sk==='string'?{...A,sk:A.sk}:A,{skirt:j.pc===j.c1?1:0});if(!G)return null}
   else{if(ap&&ap[FN])A[FN]=ap[FN];G=blk27(j,k,A,null,{n:A[FN],civ:1,lo:1});G.ar=false;const b=A.bds||[.9,1,1.12][A.bd==null?1:A.bd],h=A.hts||[.92,1,1.08][A.ht==null?1:A.ht];G.scale.set(k*b,k*h,k*b)}
@@ -428,5 +472,5 @@
 // add-ons made for the old, thicker body (chains, glasses, ties, coats) sit on the new one instead of floating in front of it
  if(typeof bx==='function'){const _b=bx;bx=function(w,h,d,c,x,y,z,p){if(p&&p.lg27&&w>=.36){w*=.83;d*=.92}if(p&&p.v27&&!p.fem&&w>=.6&&h>=.55&&d>=.6&&y>2.2&&y<2.52){const m=_b.call(this,w,h,d,c,x,y,z,p),q=m&&m.isObject3D?m:p.children[p.children.length-1];if(q)q.msk=1;return m}if(p&&p.hatHair&&w>=.68&&h>=.14&&y>=2.66)p.hatHair();if(p&&p.v27&&typeof z==='number'&&!p.children.some(q=>q.msk)){if(y>2.08&&y<2.66&&Math.abs(z)>.27&&Math.abs(z)<.5&&d<.3)z=Math.sign(z)*(Math.abs(z)-.035);else if(y>1&&y<2&&Math.abs(z)>.2&&Math.abs(z)<.45&&d<.3)z=Math.sign(z)*(Math.abs(z)-.03)}return _b.call(this,w,h,d,c,x,y,z,p)}}
 // a hat or mask put on through a holder group still has to press the hair down / hide the head under it
- if(typeof hatOn==='function'){const _h=hatOn;hatOn=function(m,k){const P=m&&!m.v27&&!m.camo&&m.parent;if(P&&P.v27&&!P.fem){m.v27=1;if(P.hatHair)m.hatHair=P.hatHair}const r=_h.apply(this,arguments);if(P&&P.v27&&m.children.some(c=>c.msk))m.msk=1;return r};window.hatOn=hatOn}
+ if(typeof hatOn==='function'){const _h=hatOn;hatOn=function(m,k){const P=m&&!m.v27&&!m.camo&&m.parent;if(P&&P.v27&&!P.fem){m.v27=1;if(P.hatHair)m.hatHair=P.hatHair}if(k==='clown'&&m&&m.hatHair)m.hatHair();const r=_h.apply(this,arguments);if(P&&P.v27&&m.children.some(c=>c.msk))m.msk=1;return r};window.hatOn=hatOn}
 }catch(e){console.log('m365',e)}})();

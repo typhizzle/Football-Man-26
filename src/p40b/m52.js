@@ -41,7 +41,7 @@ const CELB=[
 ['glogorilla','GloGorilla','glogorilla',1,5,4,'#1b1b1b',0,2,2,'#9b59b6','#ff7eb6','#111111','',2,'Memphis, loud and confident','long'],
 ['mpony','Megan Thee Pony','megantheepony',1,4,4,'#111111',0,2,2,'#b5d334','#b5d334','#b5d334','headband:#b5d334',3,'confident hot-girl energy, loves anime','long'],
 ['hiss','Hiss','hissband',0,0,4,'#111111',0,2,1,'#111111','#c0c8d0','#111111','paint',2,'rock and roll all night, sticks his tongue out','long'],
-['potmcgee','Pot McGee','patmcgeeshow',0,0,1,'#6b4a2b',0,2,2,'#111111','#111111','#b8a07a','bare',2,'loud, hyped sports-show host, says "baby" a lot, loves football and big moments','short'],
+['potmcgee','Pot McGee','patmcgeeshow',0,0,5,'#6b4a2b',1,2,2,'#111111','#111111','#b8a07a','bare',2,'loud, hyped sports-show host, says "baby" a lot, loves football and big moments','short'],
 ['typhizzle','TyPhizzle','typhizzle',0,0,4,'#3b2a1a',3,1,2,'#c0392b','#111111','#111111','redcap,glasses,chain,cup,num7',1,'Texas rapper, best friends with Wesscoastt, hype and funny, always bringing up their songs Hot Boys and P Giddy','long'],
 ['wesscoastt','Wesscoastt','wesscoastt',0,0,1,'#3b2a1a',2,1,0,'#111111','#111111','#5a7fa8','chain',1,'Texas rapper, best friends with TyPhizzle, cool and laid-back, few words','short']];
 const celOb=c=>({id:c[0],n:c[1],h:c[2],fem:c[3],sk:c[4],hr:c[5],hcl:c[6],fh:c[7],ht:c[8],bd:c[9],c1:c[10],c2:c[11],pc:c[12],acc:c[13]?c[13].split(','):[],tier:c[14],vibe:c[15],st:c[16],br:c[17]||null});
@@ -54,7 +54,7 @@ function celFans(){if(!S.cfan){const r=rng((S.seed||1)*97+11);S.cfan=CELB.filter
 const myFans=()=>{try{return fans(S.pop||40)}catch(e){return 0}};
 function celCanCome(o){return celFans().includes(o.id)&&myFans()>=CEL_NEED[o.tier]}
 // 3D celebrity
-function celM(o){if(o.fem)return celF(o);const m=mk3({c1:o.c1,c2:o.c2,d:o.fem?0:1,pc:o.pc,nc:'#ffffff',ss:o.acc.includes('bare')?1:0},1.2,0,o.acc.includes('num7')?{nm:'',num:'7'}:null,{sk:o.sk,hr:o.hr,hcl:o.hcl,fh:o.fem?0:o.fh,ht:o.ht,bd:o.bd,fem:0},1);
+function celM(o){if(o.fem)return celF(o);const m=mk3({c1:o.c1,c2:o.c2,d:o.fem||o.acc.includes('bare')?0:1,pc:o.pc,nc:'#ffffff',tk:o.acc.includes('bare')?1:0},1.2,0,o.acc.includes('num7')?{nm:'',num:'7'}:null,{sk:o.sk,hr:o.hr,hcl:o.hcl,fh:o.fem?0:o.fh,ht:o.ht,bd:o.bd,fem:0,[window.FN65||'fn']:o.n},1);
  const A=o.acc,g=0xd4af37;
  if(A.includes('chain')){bx(.5,.06,.06,g,0,1.82,-.27,m);bx(.14,.16,.06,g,0,1.68,-.28,m)}
  if(A.includes('glasses')){[-.15,.15].forEach(x=>{bx(.22,.17,.03,0x444444,x,2.41,-.34,m);bx(.16,.11,.035,0xcfe8ff,x,2.41,-.345,m)});bx(.1,.03,.03,0x444444,0,2.43,-.345,m)}
