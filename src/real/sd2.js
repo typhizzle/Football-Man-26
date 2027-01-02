@@ -6,7 +6,8 @@ const out=await pg.evaluate(async(j)=>{const o={};try{window.confirm=()=>true;S=
  const pl=SDL.children.filter(c=>!c.coach&&c!==SLV.av),mine=pl.filter(c=>c.position.x<0),theirs=pl.filter(c=>c.position.x>0);
  // the stands: the lowest tier's inner edge (from the field builder)
  let standX=1e9;FLD.children.forEach(m=>{try{const x=Math.abs(m.position.x),p=m.geometry&&m.geometry.parameters;if(p&&p.depth>=120&&p.height>=1&&x>30&&x<standX)standX=x-p.width/2}catch(e){}});
- if(standX>1e8&&/s\*\(43\+k\*3\)/.test(buildField.toString()))standX=41.5;   /* the field mesh is merged; read the stand line from the builder */
+ {const q=FLD.children.find(c=>c.name==='st27');if(q){q.updateMatrixWorld(true);const v=new T3.Vector3();q.traverse(m=>{const a=m.geometry&&m.geometry.attributes.position;if(a)for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld);if(v.z>-90&&v.z<-10&&v.y>.4)standX=Math.min(standX,Math.abs(v.x))}})}}
+if(standX>1e8&&/s\*\(43\+k\*3\)/.test(buildField.toString()))standX=41.5;   /* the field mesh is merged; read the stand line from the builder */
  o.info={mine:mine.length,theirs:theirs.length,standX:+standX.toFixed(1),maxBench:Math.max(...pl.map(c=>Math.abs(c.position.x))).toFixed(1)};
  o.A_full=mine.length===Math.min(40,slRoster(g.m).length)&&theirs.length===Math.min(40,slRoster(g.o).length)&&mine.length>=30;
  const col=c=>{let hit=null;c.traverse(m=>{if(!hit&&m.material&&m.material.color)hit=1});return hit};

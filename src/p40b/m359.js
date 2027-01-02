@@ -17,13 +17,16 @@
   ['Ferb Nandolorean','Ferb Nandolorean','QB','Las Vegas Gamblers',15,'#000000','#a5acaf',0],['JaQuon Barker','JaQuon Barker','RB','Philadelphia Founders',26,'#004c54','#a5acaf',3]];
  window.CVL=L.map(a=>({n:a[0],g:a[1],pos:a[2],tm:a[3],num:a[4],c1:a[5],c2:a[6],d:a[7]}));
  const KY='fm_cv27',got=()=>{try{return JSON.parse(localStorage.getItem(KY)||'null')}catch(e){return null}},put=o=>{try{localStorage.setItem(KY,JSON.stringify(o));return 1}catch(e){return 0}};
- window.cvMine=got;const nap=ms=>new Promise(r=>setTimeout(r,ms));
+ window.cvMine=got;
+ // Tyler 2027-01-01: "It ends a week from today": Friday January 8, until midnight Pacific so the whole country gets the full day
+ window.CVEND=Date.UTC(2027,0,9,8);window.cvOver=()=>Date.now()>=CVEND;const LEFT=()=>{const h=(CVEND-Date.now())/36e5;return h<24?'Last day to vote!':'Vote ends Friday, January 8.'};
+ const nap=ms=>new Promise(r=>setTimeout(r,ms));
  window.cvBox=d=>{let h=2166136261;for(const c of String(d)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return CVP+((h>>>0)%32)};
- const seal=async i=>{const k=await crypto.subtle.importKey('jwk',PUB,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);const b=new Uint8Array(await crypto.subtle.encrypt({name:'RSA-OAEP'},k,new TextEncoder().encode(JSON.stringify({c:i,v:27}))));return btoa(String.fromCharCode(...b))};
+ const seal=async i=>{const k=await crypto.subtle.importKey('jwk',PUB,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);const b=new Uint8Array(await crypto.subtle.encrypt({name:'RSA-OAEP'},k,new TextEncoder().encode(JSON.stringify({c:i,v:27,t:Math.floor(Date.now()/1000)}))));return btoa(String.fromCharCode(...b))};
  const has=(t,d)=>String(t||'').split('\n').find(x=>x.startsWith(d+':'));
  // puts one line in its box; true once it has been read back
  window.cvDrop=async function(line){const d=line.slice(0,line.indexOf(':')),k=cvBox(d);for(let i=0;i<6;i++){const t=await txGet(k);if(has(t,d))return true;await txPut(k,(t?t.replace(/\n+$/,''):'FMCV27')+'\n'+line);await nap(500+Math.random()*900);if(has(await txGet(k),d))return true}return false};
- window.cvCast=async function(i){const was=got();if(was)return was;const d=txDev();if(!d||d==='nodev')throw new Error('This browser is in private mode, so it can\'t save your vote. Open the game in a normal window.');
+ window.cvCast=async function(i){const was=got();if(was)return was;if(cvOver())throw new Error('The cover vote has ended.');const d=txDev();if(!d||d==='nodev')throw new Error('This browser is in private mode, so it can\'t save your vote. Open the game in a normal window.');
   const old=has(await txGet(cvBox(d)),d);if(old){const o={c:null,l:old,ok:1};put(o);return o}
   const line=d+':'+await seal(i),o={c:i,l:line,ok:0,t:Date.now()};if(!put(o))throw new Error('This phone is out of space, so your vote can\'t be saved.');
   try{if(await cvDrop(line)){o.ok=1;put(o);return o}throw new Error('The ballot box didn\'t answer.')}catch(e){try{localStorage.removeItem(KY)}catch(x){}throw e}};
@@ -32,17 +35,18 @@
  let PICK=0,ASK=0,BUSY=0;
  const show=i=>{const c=CVL[i];if(!PL.vm)PL.vm={};for(const k in PL.vm)PL.vm[k].visible=false;let m=PL.vm[i];if(!m){const ap=slLook({n:c.g,pos:c.pos});m=PL.vm[i]=mk3({c1:c.c1,c2:c.c2,d:c.d,hc:c.c1,nc:'#ffffff'},1.7,SK[ap.sk]||SK[0],{nm:c.n.split(' ').pop().split('-')[0].toUpperCase(),num:c.num},ap,1,1);m.position.set(0,0,-46);PL.add(m)}m.visible=true;PL.vc=m;PL.vt=0};
  const draw=()=>{const v=got(),c=CVL[PICK],off=webMine();let b;
-  if(v)b='<div class=cvok>✅ '+(v.c!=null?'You voted for '+esc(CVL[v.c].n)+'.':'You already voted.')+'<br><small>The winner gets revealed after the vote ends.</small></div>';
+  if(v)b='<div class=cvok>✅ '+(v.c!=null?'You voted for '+esc(CVL[v.c].n)+'.':'You already voted.')+'<br><small>'+(cvOver()?'The vote has ended. The winner gets revealed soon.':LEFT()+' The winner gets revealed after that.')+'</small></div>';
   else if(BUSY)b='<button disabled><span class=spin></span>Sending your vote…</button>';
+  else if(cvOver())b='<div class=cvok>🔒 The vote has ended.<br><small>The winner gets revealed soon.</small></div>';
   else if(off)b='<a class=cva target=_blank rel=noopener href="'+CVSITE+'?vote='+(PICK+1)+'">🗳️ Vote for '+esc(c.n)+' on the website</a><small class=cvs>Opens the website, so all votes count together.</small>';
   else if(ASK)b='<div class=cvq>You only get <b>one vote</b> and you can\'t change it.</div><div class=cvr><button onclick="cvLock()">✅ Lock in my vote</button><button class=g onclick="cvNo()">Go back</button></div>';
-  else b='<button onclick="cvAsk()">🗳️ Vote for '+esc(c.n)+'</button>';
+  else b='<button onclick="cvAsk()">🗳️ Vote for '+esc(c.n)+'</button><small class=cvs>'+LEFT()+'</small>';
   ui.querySelector('#cvname').innerHTML='<b>'+esc(c.n)+'</b><br>'+c.pos+' · '+esc(c.tm)+' · #'+c.num;ui.querySelector('#cvact').innerHTML=b;
   ui.querySelectorAll('.cvt').forEach((e,i)=>{e.classList.toggle('on',i===PICK);e.setAttribute('aria-pressed',i===PICK)})};
  window.cvPick=function(i){if(BUSY)return;PICK=(i+CVL.length)%CVL.length;ASK=0;show(PICK);draw()};
  window.cvAsk=function(){ASK=1;draw()};window.cvNo=function(){ASK=0;draw()};
  const msg=t=>{const e=document.getElementById('cvmsg');if(e)e.textContent=t||''};
- window.cvLock=async function(){if(BUSY)return;BUSY=1;msg('');draw();let er='';try{await cvCast(PICK)}catch(e){er=String(e&&e.message||e)}BUSY=0;ASK=0;if(!document.getElementById('cvact'))return;draw();if(er)msg(er+' Your vote was not counted yet. Try again in a moment.')};
+ window.cvLock=async function(){if(BUSY)return;BUSY=1;msg('');draw();let er='';try{await cvCast(PICK)}catch(e){er=String(e&&e.message||e)}BUSY=0;ASK=0;if(!document.getElementById('cvact'))return;draw();if(er)msg(cvOver()?er:er+' Your vote was not counted yet. Try again in a moment.')};
  window.cvBack=function(){scene('cover');menuMain()};
  window.cvOpen=function(i){const v=got();scene('cover');PL.cvm='vote';PL.vm={};[PL.my,PL.mq,PL.mg,PL.cv,PL.fb].forEach(o=>{if(o)o.visible=false});ASK=0;PICK=v&&v.c!=null?v.c:(i>=0&&i<CVL.length?i:0);
   ui.style.display='block';ui.innerHTML='<div class=cvb><div class=cvst><button class="g cvar" aria-label="Previous player" onclick="cvPick(cvAt()-1)">◀</button><button class="g cvar" aria-label="Next player" onclick="cvPick(cvAt()+1)">▶</button></div><div class=cvp><div class=cvh>🗳️ FOOTBALL MAN \'27 COVER VOTE</div><div id=cvname></div><div class=cvg>'+CVL.map((c,k)=>'<button class="g cvt" style="--a:'+c.c1+';--b:'+c.c2+'" onclick="cvPick('+k+')"><i>'+c.num+'</i>'+esc(c.n)+'</button>').join('')+'</div><div id=cvact></div><div id=cvmsg role=status></div><button class=g onclick="cvBack()">◀ Main menu</button></div></div>';ui.scrollTop=0;show(PICK);draw();try{scrH()}catch(e){}};
@@ -63,8 +67,8 @@
 .cva{display:block;background:#5a9e2f;border:3px solid #000;color:#fff;text-decoration:none;padding:13px 8px;font:11px/1.5 'Press Start 2P',monospace;text-shadow:2px 2px #0008;margin-bottom:6px}.cvs{display:block;color:#b9c6e6;margin-bottom:8px}#cvmsg{color:#ffb4a8}#cvmsg:empty{display:none}
 @media (orientation:landscape){.cvp{position:fixed;right:max(8px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);max-height:calc(100% - 14px);overflow-y:auto;width:min(440px,54vw)}.cvst{position:fixed;left:max(8px,env(safe-area-inset-left,0px));top:0;height:100%;width:calc(100% - min(440px,54vw) - 34px)}}
 .cvote{cursor:pointer}.cvote .r{grid-template-columns:repeat(5,1fr)!important}.cvote .n{padding:5px 1px!important;color:#fff!important;background:var(--a)!important;font-size:7px!important;border-color:var(--b)!important}.cvote .n i{font-size:22px!important;color:#fff!important}.cvote button{margin:8px 0 0}`;document.head.appendChild(st);
- const _a=menu;menu=function(){const r=_a.apply(this,arguments);try{const q=ui.querySelector('.covq .cq');if(q)q.innerHTML=got()?'<i>✓</i>YOU<br>VOTED':'<i>?</i>COVER VOTE<br>IS OPEN'}catch(e){}return r};window.menu=menu;
+ const _a=menu;menu=function(){const r=_a.apply(this,arguments);try{const q=ui.querySelector('.covq .cq');if(q)q.innerHTML=got()?'<i>✓</i>YOU<br>VOTED':cvOver()?'<i>?</i>WINNER<br>SOON':'<i>?</i>COVER VOTE<br>IS OPEN'}catch(e){}return r};window.menu=menu;
  const last=n=>n.split(' ').pop().split('-');
  const _m=menuMain;menuMain=function(){try{if(PL.cvm==='vote')scene('cover');const u=new URLSearchParams(location.search).get('vote');if(u&&!window.__cvU){window.__cvU=1;try{history.replaceState(null,'',location.pathname)}catch(e){}return cvOpen(u-1)}}catch(e){}
-  const r=_m.apply(this,arguments);try{const c=ui.querySelector('.cvote');if(c){const v=got();c.onclick=()=>cvOpen();c.innerHTML='<b class=h>🗳️ '+(v?'YOUR VOTE IS IN':'COVER VOTE IS OPEN')+'</b><small>'+(v?(v.c!=null?'You voted for '+esc(CVL[v.c].n)+'. ':'')+'The winner gets revealed after the vote ends.':'Who should be on the cover of Football Man \'27? Everybody gets one vote.')+'</small>'+(v?'':'<div class=r>'+CVL.map(x=>'<div class=n style="--a:'+x.c1+';--b:'+x.c2+'"><i>'+x.num+'</i>'+esc(last(x.n)[0]).toUpperCase()+'</div>').join('')+'</div><button onclick="event.stopPropagation();cvOpen()">🗳️ Vote now</button>')}setTimeout(()=>cvHeal(),2500)}catch(e){console.log('m359 menu',e)}return r};window.menuMain=menuMain;
+  const r=_m.apply(this,arguments);try{const c=ui.querySelector('.cvote');if(c){const v=got();c.onclick=()=>cvOpen();c.innerHTML='<b class=h>🗳️ '+(cvOver()?'COVER VOTE HAS ENDED':v?'YOUR VOTE IS IN':'COVER VOTE IS OPEN')+'</b><small>'+(v?(v.c!=null?'You voted for '+esc(CVL[v.c].n)+'. ':'')+(cvOver()?'The winner gets revealed soon.':LEFT()+' The winner gets revealed after that.'):cvOver()?'The winner gets revealed soon.':'Who should be on the cover of Football Man \'27? Everybody gets one vote. '+LEFT())+'</small>'+(v||cvOver()?'':'<div class=r>'+CVL.map(x=>'<div class=n style="--a:'+x.c1+';--b:'+x.c2+'"><i>'+x.num+'</i>'+esc(last(x.n)[0]).toUpperCase()+'</div>').join('')+'</div><button onclick="event.stopPropagation();cvOpen()">🗳️ Vote now</button>')}setTimeout(()=>cvHeal(),2500)}catch(e){console.log('m359 menu',e)}return r};window.menuMain=menuMain;
 }catch(e){console.log('m359',e)}})();

@@ -13,10 +13,10 @@ const r=await pg.evaluate(async()=>{window.confirm=()=>true;window.alert=()=>{};
  for(let i=0;i<32;i++)rost('p.'+i).forEach(x=>{if(x&&!isGen(x.n)&&!PLK[x.n])F.push('no look on roster: '+x.n)});(S.ro.fa||[]).forEach(x=>{if(x&&!isGen(x.n)&&!PLK[x.n])F.push('no look in free agency: '+x.n)});
  // take him over
  S=null;SLOT=1;newC();start();await W8(200);const e=rbTkList().find(x=>x.n==='Jah Sawyer');if(!e)return {F:['not in the RB list']};rbTkGo(e.i,e.k);await W8(400);
- o.me={n:S.name,num:S.num,ap:S.ap,rn:rost('h.0')[0].num};if(S.num!==0||o.me.rn!==0)F.push('his number is '+S.num+'/'+o.me.rn);if(S.ap.sk!==4||S.ap.hr!==7||S.ap.fh!==4)F.push('his look is wrong');
+ o.me={n:S.name,num:S.num,ap:S.ap,rn:rost('h.0')[0].num};if(S.num!==0||o.me.rn!==0)F.push('his number is '+S.num+'/'+o.me.rn);if(S.ap.sk!==SKNEAR[SKTONE['Jah Sawyer']]||S.ap.hr!==7||S.ap.fh!==4)F.push('his look is wrong');
  const names=rost('h.0').filter(Boolean).map(x=>x.n+'|'+x.num);if(new Set(names.map(x=>x.split('|')[1])).size!==names.length)F.push('two men share a number');
  // a career started on the old version (white, old number): fixed once, then left alone
- let un=1;while(rost('h.0').some(x=>x&&+x.num===un))un++;S.num=un;rost('h.0')[0].num=un;const all0=JSON.stringify(rost('h.0').slice(1));delete S.tkLk;S.ap={...S.ap,sk:0,hr:1};delete S.ap.chn;rbTkFix();o.old={num:S.num,sk:S.ap.sk,hr:S.ap.hr};if(S.num!==0||S.ap.sk!==4)F.push('old career not fixed');
+ let un=1;while(rost('h.0').some(x=>x&&+x.num===un))un++;S.num=un;rost('h.0')[0].num=un;const all0=JSON.stringify(rost('h.0').slice(1));delete S.tkLk;S.ap={...S.ap,sk:0,hr:1};delete S.ap.chn;rbTkFix();o.old={num:S.num,sk:S.ap.sk,hr:S.ap.hr};if(S.num!==0||S.ap.sk!==SKNEAR[SKTONE['Jah Sawyer']])F.push('old career not fixed');
  if(JSON.stringify(rost('h.0').slice(1))!==all0)F.push('a teammate changed');S.ap.sk=2;S.num=9;rbTkFix();if(S.ap.sk!==2||S.num!==9)F.push('it overrides your own changes');
  // photo
  const j={c1:'#0076b6',c2:'#b0b7bc',d:0,pc:'#b0b7bc',nc:'#ffffff'},lb={nm:'SAWYER',num:0},ap=slLook({n:'Jah Sawyer',pos:'RB'}),sc=new T3.Scene();sc.background=new T3.Color(0x9fc7e8);sc.add(new T3.AmbientLight(0xffffff,.75));const d=new T3.DirectionalLight(0xffffff,.6);d.position.set(3,8,-10);sc.add(d);
